@@ -1,4 +1,4 @@
-/Applications/CLion.app/Contents/bin/cmake/mac/aarch64/bin/cmake -DCMAKE_BUILD_TYPE=Debug -DCMAKE_MAKE_PROGRAM=/Applications/CLion.app/Contents/bin/ninja/mac/aarch64/ninja -G Ninja -S /Users/warrebeeckmans/Downloads/PSE1.0 -B /Users/warrebeeckmans/Downloads/PSE1.0/cmake-build-debug
+/Applications/CLion.app/Contents/bin/cmake/mac/aarch64/bin/cmake -DCMAKE_BUILD_TYPE=Debug -G "Unix Makefiles" -S /Users/warrebeeckmans/Downloads/PSE-Warre-Jules/PSE1.0 -B /Users/warrebeeckmans/Downloads/PSE-Warre-Jules/PSE1.0/cmake-build-debug
 -- The C compiler identification is AppleClang 15.0.0.15000309
 -- The CXX compiler identification is AppleClang 15.0.0.15000309
 -- Detecting C compiler ABI info
@@ -11,6 +11,6 @@
 -- Check for working CXX compiler: /usr/bin/c++ - skipped
 -- Detecting CXX compile features
 -- Detecting CXX compile features - done
--- Configuring done (4.2s)
+-- Configuring done (0.8s)
 -- Generating done (0.0s)
--- Build files have been written to: /Users/warrebeeckmans/Downloads/PSE1.0/cmake-build-debug
+-- Build files have been written to: /Users/warrebeeckmans/Downloads/PSE-Warre-Jules/PSE1.0/cmake-build-debug
