@@ -13,15 +13,19 @@ link_directories(./gtest/lib)
 # Only add cpp files, no h files!
 # Only add files with functionality here, no test files!
 # Make sure the "main" function is in "main_release"!
-set(RELEASE_SOURCE_FILES Room.cpp)
+set(RELEASE_SOURCE_FILES Room.cpp
+        XMLparser/tinyxml.h)
 # Set source files for DEBUG target
 # Only add cpp files, no h files!
 # Make sure the "main" function is in "main_debug"!
 set(DEBUG_SOURCE_FILES Room.cpp
-        test.cpp)
+        test.cpp
+        XMLparser/tinyxml.h)
 # Create RELEASE target
-add_executable(release_target ${RELEASE_SOURCE_FILES} main.cpp)
+add_executable(release_target ${RELEASE_SOURCE_FILES} main.cpp
+        XMLparser/tinyxml.h)
 # Create DEBUG target
-add_executable(debug_target ${DEBUG_SOURCE_FILES} test.cpp)
+add_executable(debug_target ${DEBUG_SOURCE_FILES} test.cpp
+        XMLparser/tinyxml.h)
 # Link library
 target_link_libraries(debug_target gtest)
