@@ -14,26 +14,50 @@ link_directories(./gtest/lib)
 # Only add files with functionality here, no test files!
 # Make sure the "main" function is in "main_release"!
 set(RELEASE_SOURCE_FILES Room.cpp
-        XMLparser/tinyxml.h
         XMLparser/tinyxmlparser.cpp
-        XMLparser/tinyxml.cpp)
+        XMLparser/tinyxml.cpp
+        XMLparser/tinystr.cpp
+        XMLparser/tinyxmlerror.cpp
+        Meeting.cpp
+        Participation.cpp
+        XMLReader.cpp
+        SystemData.cpp
+)
 # Set source files for DEBUG target
 # Only add cpp files, no h files!
 # Make sure the "main" function is in "main_debug"!
 set(DEBUG_SOURCE_FILES Room.cpp
         test.cpp
-        XMLparser/tinyxml.h
         XMLparser/tinyxmlparser.cpp
-        XMLparser/tinyxml.cpp)
+        XMLparser/tinyxml.cpp
+        XMLparser/tinystr.cpp
+        XMLparser/tinyxmlerror.cpp
+        Meeting.cpp
+        Participation.cpp
+        XMLReader.cpp
+        SystemData.cpp
+)
 # Create RELEASE target
 add_executable(release_target ${RELEASE_SOURCE_FILES} main.cpp
-        XMLparser/tinyxml.h
         XMLparser/tinyxmlparser.cpp
-        XMLparser/tinyxml.cpp)
+        XMLparser/tinyxml.cpp
+        XMLparser/tinystr.cpp
+        XMLparser/tinyxmlerror.cpp
+        Meeting.cpp
+        Participation.cpp
+        XMLReader.cpp
+        SystemData.cpp
+)
 # Create DEBUG target
 add_executable(debug_target ${DEBUG_SOURCE_FILES} test.cpp
-        XMLparser/tinyxml.h
         XMLparser/tinyxmlparser.cpp
-        XMLparser/tinyxml.cpp)
+        XMLparser/tinyxml.cpp
+        XMLparser/tinystr.cpp
+        XMLparser/tinyxmlerror.cpp
+        Meeting.cpp
+        Participation.cpp
+        XMLReader.cpp
+        SystemData.cpp
+)
 # Link library
 target_link_libraries(debug_target gtest)

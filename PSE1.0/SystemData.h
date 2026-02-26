@@ -1,0 +1,31 @@
+#ifndef SYSTEMDATA_H
+#define SYSTEMDATA_H
+
+#include <vector>
+#include "Room.h"
+#include "Meeting.h"
+#include "Participation.h"
+
+using namespace std;
+
+class SystemData {
+
+private:
+    vector<Room> rooms;
+    vector<Meeting> meetings;
+    vector<Participation> participations;
+
+public:
+    void addRoom(Room r);
+    void addMeeting(Meeting m);
+    void addParticipation(Participation p);
+
+    Room* findRoomById(string id);
+    Meeting* findMeetingById(string id);
+
+    int countParticipants(string meetingId);
+
+    bool isConsistent();
+};
+
+#endif

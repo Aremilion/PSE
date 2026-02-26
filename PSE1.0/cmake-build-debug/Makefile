@@ -144,6 +144,60 @@ debug_target/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\debug_target.dir\build.make CMakeFiles/debug_target.dir/build
 .PHONY : debug_target/fast
 
+Meeting.obj: Meeting.cpp.obj
+.PHONY : Meeting.obj
+
+# target to build an object file
+Meeting.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\release_target.dir\build.make CMakeFiles/release_target.dir/Meeting.cpp.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\debug_target.dir\build.make CMakeFiles/debug_target.dir/Meeting.cpp.obj
+.PHONY : Meeting.cpp.obj
+
+Meeting.i: Meeting.cpp.i
+.PHONY : Meeting.i
+
+# target to preprocess a source file
+Meeting.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\release_target.dir\build.make CMakeFiles/release_target.dir/Meeting.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\debug_target.dir\build.make CMakeFiles/debug_target.dir/Meeting.cpp.i
+.PHONY : Meeting.cpp.i
+
+Meeting.s: Meeting.cpp.s
+.PHONY : Meeting.s
+
+# target to generate assembly for a file
+Meeting.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\release_target.dir\build.make CMakeFiles/release_target.dir/Meeting.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\debug_target.dir\build.make CMakeFiles/debug_target.dir/Meeting.cpp.s
+.PHONY : Meeting.cpp.s
+
+Participation.obj: Participation.cpp.obj
+.PHONY : Participation.obj
+
+# target to build an object file
+Participation.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\release_target.dir\build.make CMakeFiles/release_target.dir/Participation.cpp.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\debug_target.dir\build.make CMakeFiles/debug_target.dir/Participation.cpp.obj
+.PHONY : Participation.cpp.obj
+
+Participation.i: Participation.cpp.i
+.PHONY : Participation.i
+
+# target to preprocess a source file
+Participation.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\release_target.dir\build.make CMakeFiles/release_target.dir/Participation.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\debug_target.dir\build.make CMakeFiles/debug_target.dir/Participation.cpp.i
+.PHONY : Participation.cpp.i
+
+Participation.s: Participation.cpp.s
+.PHONY : Participation.s
+
+# target to generate assembly for a file
+Participation.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\release_target.dir\build.make CMakeFiles/release_target.dir/Participation.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\debug_target.dir\build.make CMakeFiles/debug_target.dir/Participation.cpp.s
+.PHONY : Participation.cpp.s
+
 Room.obj: Room.cpp.obj
 .PHONY : Room.obj
 
@@ -171,6 +225,87 @@ Room.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\debug_target.dir\build.make CMakeFiles/debug_target.dir/Room.cpp.s
 .PHONY : Room.cpp.s
 
+SystemData.obj: SystemData.cpp.obj
+.PHONY : SystemData.obj
+
+# target to build an object file
+SystemData.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\release_target.dir\build.make CMakeFiles/release_target.dir/SystemData.cpp.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\debug_target.dir\build.make CMakeFiles/debug_target.dir/SystemData.cpp.obj
+.PHONY : SystemData.cpp.obj
+
+SystemData.i: SystemData.cpp.i
+.PHONY : SystemData.i
+
+# target to preprocess a source file
+SystemData.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\release_target.dir\build.make CMakeFiles/release_target.dir/SystemData.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\debug_target.dir\build.make CMakeFiles/debug_target.dir/SystemData.cpp.i
+.PHONY : SystemData.cpp.i
+
+SystemData.s: SystemData.cpp.s
+.PHONY : SystemData.s
+
+# target to generate assembly for a file
+SystemData.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\release_target.dir\build.make CMakeFiles/release_target.dir/SystemData.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\debug_target.dir\build.make CMakeFiles/debug_target.dir/SystemData.cpp.s
+.PHONY : SystemData.cpp.s
+
+XMLReader.obj: XMLReader.cpp.obj
+.PHONY : XMLReader.obj
+
+# target to build an object file
+XMLReader.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\release_target.dir\build.make CMakeFiles/release_target.dir/XMLReader.cpp.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\debug_target.dir\build.make CMakeFiles/debug_target.dir/XMLReader.cpp.obj
+.PHONY : XMLReader.cpp.obj
+
+XMLReader.i: XMLReader.cpp.i
+.PHONY : XMLReader.i
+
+# target to preprocess a source file
+XMLReader.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\release_target.dir\build.make CMakeFiles/release_target.dir/XMLReader.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\debug_target.dir\build.make CMakeFiles/debug_target.dir/XMLReader.cpp.i
+.PHONY : XMLReader.cpp.i
+
+XMLReader.s: XMLReader.cpp.s
+.PHONY : XMLReader.s
+
+# target to generate assembly for a file
+XMLReader.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\release_target.dir\build.make CMakeFiles/release_target.dir/XMLReader.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\debug_target.dir\build.make CMakeFiles/debug_target.dir/XMLReader.cpp.s
+.PHONY : XMLReader.cpp.s
+
+XMLparser/tinystr.obj: XMLparser/tinystr.cpp.obj
+.PHONY : XMLparser/tinystr.obj
+
+# target to build an object file
+XMLparser/tinystr.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\release_target.dir\build.make CMakeFiles/release_target.dir/XMLparser/tinystr.cpp.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\debug_target.dir\build.make CMakeFiles/debug_target.dir/XMLparser/tinystr.cpp.obj
+.PHONY : XMLparser/tinystr.cpp.obj
+
+XMLparser/tinystr.i: XMLparser/tinystr.cpp.i
+.PHONY : XMLparser/tinystr.i
+
+# target to preprocess a source file
+XMLparser/tinystr.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\release_target.dir\build.make CMakeFiles/release_target.dir/XMLparser/tinystr.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\debug_target.dir\build.make CMakeFiles/debug_target.dir/XMLparser/tinystr.cpp.i
+.PHONY : XMLparser/tinystr.cpp.i
+
+XMLparser/tinystr.s: XMLparser/tinystr.cpp.s
+.PHONY : XMLparser/tinystr.s
+
+# target to generate assembly for a file
+XMLparser/tinystr.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\release_target.dir\build.make CMakeFiles/release_target.dir/XMLparser/tinystr.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\debug_target.dir\build.make CMakeFiles/debug_target.dir/XMLparser/tinystr.cpp.s
+.PHONY : XMLparser/tinystr.cpp.s
+
 XMLparser/tinyxml.obj: XMLparser/tinyxml.cpp.obj
 .PHONY : XMLparser/tinyxml.obj
 
@@ -197,6 +332,33 @@ XMLparser/tinyxml.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\release_target.dir\build.make CMakeFiles/release_target.dir/XMLparser/tinyxml.cpp.s
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\debug_target.dir\build.make CMakeFiles/debug_target.dir/XMLparser/tinyxml.cpp.s
 .PHONY : XMLparser/tinyxml.cpp.s
+
+XMLparser/tinyxmlerror.obj: XMLparser/tinyxmlerror.cpp.obj
+.PHONY : XMLparser/tinyxmlerror.obj
+
+# target to build an object file
+XMLparser/tinyxmlerror.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\release_target.dir\build.make CMakeFiles/release_target.dir/XMLparser/tinyxmlerror.cpp.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\debug_target.dir\build.make CMakeFiles/debug_target.dir/XMLparser/tinyxmlerror.cpp.obj
+.PHONY : XMLparser/tinyxmlerror.cpp.obj
+
+XMLparser/tinyxmlerror.i: XMLparser/tinyxmlerror.cpp.i
+.PHONY : XMLparser/tinyxmlerror.i
+
+# target to preprocess a source file
+XMLparser/tinyxmlerror.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\release_target.dir\build.make CMakeFiles/release_target.dir/XMLparser/tinyxmlerror.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\debug_target.dir\build.make CMakeFiles/debug_target.dir/XMLparser/tinyxmlerror.cpp.i
+.PHONY : XMLparser/tinyxmlerror.cpp.i
+
+XMLparser/tinyxmlerror.s: XMLparser/tinyxmlerror.cpp.s
+.PHONY : XMLparser/tinyxmlerror.s
+
+# target to generate assembly for a file
+XMLparser/tinyxmlerror.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\release_target.dir\build.make CMakeFiles/release_target.dir/XMLparser/tinyxmlerror.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\debug_target.dir\build.make CMakeFiles/debug_target.dir/XMLparser/tinyxmlerror.cpp.s
+.PHONY : XMLparser/tinyxmlerror.cpp.s
 
 XMLparser/tinyxmlparser.obj: XMLparser/tinyxmlparser.cpp.obj
 .PHONY : XMLparser/tinyxmlparser.obj
@@ -283,12 +445,30 @@ help:
 	@echo ... rebuild_cache
 	@echo ... debug_target
 	@echo ... release_target
+	@echo ... Meeting.obj
+	@echo ... Meeting.i
+	@echo ... Meeting.s
+	@echo ... Participation.obj
+	@echo ... Participation.i
+	@echo ... Participation.s
 	@echo ... Room.obj
 	@echo ... Room.i
 	@echo ... Room.s
+	@echo ... SystemData.obj
+	@echo ... SystemData.i
+	@echo ... SystemData.s
+	@echo ... XMLReader.obj
+	@echo ... XMLReader.i
+	@echo ... XMLReader.s
+	@echo ... XMLparser/tinystr.obj
+	@echo ... XMLparser/tinystr.i
+	@echo ... XMLparser/tinystr.s
 	@echo ... XMLparser/tinyxml.obj
 	@echo ... XMLparser/tinyxml.i
 	@echo ... XMLparser/tinyxml.s
+	@echo ... XMLparser/tinyxmlerror.obj
+	@echo ... XMLparser/tinyxmlerror.i
+	@echo ... XMLparser/tinyxmlerror.s
 	@echo ... XMLparser/tinyxmlparser.obj
 	@echo ... XMLparser/tinyxmlparser.i
 	@echo ... XMLparser/tinyxmlparser.s

@@ -119,11 +119,101 @@ CMakeFiles/release_target.dir/XMLparser/tinyxml.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/release_target.dir/XMLparser/tinyxml.cpp.s"
 	C:\PROGRA~1\JETBRA~1\CLION2~1.5\bin\mingw\bin\G__~1.EXE $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\jules\CLionProjects\PSE-Warre-Jules\V1.latets\PSE1.0\XMLparser\tinyxml.cpp -o CMakeFiles\release_target.dir\XMLparser\tinyxml.cpp.s
 
+CMakeFiles/release_target.dir/XMLparser/tinystr.cpp.obj: CMakeFiles/release_target.dir/flags.make
+CMakeFiles/release_target.dir/XMLparser/tinystr.cpp.obj: CMakeFiles/release_target.dir/includes_CXX.rsp
+CMakeFiles/release_target.dir/XMLparser/tinystr.cpp.obj: C:/Users/jules/CLionProjects/PSE-Warre-Jules/V1.latets/PSE1.0/XMLparser/tinystr.cpp
+CMakeFiles/release_target.dir/XMLparser/tinystr.cpp.obj: CMakeFiles/release_target.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\jules\CLionProjects\PSE-Warre-Jules\V1.latets\PSE1.0\cmake-build-debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/release_target.dir/XMLparser/tinystr.cpp.obj"
+	C:\PROGRA~1\JETBRA~1\CLION2~1.5\bin\mingw\bin\G__~1.EXE $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/release_target.dir/XMLparser/tinystr.cpp.obj -MF CMakeFiles\release_target.dir\XMLparser\tinystr.cpp.obj.d -o CMakeFiles\release_target.dir\XMLparser\tinystr.cpp.obj -c C:\Users\jules\CLionProjects\PSE-Warre-Jules\V1.latets\PSE1.0\XMLparser\tinystr.cpp
+
+CMakeFiles/release_target.dir/XMLparser/tinystr.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/release_target.dir/XMLparser/tinystr.cpp.i"
+	C:\PROGRA~1\JETBRA~1\CLION2~1.5\bin\mingw\bin\G__~1.EXE $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\jules\CLionProjects\PSE-Warre-Jules\V1.latets\PSE1.0\XMLparser\tinystr.cpp > CMakeFiles\release_target.dir\XMLparser\tinystr.cpp.i
+
+CMakeFiles/release_target.dir/XMLparser/tinystr.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/release_target.dir/XMLparser/tinystr.cpp.s"
+	C:\PROGRA~1\JETBRA~1\CLION2~1.5\bin\mingw\bin\G__~1.EXE $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\jules\CLionProjects\PSE-Warre-Jules\V1.latets\PSE1.0\XMLparser\tinystr.cpp -o CMakeFiles\release_target.dir\XMLparser\tinystr.cpp.s
+
+CMakeFiles/release_target.dir/XMLparser/tinyxmlerror.cpp.obj: CMakeFiles/release_target.dir/flags.make
+CMakeFiles/release_target.dir/XMLparser/tinyxmlerror.cpp.obj: CMakeFiles/release_target.dir/includes_CXX.rsp
+CMakeFiles/release_target.dir/XMLparser/tinyxmlerror.cpp.obj: C:/Users/jules/CLionProjects/PSE-Warre-Jules/V1.latets/PSE1.0/XMLparser/tinyxmlerror.cpp
+CMakeFiles/release_target.dir/XMLparser/tinyxmlerror.cpp.obj: CMakeFiles/release_target.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\jules\CLionProjects\PSE-Warre-Jules\V1.latets\PSE1.0\cmake-build-debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/release_target.dir/XMLparser/tinyxmlerror.cpp.obj"
+	C:\PROGRA~1\JETBRA~1\CLION2~1.5\bin\mingw\bin\G__~1.EXE $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/release_target.dir/XMLparser/tinyxmlerror.cpp.obj -MF CMakeFiles\release_target.dir\XMLparser\tinyxmlerror.cpp.obj.d -o CMakeFiles\release_target.dir\XMLparser\tinyxmlerror.cpp.obj -c C:\Users\jules\CLionProjects\PSE-Warre-Jules\V1.latets\PSE1.0\XMLparser\tinyxmlerror.cpp
+
+CMakeFiles/release_target.dir/XMLparser/tinyxmlerror.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/release_target.dir/XMLparser/tinyxmlerror.cpp.i"
+	C:\PROGRA~1\JETBRA~1\CLION2~1.5\bin\mingw\bin\G__~1.EXE $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\jules\CLionProjects\PSE-Warre-Jules\V1.latets\PSE1.0\XMLparser\tinyxmlerror.cpp > CMakeFiles\release_target.dir\XMLparser\tinyxmlerror.cpp.i
+
+CMakeFiles/release_target.dir/XMLparser/tinyxmlerror.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/release_target.dir/XMLparser/tinyxmlerror.cpp.s"
+	C:\PROGRA~1\JETBRA~1\CLION2~1.5\bin\mingw\bin\G__~1.EXE $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\jules\CLionProjects\PSE-Warre-Jules\V1.latets\PSE1.0\XMLparser\tinyxmlerror.cpp -o CMakeFiles\release_target.dir\XMLparser\tinyxmlerror.cpp.s
+
+CMakeFiles/release_target.dir/Meeting.cpp.obj: CMakeFiles/release_target.dir/flags.make
+CMakeFiles/release_target.dir/Meeting.cpp.obj: CMakeFiles/release_target.dir/includes_CXX.rsp
+CMakeFiles/release_target.dir/Meeting.cpp.obj: C:/Users/jules/CLionProjects/PSE-Warre-Jules/V1.latets/PSE1.0/Meeting.cpp
+CMakeFiles/release_target.dir/Meeting.cpp.obj: CMakeFiles/release_target.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\jules\CLionProjects\PSE-Warre-Jules\V1.latets\PSE1.0\cmake-build-debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/release_target.dir/Meeting.cpp.obj"
+	C:\PROGRA~1\JETBRA~1\CLION2~1.5\bin\mingw\bin\G__~1.EXE $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/release_target.dir/Meeting.cpp.obj -MF CMakeFiles\release_target.dir\Meeting.cpp.obj.d -o CMakeFiles\release_target.dir\Meeting.cpp.obj -c C:\Users\jules\CLionProjects\PSE-Warre-Jules\V1.latets\PSE1.0\Meeting.cpp
+
+CMakeFiles/release_target.dir/Meeting.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/release_target.dir/Meeting.cpp.i"
+	C:\PROGRA~1\JETBRA~1\CLION2~1.5\bin\mingw\bin\G__~1.EXE $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\jules\CLionProjects\PSE-Warre-Jules\V1.latets\PSE1.0\Meeting.cpp > CMakeFiles\release_target.dir\Meeting.cpp.i
+
+CMakeFiles/release_target.dir/Meeting.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/release_target.dir/Meeting.cpp.s"
+	C:\PROGRA~1\JETBRA~1\CLION2~1.5\bin\mingw\bin\G__~1.EXE $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\jules\CLionProjects\PSE-Warre-Jules\V1.latets\PSE1.0\Meeting.cpp -o CMakeFiles\release_target.dir\Meeting.cpp.s
+
+CMakeFiles/release_target.dir/Participation.cpp.obj: CMakeFiles/release_target.dir/flags.make
+CMakeFiles/release_target.dir/Participation.cpp.obj: CMakeFiles/release_target.dir/includes_CXX.rsp
+CMakeFiles/release_target.dir/Participation.cpp.obj: C:/Users/jules/CLionProjects/PSE-Warre-Jules/V1.latets/PSE1.0/Participation.cpp
+CMakeFiles/release_target.dir/Participation.cpp.obj: CMakeFiles/release_target.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\jules\CLionProjects\PSE-Warre-Jules\V1.latets\PSE1.0\cmake-build-debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/release_target.dir/Participation.cpp.obj"
+	C:\PROGRA~1\JETBRA~1\CLION2~1.5\bin\mingw\bin\G__~1.EXE $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/release_target.dir/Participation.cpp.obj -MF CMakeFiles\release_target.dir\Participation.cpp.obj.d -o CMakeFiles\release_target.dir\Participation.cpp.obj -c C:\Users\jules\CLionProjects\PSE-Warre-Jules\V1.latets\PSE1.0\Participation.cpp
+
+CMakeFiles/release_target.dir/Participation.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/release_target.dir/Participation.cpp.i"
+	C:\PROGRA~1\JETBRA~1\CLION2~1.5\bin\mingw\bin\G__~1.EXE $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\jules\CLionProjects\PSE-Warre-Jules\V1.latets\PSE1.0\Participation.cpp > CMakeFiles\release_target.dir\Participation.cpp.i
+
+CMakeFiles/release_target.dir/Participation.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/release_target.dir/Participation.cpp.s"
+	C:\PROGRA~1\JETBRA~1\CLION2~1.5\bin\mingw\bin\G__~1.EXE $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\jules\CLionProjects\PSE-Warre-Jules\V1.latets\PSE1.0\Participation.cpp -o CMakeFiles\release_target.dir\Participation.cpp.s
+
+CMakeFiles/release_target.dir/XMLReader.cpp.obj: CMakeFiles/release_target.dir/flags.make
+CMakeFiles/release_target.dir/XMLReader.cpp.obj: CMakeFiles/release_target.dir/includes_CXX.rsp
+CMakeFiles/release_target.dir/XMLReader.cpp.obj: C:/Users/jules/CLionProjects/PSE-Warre-Jules/V1.latets/PSE1.0/XMLReader.cpp
+CMakeFiles/release_target.dir/XMLReader.cpp.obj: CMakeFiles/release_target.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\jules\CLionProjects\PSE-Warre-Jules\V1.latets\PSE1.0\cmake-build-debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/release_target.dir/XMLReader.cpp.obj"
+	C:\PROGRA~1\JETBRA~1\CLION2~1.5\bin\mingw\bin\G__~1.EXE $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/release_target.dir/XMLReader.cpp.obj -MF CMakeFiles\release_target.dir\XMLReader.cpp.obj.d -o CMakeFiles\release_target.dir\XMLReader.cpp.obj -c C:\Users\jules\CLionProjects\PSE-Warre-Jules\V1.latets\PSE1.0\XMLReader.cpp
+
+CMakeFiles/release_target.dir/XMLReader.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/release_target.dir/XMLReader.cpp.i"
+	C:\PROGRA~1\JETBRA~1\CLION2~1.5\bin\mingw\bin\G__~1.EXE $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\jules\CLionProjects\PSE-Warre-Jules\V1.latets\PSE1.0\XMLReader.cpp > CMakeFiles\release_target.dir\XMLReader.cpp.i
+
+CMakeFiles/release_target.dir/XMLReader.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/release_target.dir/XMLReader.cpp.s"
+	C:\PROGRA~1\JETBRA~1\CLION2~1.5\bin\mingw\bin\G__~1.EXE $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\jules\CLionProjects\PSE-Warre-Jules\V1.latets\PSE1.0\XMLReader.cpp -o CMakeFiles\release_target.dir\XMLReader.cpp.s
+
+CMakeFiles/release_target.dir/SystemData.cpp.obj: CMakeFiles/release_target.dir/flags.make
+CMakeFiles/release_target.dir/SystemData.cpp.obj: CMakeFiles/release_target.dir/includes_CXX.rsp
+CMakeFiles/release_target.dir/SystemData.cpp.obj: C:/Users/jules/CLionProjects/PSE-Warre-Jules/V1.latets/PSE1.0/SystemData.cpp
+CMakeFiles/release_target.dir/SystemData.cpp.obj: CMakeFiles/release_target.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\jules\CLionProjects\PSE-Warre-Jules\V1.latets\PSE1.0\cmake-build-debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/release_target.dir/SystemData.cpp.obj"
+	C:\PROGRA~1\JETBRA~1\CLION2~1.5\bin\mingw\bin\G__~1.EXE $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/release_target.dir/SystemData.cpp.obj -MF CMakeFiles\release_target.dir\SystemData.cpp.obj.d -o CMakeFiles\release_target.dir\SystemData.cpp.obj -c C:\Users\jules\CLionProjects\PSE-Warre-Jules\V1.latets\PSE1.0\SystemData.cpp
+
+CMakeFiles/release_target.dir/SystemData.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/release_target.dir/SystemData.cpp.i"
+	C:\PROGRA~1\JETBRA~1\CLION2~1.5\bin\mingw\bin\G__~1.EXE $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\jules\CLionProjects\PSE-Warre-Jules\V1.latets\PSE1.0\SystemData.cpp > CMakeFiles\release_target.dir\SystemData.cpp.i
+
+CMakeFiles/release_target.dir/SystemData.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/release_target.dir/SystemData.cpp.s"
+	C:\PROGRA~1\JETBRA~1\CLION2~1.5\bin\mingw\bin\G__~1.EXE $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\jules\CLionProjects\PSE-Warre-Jules\V1.latets\PSE1.0\SystemData.cpp -o CMakeFiles\release_target.dir\SystemData.cpp.s
+
 CMakeFiles/release_target.dir/main.cpp.obj: CMakeFiles/release_target.dir/flags.make
 CMakeFiles/release_target.dir/main.cpp.obj: CMakeFiles/release_target.dir/includes_CXX.rsp
 CMakeFiles/release_target.dir/main.cpp.obj: C:/Users/jules/CLionProjects/PSE-Warre-Jules/V1.latets/PSE1.0/main.cpp
 CMakeFiles/release_target.dir/main.cpp.obj: CMakeFiles/release_target.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\jules\CLionProjects\PSE-Warre-Jules\V1.latets\PSE1.0\cmake-build-debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/release_target.dir/main.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\jules\CLionProjects\PSE-Warre-Jules\V1.latets\PSE1.0\cmake-build-debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object CMakeFiles/release_target.dir/main.cpp.obj"
 	C:\PROGRA~1\JETBRA~1\CLION2~1.5\bin\mingw\bin\G__~1.EXE $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/release_target.dir/main.cpp.obj -MF CMakeFiles\release_target.dir\main.cpp.obj.d -o CMakeFiles\release_target.dir\main.cpp.obj -c C:\Users\jules\CLionProjects\PSE-Warre-Jules\V1.latets\PSE1.0\main.cpp
 
 CMakeFiles/release_target.dir/main.cpp.i: cmake_force
@@ -139,6 +229,12 @@ release_target_OBJECTS = \
 "CMakeFiles/release_target.dir/Room.cpp.obj" \
 "CMakeFiles/release_target.dir/XMLparser/tinyxmlparser.cpp.obj" \
 "CMakeFiles/release_target.dir/XMLparser/tinyxml.cpp.obj" \
+"CMakeFiles/release_target.dir/XMLparser/tinystr.cpp.obj" \
+"CMakeFiles/release_target.dir/XMLparser/tinyxmlerror.cpp.obj" \
+"CMakeFiles/release_target.dir/Meeting.cpp.obj" \
+"CMakeFiles/release_target.dir/Participation.cpp.obj" \
+"CMakeFiles/release_target.dir/XMLReader.cpp.obj" \
+"CMakeFiles/release_target.dir/SystemData.cpp.obj" \
 "CMakeFiles/release_target.dir/main.cpp.obj"
 
 # External object files for target release_target
@@ -147,12 +243,18 @@ release_target_EXTERNAL_OBJECTS =
 release_target.exe: CMakeFiles/release_target.dir/Room.cpp.obj
 release_target.exe: CMakeFiles/release_target.dir/XMLparser/tinyxmlparser.cpp.obj
 release_target.exe: CMakeFiles/release_target.dir/XMLparser/tinyxml.cpp.obj
+release_target.exe: CMakeFiles/release_target.dir/XMLparser/tinystr.cpp.obj
+release_target.exe: CMakeFiles/release_target.dir/XMLparser/tinyxmlerror.cpp.obj
+release_target.exe: CMakeFiles/release_target.dir/Meeting.cpp.obj
+release_target.exe: CMakeFiles/release_target.dir/Participation.cpp.obj
+release_target.exe: CMakeFiles/release_target.dir/XMLReader.cpp.obj
+release_target.exe: CMakeFiles/release_target.dir/SystemData.cpp.obj
 release_target.exe: CMakeFiles/release_target.dir/main.cpp.obj
 release_target.exe: CMakeFiles/release_target.dir/build.make
 release_target.exe: CMakeFiles/release_target.dir/linkLibs.rsp
 release_target.exe: CMakeFiles/release_target.dir/objects1.rsp
 release_target.exe: CMakeFiles/release_target.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=C:\Users\jules\CLionProjects\PSE-Warre-Jules\V1.latets\PSE1.0\cmake-build-debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Linking CXX executable release_target.exe"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=C:\Users\jules\CLionProjects\PSE-Warre-Jules\V1.latets\PSE1.0\cmake-build-debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Linking CXX executable release_target.exe"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles\release_target.dir\link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

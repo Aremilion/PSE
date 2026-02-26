@@ -1,13 +1,25 @@
-//
-// Created by Warre Beeckmans on 26/02/2026.
-//
+#ifndef ROOM_H
+#define ROOM_H
 
-#ifndef PSE1_0_ROOM_H
-#define PSE1_0_ROOM_H
+#include <string>
 
+using namespace std;
 
 class Room {
+private:
+    string name;
+    string identifier;
+    int capacity;
+
+public:
+    Room();
+    Room(string name, string id, int capacity);
+
+    string getName() const;
+    string getIdentifier() const;
+    int getCapacity() const;
+
+    bool isValid() const;
 };
 
-
-#endif //PSE1_0_ROOM_H
+#endif

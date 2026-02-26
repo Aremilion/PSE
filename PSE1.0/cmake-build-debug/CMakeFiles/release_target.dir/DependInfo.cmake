@@ -8,8 +8,14 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
+  "C:/Users/jules/CLionProjects/PSE-Warre-Jules/V1.latets/PSE1.0/Meeting.cpp" "CMakeFiles/release_target.dir/Meeting.cpp.obj" "gcc" "CMakeFiles/release_target.dir/Meeting.cpp.obj.d"
+  "C:/Users/jules/CLionProjects/PSE-Warre-Jules/V1.latets/PSE1.0/Participation.cpp" "CMakeFiles/release_target.dir/Participation.cpp.obj" "gcc" "CMakeFiles/release_target.dir/Participation.cpp.obj.d"
   "C:/Users/jules/CLionProjects/PSE-Warre-Jules/V1.latets/PSE1.0/Room.cpp" "CMakeFiles/release_target.dir/Room.cpp.obj" "gcc" "CMakeFiles/release_target.dir/Room.cpp.obj.d"
+  "C:/Users/jules/CLionProjects/PSE-Warre-Jules/V1.latets/PSE1.0/SystemData.cpp" "CMakeFiles/release_target.dir/SystemData.cpp.obj" "gcc" "CMakeFiles/release_target.dir/SystemData.cpp.obj.d"
+  "C:/Users/jules/CLionProjects/PSE-Warre-Jules/V1.latets/PSE1.0/XMLReader.cpp" "CMakeFiles/release_target.dir/XMLReader.cpp.obj" "gcc" "CMakeFiles/release_target.dir/XMLReader.cpp.obj.d"
+  "C:/Users/jules/CLionProjects/PSE-Warre-Jules/V1.latets/PSE1.0/XMLparser/tinystr.cpp" "CMakeFiles/release_target.dir/XMLparser/tinystr.cpp.obj" "gcc" "CMakeFiles/release_target.dir/XMLparser/tinystr.cpp.obj.d"
   "C:/Users/jules/CLionProjects/PSE-Warre-Jules/V1.latets/PSE1.0/XMLparser/tinyxml.cpp" "CMakeFiles/release_target.dir/XMLparser/tinyxml.cpp.obj" "gcc" "CMakeFiles/release_target.dir/XMLparser/tinyxml.cpp.obj.d"
+  "C:/Users/jules/CLionProjects/PSE-Warre-Jules/V1.latets/PSE1.0/XMLparser/tinyxmlerror.cpp" "CMakeFiles/release_target.dir/XMLparser/tinyxmlerror.cpp.obj" "gcc" "CMakeFiles/release_target.dir/XMLparser/tinyxmlerror.cpp.obj.d"
   "C:/Users/jules/CLionProjects/PSE-Warre-Jules/V1.latets/PSE1.0/XMLparser/tinyxmlparser.cpp" "CMakeFiles/release_target.dir/XMLparser/tinyxmlparser.cpp.obj" "gcc" "CMakeFiles/release_target.dir/XMLparser/tinyxmlparser.cpp.obj.d"
   "C:/Users/jules/CLionProjects/PSE-Warre-Jules/V1.latets/PSE1.0/main.cpp" "CMakeFiles/release_target.dir/main.cpp.obj" "gcc" "CMakeFiles/release_target.dir/main.cpp.obj.d"
   )
