@@ -1,0 +1,1 @@
+  -L"C:/Users/jules/CLionProjects/PSE-Warre-Jules/V1.latets/PSE1.0/./gtest/lib"  -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32 
