@@ -1,5 +1,7 @@
 #include "XMLReader.h"
 #include <iostream>
+#include "SystemData.h"
+
 
 using namespace std;
 
@@ -9,7 +11,7 @@ int main(){
     XMLReader reader;
 
     if(reader.parseFile("../example.XML", system)){
-        cout << "File parsed successfully\n";
+        system.writeStatusReport("../statusreport.txt");
     }
     else{
         cout << "Parsing failed\n";

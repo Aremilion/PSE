@@ -1,4 +1,6 @@
 #include "SystemData.h"
+#include <iostream>
+#include <fstream>
 
 void SystemData::addRoom(Room r){
     rooms.push_back(r);
@@ -55,3 +57,56 @@ bool SystemData::isConsistent(){
 
     return true;
 }
+
+#include <fstream>
+#include <iostream>
+
+bool SystemData::writeStatusReport(const std::string& filename)  {
+
+    std::ofstream file(filename);
+
+    if(!file.is_open()){
+        std::cout << "Error: cannot create output file.\n";
+        return false;
+    }
+
+    file << "Past meetings:\n";
+
+    for(const auto& meeting : meetings){
+
+        Room* room = findRoomById(meeting.getRoomId());
+
+        if(room){
+            file << "- " << room->getIdentifier()
+                << ", " << meeting.getDate() << "\n";
+        }
+        file << meeting.getLabel() << "\n";
+
+        // Participants
+        bool first = true;
+
+        for(const auto& p : participations){
+            if(p.getMeetingId() == meeting.getIdentifier()){
+                if(!first) file << ", ";
+                file << p.getUserName();
+                first = false;
+            }
+        }
+
+        file << "\n";
+        file << "Meeting ID: " << meeting.getIdentifier() << "\n\n";
+    }
+
+    file << "Rooms:\n";
+
+    for(const auto& room : rooms){
+        file << "- " << room.getIdentifier()
+            << " (" << room.getName()
+            << ", capacity: " << room.getCapacity()
+            << ")\n";
+    }
+
+    file.close();
+    return true;
+}
+

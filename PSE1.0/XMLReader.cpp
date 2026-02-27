@@ -1,7 +1,18 @@
 #include "XMLReader.h"
 #include <iostream>
-
+#include <sstream>
+#include <chrono>
 using namespace std;
+
+
+std::chrono::year_month_day XMLReader::parseDate(const string& DateString) {
+    int year,month,day;
+    char dash;
+    std::stringstream ss(DateString);
+    ss >> year >> dash >> month >> dash >> day;
+
+    return std::chrono::year{year} / month / day;
+}
 
 bool XMLReader::parseFile(const string& filename, SystemData& system) {
 
@@ -57,7 +68,9 @@ void XMLReader::parseMeetings(TiXmlElement* root, SystemData& system) {
         string room = mElem->FirstChildElement("ROOM")->GetText();
         string date = mElem->FirstChildElement("DATE")->GetText();
 
-        Meeting mt(label, id, room, date);
+        //intermezzo voor date te parsen
+        auto parsedDate = parseDate(date);
+        Meeting mt(label, id, room , parsedDate);
         if(mt.isValid())
             system.addMeeting(mt);
         else
