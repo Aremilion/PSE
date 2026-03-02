@@ -1,6 +1,8 @@
 #include "SystemData.h"
 #include <iostream>
 #include <fstream>
+#include <unordered_set>
+using namespace std;
 
 void SystemData::addRoom(Room r){
     rooms.push_back(r);
@@ -48,6 +50,11 @@ bool SystemData::isConsistent(){
         Room* room = findRoomById(m.getRoomId());  //pointer to room
         if(room == nullptr)
             return false;  //nullptr would mean the room isnt in the vector
+
+        if (!m.isValid()) { //validity check
+            cerr << "ERROR: Invalid meeting '" << m.getIdentifier() << "'. Cancelled.\n";
+            return false;
+        }
 
         int participants = countParticipants(m.getIdentifier());
 
@@ -109,4 +116,40 @@ bool SystemData::writeStatusReport(const std::string& filename)  {
     file.close();
     return true;
 }
+
+void SystemData::processMeetings() {
+    unordered_set<string> occupied;
+
+    for (auto it = meetings.begin(); it != meetings.end(); ){
+
+        auto d = it->getDate();
+
+        string dateStr =
+            to_string(int(d.year())) + "-" +
+            to_string(unsigned(d.month())) + "-" +
+            to_string(unsigned(d.day()));
+        string key = it->getRoomId() + "@" + dateStr;
+
+        if (occupied.find(key) != occupied.end()) {
+            cerr << "ERROR: Room '" << it->getRoomId()
+                 << "' already occupied on '" << dateStr
+                 << "'. Meeting '" << it->getIdentifier()
+                 << "' cancelled.\n";
+
+            it = meetings.erase(it);
+        }
+        else {
+            occupied.insert(key);
+
+            cout << "Meeting '" << dateStr
+                 << "' (" << it->getIdentifier()
+                 << ") took place in room '" << dateStr
+                 << "' on '" << dateStr
+                 << "'.\n";
+
+            ++it;
+        }
+    }
+}
+
 

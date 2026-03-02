@@ -10,5 +10,5 @@ John Doe
 Meeting ID: M002
 
 Rooms:
-- R001 (Conference Room lol, capacity: 5)
+- R001 (Conference Room A, capacity: 5)
 - R002 (Meeting Room B, capacity: 3)

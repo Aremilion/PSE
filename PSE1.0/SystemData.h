@@ -26,7 +26,7 @@ public:
     void addRoom(Room r);
     void addMeeting(Meeting m);
     void addParticipation(Participation p);
-
+    void processMeetings();
 
 
     Room* findRoomById(string id);
