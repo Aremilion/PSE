@@ -166,42 +166,6 @@ bool SystemData::writeStatusReport(const std::string& filename)  {
 }
 
 void SystemData::processMeetings() {
-
-    /*
-     ---------------------------------------
-     CONTRACT: SystemData::processMeetings()
-     [usecase 1.3 & 1.4]
-     ---------------------------------------
-     - doel:            de functie verwerkt alle meetings in de vector meetings. Er wordt gecontroleerd
-                        of er meerdere meetings in dezelfde room zijn op eenzelfde moment; indien dat
-                        het geval is, wordt de latere meeting van de twee verwijderd uit de vector en
-                        wordt er een foutmelding weergegeven. Geldige meetings worden bevestigd via
-                        standaard output.
-     - input:           / (de functie heeft geen inputwaarde nodig, maakt wel gebruik van de vector meetings)
-     - output:          / (returnt niets, maakt wel gebruik van cout en cerr)
-     - precondition:    1.  de vector meetings bevat geldige meeting objecten met een datum
-                            en room id
-     - postcondition:   1.  in de vector meetings blijft maximaal 1 meeting per combinatie van
-                            room id en datum over.
-                        2.  voor elke voorbehouden meeting wordt er naar cout geschreven.
-                        3.  voor elke verwijderde meeting wordt er een foutmelding naar
-                            cerr geschreven.
-     - stappen:         1.  Voor elke meeting:
-                            - haal de datum op (getDate())
-                            - zet die om naar een string
-                            - maak een unieke key met roomId@Date
-                        2. zie exceptions
-     - Exceptions:      1.  Controlleer of die key al in occupied zit
-                            - Indien ja:
-                                ◊ schrijf een foutmelding naar cerr
-                                ◊ verwijder de meeting uit meetings
-                            - Indien nee:
-                                ◊ voeg de sleutel toe aan occupied
-                                ◊ schrijf de melding naar cout
-                                ◊ ga verder tot alle meetings verwerkt zijn
-     - Extensions:      Dit is een extensie van 1.3. Het verschil tussen beiden is een iterator die
-                        over de vector meetings itereert ipv. gewoon 1 meeting te controlleren.
-     */
     unordered_set<string> occupied;
 
     assert(isValid());
@@ -220,7 +184,7 @@ void SystemData::processMeetings() {
         if (occupied.find(key) != occupied.end()) {
             cerr << "ERROR: Room '" << it->getRoomId()
                  << "' already occupied on '" << dateStr
-                 << "'. Meeting in room '" << it->getIdentifier()
+                 << "'. Meeting in room '" << it->getRoomId()
                  << "' cancelled.\n";
 
             it = meetings.erase(it);
@@ -230,7 +194,7 @@ void SystemData::processMeetings() {
 
             cout << "Meeting '" << dateStr
                  << "' (" << it->getIdentifier()
-                 << ") took place in room '" << it->getIdentifier()
+                 << ") took place in room '" << it->getRoomId()
                  << "' on '" << dateStr
                  << "'.\n";
 
