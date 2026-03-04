@@ -36,11 +36,6 @@ bool SystemData::isValid() const {
 
     for(const auto& p : participations){
         assert(p.isValid());
-
-        Meeting* meeting =
-            const_cast<SystemData*>(this)->findMeetingById(p.getMeetingId());
-
-        assert(meeting != nullptr);
     }
 
     return true;

@@ -3,12 +3,17 @@
 #include <fstream>
 #include <iostream>
 #include <cassert>
+#include"IsWhitespaceOnly.h"
 
 bool Meeting::isValid() const {
     assert(!identifier.empty());
+    assert(!isWhitespaceOnly(identifier));
     assert(!roomId.empty());
+    assert(!isWhitespaceOnly(roomId));
     assert(!label.empty());
-    assert(date.ok());  //ingebouwe check van std::chrono
+    assert(!isWhitespaceOnly(label));
+    assert(date.ok());//ingebouwe check van std::chrono
+
 
     return true;  //als de asserts niets zeggen is het true
 }

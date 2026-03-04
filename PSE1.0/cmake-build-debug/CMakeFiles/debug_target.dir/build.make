@@ -89,26 +89,11 @@ CMakeFiles/debug_target.dir/Room.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/debug_target.dir/Room.cpp.s"
 	C:\PROGRA~1\JETBRA~1\CLION2~1.5\bin\mingw\bin\G__~1.EXE $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\jules\CLionProjects\PSE-Warre-Jules\PSE-Warre-Jules2\PSE1.0\Room.cpp -o CMakeFiles\debug_target.dir\Room.cpp.s
 
-CMakeFiles/debug_target.dir/test.cpp.obj: CMakeFiles/debug_target.dir/flags.make
-CMakeFiles/debug_target.dir/test.cpp.obj: CMakeFiles/debug_target.dir/includes_CXX.rsp
-CMakeFiles/debug_target.dir/test.cpp.obj: C:/Users/jules/CLionProjects/PSE-Warre-Jules/PSE-Warre-Jules2/PSE1.0/test.cpp
-CMakeFiles/debug_target.dir/test.cpp.obj: CMakeFiles/debug_target.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\jules\CLionProjects\PSE-Warre-Jules\PSE-Warre-Jules2\PSE1.0\cmake-build-debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/debug_target.dir/test.cpp.obj"
-	C:\PROGRA~1\JETBRA~1\CLION2~1.5\bin\mingw\bin\G__~1.EXE $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/debug_target.dir/test.cpp.obj -MF CMakeFiles\debug_target.dir\test.cpp.obj.d -o CMakeFiles\debug_target.dir\test.cpp.obj -c C:\Users\jules\CLionProjects\PSE-Warre-Jules\PSE-Warre-Jules2\PSE1.0\test.cpp
-
-CMakeFiles/debug_target.dir/test.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/debug_target.dir/test.cpp.i"
-	C:\PROGRA~1\JETBRA~1\CLION2~1.5\bin\mingw\bin\G__~1.EXE $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\jules\CLionProjects\PSE-Warre-Jules\PSE-Warre-Jules2\PSE1.0\test.cpp > CMakeFiles\debug_target.dir\test.cpp.i
-
-CMakeFiles/debug_target.dir/test.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/debug_target.dir/test.cpp.s"
-	C:\PROGRA~1\JETBRA~1\CLION2~1.5\bin\mingw\bin\G__~1.EXE $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\jules\CLionProjects\PSE-Warre-Jules\PSE-Warre-Jules2\PSE1.0\test.cpp -o CMakeFiles\debug_target.dir\test.cpp.s
-
 CMakeFiles/debug_target.dir/XMLparser/tinyxmlparser.cpp.obj: CMakeFiles/debug_target.dir/flags.make
 CMakeFiles/debug_target.dir/XMLparser/tinyxmlparser.cpp.obj: CMakeFiles/debug_target.dir/includes_CXX.rsp
 CMakeFiles/debug_target.dir/XMLparser/tinyxmlparser.cpp.obj: C:/Users/jules/CLionProjects/PSE-Warre-Jules/PSE-Warre-Jules2/PSE1.0/XMLparser/tinyxmlparser.cpp
 CMakeFiles/debug_target.dir/XMLparser/tinyxmlparser.cpp.obj: CMakeFiles/debug_target.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\jules\CLionProjects\PSE-Warre-Jules\PSE-Warre-Jules2\PSE1.0\cmake-build-debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/debug_target.dir/XMLparser/tinyxmlparser.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\jules\CLionProjects\PSE-Warre-Jules\PSE-Warre-Jules2\PSE1.0\cmake-build-debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/debug_target.dir/XMLparser/tinyxmlparser.cpp.obj"
 	C:\PROGRA~1\JETBRA~1\CLION2~1.5\bin\mingw\bin\G__~1.EXE $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/debug_target.dir/XMLparser/tinyxmlparser.cpp.obj -MF CMakeFiles\debug_target.dir\XMLparser\tinyxmlparser.cpp.obj.d -o CMakeFiles\debug_target.dir\XMLparser\tinyxmlparser.cpp.obj -c C:\Users\jules\CLionProjects\PSE-Warre-Jules\PSE-Warre-Jules2\PSE1.0\XMLparser\tinyxmlparser.cpp
 
 CMakeFiles/debug_target.dir/XMLparser/tinyxmlparser.cpp.i: cmake_force
@@ -123,7 +108,7 @@ CMakeFiles/debug_target.dir/XMLparser/tinyxml.cpp.obj: CMakeFiles/debug_target.d
 CMakeFiles/debug_target.dir/XMLparser/tinyxml.cpp.obj: CMakeFiles/debug_target.dir/includes_CXX.rsp
 CMakeFiles/debug_target.dir/XMLparser/tinyxml.cpp.obj: C:/Users/jules/CLionProjects/PSE-Warre-Jules/PSE-Warre-Jules2/PSE1.0/XMLparser/tinyxml.cpp
 CMakeFiles/debug_target.dir/XMLparser/tinyxml.cpp.obj: CMakeFiles/debug_target.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\jules\CLionProjects\PSE-Warre-Jules\PSE-Warre-Jules2\PSE1.0\cmake-build-debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/debug_target.dir/XMLparser/tinyxml.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\jules\CLionProjects\PSE-Warre-Jules\PSE-Warre-Jules2\PSE1.0\cmake-build-debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/debug_target.dir/XMLparser/tinyxml.cpp.obj"
 	C:\PROGRA~1\JETBRA~1\CLION2~1.5\bin\mingw\bin\G__~1.EXE $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/debug_target.dir/XMLparser/tinyxml.cpp.obj -MF CMakeFiles\debug_target.dir\XMLparser\tinyxml.cpp.obj.d -o CMakeFiles\debug_target.dir\XMLparser\tinyxml.cpp.obj -c C:\Users\jules\CLionProjects\PSE-Warre-Jules\PSE-Warre-Jules2\PSE1.0\XMLparser\tinyxml.cpp
 
 CMakeFiles/debug_target.dir/XMLparser/tinyxml.cpp.i: cmake_force
@@ -138,7 +123,7 @@ CMakeFiles/debug_target.dir/XMLparser/tinystr.cpp.obj: CMakeFiles/debug_target.d
 CMakeFiles/debug_target.dir/XMLparser/tinystr.cpp.obj: CMakeFiles/debug_target.dir/includes_CXX.rsp
 CMakeFiles/debug_target.dir/XMLparser/tinystr.cpp.obj: C:/Users/jules/CLionProjects/PSE-Warre-Jules/PSE-Warre-Jules2/PSE1.0/XMLparser/tinystr.cpp
 CMakeFiles/debug_target.dir/XMLparser/tinystr.cpp.obj: CMakeFiles/debug_target.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\jules\CLionProjects\PSE-Warre-Jules\PSE-Warre-Jules2\PSE1.0\cmake-build-debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/debug_target.dir/XMLparser/tinystr.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\jules\CLionProjects\PSE-Warre-Jules\PSE-Warre-Jules2\PSE1.0\cmake-build-debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/debug_target.dir/XMLparser/tinystr.cpp.obj"
 	C:\PROGRA~1\JETBRA~1\CLION2~1.5\bin\mingw\bin\G__~1.EXE $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/debug_target.dir/XMLparser/tinystr.cpp.obj -MF CMakeFiles\debug_target.dir\XMLparser\tinystr.cpp.obj.d -o CMakeFiles\debug_target.dir\XMLparser\tinystr.cpp.obj -c C:\Users\jules\CLionProjects\PSE-Warre-Jules\PSE-Warre-Jules2\PSE1.0\XMLparser\tinystr.cpp
 
 CMakeFiles/debug_target.dir/XMLparser/tinystr.cpp.i: cmake_force
@@ -153,7 +138,7 @@ CMakeFiles/debug_target.dir/XMLparser/tinyxmlerror.cpp.obj: CMakeFiles/debug_tar
 CMakeFiles/debug_target.dir/XMLparser/tinyxmlerror.cpp.obj: CMakeFiles/debug_target.dir/includes_CXX.rsp
 CMakeFiles/debug_target.dir/XMLparser/tinyxmlerror.cpp.obj: C:/Users/jules/CLionProjects/PSE-Warre-Jules/PSE-Warre-Jules2/PSE1.0/XMLparser/tinyxmlerror.cpp
 CMakeFiles/debug_target.dir/XMLparser/tinyxmlerror.cpp.obj: CMakeFiles/debug_target.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\jules\CLionProjects\PSE-Warre-Jules\PSE-Warre-Jules2\PSE1.0\cmake-build-debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/debug_target.dir/XMLparser/tinyxmlerror.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\jules\CLionProjects\PSE-Warre-Jules\PSE-Warre-Jules2\PSE1.0\cmake-build-debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/debug_target.dir/XMLparser/tinyxmlerror.cpp.obj"
 	C:\PROGRA~1\JETBRA~1\CLION2~1.5\bin\mingw\bin\G__~1.EXE $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/debug_target.dir/XMLparser/tinyxmlerror.cpp.obj -MF CMakeFiles\debug_target.dir\XMLparser\tinyxmlerror.cpp.obj.d -o CMakeFiles\debug_target.dir\XMLparser\tinyxmlerror.cpp.obj -c C:\Users\jules\CLionProjects\PSE-Warre-Jules\PSE-Warre-Jules2\PSE1.0\XMLparser\tinyxmlerror.cpp
 
 CMakeFiles/debug_target.dir/XMLparser/tinyxmlerror.cpp.i: cmake_force
@@ -168,7 +153,7 @@ CMakeFiles/debug_target.dir/Meeting.cpp.obj: CMakeFiles/debug_target.dir/flags.m
 CMakeFiles/debug_target.dir/Meeting.cpp.obj: CMakeFiles/debug_target.dir/includes_CXX.rsp
 CMakeFiles/debug_target.dir/Meeting.cpp.obj: C:/Users/jules/CLionProjects/PSE-Warre-Jules/PSE-Warre-Jules2/PSE1.0/Meeting.cpp
 CMakeFiles/debug_target.dir/Meeting.cpp.obj: CMakeFiles/debug_target.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\jules\CLionProjects\PSE-Warre-Jules\PSE-Warre-Jules2\PSE1.0\cmake-build-debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/debug_target.dir/Meeting.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\jules\CLionProjects\PSE-Warre-Jules\PSE-Warre-Jules2\PSE1.0\cmake-build-debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/debug_target.dir/Meeting.cpp.obj"
 	C:\PROGRA~1\JETBRA~1\CLION2~1.5\bin\mingw\bin\G__~1.EXE $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/debug_target.dir/Meeting.cpp.obj -MF CMakeFiles\debug_target.dir\Meeting.cpp.obj.d -o CMakeFiles\debug_target.dir\Meeting.cpp.obj -c C:\Users\jules\CLionProjects\PSE-Warre-Jules\PSE-Warre-Jules2\PSE1.0\Meeting.cpp
 
 CMakeFiles/debug_target.dir/Meeting.cpp.i: cmake_force
@@ -183,7 +168,7 @@ CMakeFiles/debug_target.dir/Participation.cpp.obj: CMakeFiles/debug_target.dir/f
 CMakeFiles/debug_target.dir/Participation.cpp.obj: CMakeFiles/debug_target.dir/includes_CXX.rsp
 CMakeFiles/debug_target.dir/Participation.cpp.obj: C:/Users/jules/CLionProjects/PSE-Warre-Jules/PSE-Warre-Jules2/PSE1.0/Participation.cpp
 CMakeFiles/debug_target.dir/Participation.cpp.obj: CMakeFiles/debug_target.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\jules\CLionProjects\PSE-Warre-Jules\PSE-Warre-Jules2\PSE1.0\cmake-build-debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/debug_target.dir/Participation.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\jules\CLionProjects\PSE-Warre-Jules\PSE-Warre-Jules2\PSE1.0\cmake-build-debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/debug_target.dir/Participation.cpp.obj"
 	C:\PROGRA~1\JETBRA~1\CLION2~1.5\bin\mingw\bin\G__~1.EXE $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/debug_target.dir/Participation.cpp.obj -MF CMakeFiles\debug_target.dir\Participation.cpp.obj.d -o CMakeFiles\debug_target.dir\Participation.cpp.obj -c C:\Users\jules\CLionProjects\PSE-Warre-Jules\PSE-Warre-Jules2\PSE1.0\Participation.cpp
 
 CMakeFiles/debug_target.dir/Participation.cpp.i: cmake_force
@@ -198,7 +183,7 @@ CMakeFiles/debug_target.dir/XMLReader.cpp.obj: CMakeFiles/debug_target.dir/flags
 CMakeFiles/debug_target.dir/XMLReader.cpp.obj: CMakeFiles/debug_target.dir/includes_CXX.rsp
 CMakeFiles/debug_target.dir/XMLReader.cpp.obj: C:/Users/jules/CLionProjects/PSE-Warre-Jules/PSE-Warre-Jules2/PSE1.0/XMLReader.cpp
 CMakeFiles/debug_target.dir/XMLReader.cpp.obj: CMakeFiles/debug_target.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\jules\CLionProjects\PSE-Warre-Jules\PSE-Warre-Jules2\PSE1.0\cmake-build-debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/debug_target.dir/XMLReader.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\jules\CLionProjects\PSE-Warre-Jules\PSE-Warre-Jules2\PSE1.0\cmake-build-debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/debug_target.dir/XMLReader.cpp.obj"
 	C:\PROGRA~1\JETBRA~1\CLION2~1.5\bin\mingw\bin\G__~1.EXE $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/debug_target.dir/XMLReader.cpp.obj -MF CMakeFiles\debug_target.dir\XMLReader.cpp.obj.d -o CMakeFiles\debug_target.dir\XMLReader.cpp.obj -c C:\Users\jules\CLionProjects\PSE-Warre-Jules\PSE-Warre-Jules2\PSE1.0\XMLReader.cpp
 
 CMakeFiles/debug_target.dir/XMLReader.cpp.i: cmake_force
@@ -213,7 +198,7 @@ CMakeFiles/debug_target.dir/SystemData.cpp.obj: CMakeFiles/debug_target.dir/flag
 CMakeFiles/debug_target.dir/SystemData.cpp.obj: CMakeFiles/debug_target.dir/includes_CXX.rsp
 CMakeFiles/debug_target.dir/SystemData.cpp.obj: C:/Users/jules/CLionProjects/PSE-Warre-Jules/PSE-Warre-Jules2/PSE1.0/SystemData.cpp
 CMakeFiles/debug_target.dir/SystemData.cpp.obj: CMakeFiles/debug_target.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\jules\CLionProjects\PSE-Warre-Jules\PSE-Warre-Jules2\PSE1.0\cmake-build-debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object CMakeFiles/debug_target.dir/SystemData.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\jules\CLionProjects\PSE-Warre-Jules\PSE-Warre-Jules2\PSE1.0\cmake-build-debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/debug_target.dir/SystemData.cpp.obj"
 	C:\PROGRA~1\JETBRA~1\CLION2~1.5\bin\mingw\bin\G__~1.EXE $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/debug_target.dir/SystemData.cpp.obj -MF CMakeFiles\debug_target.dir\SystemData.cpp.obj.d -o CMakeFiles\debug_target.dir\SystemData.cpp.obj -c C:\Users\jules\CLionProjects\PSE-Warre-Jules\PSE-Warre-Jules2\PSE1.0\SystemData.cpp
 
 CMakeFiles/debug_target.dir/SystemData.cpp.i: cmake_force
@@ -224,10 +209,99 @@ CMakeFiles/debug_target.dir/SystemData.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/debug_target.dir/SystemData.cpp.s"
 	C:\PROGRA~1\JETBRA~1\CLION2~1.5\bin\mingw\bin\G__~1.EXE $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\jules\CLionProjects\PSE-Warre-Jules\PSE-Warre-Jules2\PSE1.0\SystemData.cpp -o CMakeFiles\debug_target.dir\SystemData.cpp.s
 
+CMakeFiles/debug_target.dir/tests/Participation_test.cpp.obj: CMakeFiles/debug_target.dir/flags.make
+CMakeFiles/debug_target.dir/tests/Participation_test.cpp.obj: CMakeFiles/debug_target.dir/includes_CXX.rsp
+CMakeFiles/debug_target.dir/tests/Participation_test.cpp.obj: C:/Users/jules/CLionProjects/PSE-Warre-Jules/PSE-Warre-Jules2/PSE1.0/tests/Participation_test.cpp
+CMakeFiles/debug_target.dir/tests/Participation_test.cpp.obj: CMakeFiles/debug_target.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\jules\CLionProjects\PSE-Warre-Jules\PSE-Warre-Jules2\PSE1.0\cmake-build-debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object CMakeFiles/debug_target.dir/tests/Participation_test.cpp.obj"
+	C:\PROGRA~1\JETBRA~1\CLION2~1.5\bin\mingw\bin\G__~1.EXE $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/debug_target.dir/tests/Participation_test.cpp.obj -MF CMakeFiles\debug_target.dir\tests\Participation_test.cpp.obj.d -o CMakeFiles\debug_target.dir\tests\Participation_test.cpp.obj -c C:\Users\jules\CLionProjects\PSE-Warre-Jules\PSE-Warre-Jules2\PSE1.0\tests\Participation_test.cpp
+
+CMakeFiles/debug_target.dir/tests/Participation_test.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/debug_target.dir/tests/Participation_test.cpp.i"
+	C:\PROGRA~1\JETBRA~1\CLION2~1.5\bin\mingw\bin\G__~1.EXE $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\jules\CLionProjects\PSE-Warre-Jules\PSE-Warre-Jules2\PSE1.0\tests\Participation_test.cpp > CMakeFiles\debug_target.dir\tests\Participation_test.cpp.i
+
+CMakeFiles/debug_target.dir/tests/Participation_test.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/debug_target.dir/tests/Participation_test.cpp.s"
+	C:\PROGRA~1\JETBRA~1\CLION2~1.5\bin\mingw\bin\G__~1.EXE $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\jules\CLionProjects\PSE-Warre-Jules\PSE-Warre-Jules2\PSE1.0\tests\Participation_test.cpp -o CMakeFiles\debug_target.dir\tests\Participation_test.cpp.s
+
+CMakeFiles/debug_target.dir/tests/Meeting_test.cpp.obj: CMakeFiles/debug_target.dir/flags.make
+CMakeFiles/debug_target.dir/tests/Meeting_test.cpp.obj: CMakeFiles/debug_target.dir/includes_CXX.rsp
+CMakeFiles/debug_target.dir/tests/Meeting_test.cpp.obj: C:/Users/jules/CLionProjects/PSE-Warre-Jules/PSE-Warre-Jules2/PSE1.0/tests/Meeting_test.cpp
+CMakeFiles/debug_target.dir/tests/Meeting_test.cpp.obj: CMakeFiles/debug_target.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\jules\CLionProjects\PSE-Warre-Jules\PSE-Warre-Jules2\PSE1.0\cmake-build-debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Building CXX object CMakeFiles/debug_target.dir/tests/Meeting_test.cpp.obj"
+	C:\PROGRA~1\JETBRA~1\CLION2~1.5\bin\mingw\bin\G__~1.EXE $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/debug_target.dir/tests/Meeting_test.cpp.obj -MF CMakeFiles\debug_target.dir\tests\Meeting_test.cpp.obj.d -o CMakeFiles\debug_target.dir\tests\Meeting_test.cpp.obj -c C:\Users\jules\CLionProjects\PSE-Warre-Jules\PSE-Warre-Jules2\PSE1.0\tests\Meeting_test.cpp
+
+CMakeFiles/debug_target.dir/tests/Meeting_test.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/debug_target.dir/tests/Meeting_test.cpp.i"
+	C:\PROGRA~1\JETBRA~1\CLION2~1.5\bin\mingw\bin\G__~1.EXE $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\jules\CLionProjects\PSE-Warre-Jules\PSE-Warre-Jules2\PSE1.0\tests\Meeting_test.cpp > CMakeFiles\debug_target.dir\tests\Meeting_test.cpp.i
+
+CMakeFiles/debug_target.dir/tests/Meeting_test.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/debug_target.dir/tests/Meeting_test.cpp.s"
+	C:\PROGRA~1\JETBRA~1\CLION2~1.5\bin\mingw\bin\G__~1.EXE $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\jules\CLionProjects\PSE-Warre-Jules\PSE-Warre-Jules2\PSE1.0\tests\Meeting_test.cpp -o CMakeFiles\debug_target.dir\tests\Meeting_test.cpp.s
+
+CMakeFiles/debug_target.dir/tests/Room_test.cpp.obj: CMakeFiles/debug_target.dir/flags.make
+CMakeFiles/debug_target.dir/tests/Room_test.cpp.obj: CMakeFiles/debug_target.dir/includes_CXX.rsp
+CMakeFiles/debug_target.dir/tests/Room_test.cpp.obj: C:/Users/jules/CLionProjects/PSE-Warre-Jules/PSE-Warre-Jules2/PSE1.0/tests/Room_test.cpp
+CMakeFiles/debug_target.dir/tests/Room_test.cpp.obj: CMakeFiles/debug_target.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\jules\CLionProjects\PSE-Warre-Jules\PSE-Warre-Jules2\PSE1.0\cmake-build-debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_12) "Building CXX object CMakeFiles/debug_target.dir/tests/Room_test.cpp.obj"
+	C:\PROGRA~1\JETBRA~1\CLION2~1.5\bin\mingw\bin\G__~1.EXE $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/debug_target.dir/tests/Room_test.cpp.obj -MF CMakeFiles\debug_target.dir\tests\Room_test.cpp.obj.d -o CMakeFiles\debug_target.dir\tests\Room_test.cpp.obj -c C:\Users\jules\CLionProjects\PSE-Warre-Jules\PSE-Warre-Jules2\PSE1.0\tests\Room_test.cpp
+
+CMakeFiles/debug_target.dir/tests/Room_test.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/debug_target.dir/tests/Room_test.cpp.i"
+	C:\PROGRA~1\JETBRA~1\CLION2~1.5\bin\mingw\bin\G__~1.EXE $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\jules\CLionProjects\PSE-Warre-Jules\PSE-Warre-Jules2\PSE1.0\tests\Room_test.cpp > CMakeFiles\debug_target.dir\tests\Room_test.cpp.i
+
+CMakeFiles/debug_target.dir/tests/Room_test.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/debug_target.dir/tests/Room_test.cpp.s"
+	C:\PROGRA~1\JETBRA~1\CLION2~1.5\bin\mingw\bin\G__~1.EXE $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\jules\CLionProjects\PSE-Warre-Jules\PSE-Warre-Jules2\PSE1.0\tests\Room_test.cpp -o CMakeFiles\debug_target.dir\tests\Room_test.cpp.s
+
+CMakeFiles/debug_target.dir/tests/Systemdata_test.cpp.obj: CMakeFiles/debug_target.dir/flags.make
+CMakeFiles/debug_target.dir/tests/Systemdata_test.cpp.obj: CMakeFiles/debug_target.dir/includes_CXX.rsp
+CMakeFiles/debug_target.dir/tests/Systemdata_test.cpp.obj: C:/Users/jules/CLionProjects/PSE-Warre-Jules/PSE-Warre-Jules2/PSE1.0/tests/Systemdata_test.cpp
+CMakeFiles/debug_target.dir/tests/Systemdata_test.cpp.obj: CMakeFiles/debug_target.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\jules\CLionProjects\PSE-Warre-Jules\PSE-Warre-Jules2\PSE1.0\cmake-build-debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_13) "Building CXX object CMakeFiles/debug_target.dir/tests/Systemdata_test.cpp.obj"
+	C:\PROGRA~1\JETBRA~1\CLION2~1.5\bin\mingw\bin\G__~1.EXE $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/debug_target.dir/tests/Systemdata_test.cpp.obj -MF CMakeFiles\debug_target.dir\tests\Systemdata_test.cpp.obj.d -o CMakeFiles\debug_target.dir\tests\Systemdata_test.cpp.obj -c C:\Users\jules\CLionProjects\PSE-Warre-Jules\PSE-Warre-Jules2\PSE1.0\tests\Systemdata_test.cpp
+
+CMakeFiles/debug_target.dir/tests/Systemdata_test.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/debug_target.dir/tests/Systemdata_test.cpp.i"
+	C:\PROGRA~1\JETBRA~1\CLION2~1.5\bin\mingw\bin\G__~1.EXE $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\jules\CLionProjects\PSE-Warre-Jules\PSE-Warre-Jules2\PSE1.0\tests\Systemdata_test.cpp > CMakeFiles\debug_target.dir\tests\Systemdata_test.cpp.i
+
+CMakeFiles/debug_target.dir/tests/Systemdata_test.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/debug_target.dir/tests/Systemdata_test.cpp.s"
+	C:\PROGRA~1\JETBRA~1\CLION2~1.5\bin\mingw\bin\G__~1.EXE $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\jules\CLionProjects\PSE-Warre-Jules\PSE-Warre-Jules2\PSE1.0\tests\Systemdata_test.cpp -o CMakeFiles\debug_target.dir\tests\Systemdata_test.cpp.s
+
+CMakeFiles/debug_target.dir/tests/XMLReader_test.cpp.obj: CMakeFiles/debug_target.dir/flags.make
+CMakeFiles/debug_target.dir/tests/XMLReader_test.cpp.obj: CMakeFiles/debug_target.dir/includes_CXX.rsp
+CMakeFiles/debug_target.dir/tests/XMLReader_test.cpp.obj: C:/Users/jules/CLionProjects/PSE-Warre-Jules/PSE-Warre-Jules2/PSE1.0/tests/XMLReader_test.cpp
+CMakeFiles/debug_target.dir/tests/XMLReader_test.cpp.obj: CMakeFiles/debug_target.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\jules\CLionProjects\PSE-Warre-Jules\PSE-Warre-Jules2\PSE1.0\cmake-build-debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_14) "Building CXX object CMakeFiles/debug_target.dir/tests/XMLReader_test.cpp.obj"
+	C:\PROGRA~1\JETBRA~1\CLION2~1.5\bin\mingw\bin\G__~1.EXE $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/debug_target.dir/tests/XMLReader_test.cpp.obj -MF CMakeFiles\debug_target.dir\tests\XMLReader_test.cpp.obj.d -o CMakeFiles\debug_target.dir\tests\XMLReader_test.cpp.obj -c C:\Users\jules\CLionProjects\PSE-Warre-Jules\PSE-Warre-Jules2\PSE1.0\tests\XMLReader_test.cpp
+
+CMakeFiles/debug_target.dir/tests/XMLReader_test.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/debug_target.dir/tests/XMLReader_test.cpp.i"
+	C:\PROGRA~1\JETBRA~1\CLION2~1.5\bin\mingw\bin\G__~1.EXE $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\jules\CLionProjects\PSE-Warre-Jules\PSE-Warre-Jules2\PSE1.0\tests\XMLReader_test.cpp > CMakeFiles\debug_target.dir\tests\XMLReader_test.cpp.i
+
+CMakeFiles/debug_target.dir/tests/XMLReader_test.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/debug_target.dir/tests/XMLReader_test.cpp.s"
+	C:\PROGRA~1\JETBRA~1\CLION2~1.5\bin\mingw\bin\G__~1.EXE $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\jules\CLionProjects\PSE-Warre-Jules\PSE-Warre-Jules2\PSE1.0\tests\XMLReader_test.cpp -o CMakeFiles\debug_target.dir\tests\XMLReader_test.cpp.s
+
+CMakeFiles/debug_target.dir/IsWhitespaceOnly.cpp.obj: CMakeFiles/debug_target.dir/flags.make
+CMakeFiles/debug_target.dir/IsWhitespaceOnly.cpp.obj: CMakeFiles/debug_target.dir/includes_CXX.rsp
+CMakeFiles/debug_target.dir/IsWhitespaceOnly.cpp.obj: C:/Users/jules/CLionProjects/PSE-Warre-Jules/PSE-Warre-Jules2/PSE1.0/IsWhitespaceOnly.cpp
+CMakeFiles/debug_target.dir/IsWhitespaceOnly.cpp.obj: CMakeFiles/debug_target.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\jules\CLionProjects\PSE-Warre-Jules\PSE-Warre-Jules2\PSE1.0\cmake-build-debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_15) "Building CXX object CMakeFiles/debug_target.dir/IsWhitespaceOnly.cpp.obj"
+	C:\PROGRA~1\JETBRA~1\CLION2~1.5\bin\mingw\bin\G__~1.EXE $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/debug_target.dir/IsWhitespaceOnly.cpp.obj -MF CMakeFiles\debug_target.dir\IsWhitespaceOnly.cpp.obj.d -o CMakeFiles\debug_target.dir\IsWhitespaceOnly.cpp.obj -c C:\Users\jules\CLionProjects\PSE-Warre-Jules\PSE-Warre-Jules2\PSE1.0\IsWhitespaceOnly.cpp
+
+CMakeFiles/debug_target.dir/IsWhitespaceOnly.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/debug_target.dir/IsWhitespaceOnly.cpp.i"
+	C:\PROGRA~1\JETBRA~1\CLION2~1.5\bin\mingw\bin\G__~1.EXE $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\jules\CLionProjects\PSE-Warre-Jules\PSE-Warre-Jules2\PSE1.0\IsWhitespaceOnly.cpp > CMakeFiles\debug_target.dir\IsWhitespaceOnly.cpp.i
+
+CMakeFiles/debug_target.dir/IsWhitespaceOnly.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/debug_target.dir/IsWhitespaceOnly.cpp.s"
+	C:\PROGRA~1\JETBRA~1\CLION2~1.5\bin\mingw\bin\G__~1.EXE $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\jules\CLionProjects\PSE-Warre-Jules\PSE-Warre-Jules2\PSE1.0\IsWhitespaceOnly.cpp -o CMakeFiles\debug_target.dir\IsWhitespaceOnly.cpp.s
+
 # Object files for target debug_target
 debug_target_OBJECTS = \
 "CMakeFiles/debug_target.dir/Room.cpp.obj" \
-"CMakeFiles/debug_target.dir/test.cpp.obj" \
 "CMakeFiles/debug_target.dir/XMLparser/tinyxmlparser.cpp.obj" \
 "CMakeFiles/debug_target.dir/XMLparser/tinyxml.cpp.obj" \
 "CMakeFiles/debug_target.dir/XMLparser/tinystr.cpp.obj" \
@@ -235,13 +309,18 @@ debug_target_OBJECTS = \
 "CMakeFiles/debug_target.dir/Meeting.cpp.obj" \
 "CMakeFiles/debug_target.dir/Participation.cpp.obj" \
 "CMakeFiles/debug_target.dir/XMLReader.cpp.obj" \
-"CMakeFiles/debug_target.dir/SystemData.cpp.obj"
+"CMakeFiles/debug_target.dir/SystemData.cpp.obj" \
+"CMakeFiles/debug_target.dir/tests/Participation_test.cpp.obj" \
+"CMakeFiles/debug_target.dir/tests/Meeting_test.cpp.obj" \
+"CMakeFiles/debug_target.dir/tests/Room_test.cpp.obj" \
+"CMakeFiles/debug_target.dir/tests/Systemdata_test.cpp.obj" \
+"CMakeFiles/debug_target.dir/tests/XMLReader_test.cpp.obj" \
+"CMakeFiles/debug_target.dir/IsWhitespaceOnly.cpp.obj"
 
 # External object files for target debug_target
 debug_target_EXTERNAL_OBJECTS =
 
 debug_target.exe: CMakeFiles/debug_target.dir/Room.cpp.obj
-debug_target.exe: CMakeFiles/debug_target.dir/test.cpp.obj
 debug_target.exe: CMakeFiles/debug_target.dir/XMLparser/tinyxmlparser.cpp.obj
 debug_target.exe: CMakeFiles/debug_target.dir/XMLparser/tinyxml.cpp.obj
 debug_target.exe: CMakeFiles/debug_target.dir/XMLparser/tinystr.cpp.obj
@@ -250,11 +329,17 @@ debug_target.exe: CMakeFiles/debug_target.dir/Meeting.cpp.obj
 debug_target.exe: CMakeFiles/debug_target.dir/Participation.cpp.obj
 debug_target.exe: CMakeFiles/debug_target.dir/XMLReader.cpp.obj
 debug_target.exe: CMakeFiles/debug_target.dir/SystemData.cpp.obj
+debug_target.exe: CMakeFiles/debug_target.dir/tests/Participation_test.cpp.obj
+debug_target.exe: CMakeFiles/debug_target.dir/tests/Meeting_test.cpp.obj
+debug_target.exe: CMakeFiles/debug_target.dir/tests/Room_test.cpp.obj
+debug_target.exe: CMakeFiles/debug_target.dir/tests/Systemdata_test.cpp.obj
+debug_target.exe: CMakeFiles/debug_target.dir/tests/XMLReader_test.cpp.obj
+debug_target.exe: CMakeFiles/debug_target.dir/IsWhitespaceOnly.cpp.obj
 debug_target.exe: CMakeFiles/debug_target.dir/build.make
 debug_target.exe: CMakeFiles/debug_target.dir/linkLibs.rsp
 debug_target.exe: CMakeFiles/debug_target.dir/objects1.rsp
 debug_target.exe: CMakeFiles/debug_target.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=C:\Users\jules\CLionProjects\PSE-Warre-Jules\PSE-Warre-Jules2\PSE1.0\cmake-build-debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Linking CXX executable debug_target.exe"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=C:\Users\jules\CLionProjects\PSE-Warre-Jules\PSE-Warre-Jules2\PSE1.0\cmake-build-debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_16) "Linking CXX executable debug_target.exe"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles\debug_target.dir\link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

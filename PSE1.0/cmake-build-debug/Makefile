@@ -144,6 +144,30 @@ debug_target/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\debug_target.dir\build.make CMakeFiles/debug_target.dir/build
 .PHONY : debug_target/fast
 
+IsWhitespaceOnly.obj: IsWhitespaceOnly.cpp.obj
+.PHONY : IsWhitespaceOnly.obj
+
+# target to build an object file
+IsWhitespaceOnly.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\debug_target.dir\build.make CMakeFiles/debug_target.dir/IsWhitespaceOnly.cpp.obj
+.PHONY : IsWhitespaceOnly.cpp.obj
+
+IsWhitespaceOnly.i: IsWhitespaceOnly.cpp.i
+.PHONY : IsWhitespaceOnly.i
+
+# target to preprocess a source file
+IsWhitespaceOnly.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\debug_target.dir\build.make CMakeFiles/debug_target.dir/IsWhitespaceOnly.cpp.i
+.PHONY : IsWhitespaceOnly.cpp.i
+
+IsWhitespaceOnly.s: IsWhitespaceOnly.cpp.s
+.PHONY : IsWhitespaceOnly.s
+
+# target to generate assembly for a file
+IsWhitespaceOnly.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\debug_target.dir\build.make CMakeFiles/debug_target.dir/IsWhitespaceOnly.cpp.s
+.PHONY : IsWhitespaceOnly.cpp.s
+
 Meeting.obj: Meeting.cpp.obj
 .PHONY : Meeting.obj
 
@@ -411,29 +435,125 @@ main.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\release_target.dir\build.make CMakeFiles/release_target.dir/main.cpp.s
 .PHONY : main.cpp.s
 
-test.obj: test.cpp.obj
-.PHONY : test.obj
+tests/Meeting_test.obj: tests/Meeting_test.cpp.obj
+.PHONY : tests/Meeting_test.obj
 
 # target to build an object file
-test.cpp.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\debug_target.dir\build.make CMakeFiles/debug_target.dir/test.cpp.obj
-.PHONY : test.cpp.obj
+tests/Meeting_test.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\debug_target.dir\build.make CMakeFiles/debug_target.dir/tests/Meeting_test.cpp.obj
+.PHONY : tests/Meeting_test.cpp.obj
 
-test.i: test.cpp.i
-.PHONY : test.i
+tests/Meeting_test.i: tests/Meeting_test.cpp.i
+.PHONY : tests/Meeting_test.i
 
 # target to preprocess a source file
-test.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\debug_target.dir\build.make CMakeFiles/debug_target.dir/test.cpp.i
-.PHONY : test.cpp.i
+tests/Meeting_test.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\debug_target.dir\build.make CMakeFiles/debug_target.dir/tests/Meeting_test.cpp.i
+.PHONY : tests/Meeting_test.cpp.i
 
-test.s: test.cpp.s
-.PHONY : test.s
+tests/Meeting_test.s: tests/Meeting_test.cpp.s
+.PHONY : tests/Meeting_test.s
 
 # target to generate assembly for a file
-test.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\debug_target.dir\build.make CMakeFiles/debug_target.dir/test.cpp.s
-.PHONY : test.cpp.s
+tests/Meeting_test.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\debug_target.dir\build.make CMakeFiles/debug_target.dir/tests/Meeting_test.cpp.s
+.PHONY : tests/Meeting_test.cpp.s
+
+tests/Participation_test.obj: tests/Participation_test.cpp.obj
+.PHONY : tests/Participation_test.obj
+
+# target to build an object file
+tests/Participation_test.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\debug_target.dir\build.make CMakeFiles/debug_target.dir/tests/Participation_test.cpp.obj
+.PHONY : tests/Participation_test.cpp.obj
+
+tests/Participation_test.i: tests/Participation_test.cpp.i
+.PHONY : tests/Participation_test.i
+
+# target to preprocess a source file
+tests/Participation_test.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\debug_target.dir\build.make CMakeFiles/debug_target.dir/tests/Participation_test.cpp.i
+.PHONY : tests/Participation_test.cpp.i
+
+tests/Participation_test.s: tests/Participation_test.cpp.s
+.PHONY : tests/Participation_test.s
+
+# target to generate assembly for a file
+tests/Participation_test.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\debug_target.dir\build.make CMakeFiles/debug_target.dir/tests/Participation_test.cpp.s
+.PHONY : tests/Participation_test.cpp.s
+
+tests/Room_test.obj: tests/Room_test.cpp.obj
+.PHONY : tests/Room_test.obj
+
+# target to build an object file
+tests/Room_test.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\debug_target.dir\build.make CMakeFiles/debug_target.dir/tests/Room_test.cpp.obj
+.PHONY : tests/Room_test.cpp.obj
+
+tests/Room_test.i: tests/Room_test.cpp.i
+.PHONY : tests/Room_test.i
+
+# target to preprocess a source file
+tests/Room_test.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\debug_target.dir\build.make CMakeFiles/debug_target.dir/tests/Room_test.cpp.i
+.PHONY : tests/Room_test.cpp.i
+
+tests/Room_test.s: tests/Room_test.cpp.s
+.PHONY : tests/Room_test.s
+
+# target to generate assembly for a file
+tests/Room_test.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\debug_target.dir\build.make CMakeFiles/debug_target.dir/tests/Room_test.cpp.s
+.PHONY : tests/Room_test.cpp.s
+
+tests/Systemdata_test.obj: tests/Systemdata_test.cpp.obj
+.PHONY : tests/Systemdata_test.obj
+
+# target to build an object file
+tests/Systemdata_test.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\debug_target.dir\build.make CMakeFiles/debug_target.dir/tests/Systemdata_test.cpp.obj
+.PHONY : tests/Systemdata_test.cpp.obj
+
+tests/Systemdata_test.i: tests/Systemdata_test.cpp.i
+.PHONY : tests/Systemdata_test.i
+
+# target to preprocess a source file
+tests/Systemdata_test.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\debug_target.dir\build.make CMakeFiles/debug_target.dir/tests/Systemdata_test.cpp.i
+.PHONY : tests/Systemdata_test.cpp.i
+
+tests/Systemdata_test.s: tests/Systemdata_test.cpp.s
+.PHONY : tests/Systemdata_test.s
+
+# target to generate assembly for a file
+tests/Systemdata_test.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\debug_target.dir\build.make CMakeFiles/debug_target.dir/tests/Systemdata_test.cpp.s
+.PHONY : tests/Systemdata_test.cpp.s
+
+tests/XMLReader_test.obj: tests/XMLReader_test.cpp.obj
+.PHONY : tests/XMLReader_test.obj
+
+# target to build an object file
+tests/XMLReader_test.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\debug_target.dir\build.make CMakeFiles/debug_target.dir/tests/XMLReader_test.cpp.obj
+.PHONY : tests/XMLReader_test.cpp.obj
+
+tests/XMLReader_test.i: tests/XMLReader_test.cpp.i
+.PHONY : tests/XMLReader_test.i
+
+# target to preprocess a source file
+tests/XMLReader_test.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\debug_target.dir\build.make CMakeFiles/debug_target.dir/tests/XMLReader_test.cpp.i
+.PHONY : tests/XMLReader_test.cpp.i
+
+tests/XMLReader_test.s: tests/XMLReader_test.cpp.s
+.PHONY : tests/XMLReader_test.s
+
+# target to generate assembly for a file
+tests/XMLReader_test.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\debug_target.dir\build.make CMakeFiles/debug_target.dir/tests/XMLReader_test.cpp.s
+.PHONY : tests/XMLReader_test.cpp.s
 
 # Help Target
 help:
@@ -445,6 +565,9 @@ help:
 	@echo ... rebuild_cache
 	@echo ... debug_target
 	@echo ... release_target
+	@echo ... IsWhitespaceOnly.obj
+	@echo ... IsWhitespaceOnly.i
+	@echo ... IsWhitespaceOnly.s
 	@echo ... Meeting.obj
 	@echo ... Meeting.i
 	@echo ... Meeting.s
@@ -475,9 +598,21 @@ help:
 	@echo ... main.obj
 	@echo ... main.i
 	@echo ... main.s
-	@echo ... test.obj
-	@echo ... test.i
-	@echo ... test.s
+	@echo ... tests/Meeting_test.obj
+	@echo ... tests/Meeting_test.i
+	@echo ... tests/Meeting_test.s
+	@echo ... tests/Participation_test.obj
+	@echo ... tests/Participation_test.i
+	@echo ... tests/Participation_test.s
+	@echo ... tests/Room_test.obj
+	@echo ... tests/Room_test.i
+	@echo ... tests/Room_test.s
+	@echo ... tests/Systemdata_test.obj
+	@echo ... tests/Systemdata_test.i
+	@echo ... tests/Systemdata_test.s
+	@echo ... tests/XMLReader_test.obj
+	@echo ... tests/XMLReader_test.i
+	@echo ... tests/XMLReader_test.s
 .PHONY : help
 
 
