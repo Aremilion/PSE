@@ -23,19 +23,20 @@ private:
 
 public:
 
-    void addRoom(Room r);
-    void addMeeting(Meeting m);
-    void addParticipation(Participation p);
+    void addRoom(const Room& r);
+    void addMeeting(const Meeting& m);
+    void addParticipation(const Participation& p);
     void processMeetings();
 
 
-    Room* findRoomById(string id);
-    Meeting* findMeetingById(string id);
+    Room* findRoomById(const string& id);
+    Meeting* findMeetingById(const string& id);
 
-    int countParticipants(string meetingId);
+    int countParticipants(const string& meetingId);
 
     bool isConsistent();
     bool writeStatusReport(const std::string& filename) ;
+    bool isValid() const;
 
 };
 

@@ -48,7 +48,8 @@ void XMLReader::parseRooms(TiXmlElement* root, SystemData& system) {
 
         string name = roomElem->FirstChildElement("NAME")->GetText();
         string id = roomElem->FirstChildElement("IDENTIFIER")->GetText();
-        int cap = atoi(roomElem->FirstChildElement("CAPACITY")->GetText());
+        int cap = atoi(roomElem->FirstChildElement("CAPACITY")->GetText());  //atoi maakt van een string een int
+
 
         Room r(name, id, cap);
         if(r.isValid())

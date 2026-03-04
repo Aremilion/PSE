@@ -2,21 +2,69 @@
 #include <iostream>
 #include <fstream>
 #include <unordered_set>
+#include <cassert>
 using namespace std;
 
-void SystemData::addRoom(Room r){
+
+bool SystemData::isValid() const {
+
+    //check vr room
+    for(const auto& r : rooms){
+        assert(r.isValid());
+        assert(!r.getIdentifier().empty());
+    }
+
+    //vr meetings
+    for(const auto& m : meetings){
+        assert(m.isValid());
+        assert(!m.getIdentifier().empty());
+        assert(!m.getRoomId().empty());
+
+                     //vr type                        //vr room te vinden
+        Room* room = const_cast<SystemData*>(this)->findRoomById(m.getRoomId());
+        assert(room != nullptr);
+
+        int participants = 0;
+        for(const auto& p : participations){
+            if(p.getMeetingId() == m.getIdentifier())
+                participants++;
+        }
+
+        assert(room->getCapacity() >= participants);
+    }
+
+
+    for(const auto& p : participations){
+        assert(p.isValid());
+
+        Meeting* meeting =
+            const_cast<SystemData*>(this)->findMeetingById(p.getMeetingId());
+
+        assert(meeting != nullptr);
+    }
+
+    return true;
+}
+
+void SystemData::addRoom(const Room& r){
+    assert(isValid());
+    assert(r.isValid());
     rooms.push_back(r);
 }
 
-void SystemData::addMeeting(Meeting m){
+void SystemData::addMeeting(const Meeting& m) {
+    assert(isValid());
+    assert(m.isValid());
     meetings.push_back(m);
 }
 
-void SystemData::addParticipation(Participation p){
+void SystemData::addParticipation(const Participation& p){
+    assert(isValid());
+    assert(p.isValid());
     participations.push_back(p);
 }
 
-Room* SystemData::findRoomById(string id){
+Room* SystemData::findRoomById(const string& id){
     for(auto& r : rooms){  //iterate the rooms
         if(r.getIdentifier() == id) //correct room
             return &r;
@@ -24,7 +72,7 @@ Room* SystemData::findRoomById(string id){
     return nullptr;  //there is no correct room in the vector
 }
 
-Meeting* SystemData::findMeetingById(string id){
+Meeting* SystemData::findMeetingById(const string& id){
     for(auto& m : meetings){
         if(m.getIdentifier() == id)
             return &m;
@@ -32,7 +80,7 @@ Meeting* SystemData::findMeetingById(string id){
     return nullptr;
 }
 
-int SystemData::countParticipants(string meetingId){
+int SystemData::countParticipants(const string& meetingId){
     int count = 0;
 
     for(auto& p : participations){
@@ -69,7 +117,7 @@ bool SystemData::isConsistent(){
 #include <iostream>
 
 bool SystemData::writeStatusReport(const std::string& filename)  {
-
+    assert(isValid());
     std::ofstream file(filename);
 
     if(!file.is_open()){
@@ -156,6 +204,9 @@ void SystemData::processMeetings() {
      */
     unordered_set<string> occupied;
 
+    assert(isValid());
+
+
     for (auto it = meetings.begin(); it != meetings.end(); ){
 
         auto d = it->getDate();
@@ -186,6 +237,8 @@ void SystemData::processMeetings() {
             ++it;
         }
     }
+    assert(isValid());
+
 }
 
 
