@@ -150,6 +150,7 @@ IsWhitespaceOnly.o: IsWhitespaceOnly.cpp.o
 
 # target to build an object file
 IsWhitespaceOnly.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/release_target.dir/build.make CMakeFiles/release_target.dir/IsWhitespaceOnly.cpp.o
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/debug_target.dir/build.make CMakeFiles/debug_target.dir/IsWhitespaceOnly.cpp.o
 .PHONY : IsWhitespaceOnly.cpp.o
 
@@ -158,6 +159,7 @@ IsWhitespaceOnly.i: IsWhitespaceOnly.cpp.i
 
 # target to preprocess a source file
 IsWhitespaceOnly.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/release_target.dir/build.make CMakeFiles/release_target.dir/IsWhitespaceOnly.cpp.i
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/debug_target.dir/build.make CMakeFiles/debug_target.dir/IsWhitespaceOnly.cpp.i
 .PHONY : IsWhitespaceOnly.cpp.i
 
@@ -166,6 +168,7 @@ IsWhitespaceOnly.s: IsWhitespaceOnly.cpp.s
 
 # target to generate assembly for a file
 IsWhitespaceOnly.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/release_target.dir/build.make CMakeFiles/release_target.dir/IsWhitespaceOnly.cpp.s
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/debug_target.dir/build.make CMakeFiles/debug_target.dir/IsWhitespaceOnly.cpp.s
 .PHONY : IsWhitespaceOnly.cpp.s
 

@@ -22,6 +22,7 @@ set(RELEASE_SOURCE_FILES Room.cpp
         Participation.cpp
         XMLReader.cpp
         SystemData.cpp
+        IsWhitespaceOnly.cpp
 )
 # Set source files for DEBUG target
 # Only add cpp files, no h files!
@@ -41,7 +42,7 @@ set(DEBUG_SOURCE_FILES Room.cpp
         tests/Systemdata_test.cpp
         tests/XMLReader_test.cpp
         IsWhitespaceOnly.cpp
-        IsWhitespaceOnly.h
+        DesignByContract.h
 )
 # Create RELEASE target
 add_executable(release_target ${RELEASE_SOURCE_FILES} main.cpp
@@ -70,6 +71,7 @@ add_executable(debug_target ${DEBUG_SOURCE_FILES}
         tests/XMLReader_test.cpp
         IsWhitespaceOnly.cpp
         IsWhitespaceOnly.h
+        DesignByContract.h
 )
 # Link library
-target_link_libraries(debug_target gtest)
+target_link_libraries(debug_target gtest libgtest_main.a)
