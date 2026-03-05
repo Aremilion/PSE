@@ -233,3 +233,4 @@ PSE1.0/gtest/lib/
 PSE1.0/gtest/lib/libgtest_main.a
 PSE1.0/gtest/lib/libgtest.a
 PSE1.0/gtest/lib/**/*
+PSE1.0/gtest/include/*
