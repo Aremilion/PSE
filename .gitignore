@@ -79,7 +79,7 @@
 # *.ipr
 
 # CMake
-cmake-build-*/
+PSE1.0/cmake-build-debug/
 
 # Mongo Explorer plugin
 .idea/**/mongoSettings.xml
@@ -229,3 +229,7 @@ $RECYCLE.BIN/
 .DS_Store
 
 ###
+PSE1.0/gtest/lib/
+PSE1.0/gtest/lib/libgtest_main.a
+PSE1.0/gtest/lib/libgtest.a
+PSE1.0/gtest/lib/**/*
