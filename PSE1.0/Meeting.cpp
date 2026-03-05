@@ -22,6 +22,7 @@ Meeting::Meeting(string label, string id, string roomId, std::chrono::year_month
     this->identifier = id;
     this->roomId = roomId;
     this->date = date;
+
 }
 
 

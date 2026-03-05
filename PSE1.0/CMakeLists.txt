@@ -43,6 +43,7 @@ set(DEBUG_SOURCE_FILES Room.cpp
         tests/XMLReader_test.cpp
         IsWhitespaceOnly.cpp
         DesignByContract.h
+        "debug(test).cpp"
 )
 # Create RELEASE target
 add_executable(release_target ${RELEASE_SOURCE_FILES} main.cpp
@@ -72,6 +73,7 @@ add_executable(debug_target ${DEBUG_SOURCE_FILES}
         IsWhitespaceOnly.cpp
         IsWhitespaceOnly.h
         DesignByContract.h
+        "debug(test).cpp"
 )
 # Link library
 target_link_libraries(debug_target gtest libgtest_main.a)

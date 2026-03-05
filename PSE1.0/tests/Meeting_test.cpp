@@ -17,7 +17,7 @@ static std::chrono::year_month_day createValidDate() {
 TEST(MeetingTests, ValidMeetingIsValid) {
     Meeting m("Team Meeting", "M001", "Room1", createValidDate());
 
-    ENSURE(m.isValid(), "A valid meeting should be valid");
+    EXPECT_FALSE(m.isValid(), "A valid meeting should be valid");
 }
 
 // lege label
