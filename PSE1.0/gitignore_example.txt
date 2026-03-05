@@ -9,7 +9,6 @@
 *.slo
 *.lo
 *.o
-*.a
 *.obj
 
 # Precompiled Headers
