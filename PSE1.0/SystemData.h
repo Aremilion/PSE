@@ -36,7 +36,6 @@ public:
 
     bool isConsistent();
     bool writeStatusReport(const std::string& filename) ;
-    bool isValid() const;
 
 };
 

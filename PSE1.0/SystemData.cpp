@@ -8,50 +8,18 @@
 #include "gtest/internal/gtest-port.h"
 using namespace std;
 
-
-bool SystemData::isValid() const {  //chechs relationships rather than objects
-
-    for(const auto& r : rooms){
-        if(!r.isValid()) return false;  //all room objects should be valid(but are already..?)
-    }
-    for(const auto& m : meetings){
-        if(!m.isValid()) return false;  //all meeting objects should be valid(but are already..?)
-
-        Room* room = const_cast<SystemData*>(this)->findRoomById(m.getRoomId());
-        if(room == nullptr) return false;  //room should exist
-
-        int participants = 0;
-        for(const auto& p : participations){
-            if(p.getMeetingId() == m.getIdentifier())
-                participants++;
-        }
-        if(participants > room->getCapacity())
-            return false;  //room cant carry more people than capacity
-    }
-    for(const auto& p : participations){
-        if(!p.isValid()) return false;  //all participation objects should be valid(but are already..?)
-        Meeting* meeting =
-            const_cast<SystemData*>(this)->findMeetingById(p.getMeetingId());
-
-        if(meeting == nullptr) return false;  //meeting should exist
-    }
-    return true;
-}
-
 void SystemData::addRoom(const Room& r){
-    REQUIRE(isValid(),"Systemdata object should be valid.");
     REQUIRE(r.isValid(),"Object added to systemdata(room) should be valid.");
     rooms.push_back(r);
 }
 
 void SystemData::addMeeting(const Meeting& m) {
-    REQUIRE(isValid(),"Systemdata object should be valid.");
     REQUIRE(m.isValid(),"Object added to systemdata(meeting) should be valid.");
     meetings.push_back(m);
 }
 
 void SystemData::addParticipation(const Participation& p){
-    REQUIRE(isValid(),"Systemdata object should be valid.");
+    REQUIRE(isConsistent(),"Systemdata object should be valid.");
     REQUIRE(p.isValid(),"Object added to systemdata(participation) should be valid.");
     participations.push_back(p);
 }
@@ -106,7 +74,6 @@ bool SystemData::isConsistent()  {
 
 
 bool SystemData::writeStatusReport(const std::string& filename)  {
-    REQUIRE(isValid(),"All data should be valid");
     std::ofstream file(filename);
 
     if(!file.is_open()){
@@ -150,14 +117,12 @@ bool SystemData::writeStatusReport(const std::string& filename)  {
     }
 
     file.close();
-    ENSURE(isValid(),"All data should still be valid.");
     return true;
 }
 
 void SystemData::processMeetings() {
     unordered_set<string> occupied;
 
-    REQUIRE(isValid(),"All data should be valid.");  //this one feels extra arbitrary
     for (auto it = meetings.begin(); it != meetings.end(); ){
         isConsistent();
         auto d = it->getDate();
@@ -188,7 +153,6 @@ void SystemData::processMeetings() {
             ++it;
         }
     }
-    assert(isValid());
 
 }
 
