@@ -22,7 +22,7 @@ set(RELEASE_SOURCE_FILES Room.cpp
         Participation.cpp
         XMLReader.cpp
         SystemData.cpp
-        IsWhitespaceOnly.cpp
+        Helperfunctie.cpp
         main.cpp
 )
 # Set source files for DEBUG target
@@ -42,9 +42,10 @@ set(DEBUG_SOURCE_FILES Room.cpp
         tests/Room_test.cpp
         tests/Systemdata_test.cpp
         tests/XMLReader_test.cpp
-        IsWhitespaceOnly.cpp
+        Helperfunctie.cpp
         DesignByContract.h
         tests/DEBUG_main.cpp
+        tests/HelperFunctie_test.cpp
 )
 # Create RELEASE target
 add_executable(release_target ${RELEASE_SOURCE_FILES}
@@ -72,10 +73,11 @@ add_executable(debug_target ${DEBUG_SOURCE_FILES}
         tests/Room_test.cpp
         tests/Systemdata_test.cpp
         tests/XMLReader_test.cpp
-        IsWhitespaceOnly.cpp
-        IsWhitespaceOnly.h
+        Helperfunctie.cpp
+        Helperfunctie.h
         DesignByContract.h
         tests/DEBUG_main.cpp
+        tests/HelperFunctie_test.cpp
 )
 # Link library
 target_link_libraries(debug_target gtest libgtest_main.a)

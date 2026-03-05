@@ -1,12 +1,15 @@
 #include "Room.h"
+#include "Helperfunctie.h"
 #include <cassert>
 
 
 
 bool Room::isValid() const {
-    assert(!name.empty());
-    assert(!identifier.empty());
-    assert(capacity > 0);
+    if (name.empty() || isWhitespaceOnly(name) ||
+        identifier.empty() || isWhitespaceOnly(identifier) ||
+        capacity<0) {
+        return false;
+    }
 
     return true;
 }

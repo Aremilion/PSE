@@ -7,7 +7,10 @@
 
 #pragma once
 #include <string>
+#include <chrono>
 
 bool isWhitespaceOnly(const std::string& s);
+std::chrono::year_month_day createInvalidDate();
+std::chrono::year_month_day createValidDate();
 
 #endif //PSE1_0_WHITESPACEREMOVE_H

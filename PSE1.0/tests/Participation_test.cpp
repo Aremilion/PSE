@@ -5,7 +5,7 @@
 #include <gtest/gtest.h>
 #include "../Meeting.h"
 #include "../DesignByContract.h"
-#include "../IsWhitespaceOnly.h"
+#include "../Helperfunctie.h"
 
 #include <chrono>
 #include <string>

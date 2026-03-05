@@ -9,7 +9,7 @@
 #include <chrono>
 #include <string>
 
-#include "../IsWhitespaceOnly.h"
+#include "../Helperfunctie.h"
 
 class RoomTest: public ::testing::Test {
 protected:
