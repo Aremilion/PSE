@@ -3,59 +3,56 @@
 #include <fstream>
 #include <unordered_set>
 #include <cassert>
+
+#include "DesignByContract.h"
+#include "gtest/internal/gtest-port.h"
 using namespace std;
 
 
-bool SystemData::isValid() const {
+bool SystemData::isValid() const {  //chechs relationships rather than objects
 
-    //check vr room
     for(const auto& r : rooms){
-        assert(r.isValid());
-        assert(!r.getIdentifier().empty());
+        if(!r.isValid()) return false;  //all room objects should be valid(but are already..?)
     }
-
-    //vr meetings
     for(const auto& m : meetings){
-        assert(m.isValid());
-        assert(!m.getIdentifier().empty());
-        assert(!m.getRoomId().empty());
+        if(!m.isValid()) return false;  //all meeting objects should be valid(but are already..?)
 
-                     //vr type                        //vr room te vinden
         Room* room = const_cast<SystemData*>(this)->findRoomById(m.getRoomId());
-        assert(room != nullptr);
+        if(room == nullptr) return false;  //room should exist
 
         int participants = 0;
         for(const auto& p : participations){
             if(p.getMeetingId() == m.getIdentifier())
                 participants++;
         }
-
-        assert(room->getCapacity() >= participants);
+        if(participants > room->getCapacity())
+            return false;  //room cant carry more people than capacity
     }
-
-
     for(const auto& p : participations){
-        assert(p.isValid());
-    }
+        if(!p.isValid()) return false;  //all participation objects should be valid(but are already..?)
+        Meeting* meeting =
+            const_cast<SystemData*>(this)->findMeetingById(p.getMeetingId());
 
+        if(meeting == nullptr) return false;  //meeting should exist
+    }
     return true;
 }
 
 void SystemData::addRoom(const Room& r){
-    assert(isValid());
-    assert(r.isValid());
+    REQUIRE(isValid(),"Systemdata object should be valid.");
+    REQUIRE(r.isValid(),"Object added to systemdata(room) should be valid.");
     rooms.push_back(r);
 }
 
 void SystemData::addMeeting(const Meeting& m) {
-    assert(isValid());
-    assert(m.isValid());
+    REQUIRE(isValid(),"Systemdata object should be valid.");
+    REQUIRE(m.isValid(),"Object added to systemdata(meeting) should be valid.");
     meetings.push_back(m);
 }
 
 void SystemData::addParticipation(const Participation& p){
-    assert(isValid());
-    assert(p.isValid());
+    REQUIRE(isValid(),"Systemdata object should be valid.");
+    REQUIRE(p.isValid(),"Object added to systemdata(participation) should be valid.");
     participations.push_back(p);
 }
 
@@ -86,33 +83,30 @@ int SystemData::countParticipants(const string& meetingId){
     return count;
 }
 
-bool SystemData::isConsistent(){
+bool SystemData::isConsistent()  {
 
-    for(auto& m : meetings){  //iterate meetings
+    for(auto& m : meetings){
+        Room* room = findRoomById(m.getRoomId());
 
-        Room* room = findRoomById(m.getRoomId());  //pointer to room
-        if(room == nullptr)
-            return false;  //nullptr would mean the room isnt in the vector
-
-        if (!m.isValid()) { //validity check
-            cerr << "ERROR: Invalid meeting '" << m.getIdentifier() << "'. Cancelled.\n";
+        if(room == nullptr){
+            cerr << "ERROR: Meeting references non-existing room\n";
             return false;
         }
 
         int participants = countParticipants(m.getIdentifier());
 
-        if(participants > room->getCapacity())
-            return false;  //the amount of participants should not be bigger than the capacity
+        if(participants > room->getCapacity()){
+            cerr << "ERROR: Too many participants\n";
+            return false;
+        }
     }
 
     return true;
 }
 
-#include <fstream>
-#include <iostream>
 
 bool SystemData::writeStatusReport(const std::string& filename)  {
-    assert(isValid());
+    REQUIRE(isValid(),"All data should be valid");
     std::ofstream file(filename);
 
     if(!file.is_open()){
@@ -121,7 +115,7 @@ bool SystemData::writeStatusReport(const std::string& filename)  {
     }
 
     file << "Past meetings:\n";
-
+    isConsistent();
     for(const auto& meeting : meetings){
 
         Room* room = findRoomById(meeting.getRoomId());
@@ -134,7 +128,6 @@ bool SystemData::writeStatusReport(const std::string& filename)  {
 
         // Participants
         bool first = true;
-
         for(const auto& p : participations){
             if(p.getMeetingId() == meeting.getIdentifier()){
                 if(!first) file << ", ";
@@ -157,24 +150,23 @@ bool SystemData::writeStatusReport(const std::string& filename)  {
     }
 
     file.close();
+    ENSURE(isValid(),"All data should still be valid.");
     return true;
 }
 
 void SystemData::processMeetings() {
     unordered_set<string> occupied;
 
-    assert(isValid());
-
-
+    REQUIRE(isValid(),"All data should be valid.");  //this one feels extra arbitrary
     for (auto it = meetings.begin(); it != meetings.end(); ){
-
+        isConsistent();
         auto d = it->getDate();
 
         string dateStr =
             to_string(int(d.year())) + "-" +
             to_string(unsigned(d.month())) + "-" +
             to_string(unsigned(d.day()));
-        string key = it->getRoomId() + "@" + dateStr;
+        string key = it->getRoomId() + "@" + dateStr;  //we built this
 
         if (occupied.find(key) != occupied.end()) {
             cerr << "ERROR: Room '" << it->getRoomId()
