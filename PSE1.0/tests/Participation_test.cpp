@@ -5,73 +5,56 @@
 #include <gtest/gtest.h>
 #include "../Meeting.h"
 #include "../DesignByContract.h"
+#include "../IsWhitespaceOnly.h"
 
 #include <chrono>
 #include <string>
 
-// happy day
-TEST(ParicipationTests, ValidParticipationIsValid) {
-    Participation p("Test", "Gert");
+class ParticipationTest: public ::testing::Test {
+protected:
+    // You should make the members protected s.t. they can be
+    // accessed from sub-classes.
 
-    ENSURE(p.isValid(), "A valid participation should be valid");
+    // virtual void SetUp() will be called before each test is run.  You
+    // should define it if you need to initialize the variables.
+    // Otherwise, this can be skipped.
+    virtual void SetUp() {
+    }
+
+    // virtual void TearDown() will be called after each test is run.
+    // You should define it if there is cleanup work to do.  Otherwise,
+    // you don't have to provide it.
+    virtual void TearDown() {
+    }
+};
+//happy day
+TEST_F(ParticipationTest, Happyday) {
+    const Participation p = Participation("ID", "NAME");
+
+    EXPECT_EQ(p.getUserName(), "NAME");
+    EXPECT_EQ(p.getMeetingId(), "ID");
+    // maybe equals all?
+    EXPECT_NE(p.getUserName(), " ");
+    EXPECT_NE(p.getMeetingId(), " ");
 }
 
-// lege label
-TEST(ParicipationTests, EmptyLabelInvalid) {
-    Participation p("Test", "Gert");
 
-    ENSURE(!p.isValid(), "Empty label should be invalid");
+//empty id
+TEST_F(ParticipationTest, EmptyId) {
+    const Participation p = Participation("", "Name");
+    EXPECT_EQ(p.getMeetingId(), "");
+    EXPECT_NE(p.getUserName(),"NAME");
 }
 
-// lege id
-TEST(ParicipationTests, EmptyIdentifierInvalid) {
-    Participation p("Label", "",100);
-
-    ENSURE(!r.isValid(), "Empty identifier should be invalid");
+TEST_F(ParticipationTest , EmptyName) {
+    const Participation p  = Participation("ID", "");
+    EXPECT_EQ(p.getUserName(),"");
+    EXPECT_EQ(p.getMeetingId(), "ID");
 }
 
-// lege roomID
-TEST(ParicipationTests, EmptyParticipationIdInvalid) {
-    Participation p("Label", "M001", 100);
+TEST_F(ParticipationTest, WhitespaceOnly) {
+    const Participation p = Participation (" ", " ");
+    EXPECT_TRUE(isWhitespaceOnly(p.getUserName()));
+    EXPECT_TRUE((isWhitespaceOnly(p.getMeetingId())));
 
-    ENSURE(!r.isValid(), "Empty roomId should be invalid");
 }
-
-// getter test
-TEST(ParicipationTests, GettersReturnCorrectValues) {
-    Participation p("Room1", "M001", 120);
-
-    REQUIRE(r.isValid(), "Precondition: meeting must be valid before checking getters");
-
-    ENSURE(r.getCapacity() == 120, "getLabel should return the label passed in the constructor");
-    ENSURE(r.getIdentifier() == "M001", "getIdentifier should return the identifier passed in the constructor");
-    ENSURE(r.getName() == "Room1", "getRoomId should return the roomId passed in the constructor");
-}
-
-// label is not empty but only whitespace
-TEST(ParicipationTests, WhitespaceLabelInvalid) {
-    Participation p("   ", "M001", 120);
-
-    ENSURE(!r.isValid(), "Whitespace-only label should be invalid");
-}
-
-// ID is not empty but only whitespace
-TEST(ParicipationTests, WhitespaceIDInvalid) {
-    Participation p("Team Meeting", "    ", 120);
-
-    ENSURE(!r.isValid(), "Whitespace-only identifier should be invalid");
-}
-
-// roomID is not empty but only whitespace
-TEST(ParicipationTests, WhitespaceParticipationIDInvalid) {
-    Participation p("Team Meeting", "M001",120);
-
-    ENSURE(!r.isValid(), "Whitespace-only roomId should be invalid");
-}
-
-// very long label
-TEST(ParicipationTests, VeryLongLabelStillValid) {
-    std::string longLabel(1000, 'A');
-    Participation p(longLabel, "M001", 120);
-
-    ENSURE(r.isValid(), "Very long (but non-empty) label should still be valid");

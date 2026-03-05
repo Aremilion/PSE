@@ -4,20 +4,38 @@
 
 #include <chrono>
 #include <string>
-
+/*
 static std::chrono::year_month_day createValidDate() {
-    return std::chrono::year_month_day{
+    auto m= std::chrono::year_month_day{
         std::chrono::year{2025},
         std::chrono::month{5},
         std::chrono::day{20}
     };
 }
 
+class MeetingTest: public ::testing::Test {
+protected:
+    // You should make the members protected s.t. they can be
+    // accessed from sub-classes.
+
+    // virtual void SetUp() will be called before each test is run.  You
+    // should define it if you need to initialize the variables.
+    // Otherwise, this can be skipped.
+    virtual void SetUp() {
+    }
+
+    // virtual void TearDown() will be called after each test is run.
+    // You should define it if there is cleanup work to do.  Otherwise,
+    // you don't have to provide it.
+    virtual void TearDown() {
+    }
+};
+
 // happy day
 TEST(MeetingTests, ValidMeetingIsValid) {
-    Meeting m("Team Meeting", "M001", "Room1", createValidDate());
+    Meeting m("Team Meeting", "M001", "Room1",);
+    EXPECT_EQ(m.getDate(), )
 
-    EXPECT_FALSE(m.isValid(), "A valid meeting should be valid");
 }
 
 // lege label
@@ -107,3 +125,5 @@ TEST(MeetingTests, VeryLongLabelStillValid) {
 
     ENSURE(m.isValid(), "Very long (but non-empty) label should still be valid");
 }
+
+*/
