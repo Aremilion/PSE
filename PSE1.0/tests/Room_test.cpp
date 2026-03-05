@@ -37,7 +37,7 @@ TEST_F(RoomTest, Happyday) {
     EXPECT_EQ(r.getIdentifier(), "ID");
     EXPECT_EQ(r.getName(), "NAME");
     // maybe equals all?
-    EXPECT_NE(r.getCapacity(), 0); //IK WEET NIET OF 0 IN DEZE CONTEXT JUIST IS
+    EXPECT_NE(r.getCapacity(), 0);
     EXPECT_NE(r.getIdentifier(), " ");
     EXPECT_NE(r.getName(), " ");
 }
@@ -46,24 +46,24 @@ TEST_F(RoomTest, Happyday) {
 TEST_F(RoomTest, EmptyId) {
     const Room r = Room("NAME", "", 120);
     EXPECT_EQ(r.getIdentifier(), "");
-    EXPECT_NE(r.getName(),"NAME");
-    EXPECT_NE(r.getCapacity(),120);
+    EXPECT_EQ(r.getName(),"NAME");
+    EXPECT_EQ(r.getCapacity(),120);
 }
 
 //empty name
 TEST_F(RoomTest, EmptyName) {
     const Room r = Room("", "ID", 120);
     EXPECT_EQ(r.getIdentifier(), "ID");
-    EXPECT_NE(r.getName(),"");
-    EXPECT_NE(r.getCapacity(),120);
+    EXPECT_EQ(r.getName(),"");
+    EXPECT_EQ(r.getCapacity(),120);
 }
 
-//empty capacity
+//no capacity
 TEST_F(RoomTest, NoCapacity) {
     const Room r = Room("NAME", "ID", 0);
     EXPECT_EQ(r.getIdentifier(), "ID");
     EXPECT_NE(r.getName(),"NAME");
-    EXPECT_NE(r.getCapacity(),0);
+    EXPECT_EQ(r.getCapacity(),0);
 }
 
 TEST_F(RoomTest, WhitespaceOnly) {

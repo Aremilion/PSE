@@ -41,9 +41,9 @@ TEST_F(ParticipationTest, Happyday) {
 
 //empty id
 TEST_F(ParticipationTest, EmptyId) {
-    const Participation p = Participation("", "Name");
+    const Participation p = Participation("", "NAME");
     EXPECT_EQ(p.getMeetingId(), "");
-    EXPECT_NE(p.getUserName(),"NAME");
+    EXPECT_EQ(p.getUserName(),"NAME");
 }
 
 TEST_F(ParticipationTest , EmptyName) {
