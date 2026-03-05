@@ -9,70 +9,67 @@
 #include <chrono>
 #include <string>
 
-// happy day
-TEST(RoomTests, ValidRoomIsValid) {
-    Room r("Team Meeting", "M001", 120);
+#include "../IsWhitespaceOnly.h"
 
-    ENSURE(r.isValid(), "A valid meeting should be valid");
+class RoomTest: public ::testing::Test {
+protected:
+    // You should make the members protected s.t. they can be
+    // accessed from sub-classes.
+
+    // virtual void SetUp() will be called before each test is run.  You
+    // should define it if you need to initialize the variables.
+    // Otherwise, this can be skipped.
+    virtual void SetUp() {
+    }
+
+    // virtual void TearDown() will be called after each test is run.
+    // You should define it if there is cleanup work to do.  Otherwise,
+    // you don't have to provide it.
+    virtual void TearDown() {
+    }
+};
+
+
+//happy day
+TEST_F(RoomTest, Happyday) {
+    const Room r = Room("NAME", "ID", 120);
+    EXPECT_EQ(r.getCapacity(), 120);
+    EXPECT_EQ(r.getIdentifier(), "ID");
+    EXPECT_EQ(r.getName(), "NAME");
+    // maybe equals all?
+    EXPECT_NE(r.getCapacity(), 0); //IK WEET NIET OF 0 IN DEZE CONTEXT JUIST IS
+    EXPECT_NE(r.getIdentifier(), " ");
+    EXPECT_NE(r.getName(), " ");
 }
 
-// lege label
-TEST(RoomTests, EmptyLabelInvalid) {
-    Room r("", "M001", 120);
-
-    ENSURE(!r.isValid(), "Empty label should be invalid");
+//empty id
+TEST_F(RoomTest, EmptyId) {
+    const Room r = Room("NAME", "", 120);
+    EXPECT_EQ(r.getIdentifier(), "");
+    EXPECT_NE(r.getName(),"NAME");
+    EXPECT_NE(r.getCapacity(),120);
 }
 
-// lege id
-TEST(RoomTests, EmptyIdentifierInvalid) {
-    Room r("Label", "",100);
-
-    ENSURE(!r.isValid(), "Empty identifier should be invalid");
+//empty name
+TEST_F(RoomTest, EmptyName) {
+    const Room r = Room("", "ID", 120);
+    EXPECT_EQ(r.getIdentifier(), "ID");
+    EXPECT_NE(r.getName(),"");
+    EXPECT_NE(r.getCapacity(),120);
 }
 
-// lege roomID
-TEST(RoomTests, EmptyRoomIdInvalid) {
-    Room r("Label", "M001", 100);
-
-    ENSURE(!r.isValid(), "Empty roomId should be invalid");
+//empty capacity
+TEST_F(RoomTest, NoCapacity) {
+    const Room r = Room("NAME", "ID", 0);
+    EXPECT_EQ(r.getIdentifier(), "ID");
+    EXPECT_NE(r.getName(),"NAME");
+    EXPECT_NE(r.getCapacity(),0);
 }
 
-// getter test
-TEST(RoomTests, GettersReturnCorrectValues) {
-    Room r("Room1", "M001", 120);
+TEST_F(RoomTest, WhitespaceOnly) {
+    const Room r = Room (" ", " ", 120);
+    EXPECT_TRUE(isWhitespaceOnly(r.getName()));
+    EXPECT_TRUE(isWhitespaceOnly(r.getIdentifier()));
+    EXPECT_NE(r.getCapacity(),120);
 
-    REQUIRE(r.isValid(), "Precondition: meeting must be valid before checking getters");
-
-    ENSURE(r.getCapacity() == 120, "getLabel should return the label passed in the constructor");
-    ENSURE(r.getIdentifier() == "M001", "getIdentifier should return the identifier passed in the constructor");
-    ENSURE(r.getName() == "Room1", "getRoomId should return the roomId passed in the constructor");
-}
-
-// label is not empty but only whitespace
-TEST(RoomTests, WhitespaceLabelInvalid) {
-    Room r("   ", "M001", 120);
-
-    ENSURE(!r.isValid(), "Whitespace-only label should be invalid");
-}
-
-// ID is not empty but only whitespace
-TEST(RoomTests, WhitespaceIDInvalid) {
-    Room r("Team Meeting", "    ", 120);
-
-    ENSURE(!r.isValid(), "Whitespace-only identifier should be invalid");
-}
-
-// roomID is not empty but only whitespace
-TEST(RoomTests, WhitespaceRoomIDInvalid) {
-    Room r("Team Meeting", "M001",120);
-
-    ENSURE(!r.isValid(), "Whitespace-only roomId should be invalid");
-}
-
-// very long label
-TEST(RoomTests, VeryLongLabelStillValid) {
-    std::string longLabel(1000, 'A');
-    Room r(longLabel, "M001", 120);
-
-    ENSURE(r.isValid(), "Very long (but non-empty) label should still be valid");
 }
