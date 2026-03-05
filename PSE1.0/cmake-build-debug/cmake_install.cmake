@@ -1,4 +1,4 @@
-# Install script for directory: /Users/warrebeeckmans/Downloads/PSE-Warre-Juless/PSE1.0
+# Install script for directory: /Users/warrebeeckmans/Downloads/PSE-Warre-Julesv3/PSE1.0
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
@@ -40,7 +40,7 @@ endif()
 string(REPLACE ";" "\n" CMAKE_INSTALL_MANIFEST_CONTENT
        "${CMAKE_INSTALL_MANIFEST_FILES}")
 if(CMAKE_INSTALL_LOCAL_ONLY)
-  file(WRITE "/Users/warrebeeckmans/Downloads/PSE-Warre-Juless/PSE1.0/cmake-build-debug/install_local_manifest.txt"
+  file(WRITE "/Users/warrebeeckmans/Downloads/PSE-Warre-Julesv3/PSE1.0/cmake-build-debug/install_local_manifest.txt"
      "${CMAKE_INSTALL_MANIFEST_CONTENT}")
 endif()
 if(CMAKE_INSTALL_COMPONENT)
@@ -56,6 +56,6 @@ else()
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
-  file(WRITE "/Users/warrebeeckmans/Downloads/PSE-Warre-Juless/PSE1.0/cmake-build-debug/${CMAKE_INSTALL_MANIFEST}"
+  file(WRITE "/Users/warrebeeckmans/Downloads/PSE-Warre-Julesv3/PSE1.0/cmake-build-debug/${CMAKE_INSTALL_MANIFEST}"
      "${CMAKE_INSTALL_MANIFEST_CONTENT}")
 endif()

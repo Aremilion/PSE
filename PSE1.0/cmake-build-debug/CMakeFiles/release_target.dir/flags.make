@@ -4,7 +4,7 @@
 # compile CXX with /usr/bin/c++
 CXX_DEFINES = 
 
-CXX_INCLUDES = -I/Users/warrebeeckmans/Downloads/PSE-Warre-Juless/PSE1.0/./gtest/include
+CXX_INCLUDES = -I/Users/warrebeeckmans/Downloads/PSE-Warre-Julesv3/PSE1.0/./gtest/include
 
 CXX_FLAGSarm64 = -std=c++20 -Wall -Werror -O2 -g -std=gnu++20 -arch arm64 -fcolor-diagnostics
 
