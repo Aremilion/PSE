@@ -1,8 +1,6 @@
 #include "Meeting.h"
-#include "SystemData.h"
 #include <fstream>
 #include <iostream>
-#include <cassert>
 
 #include "DesignByContract.h"
 #include"Helperfunctie.h"

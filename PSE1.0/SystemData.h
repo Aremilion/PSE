@@ -32,11 +32,12 @@ public:
     Room* findRoomById(const string& id);
     Meeting* findMeetingById(const string& id);
 
-    int countParticipants(const string& meetingId);
+    int countParticipants(const string& meetingId)const;
 
     bool isConsistent();
     bool writeStatusReport(const std::string& filename) ;
     bool isValid() const;
+    static string ymd_to_dmy(std::chrono::year_month_day date);
 
 };
 

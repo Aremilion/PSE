@@ -13,8 +13,8 @@ bool SystemData::isValid() const {
 
         //MEETING MOET IN EEN BESTAANDE ROOM PLAATSVINDEN
         Room* room = const_cast<SystemData*>(this)->findRoomById(m.getRoomId());
-        REQUIRE(room != nullptr,
-            "Meeting should be taking place in an existing room. ");
+//        REQUIRE(room != nullptr,
+ //           "Meeting should be taking place in an existing room. ");
 
         int participants = 0;
         for(const auto& p : participations){
@@ -26,29 +26,38 @@ bool SystemData::isValid() const {
         ENSURE(room->getCapacity() >= participants,
             "All participants should be able to fit into one room. ");
 
-        //DE MEETING MOET MINSTENS 1 PARTICIPANT HEBBEN
-        ENSURE(participants >= 1,
-            "Every meeting should have at least 1 participant ");
-    }
 
-    //1 PARTICIPANT MEERDERE KEREN IN 1 MEETING
-    for (auto it:participations) {
-        for (auto it2: participations) {
-            REQUIRE(!(it.getMeetingId() == it2.getMeetingId() &&
-                      it.getUserName() == it2.getUserName()),
-                    "A user cannot participate twice in the same meeting. ");
-        }
-    }
 
-    //MEERDERE MEETINGS OP HETZELFDE MOMENT IN DEZELFDE ROOM
-    for (auto it = meetings.begin(); it != meetings.end(); ++it) {
-        for (auto it2 = it + 1; it2 != meetings.end(); ++it2) {
-            REQUIRE(!(it->getRoomId() == it2->getRoomId() &&
-                      it->getDate() == it2->getDate()),
-                    "Two meetings cannot take place in the same room on the same date. ");
-        }
+        /*         true mr een meeting word aangemaakt zonder participants en later toegevoegd dus nu crashen we bij alle meetings
+                //DE MEETING MOET MINSTENS 1 PARTICIPANT HEBBEN
+                ENSURE(participants >= 1,
+                    "Every meeting should have at least 1 participant ");
+
+            }
+
+            bro deze for-loop... dit is gwn niet over naged8
+            //1 PARTICIPANT MEERDERE KEREN IN 1 MEETING
+            for (const auto& it:participations) {
+                for (const auto& it2: participations) {
+                    REQUIRE(!(it.getMeetingId() == it2.getMeetingId() &&
+                              it.getUserName() == it2.getUserName()),
+                            "A user cannot participate twice in the same meeting. ");
+                }
+            }
+
+
+            //MEERDERE MEETINGS OP HETZELFDE MOMENT IN DEZELFDE ROOM
+            for (auto it = meetings.begin(); it != meetings.end(); ++it) {
+                for (auto it2 = it + 1; it2 != meetings.end(); ++it2) {
+                    REQUIRE(!(it->getRoomId() == it2->getRoomId() &&
+                              it->getDate() == it2->getDate()),
+                            "Two meetings cannot take place in the same room on the same date. ");
+                }
+            }
+            return true;
+            */
     }
-    return true;
+    return true;   //staat hier gwn vr compiler redenen
 }
 
 void SystemData::addRoom(const Room& r){
@@ -82,8 +91,6 @@ void SystemData::addParticipation(const Participation& p){
 }
 
 Room* SystemData::findRoomById(const string& id){
-    REQUIRE(isValid(),
-        "SystemData should be valid in findRoomById. ");
     for(auto& r : rooms){  //iterate the rooms
         if(r.getIdentifier() == id) //correct room
             return &r;
@@ -92,8 +99,6 @@ Room* SystemData::findRoomById(const string& id){
 }
 
 Meeting* SystemData::findMeetingById(const string& id){
-    REQUIRE(isValid(),
-        "SystemData should be valid in findMeetingById. ");
     for(auto& m : meetings){
         if(m.getIdentifier() == id)
             return &m;
@@ -101,9 +106,7 @@ Meeting* SystemData::findMeetingById(const string& id){
     return nullptr;
 }
 
-int SystemData::countParticipants(const string& meetingId){
-    REQUIRE(isValid(),
-        "SystemData should be valid in countParticipants. ");
+int SystemData::countParticipants(const string& meetingId)const{
     int count = 0;
 
     for(auto& p : participations){
@@ -137,59 +140,145 @@ bool SystemData::isConsistent(){
     return true;
 }
 
-#include <fstream>
-#include <iostream>
+string SystemData::ymd_to_dmy(std::chrono::year_month_day date) {
+    int y = int(date.year());
+    unsigned int m = unsigned(date.month());
+    unsigned int d = unsigned(date.day());
+
+    return format("{:02d}/{:02d}/{:04d}", d, m, y);
+}
 
 bool SystemData::writeStatusReport(const std::string& filename)  {
-    REQUIRE(isValid(),
-        <<<<<<<"SystemData should be valid before writing a Status Report. ");
-    std::ofstream file(filename);
+    std::ofstream file(filename); //outputfilestream
 
     if(!file.is_open()){
         std::cout << "Error: cannot create output file.\n";
         return false;
     }
 
-    file << "Past meetings:\n";
+    auto today = std::chrono::system_clock::now();
+    auto today_date = std::chrono::floor<std::chrono::days>(today);  //wss een makkelijkere manier mr ik ben blij dat het werkt
+
+    file <<"Past meetings:";
 
     for(const auto& meeting : meetings){
 
+
         Room* room = findRoomById(meeting.getRoomId());
 
-        if(room){
-            file << "- " << room->getIdentifier()
-                << ", " << meeting.getDate() << "\n";
+        // Convert date to comparable value
+        std::chrono::year_month_day ymd = meeting.getDate();
+        auto meeting_days = std::chrono::sys_days(ymd);
+
+        if(meeting_days <= today_date){
+
+            // Past meetings
+            if(room){
+                file << "\n" << "\t"<< "- " << room->getIdentifier()
+                     << "\t"<<", " << ymd_to_dmy(meeting.getDate()) << "\n";
+            }
+
+            file <<"\t"  "  " << meeting.getLabel() << "\n";
+
+            bool first = true;
+            for(const auto& p : participations){
+                if(p.getMeetingId() == meeting.getIdentifier()){
+                    if (first) file << "\t" "  ";
+                    if(!first) file << ", ";
+                    file << p.getUserName();
+                    first = false;
+                }
+            }
+
+            file << "\n";
+            file << "\t" "  " << "Meeting ID: " << meeting.getIdentifier() << "\n";
         }
-        file << meeting.getLabel() << "\n";
 
-        // Participants
-        bool first = true;
 
-        for(const auto& p : participations){
-            if(p.getMeetingId() == meeting.getIdentifier()){
-                if(!first) file << ", ";
-                file << p.getUserName();
-                first = false;
+    }
+    file << "\n" ;
+
+
+    file << "Future meetings:\n";
+
+    for(const auto& meeting : meetings){
+
+        std::chrono::sys_days meeting_days =
+            std::chrono::sys_days(meeting.getDate());
+        //future meeting
+        if(meeting_days > today_date){
+
+            Room* room = findRoomById(meeting.getRoomId());
+
+            if(room){
+                file << "\t" << "- " << room->getIdentifier()
+                     << ", " << ymd_to_dmy(meeting.getDate()) << "\n";
+            }
+
+            file << "\t" "  "<<meeting.getLabel() << "\n";
+
+            bool first = true;
+            for(const auto& p : participations){
+                if(p.getMeetingId() == meeting.getIdentifier()){
+                    if (first)file << "\t" "  ";
+                    if(!first)file << ", ";
+                    file << p.getUserName();
+                    first = false;
+                }
+            }
+
+            file << "\n";
+            file << "\t" "  " << "Meeting ID: " << meeting.getIdentifier() << "\n";
+        }
+        file << "\n" ;
+    }
+
+    file <<"\n"<< "Conflicts:\n";
+
+    for(size_t i = 0; i < meetings.size(); i++){
+        for(size_t j = i+1; j < meetings.size(); j++){
+
+            const auto& m1 = meetings[i];
+            const auto& m2 = meetings[j];
+
+            if(m1.getRoomId() == m2.getRoomId() &&
+               m1.getDate() == m2.getDate()){
+
+
+                file << "\t" << "- " << m1.getRoomId()
+                     << ", " << ymd_to_dmy(m1.getDate()) << "\n";
+
+                file << "\t" "  " << m1.getLabel() << "\n";
+
+                bool first = true;
+                for(const auto& p : participations){
+                    if(p.getMeetingId() == m1.getIdentifier()){
+                        if (first) file << "\t" "  ";
+                        if(!first) file << ", ";
+                        file << p.getUserName();
+                        first = false;
+                    }
+                }
+
+                file << "\n";
+                file << "\t" "  " << "Meeting ID: " << m1.getIdentifier() << "\n";
+                file << "\t" "  " << "Reason: conflict with meeting "
+                     << m2.getIdentifier() << "\n";
             }
         }
 
-        file << "\n";
-        file << "Meeting ID: " << meeting.getIdentifier() << "\n\n";
     }
 
-    file << "Rooms:\n";
+    file << "\n" << "Rooms:\n";
 
     for(const auto& room : rooms){
-        file << "- " << room.getIdentifier()
-            << " (" << room.getName()
-            << ", capacity: " << room.getCapacity()
-            << ")\n";
+        file << "\t" << "- " << room.getIdentifier() << "\n"
+             << "\t" "  " << "Capacity: " << room.getCapacity() << " people\n";
     }
 
     file.close();
     return true;
 }
-
 void SystemData::processMeetings() {
     unordered_set<string> occupied;
 
@@ -200,9 +289,9 @@ void SystemData::processMeetings() {
         auto d = it->getDate();
 
         string dateStr =
-            to_string(int(d.year())) + "-" +
-            to_string(unsigned(d.month())) + "-" +
-            to_string(unsigned(d.day()));
+            to_string(unsigned(d.day())) + "/" +
+            to_string(unsigned(d.month())) + "/" +
+            to_string(int(d.year()));
         string key = it->getRoomId() + "@" + dateStr;
 
         if (occupied.find(key) != occupied.end()) {

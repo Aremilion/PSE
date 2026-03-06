@@ -32,10 +32,11 @@ int main(){
     year_month_day d2{year{2026}, month{3}, day{3}};
 
     // Meetings
+
     data.addMeeting(Meeting("Math",    "M1", "R1", d1));
     data.addMeeting(Meeting("Physics", "M2", "R1", d1)); // conflict: zelfde room + zelfde date
     data.addMeeting(Meeting("CS",      "M3", "R1", d2)); // ok: andere date
-    data.addMeeting(Meeting("AI",      "M4", "R2", d1)); // ok: andere room
+    data.addMeeting(Meeting("AI",      "M4", "R2", d1));// ok: andere room
 
     // Participations (pas dit aan aan jouw Participation-constructor!)
     // Voorbeeld als je Participation(participantId, meetingId) hebt:
