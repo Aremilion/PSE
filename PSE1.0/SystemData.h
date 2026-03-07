@@ -25,7 +25,7 @@ public:
 
     void addRoom(const Room& r);
     void addMeeting(const Meeting& m);
-    void addParticipation(const Participation& p);
+    void addParticipation(const Participation& p , Meeting& m);
     void processMeetings();
 
 
@@ -36,7 +36,7 @@ public:
 
     bool isConsistent();
     bool writeStatusReport(const std::string& filename) ;
-    bool isValid() const;
+    bool isValid();
     static string ymd_to_dmy(std::chrono::year_month_day date);
 
 };

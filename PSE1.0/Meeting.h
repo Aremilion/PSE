@@ -14,6 +14,7 @@ private:
     string roomId;
     std::chrono::year_month_day date;
 
+
 public:
     Meeting();
     Meeting(string label, string id, string roomId, std::chrono::year_month_day date);
@@ -24,7 +25,7 @@ public:
     std::chrono::year_month_day getDate() const;
     string getWeekday() const;
     bool isValid() const;
-
+    int participants = 0;
 };
 
 #endif

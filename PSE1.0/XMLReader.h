@@ -18,8 +18,7 @@ public:
 
 private:
     void parseRooms(TiXmlElement* root, SystemData& system);
-    void parseMeetings(TiXmlElement* root, SystemData& system);
-    void parseParticipations(TiXmlElement* root, SystemData& system);
+    void parseMeetingsAndParticipations(TiXmlElement* root, SystemData& system);
     std::chrono::year_month_day parseDate(const string &DateString);
 };
 

@@ -39,10 +39,11 @@ int main(){
     data.addMeeting(Meeting("AI",      "M4", "R2", d1));// ok: andere room
 
     // Participations (pas dit aan aan jouw Participation-constructor!)
-    // Voorbeeld als je Participation(participantId, meetingId) hebt:
-    data.addParticipation(Participation("P1", "M1"));
-    data.addParticipation(Participation("P2", "M1"));
-    data.addParticipation(Participation("P3", "M1")); // M1 heeft 3 deelnemers, R1 capacity = 2 => inconsistent
+    // Voorbeeld als je Participation(participantId, meetingId) hebt:Meeting* me1 = find
+    data.addParticipation(Participation("P1", "M1"), Meeting("Math",   "M1", "R1", d1));
+    data.addParticipation(Participation("P2", "M1"), Meeting("Math",    "M1", "R1", d1));
+    data.addParticipation(Participation("P3", "M1"), Meeting("Math",    "M1", "R1", d1));
+    // M1 heeft 3 deelnemers, R1 capacity = 2 => inconsistent
 
     cout << boolalpha << "isConsistent(): " << data.isConsistent() << "\n\n";
 

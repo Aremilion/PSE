@@ -3,64 +3,44 @@
 #include <fstream>
 #include <unordered_set>
 #include <cassert>
+#include <set>
 #include "DesignByContract.h"
 using namespace std;
 
+bool SystemData::isValid()  {
+    //Loop 1 initialiseren meetings
+    std::set<std::pair<std::string, std::chrono::year_month_day >> alreadySeenMeeting;
 
-bool SystemData::isValid() const {
-    //vr meetings
-    for(const auto& m : meetings){
+    for(auto& m : meetings){
 
         //MEETING MOET IN EEN BESTAANDE ROOM PLAATSVINDEN
         Room* room = const_cast<SystemData*>(this)->findRoomById(m.getRoomId());
-//        REQUIRE(room != nullptr,
- //           "Meeting should be taking place in an existing room. ");
+        auto resultMeeting = alreadySeenMeeting.insert({m.getRoomId(), m.getDate()});
 
-        int participants = 0;
+        REQUIRE(room != nullptr , "Meeting should be taking place in an existing room.") ;
+        REQUIRE(resultMeeting.second, "No 2 meeintgs in the same room at the same time");
+
+
+        // Deel 2 initialiseren vr participations
+        std::set<std::pair<std::string, std::string>> alreadySeenParticipation;
+
         for(const auto& p : participations){
+            auto resultParticipation = alreadySeenParticipation.insert({p.getMeetingId(), p.getUserName()});
             if(p.getMeetingId() == m.getIdentifier())
-                participants++;
+                m.participants++;
+
+            REQUIRE(resultParticipation.second,    //.second is de bool voor of de insert lukt, lukt die niet => id zal er al in
+                "A user cannot participate twice in the same meeting.");
         }
-
         //ALLE PARTICIPANTS MOETEN IN DE ROOM PASSEN
-        ENSURE(room->getCapacity() >= participants,
+        ENSURE(room->getCapacity() >= m.participants,
             "All participants should be able to fit into one room. ");
-
-
-
-        /*         true mr een meeting word aangemaakt zonder participants en later toegevoegd dus nu crashen we bij alle meetings
-                //DE MEETING MOET MINSTENS 1 PARTICIPANT HEBBEN
-                ENSURE(participants >= 1,
-                    "Every meeting should have at least 1 participant ");
-
-            }
-
-            bro deze for-loop... dit is gwn niet over naged8
-            //1 PARTICIPANT MEERDERE KEREN IN 1 MEETING
-            for (const auto& it:participations) {
-                for (const auto& it2: participations) {
-                    REQUIRE(!(it.getMeetingId() == it2.getMeetingId() &&
-                              it.getUserName() == it2.getUserName()),
-                            "A user cannot participate twice in the same meeting. ");
-                }
-            }
-
-
-            //MEERDERE MEETINGS OP HETZELFDE MOMENT IN DEZELFDE ROOM
-            for (auto it = meetings.begin(); it != meetings.end(); ++it) {
-                for (auto it2 = it + 1; it2 != meetings.end(); ++it2) {
-                    REQUIRE(!(it->getRoomId() == it2->getRoomId() &&
-                              it->getDate() == it2->getDate()),
-                            "Two meetings cannot take place in the same room on the same date. ");
-                }
-            }
-            return true;
-            */
     }
-    return true;   //staat hier gwn vr compiler redenen
-}
+    return true;
+};
 
-void SystemData::addRoom(const Room& r){
+
+void SystemData::addRoom(const Room& r) {
     REQUIRE(isValid(),
         "SystemData should be valid before adding a room. ");
     //all room elements are valid (checked in room.cpp)
@@ -80,7 +60,7 @@ void SystemData::addMeeting(const Meeting& m) {
         "SystemData must be valid after planning a meeting.");
 }
 
-void SystemData::addParticipation(const Participation& p){
+void SystemData::addParticipation(const Participation& p, Meeting& m){
     REQUIRE(isValid(),
         "SystemData should be valid before adding participants. ");
     //all participations are valid (checked in participation.cpp)
@@ -88,6 +68,10 @@ void SystemData::addParticipation(const Participation& p){
 
     ENSURE(isValid(),
         "SystemData must be valid after adding participants. ");
+    //DE MEETING MOET MINSTENS 1 PARTICIPANT HEBBEN
+    ENSURE(m.participants >= 1,
+        "Every meeting should have at least 1 participant ");
+
 }
 
 Room* SystemData::findRoomById(const string& id){
