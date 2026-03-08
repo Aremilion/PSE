@@ -17,11 +17,12 @@ bool Meeting::isValid() const {
 
 Meeting::Meeting(){}
 
-Meeting::Meeting(string label, string id, string roomId, std::chrono::year_month_day date){
+Meeting::Meeting(string label, string id, string roomId, std::chrono::year_month_day date , int ParticipationCount){
     this->label = label;
     this->identifier = id;
     this->roomId = roomId;
     this->date = date;
+    this->ParticipationCount = ParticipationCount;
     ENSURE(isValid(), "Meeting object should have valid data.");
 
 }
@@ -43,6 +44,15 @@ string Meeting::getRoomId() const {
 std::chrono::year_month_day Meeting::getDate() const {
     REQUIRE(isValid(), "Date needs to be valid.");
     return date;
+}
+
+int Meeting::getParticipationCount() const {
+    REQUIRE(isValid(), "ParticipationCount needs to be valid.");
+    return ParticipationCount;
+}
+
+void Meeting::setParticipationCount(int participation_count) {
+    ParticipationCount = participation_count;
 }
 
 

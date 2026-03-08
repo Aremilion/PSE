@@ -31,6 +31,6 @@ Conflicts:
 
 Rooms:
 	- R001
-	  Capacity: 5 people
+	  Capacity: 500 people
 	- R002
-	  Capacity: 3 people
+	  Capacity: 300 people

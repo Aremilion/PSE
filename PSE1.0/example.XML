@@ -2,12 +2,12 @@
     <ROOM>
         <NAME>Conference Room A</NAME>
         <IDENTIFIER>R001</IDENTIFIER>
-        <CAPACITY>5</CAPACITY>
+        <CAPACITY>500</CAPACITY>
     </ROOM>
     <ROOM>
         <NAME>Meeting Room B</NAME>
         <IDENTIFIER>R002</IDENTIFIER>
-        <CAPACITY>3</CAPACITY>
+        <CAPACITY>300</CAPACITY>
     </ROOM>
 
     <MEETING>

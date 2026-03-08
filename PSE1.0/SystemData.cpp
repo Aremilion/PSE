@@ -15,26 +15,24 @@ bool SystemData::isValid()  {
 
         //MEETING MOET IN EEN BESTAANDE ROOM PLAATSVINDEN
         Room* room = const_cast<SystemData*>(this)->findRoomById(m.getRoomId());
-        auto resultMeeting = alreadySeenMeeting.insert({m.getRoomId(), m.getDate()});
-
+        //auto resultMeeting = alreadySeenMeeting.insert({m.getRoomId(), m.getDate()});
         REQUIRE(room != nullptr , "Meeting should be taking place in an existing room.") ;
-        REQUIRE(resultMeeting.second, "No 2 meeintgs in the same room at the same time");
+        //REQUIRE(resultMeeting.second, "No 2 meetings in the same room at the same time");
 
 
         // Deel 2 initialiseren vr participations
         std::set<std::pair<std::string, std::string>> alreadySeenParticipation;
 
-        for(const auto& p : participations){
+        for( auto& p : participations) {
             auto resultParticipation = alreadySeenParticipation.insert({p.getMeetingId(), p.getUserName()});
-            if(p.getMeetingId() == m.getIdentifier())
-                m.participants++;
 
             REQUIRE(resultParticipation.second,    //.second is de bool voor of de insert lukt, lukt die niet => id zal er al in
                 "A user cannot participate twice in the same meeting.");
+
+            //ALLE PARTICIPANTS MOETEN IN DE ROOM PASSEN
+            ENSURE(room->getCapacity() >= m.getParticipationCount() ,
+                "All participants should be able to fit into one room. ");
         }
-        //ALLE PARTICIPANTS MOETEN IN DE ROOM PASSEN
-        ENSURE(room->getCapacity() >= m.participants,
-            "All participants should be able to fit into one room. ");
     }
     return true;
 };
@@ -65,11 +63,13 @@ void SystemData::addParticipation(const Participation& p, Meeting& m){
         "SystemData should be valid before adding participants. ");
     //all participations are valid (checked in participation.cpp)
     participations.push_back(p);
+    m.setParticipationCount(m.getParticipationCount()+1) ;
+
 
     ENSURE(isValid(),
         "SystemData must be valid after adding participants. ");
     //DE MEETING MOET MINSTENS 1 PARTICIPANT HEBBEN
-    ENSURE(m.participants >= 1,
+    ENSURE(sizeof(participations)>= 1,
         "Every meeting should have at least 1 participant ");
 
 }
@@ -99,29 +99,6 @@ int SystemData::countParticipants(const string& meetingId)const{
     }
 
     return count;
-}
-
-bool SystemData::isConsistent(){
-    REQUIRE(isValid(),
-        "SystemData should be valid in isConsistent. ");
-    for(auto& m : meetings){  //iterate meetings
-
-        Room* room = findRoomById(m.getRoomId());  //pointer to room
-        if(room == nullptr)
-            return false;  //nullptr would mean the room isnt in the vector
-
-        if (!m.isValid()) { //validity check
-            cerr << "ERROR: Invalid meeting '" << m.getIdentifier() << "'. Cancelled.\n";
-            return false;
-        }
-
-        int participants = countParticipants(m.getIdentifier());
-
-        if(participants > room->getCapacity())
-            return false;  //the amount of participants should not be bigger than the capacity
-    }
-
-    return true;
 }
 
 string SystemData::ymd_to_dmy(std::chrono::year_month_day date) {

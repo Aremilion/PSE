@@ -16,8 +16,8 @@ public:
 
     string getMeetingId() const;
     string getUserName() const;
-
     bool isValid() const;
+
 };
 
 #endif

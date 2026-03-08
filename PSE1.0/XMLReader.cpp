@@ -74,7 +74,7 @@ void XMLReader::parseMeetingsAndParticipations(TiXmlElement* root, SystemData& s
         string date = mElem->FirstChildElement("DATE")->GetText();
 
         auto parsedDate = parseDate(date);
-        Meeting mt(label, id, room, parsedDate);
+        Meeting mt(label, id, room, parsedDate , 0 );
 
         if (mt.isValid()) {
             system.addMeeting(mt);

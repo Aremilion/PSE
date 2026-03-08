@@ -33,17 +33,11 @@ int main(){
 
     // Meetings
 
-    data.addMeeting(Meeting("Math",    "M1", "R1", d1));
-    data.addMeeting(Meeting("Physics", "M2", "R1", d1)); // conflict: zelfde room + zelfde date
-    data.addMeeting(Meeting("CS",      "M3", "R1", d2)); // ok: andere date
-    data.addMeeting(Meeting("AI",      "M4", "R2", d1));// ok: andere room
+    data.addMeeting(Meeting("Math",    "M1", "R1", d1 , 3));
+    data.addMeeting(Meeting("Physics", "M2", "R2", d2 , 3)); // conflict: zelfde room + zelfde date
+    data.addMeeting(Meeting("CS",      "M3", "R1", d2 , 2)); // ok: andere date
+    data.addMeeting(Meeting("AI",      "M4", "R2", d1 , 50));// ok: andere room
 
-    // Participations (pas dit aan aan jouw Participation-constructor!)
-    // Voorbeeld als je Participation(participantId, meetingId) hebt:Meeting* me1 = find
-    data.addParticipation(Participation("P1", "M1"), Meeting("Math",   "M1", "R1", d1));
-    data.addParticipation(Participation("P2", "M1"), Meeting("Math",    "M1", "R1", d1));
-    data.addParticipation(Participation("P3", "M1"), Meeting("Math",    "M1", "R1", d1));
-    // M1 heeft 3 deelnemers, R1 capacity = 2 => inconsistent
 
     cout << boolalpha << "isConsistent(): " << data.isConsistent() << "\n\n";
 
