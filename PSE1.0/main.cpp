@@ -39,7 +39,7 @@ int main(){
     data.addMeeting(Meeting("AI",      "M4", "R2", d1 , 50));// ok: andere room
 
 
-    cout << boolalpha << "isConsistent(): " << data.isConsistent() << "\n\n";
+    cout << boolalpha << "isValid(): " << data.isValid() << "\n\n";
 
     cout << "Processing meetings:\n";
     data.processMeetings();

@@ -33,7 +33,7 @@ bool XMLReader::parseFile(const string& filename, SystemData& system) {
     parseMeetingsAndParticipations(root, system);
 
 
-    if(!system.isConsistent()){
+    if(!system.isValid()){
         cout << "Error: system consistency check failed.\n";
         return false;
     }
