@@ -3,7 +3,7 @@
 #include "../Room.h"
 #include "../Meeting.h"
 #include "../Participation.h"
-#include "Meeting_test.cpp"
+#include "../Helperfunctie.h"
 #include <chrono>
 #include <fstream>
 
@@ -50,7 +50,7 @@ TEST_F(SystemDataTest, AddMeetingHappyDay) {
 
     Meeting* result = data.findMeetingById("M1");
     EXPECT_NE(result, nullptr);
-    EXPECT_TRUE(data.isConsistent());
+    EXPECT_TRUE(data.isValid());
 }
 
 TEST_F(SystemDataTest, AddMeetingEdgeCaseNonExistingRoom) {
@@ -60,7 +60,7 @@ TEST_F(SystemDataTest, AddMeetingEdgeCaseNonExistingRoom) {
 
     Meeting* result = data.findMeetingById("M2");
     EXPECT_NE(result, nullptr);
-    EXPECT_FALSE(data.isConsistent()); // meeting in room that doesn't exist
+    EXPECT_FALSE(data.isValid()); // meeting in room that doesn't exist
 }
 
 TEST_F(SystemDataTest, AddParticipationHappyDay) {
@@ -75,7 +75,7 @@ TEST_F(SystemDataTest, AddParticipationHappyDay) {
     data.addParticipation(p, m);
 
     EXPECT_EQ(data.countParticipants("M1"), 1);
-    EXPECT_TRUE(data.isConsistent());
+    EXPECT_TRUE(data.isValid());
 }
 
 TEST_F(SystemDataTest, AddParticipationEdgeCaseOverCapacity) {
@@ -93,7 +93,7 @@ TEST_F(SystemDataTest, AddParticipationEdgeCaseOverCapacity) {
     data.addParticipation(p2, m);
 
     EXPECT_EQ(data.countParticipants("M1"), 2);
-    EXPECT_FALSE(data.isConsistent()); // over capacity
+    EXPECT_FALSE(data.isValid()); // over capacity
 }
 
 
@@ -117,7 +117,6 @@ TEST_F(SystemDataTest, ProcessMeetingsHappyDay) {
 
 TEST_F(SystemDataTest, ProcessMeetingsEdgeCaseConflict) {
     auto date = createValidDate() ;
-    auto date2 = std::chrono::year{2026}/3/10;
     Room r("Room A", "R1", 10);
     data.addRoom(r);
 

@@ -29,7 +29,7 @@ protected:
 // happy day
 TEST(MeetingTests, ValidMeetingIsValid) {
     auto date = createValidDate();
-    Meeting m("Team Meeting", "M001", "Room1", date);
+    Meeting m("Team Meeting", "M001", "Room1", date, 5);
     EXPECT_EQ(m.getIdentifier(), "MOO1");
     EXPECT_EQ(m.getRoomId(), "Room1");
     EXPECT_EQ(m.getDate(), date);
@@ -40,7 +40,7 @@ TEST(MeetingTests, ValidMeetingIsValid) {
 // lege label
 TEST(MeetingTests, EmptyLabel) {
     auto date = createValidDate();
-    Meeting m("", "M001", "Room1", date);
+    Meeting m("", "M001", "Room1", date, 5);
     EXPECT_EQ(m.getLabel(), "");
     EXPECT_NE(m.getLabel(), " ");
 
@@ -49,7 +49,7 @@ TEST(MeetingTests, EmptyLabel) {
 // lege id
 TEST(MeetingTests, EmptyId) {
     auto date = createValidDate();
-    Meeting m("Team Meeting", "", "Room1", date);
+    Meeting m("Team Meeting", "", "Room1", date, 5);
     EXPECT_EQ(m.getIdentifier(), "");
     EXPECT_NE(m.getIdentifier(), " ");
 
@@ -58,7 +58,7 @@ TEST(MeetingTests, EmptyId) {
 // lege roomID
 TEST(MeetingTests, EmptyRoomId) {
     auto date = createValidDate();
-    Meeting m("Team Meeting", "M001", "", date);
+    Meeting m("Team Meeting", "M001", "", date, 5);
     EXPECT_EQ(m.getRoomId(), "");
     EXPECT_NE(m.getRoomId(), " ");
 
@@ -71,7 +71,7 @@ TEST(MeetingTests, InvalidDateIsInvalid) {
 
     auto d = createInvalidDate();
 
-    Meeting m("Label", "M001", "Room1", d);
+    Meeting m("Label", "M001", "Room1", d, 5);
     EXPECT_FALSE(d.ok());  //dit is eigenlijk al meer een contract test
 }
 
@@ -81,7 +81,7 @@ TEST(MeetingTests, VeryLongLabelStillValid) {
     std::string longRoomId(1000, 'A');
     std::string longId(1000, 'A');
 
-    Meeting m(longLabel, longId, longRoomId, createValidDate());
+    Meeting m(longLabel, longId, longRoomId, createValidDate(), 5);
     EXPECT_EQ(m.getLabel(), longLabel);
     EXPECT_EQ(m.getRoomId(), longRoomId);
     EXPECT_EQ(m.getIdentifier(), longId);

@@ -42,19 +42,19 @@ meeting
 -----------------------------------
  */
 TEST_F(HelperFunctieTest, MeetingLabel) {
-    Meeting m = Meeting(" " , "ID", "ROOMID", createValidDate());
+    Meeting m = Meeting(" " , "ID", "ROOMID", createValidDate(), 5);
     EXPECT_TRUE(isWhitespaceOnly(m.getLabel()));
     EXPECT_FALSE(isWhitespaceOnly(m.getIdentifier()));
     EXPECT_FALSE(isWhitespaceOnly(m.getRoomId()));
 }
 TEST_F(HelperFunctieTest, MeetingID) {
-    Meeting m = Meeting("LABEL" , "  ", "ROOMID", createValidDate());
+    Meeting m = Meeting("LABEL" , "  ", "ROOMID", createValidDate(), 5);
     EXPECT_TRUE(isWhitespaceOnly(m.getIdentifier()));
     EXPECT_FALSE(isWhitespaceOnly(m.getLabel()));
     EXPECT_FALSE(isWhitespaceOnly(m.getRoomId()));
     }
 TEST_F(HelperFunctieTest, MeetingRoomID) {
-    Meeting m = Meeting(" " , "ID", "ROOMID", createValidDate());
+    Meeting m = Meeting(" " , "ID", "ROOMID", createValidDate(), 5);
     EXPECT_TRUE(isWhitespaceOnly(m.getRoomId()));
     EXPECT_FALSE(isWhitespaceOnly(m.getIdentifier()));
     EXPECT_FALSE(isWhitespaceOnly(m.getLabel()));

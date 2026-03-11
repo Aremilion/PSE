@@ -34,9 +34,8 @@ public:
 
     int countParticipants(const string& meetingId)const;
 
-    bool isConsistent();
-    bool writeStatusReport(const std::string& filename) ;
     bool isValid();
+    bool writeStatusReport(const std::string& filename) ;
     static string ymd_to_dmy(std::chrono::year_month_day date);
 
 };
