@@ -5,6 +5,7 @@
 #include <gtest/gtest.h>
 #include "../Meeting.h"
 #include "../DesignByContract.h"
+#include "../Room.h"
 
 #include <chrono>
 #include <string>

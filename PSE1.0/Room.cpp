@@ -14,11 +14,11 @@ bool Room::isValid() const {
     return true;
 }
 
-Room::Room(){}
 
 
 
-Room::Room(string name, string id, int capacity){
+
+Room::Room(const string& name, const string& id, int capacity){
     this->name = name;
     this->identifier = id;
     this->capacity = capacity;

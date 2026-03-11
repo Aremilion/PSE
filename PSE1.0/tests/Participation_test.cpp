@@ -6,6 +6,7 @@
 #include "../Meeting.h"
 #include "../DesignByContract.h"
 #include "../Helperfunctie.h"
+#include "../Participation.h"
 
 #include <chrono>
 #include <string>

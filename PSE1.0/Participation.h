@@ -12,7 +12,7 @@ private:
 
 public:
     Participation();
-    Participation(string meetingId, string userName);
+    Participation(const string& meetingId, const string& userName);
 
     string getMeetingId() const;
     string getUserName() const;

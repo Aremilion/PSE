@@ -3,7 +3,7 @@
 
 #include <chrono>
 #include <string>
-#include "SystemData.h"
+
 
 using namespace std;
 
@@ -17,14 +17,12 @@ private:
 
 
 public:
-    Meeting();
-    Meeting(string label, string id, string roomId, std::chrono::year_month_day date , int ParticipationCount);
+    Meeting(const string& label, const string& id, const string& roomId, std::chrono::year_month_day date , int ParticipationCount);
 
     string getLabel() const;
     string getIdentifier() const;
     string getRoomId() const;
     std::chrono::year_month_day getDate() const;
-    string getWeekday() const;
     bool isValid() const;
     int getParticipationCount() const ;
     void setParticipationCount(int participation_count) ;

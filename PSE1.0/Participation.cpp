@@ -13,7 +13,7 @@ bool Participation::isValid() const{
 }
 Participation::Participation(){}
 
-Participation::Participation(string meetingId, string userName ){
+Participation::Participation(const string& meetingId, const string& userName ){
     this->meetingId = meetingId;
     this->userName = userName;
     ENSURE(isValid(), "All data for participation object should be valid.");

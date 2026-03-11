@@ -15,9 +15,8 @@ bool Meeting::isValid() const {
     return true;
 }
 
-Meeting::Meeting(){}
 
-Meeting::Meeting(string label, string id, string roomId, std::chrono::year_month_day date , int ParticipationCount){
+Meeting::Meeting(const string& label, const string& id, const string& roomId, std::chrono::year_month_day date , int ParticipationCount){
     this->label = label;
     this->identifier = id;
     this->roomId = roomId;

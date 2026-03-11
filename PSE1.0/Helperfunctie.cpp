@@ -3,7 +3,6 @@
 //
 
 #include "Helperfunctie.h"
-
 #include <string>
 
 bool isWhitespaceOnly(const std::string& s){
@@ -12,7 +11,6 @@ bool isWhitespaceOnly(const std::string& s){
         if(c != ' ' && c != '\t' && c != '\n' && c != '\r')
             return false;
     }
-
     return true;
 }
 std::chrono::year_month_day createValidDate() {

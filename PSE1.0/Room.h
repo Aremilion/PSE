@@ -12,8 +12,7 @@ private:
     int capacity;
 
 public:
-    Room();
-    Room(string name, string id, int capacity);
+    Room(const string& name, const string& id, int capacity);
 
     string getName() const;
     string getIdentifier() const;

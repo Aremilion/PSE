@@ -102,9 +102,9 @@ int SystemData::countParticipants(const string& meetingId)const{
 }
 
 string SystemData::ymd_to_dmy(std::chrono::year_month_day date) {
-    int y = int(date.year());
-    unsigned int m = unsigned(date.month());
-    unsigned int d = unsigned(date.day());
+    int y = static_cast<int>(date.year());
+    unsigned int m = static_cast<unsigned int>(date.month());
+    unsigned int d = static_cast<unsigned int>(date.day());
 
     return format("{:02d}/{:02d}/{:04d}", d, m, y);
 }
@@ -166,10 +166,10 @@ bool SystemData::writeStatusReport(const std::string& filename)  {
 
         std::chrono::sys_days meeting_days =
             std::chrono::sys_days(meeting.getDate());
+            Room* room = findRoomById(meeting.getRoomId());
+
         //future meeting
         if(meeting_days > today_date){
-
-            Room* room = findRoomById(meeting.getRoomId());
 
             if(room){
                 file << "\t" << "- " << room->getIdentifier()
@@ -250,12 +250,11 @@ void SystemData::processMeetings() {
         auto d = it->getDate();
 
         string dateStr =
-            to_string(unsigned(d.day())) + "/" +
-            to_string(unsigned(d.month())) + "/" +
-            to_string(int(d.year()));
+            to_string(static_cast<unsigned int>(d.day())) + "/" +
+            to_string(static_cast<unsigned int>(d.month())) + "/" +
+            to_string(static_cast<int>(d.year()));
         string key = it->getRoomId() + "@" + dateStr;
-
-        if (occupied.find(key) != occupied.end()) {
+        if (occupied.contains(key)) {
             cerr << "ERROR: Room '" << it->getRoomId()
                  << "' already occupied on '" << dateStr
                  << "'. Meeting in room '" << it->getRoomId()
