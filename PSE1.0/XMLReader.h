@@ -21,7 +21,7 @@ public:
     * deze toe aan het systeem. Controleert ook of het systeem valid is na het inlezen.
     * @param filename De naam van het te parsen XML-bestand.
     * @param system De SystemData instantie die gevuld wordt met de ingelezen data.
-    * @return true als het bestand succesvol geparseerd werd, false bij een fout.
+    * @return true als het bestand succesvol geparsed werd, false bij een fout.
     * @see SystemData
     */
     bool parseFile(const string& filename, SystemData& system);
