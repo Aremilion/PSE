@@ -14,11 +14,45 @@ using namespace std;
 class XMLReader {
 
 public:
+
+    /**
+    * @brief Deze functie parsed een XML-bestand en vult het systeem met de ingelezen data.
+    * @details Leest rooms, meetings en participations uit het XML-bestand en voegt
+    * deze toe aan het systeem. Controleert ook of het systeem valid is na het inlezen.
+    * @param filename De naam van het te parsen XML-bestand.
+    * @param system De SystemData instantie die gevuld wordt met de ingelezen data.
+    * @return true als het bestand succesvol geparseerd werd, false bij een fout.
+    * @see SystemData
+    */
     bool parseFile(const string& filename, SystemData& system);
 
 private:
+
+    /**
+    * @brief Deze functie parsed alle ROOM-elementen uit de XML en voegt die toe aan het systeem.
+    * @details Ongeldige of onvolledige room-elementen worden overgeslagen met een warning.
+    * @param root Het root XML-element van het te parsen bestand.
+    * @param system De SystemData instantie waaraan de rooms toegevoegd worden.
+    * @see Room, SystemData
+    */
     void parseRooms(TiXmlElement* root, SystemData& system);
+
+    /**
+    * @brief Deze functie parsed alle MEETING- en PARTICIPATION-elementen uit de XML en voegt die toe aan het systeem.
+    * @details Meetings worden eerst ingelezen, daarna worden participations gekoppeld aan
+    * hun bijhorende meeting. Ongeldige of onvolledige elementen worden overgeslagen met een waarschuwing.
+    * @param root Het root XML-element van het te parsen bestand.
+    * @param system De SystemData instantie waaraan de meetings en participations toegevoegd worden.
+    * @see Meeting, Participation, SystemData
+    */
     void parseMeetingsAndParticipations(TiXmlElement* root, SystemData& system);
+
+    /**
+    * @brief Deze functie parsed een datumstring naar een object met type std::chrono::year_month_day.
+    * @details Verwacht een datum in het formaat "yyyy-mm-dd".
+    * @param DateString De datum als string in "yyyy-mm-dd" formaat.
+    * @return De datum als std::chrono::year_month_day.
+    */
     std::chrono::year_month_day parseDate(const string &DateString);
 };
 
