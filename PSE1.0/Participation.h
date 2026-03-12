@@ -29,21 +29,21 @@ public:
     * @return De meeting identifier als string.
     * @pre Participation is valid.
     */
-    string getMeetingId() const;
+    [[nodiscard]] string getMeetingId() const;
 
     /**
     * @brief Deze functie geeft de gebruikersnaam van de Participation terug.
     * @return De gebruikersnaam als string.
     * @pre Participation is valid.
     */
-    string getUserName() const;
+    [[nodiscard]] string getUserName() const;
 
     /**
     * @brief Deze functie controleert of de Participation geldig is.
     * @details Een Participation is valid als meetingId en userName niet leeg of whitespace zijn.
     * @return true indien de Participation valid is, anders false.
     */
-    bool isValid() const;
+    [[nodiscard]] bool isValid() const;
 
 };
 

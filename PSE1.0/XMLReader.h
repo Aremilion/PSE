@@ -24,7 +24,7 @@ public:
     * @return true als het bestand succesvol geparsed werd, false bij een fout.
     * @see SystemData
     */
-    bool parseFile(const string& filename, SystemData& system);
+    static bool parseFile(const string& filename, SystemData& system);
 
 private:
 
@@ -35,7 +35,7 @@ private:
     * @param system De SystemData instantie waaraan de rooms toegevoegd worden.
     * @see Room, SystemData
     */
-    void parseRooms(TiXmlElement* root, SystemData& system);
+    static void parseRooms(TiXmlElement* root, SystemData& system);
 
     /**
     * @brief Deze functie parsed alle MEETING- en PARTICIPATION-elementen uit de XML en voegt die toe aan het systeem.
@@ -45,7 +45,7 @@ private:
     * @param system De SystemData instantie waaraan de meetings en participations toegevoegd worden.
     * @see Meeting, Participation, SystemData
     */
-    void parseMeetingsAndParticipations(TiXmlElement* root, SystemData& system);
+    static void parseMeetingsAndParticipations(TiXmlElement* root, SystemData& system);
 
     /**
     * @brief Deze functie parsed een datumstring naar een object met type std::chrono::year_month_day.
@@ -53,7 +53,7 @@ private:
     * @param DateString De datum als string in "yyyy-mm-dd" formaat.
     * @return De datum als std::chrono::year_month_day.
     */
-    std::chrono::year_month_day parseDate(const string &DateString);
+    static static std::chrono::year_month_day parseDate(const string &DateString);
 };
 
 #endif

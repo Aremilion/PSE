@@ -12,7 +12,7 @@ private:
     string label;
     string identifier;
     string roomId;
-    std::chrono::year_month_day date;
+    std::chrono::year_month_day date{};
     int ParticipationCount ;
 
 
@@ -33,28 +33,28 @@ public:
     * @return Het label van de Meeting als string.
     * @pre Meeting is valid.
     */
-    string getLabel() const;
+    [[nodiscard]] string getLabel() const;
 
     /**
     * @brief Deze functie geeft de identifier van de Meeting terug.
     * @return De identifier van de Meeting als string.
     * @pre Meeting is valid.
     */
-    string getIdentifier() const;
+    [[nodiscard]] string getIdentifier() const;
 
     /**
     * @brief Deze functie geeft de room identifier van de Meeting terug.
     * @return De room identifier als string.
     * @pre Meeting is valid.
     */
-    string getRoomId() const;
+    [[nodiscard]] string getRoomId() const;
 
     /**
     * @brief Deze functie geeft de datum van de Meeting terug.
     * @return De datum van de Meeting als type std::chrono::year_month_day.
     * @pre Meeting is valid.
     */
-    std::chrono::year_month_day getDate() const;
+    [[nodiscard]] std::chrono::year_month_day getDate() const;
 
     /**
     * @brief Deze functie controleert of de Meeting geldig is.
@@ -62,14 +62,14 @@ public:
     * en de datum geldig is.
     * @return true indien de Meeting valid is, anders false.
     */
-    bool isValid() const;
+    [[nodiscard]] bool isValid() const;
 
     /**
     * @brief Deze functie geeft het aantal participanten van de Meeting terug.
     * @return Het aantal participants als integer.
     * @pre Meeting is valid.
     */
-    int getParticipationCount() const ;
+    [[nodiscard]] int getParticipationCount() const ;
 
     /**
     * @brief Deze functie stelt het aantal participants van de Meeting in.

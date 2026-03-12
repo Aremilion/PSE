@@ -69,7 +69,7 @@ void SystemData::addParticipation(const Participation& p, Meeting& m){
     ENSURE(isValid(),
         "SystemData must be valid after adding participants. ");
     //DE MEETING MOET MINSTENS 1 PARTICIPANT HEBBEN
-    ENSURE(sizeof(participations)>= 1,
+    ENSURE(size(participations)>= 1,
         "Every meeting should have at least 1 participant ");
 
 }

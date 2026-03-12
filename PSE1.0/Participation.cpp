@@ -11,7 +11,7 @@ bool Participation::isValid() const{
     }
     return true;
 }
-Participation::Participation(){}
+Participation::Participation()= default;
 
 Participation::Participation(const string& meetingId, const string& userName ){
     this->meetingId = meetingId;

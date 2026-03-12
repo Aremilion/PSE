@@ -56,7 +56,7 @@ public:
     void addParticipation(const Participation& p , Meeting& m);
 
     /**
-    * @brief Deze functie verwerkt alle meetings in het systeem en detecteert conflicten.
+    * @brief Deze functie verwerkt alle meetings(m) in het systeem en detecteert conflicten.
     * @details Overloopt alle meetings en controleert of een room op een bepaalde datum
     * al bezet is. Bij een conflict wordt de meeting geannuleerd en verwijderd uit het systeem.
     * Succesvolle meetings worden uitgeprint naar de console.
@@ -88,7 +88,7 @@ public:
     * @return Het aantal participations gelinkt aan de gegeven meeting.
     * @see Participation
     */
-    int countParticipants(const string& meetingId)const;
+    [[nodiscard]] int countParticipants(const string& meetingId)const;
 
     /**
     * @brief Deze functie controleert of de huidige SystemData geldig is.
