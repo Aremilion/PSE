@@ -1,6 +1,7 @@
 #include "Room.h"
 #include "Helperfunctie.h"
 #include <cassert>
+#include "DesignByContract.h"
 
 
 
@@ -22,19 +23,23 @@ Room::Room(const string& name, const string& id, int capacity){
     this->name = name;
     this->identifier = id;
     this->capacity = capacity;
-    assert(isValid());
+    REQUIRE(isValid(),
+        "Room element should be valid. ");
 }
 
 string Room::getName() const {
-    assert(isValid());
+    REQUIRE(isValid(),
+        "Room element should be valid to get a Room Name. ");
     return name;
 }
 
 string Room::getIdentifier() const {
-    assert(isValid());
+    REQUIRE(isValid(),
+        "Room element should be valid to get a Room Identifier. ");
     return identifier;
 }
 int Room::getCapacity() const {
-    assert(isValid());
+    REQUIRE(isValid(),
+        "Room element should be valid to get a Room Capacity. ");
     return capacity;
 }
