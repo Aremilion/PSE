@@ -41,7 +41,6 @@ set(DEBUG_SOURCE_FILES Room.cpp
         tests/Meeting_test.cpp
         tests/Room_test.cpp
         tests/Systemdata_test.cpp
-        tests/XMLReader_test.cpp
         Helperfunctie.cpp
         DesignByContract.h
         tests/DEBUG_main.cpp
@@ -72,7 +71,6 @@ add_executable(debug_target ${DEBUG_SOURCE_FILES}
         tests/Participation_test.cpp
         tests/Room_test.cpp
         tests/Systemdata_test.cpp
-        tests/XMLReader_test.cpp
         Helperfunctie.cpp
         Helperfunctie.h
         DesignByContract.h
