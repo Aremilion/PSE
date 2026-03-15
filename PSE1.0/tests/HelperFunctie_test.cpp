@@ -31,68 +31,16 @@ protected:
 
 };
 
-//hier komen alle iswhitespaceonly tests
-//ga van elke klasse alle dingen uit de constructor af
-//test of ze iswhitespaceonly zijn
-
-
 /*
 -----------------------------------
 meeting
 -----------------------------------
  */
-TEST_F(HelperFunctieTest, MeetingLabel) {
-    Meeting m = Meeting(" " , "ID", "ROOMID", createValidDate(), 5);
-    EXPECT_TRUE(isWhitespaceOnly(m.getLabel()));
-    EXPECT_FALSE(isWhitespaceOnly(m.getIdentifier()));
-    EXPECT_FALSE(isWhitespaceOnly(m.getRoomId()));
-}
-TEST_F(HelperFunctieTest, MeetingID) {
-    Meeting m = Meeting("LABEL" , "  ", "ROOMID", createValidDate(), 5);
-    EXPECT_TRUE(isWhitespaceOnly(m.getIdentifier()));
-    EXPECT_FALSE(isWhitespaceOnly(m.getLabel()));
-    EXPECT_FALSE(isWhitespaceOnly(m.getRoomId()));
-    }
-TEST_F(HelperFunctieTest, MeetingRoomID) {
-    Meeting m = Meeting(" " , "ID", "ROOMID", createValidDate(), 5);
-    EXPECT_TRUE(isWhitespaceOnly(m.getRoomId()));
-    EXPECT_FALSE(isWhitespaceOnly(m.getIdentifier()));
-    EXPECT_FALSE(isWhitespaceOnly(m.getLabel()));
-}
 
-/*
------------------------------------
-Participation
------------------------------------
- */
-TEST_F(HelperFunctieTest, ParticipationUsername) {
-    Participation p = Participation("ID", "   ");
-    EXPECT_TRUE(isWhitespaceOnly(p.getUserName()));
-    EXPECT_FALSE(isWhitespaceOnly(p.getMeetingId()));
-}
-
-TEST_F(HelperFunctieTest, ParticipationMeetingId) {
-    Participation p = Participation("ID", "   ");
-    EXPECT_TRUE(isWhitespaceOnly(p.getMeetingId()));
-    EXPECT_FALSE(isWhitespaceOnly(p.getUserName()));
-}
-
-/*
------------------------------------
-Room
------------------------------------
- */
-
-TEST_F(HelperFunctieTest, RoomName) {
-    Room r = Room(" ", "ID",1);
-    EXPECT_TRUE(isWhitespaceOnly(r.getName()));
-    EXPECT_FALSE(isWhitespaceOnly(r.getIdentifier()));
-}
-
-TEST_F(HelperFunctieTest, RoomID) {
-    Room r = Room("NAME", "  \n", 1);
-    EXPECT_TRUE(isWhitespaceOnly((r.getIdentifier())));
-    EXPECT_FALSE(isWhitespaceOnly(r.getName()));
+TEST_F(HelperFunctieTest , isWhitespaceOnlyTests) {
+    EXPECT_FALSE(isWhitespaceOnly(" test"));
+    EXPECT_FALSE(isWhitespaceOnly("test spatie test"));
+    EXPECT_TRUE(isWhitespaceOnly("     " ));
 }
 /*
 -----------------------------------

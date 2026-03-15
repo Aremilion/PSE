@@ -10,52 +10,54 @@
 
 #include <chrono>
 #include <string>
-
 class ParticipationTest: public ::testing::Test {
 protected:
-    // You should make the members protected s.t. they can be
-    // accessed from sub-classes.
-
-    // virtual void SetUp() will be called before each test is run.  You
-    // should define it if you need to initialize the variables.
-    // Otherwise, this can be skipped.
     virtual void SetUp() {
     }
 
-    // virtual void TearDown() will be called after each test is run.
-    // You should define it if there is cleanup work to do.  Otherwise,
-    // you don't have to provide it.
     virtual void TearDown() {
     }
 };
-//happy day
-TEST_F(ParticipationTest, Happyday) {
-    const Participation p = Participation("ID", "NAME");
 
-    EXPECT_EQ(p.getUserName(), "NAME");
-    EXPECT_EQ(p.getMeetingId(), "ID");
-    // maybe equals all?
-    EXPECT_NE(p.getUserName(), " ");
-    EXPECT_NE(p.getMeetingId(), " ");
+// happy day
+TEST_F(ParticipationTest, ValidParticipationIsValid) {
+    Participation p("M001", "JohnDoe");
+    EXPECT_TRUE(p.isValid());
+}
+
+// lege meetingId
+TEST_F(ParticipationTest, EmptyMeetingId) {
+    EXPECT_DEATH(
+        Participation("", "JohnDoe"),
+        ".*"
+    );
 }
 
 
-//empty id
-TEST_F(ParticipationTest, EmptyId) {
-    const Participation p = Participation("", "NAME");
-    EXPECT_EQ(p.getMeetingId(), "");
-    EXPECT_EQ(p.getUserName(),"NAME");
+// lege userName
+TEST_F(ParticipationTest, EmptyUserName) {
+    EXPECT_DEATH(
+        Participation("M001", ""),
+        ".*"
+    );
 }
 
-TEST_F(ParticipationTest , EmptyName) {
-    const Participation p  = Participation("ID", "");
-    EXPECT_EQ(p.getUserName(),"");
-    EXPECT_EQ(p.getMeetingId(), "ID");
+
+// getter tests
+TEST_F(ParticipationTest, GetterTests) {
+    Participation p("M001", "JohnDoe");
+    EXPECT_EQ(p.getMeetingId(), "M001");
+    EXPECT_NE(p.getMeetingId(), "notanID");
+    EXPECT_EQ(p.getUserName(), "JohnDoe");
+    EXPECT_NE(p.getUserName(), "notauser");
 }
 
-TEST_F(ParticipationTest, WhitespaceOnly) {
-    const Participation p = Participation (" ", " ");
-    EXPECT_TRUE(isWhitespaceOnly(p.getUserName()));
-    EXPECT_TRUE((isWhitespaceOnly(p.getMeetingId())));
+// very long strings still valid
+TEST_F(ParticipationTest, VeryLongStringsStillValid) {
+    std::string longMeetingId(1000, 'A');
+    std::string longUserName(1000, 'B');
 
+    Participation p(longMeetingId, longUserName);
+    EXPECT_EQ(p.getMeetingId(), longMeetingId);
+    EXPECT_EQ(p.getUserName(), longUserName);
 }

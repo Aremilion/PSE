@@ -1,50 +1,22 @@
 <SYSTEM>
     <ROOM>
-        <NAME>Conference Room A</NAME>
-        <IDENTIFIER>R001</IDENTIFIER>
-        <CAPACITY>500</CAPACITY>
+        <NAME>M.G.025</NAME>
+        <IDENTIFIER>M.G.025</IDENTIFIER>
+        <CAPACITY>55</CAPACITY>
     </ROOM>
     <ROOM>
-        <NAME>Meeting Room B</NAME>
-        <IDENTIFIER>R002</IDENTIFIER>
-        <CAPACITY>300</CAPACITY>
+        <NAME>M.G.023</NAME>
+        <IDENTIFIER>Room98732</IDENTIFIER>
+        <CAPACITY>10</CAPACITY>
     </ROOM>
-
     <MEETING>
-        <LABEL>Weekly Sync</LABEL>
-        <IDENTIFIER>M001</IDENTIFIER>
-        <ROOM>R001</ROOM>
+        <LABEL>Weekly meeting</LABEL>
+        <IDENTIFIER>Meeting_478463</IDENTIFIER>
+        <ROOM>Room98732</ROOM>
         <DATE>2026-05-22</DATE>
     </MEETING>
-    <MEETING>
-        <LABEL>blablabla</LABEL>
-        <IDENTIFIER>M001</IDENTIFIER>
-        <ROOM>R001</ROOM>
-        <DATE>2026-05-22</DATE>
-    </MEETING>
-    <MEETING>
-        <LABEL>blablabla2</LABEL>
-        <IDENTIFIER>M001</IDENTIFIER>
-        <ROOM>R001</ROOM>
-        <DATE>2025-05-18</DATE>
-    </MEETING>
-    <MEETING>
-        <LABEL>Project Kickoff</LABEL>
-        <IDENTIFIER>M002</IDENTIFIER>
-        <ROOM>R002</ROOM>
-        <DATE>2026-05-23</DATE>
-    </MEETING>
-
     <PARTICIPATION>
-        <MEETING>M001</MEETING>
+        <MEETING>Meeting_478463</MEETING>
         <USER>Peter Selie</USER>
-    </PARTICIPATION>
-    <PARTICIPATION>
-        <MEETING>M001</MEETING>
-        <USER>Anna Smith</USER>
-    </PARTICIPATION>
-    <PARTICIPATION>
-        <MEETING>M002</MEETING>
-        <USER>John Doe</USER>
     </PARTICIPATION>
 </SYSTEM>

@@ -23,8 +23,7 @@ Room::Room(const string& name, const string& id, int capacity){
     this->name = name;
     this->identifier = id;
     this->capacity = capacity;
-    REQUIRE(isValid(),
-        "Room element should be valid. ");
+    ENSURE(isValid() , "All rooms should have valid data.");
 }
 
 string Room::getName() const {

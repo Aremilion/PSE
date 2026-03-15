@@ -22,7 +22,7 @@ Meeting::Meeting(const string& label, const string& id, const string& roomId, st
     this->roomId = roomId;
     this->date = date;
     this->ParticipationCount = ParticipationCount;
-    ENSURE(isValid(), "Meeting object should have valid data.");
+    ENSURE(isValid() , "All meetings should have valid data.");
 
 }
 

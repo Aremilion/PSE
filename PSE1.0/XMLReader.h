@@ -53,7 +53,7 @@ private:
     * @param DateString De datum als string in "yyyy-mm-dd" formaat.
     * @return De datum als std::chrono::year_month_day.
     */
-    static static std::chrono::year_month_day parseDate(const string &DateString);
+    static std::chrono::year_month_day parseDate(const string &DateString);
 };
 
 #endif

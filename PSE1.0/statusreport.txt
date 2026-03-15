@@ -1,36 +1,15 @@
 Past meetings:
-	- R001	, 18/05/2025
-	  blablabla2
-	  Peter Selie, Anna Smith
-	  Meeting ID: M001
-
 Future meetings:
-	- R001, 22/05/2026
-	  Weekly Sync
-	  Peter Selie, Anna Smith
-	  Meeting ID: M001
-
-	- R001, 22/05/2026
-	  blablabla
-	  Peter Selie, Anna Smith
-	  Meeting ID: M001
-
-
-	- R002, 23/05/2026
-	  Project Kickoff
-	  John Doe
-	  Meeting ID: M002
+	- Room98732, 22/05/2026
+	  Weekly meeting
+	  Peter Selie
+	  Meeting ID: Meeting_478463
 
 
 Conflicts:
-	- R001, 22/05/2026
-	  Weekly Sync
-	  Peter Selie, Anna Smith
-	  Meeting ID: M001
-	  Reason: conflict with meeting M001
 
 Rooms:
-	- R001
-	  Capacity: 500 people
-	- R002
-	  Capacity: 300 people
+	- M.G.025
+	  Capacity: 55 people
+	- Room98732
+	  Capacity: 10 people

@@ -24,7 +24,7 @@ std::chrono::year_month_day createValidDate() {
 std::chrono::year_month_day createInvalidDate() {
     return std::chrono::year_month_day{
         std::chrono::year{2025},
-        std::chrono::month{5},
-        std::chrono::day{20}
+        std::chrono::month{2},
+        std::chrono::day{29}
     };
 }

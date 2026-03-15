@@ -15,9 +15,9 @@ bool SystemData::isValid()  {
 
         //MEETING MOET IN EEN BESTAANDE ROOM PLAATSVINDEN
         Room* room = const_cast<SystemData*>(this)->findRoomById(m.getRoomId());
-        //auto resultMeeting = alreadySeenMeeting.insert({m.getRoomId(), m.getDate()});
+        auto resultMeeting = alreadySeenMeeting.insert({m.getRoomId(), m.getDate()});
         REQUIRE(room != nullptr , "Meeting should be taking place in an existing room.") ;
-        //REQUIRE(resultMeeting.second, "No 2 meetings in the same room at the same time");
+        REQUIRE(resultMeeting.second, "No 2 meetings in the same room at the same time");
 
 
         // Deel 2 initialiseren vr participations

@@ -27,56 +27,65 @@ protected:
 };
 
 // happy day
-TEST(MeetingTests, ValidMeetingIsValid) {
+TEST_F(MeetingTest, ValidMeetingIsValid) {
     auto date = createValidDate();
     Meeting m("Team Meeting", "M001", "Room1", date, 5);
-    EXPECT_EQ(m.getIdentifier(), "MOO1");
-    EXPECT_EQ(m.getRoomId(), "Room1");
-    EXPECT_EQ(m.getDate(), date);
-    EXPECT_EQ(m.getLabel(), "Team Meeting");
+    EXPECT_TRUE(m.isValid());
 
 }
 
 // lege label
-TEST(MeetingTests, EmptyLabel) {
+TEST_F(MeetingTest, EmptyLabel) {
     auto date = createValidDate();
-    Meeting m("", "M001", "Room1", date, 5);
-    EXPECT_EQ(m.getLabel(), "");
-    EXPECT_NE(m.getLabel(), " ");
 
+    EXPECT_DEATH(
+        Meeting("", "M001", "Room1", date, 5),
+        ".*"
+    );
 }
 
 // lege id
-TEST(MeetingTests, EmptyId) {
+TEST_F(MeetingTest, EmptyID) {
     auto date = createValidDate();
-    Meeting m("Team Meeting", "", "Room1", date, 5);
-    EXPECT_EQ(m.getIdentifier(), "");
-    EXPECT_NE(m.getIdentifier(), " ");
 
+    EXPECT_DEATH(
+        Meeting("Label", "   ", "Room1", date, 5),
+        ".*"
+    );
 }
-
 // lege roomID
-TEST(MeetingTests, EmptyRoomId) {
+TEST_F(MeetingTest, EmptyRoomID) {
     auto date = createValidDate();
-    Meeting m("Team Meeting", "M001", "", date, 5);
-    EXPECT_EQ(m.getRoomId(), "");
-    EXPECT_NE(m.getRoomId(), " ");
 
+    EXPECT_DEATH(
+        Meeting("Label", "M001", "  ", date, 5),
+        ".*"
+    );
+}
+//getter tests
 
+TEST_F(MeetingTest , GetterTests) {
+    auto date = createValidDate();
+    auto date2 = std::chrono::year_month_day(std::chrono::year(2025) , std::chrono::month(16) , std::chrono::day(16));
+    Meeting m = Meeting("Label", "ID" , "roomID" , date , 2);
+    EXPECT_EQ(m.getParticipationCount() , 2) ;
+    EXPECT_NE(m.getParticipationCount() , 3) ;
+    EXPECT_EQ(m.getLabel() , "Label") ;
+    EXPECT_NE(m.getLabel() , "notalable") ;
+    EXPECT_EQ(m.getRoomId() , "roomID") ;
+    EXPECT_NE(m.getRoomId() , "notaroomID") ;
+    EXPECT_EQ(m.getIdentifier() , "ID") ;
+    EXPECT_NE(m.getIdentifier() , "notanID") ;
+    EXPECT_EQ(m.getDate() , date) ;
+    EXPECT_NE(m.getDate() , date2 );
 }
 
 
-// invalid date
-TEST(MeetingTests, InvalidDateIsInvalid) {
 
-    auto d = createInvalidDate();
 
-    Meeting m("Label", "M001", "Room1", d, 5);
-    EXPECT_FALSE(d.ok());  //dit is eigenlijk al meer een contract test
-}
 
 // very long label
-TEST(MeetingTests, VeryLongLabelStillValid) {
+TEST_F(MeetingTest, VeryLongLabelStillValid) {
     std::string longLabel(1000, 'A');
     std::string longRoomId(1000, 'A');
     std::string longId(1000, 'A');
@@ -85,9 +94,5 @@ TEST(MeetingTests, VeryLongLabelStillValid) {
     EXPECT_EQ(m.getLabel(), longLabel);
     EXPECT_EQ(m.getRoomId(), longRoomId);
     EXPECT_EQ(m.getIdentifier(), longId);
-
-
-
-
 }
 
