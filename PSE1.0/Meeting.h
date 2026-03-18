@@ -25,6 +25,7 @@ public:
     * @param date De datum van de meeting.
     * @param ParticipationCount Het aantal participants van de meeting.
     * @post De aangemaakte Meeting moet valid zijn.
+    *     ENSURE(isValid() , "All meetings should have valid data.");
     */
     Meeting(const string& label, const string& id, const string& roomId, std::chrono::year_month_day date , int ParticipationCount);
 
@@ -32,6 +33,8 @@ public:
     * @brief Deze functie geeft het label van de Meeting terug.
     * @return Het label van de Meeting als string.
     * @pre Meeting is valid.
+    *     REQUIRE(isValid() , "All meetings should have valid data.");
+
     */
     [[nodiscard]] string getLabel() const;
 
