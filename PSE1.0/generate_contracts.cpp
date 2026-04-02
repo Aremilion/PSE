@@ -426,8 +426,8 @@ int main(int argc, char* argv[]) {
 
     // Bouw Markdown op
     ostringstream md;
-    md << "# contracts — automatisch gegenereerd\n\n";
-    md << "gegenereerd op " << date << "\n\n---\n\n";
+    md << "# Contracts List\n\n";
+    md << "Laatste versie: " << date << "\n\n---\n\n";
 
     // Haal alle class/struct compounds op uit index.xml
     vector<pair<string,string>> toProcess; // (naam, refid)

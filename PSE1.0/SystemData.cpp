@@ -113,7 +113,6 @@ bool SystemData::writeStatusReport(const std::string& filename)  {
     std::ofstream file(filename); //outputfilestream
 
     if(!file.is_open()){
-        std::cout << "Error: cannot create output file.\n";
         return false;
     }
 
