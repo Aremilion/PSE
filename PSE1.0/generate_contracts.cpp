@@ -18,7 +18,11 @@ up to date blijft, was ook wel gw interessant en tof tbh
  * Vereist dat Doxygen al gedraaid is (GENERATE_XML = YES staat al in de Doxyfile).
  *
  * Compileren:
+ * voor MacOS (in terminal)
  *     g++ -std=c++20 -O2 -o generate_contracts generate_contracts.cpp
+ * voor Windows ( in w64devkit)
+ *     g++ -std=c++20 -O2 -o generate_contracts.exe generate_contracts.cpp
+ *
  * Gebruik:
  *     ./generate_contracts
  */
@@ -426,7 +430,7 @@ int main(int argc, char* argv[]) {
 
     // Bouw Markdown op
     ostringstream md;
-    md << "# Contracts List\n\n";
+    md << "# Contracts Lists\n\n";
     md << "Laatste versie: " << date << "\n\n---\n\n";
 
     // Haal alle class/struct compounds op uit index.xml
