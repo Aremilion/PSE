@@ -8,6 +8,7 @@
 
 #include <string>
 #include <chrono>
+#include <cstdio>
 #include <fstream>
 
 class SystemDataTest : public ::testing::Test {
@@ -15,7 +16,11 @@ protected:
     SystemData sys;
 
     void SetUp() override {}
-    void TearDown() override {}
+    void TearDown() override {
+        std::remove("test_report.txt");
+        std::remove("test_report_exists.txt");
+        std::remove("test_report_empty.txt");
+    }
 
     void addBasicRoom(const string& id = "R001", int capacity = 10) {
         sys.addRoom(Room("Room1", id, capacity));

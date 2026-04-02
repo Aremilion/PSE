@@ -24,13 +24,11 @@ bool XMLReader::parseFile(const string& filename, SystemData& system) {
 
     TiXmlDocument doc(filename.c_str());
     if(!doc.LoadFile()){
-        cout << "Error: cannot open XML file.\n";
         return false;
     }
 
     TiXmlElement* root = doc.FirstChildElement("SYSTEM");
     if(!root){
-        cout << "Error: invalid XML structure.\n";
         return false;
     }
 
@@ -59,8 +57,6 @@ void XMLReader::parseRooms(TiXmlElement* root, SystemData& system) {
         Room r(name, id, cap);
         if(r.isValid())
             system.addRoom(r);
-        else
-            cout << "Warning: invalid room skipped.\n";
     }
 }
 
@@ -82,8 +78,6 @@ void XMLReader::parseMeetingsAndParticipations(TiXmlElement* root, SystemData& s
         if (mt.isValid()) {
             system.addMeeting(mt);
             meetingMap[id] = system.findMeetingById(id);
-        } else {
-            cout << "Warning: invalid meeting skipped.\n";
         }
     }
 
@@ -99,8 +93,6 @@ void XMLReader::parseMeetingsAndParticipations(TiXmlElement* root, SystemData& s
         auto it = meetingMap.find(meetingId);
         if (p.isValid() && it != meetingMap.end()) {
             system.addParticipation(p, *(it->second));
-        } else {
-            cout << "Warning: invalid participation or unknown meeting skipped.\n";
         }
     }
 }
