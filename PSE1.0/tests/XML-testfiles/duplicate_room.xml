@@ -1,0 +1,19 @@
+<SYSTEM>
+    <ROOM>
+        <NAME>Room1</NAME>
+        <IDENTIFIER>R001</IDENTIFIER>
+        <CAPACITY>10</CAPACITY>
+    </ROOM>
+    <MEETING>
+        <LABEL>Meeting A</LABEL>
+        <IDENTIFIER>M001</IDENTIFIER>
+        <ROOM>R001</ROOM>
+        <DATE>2026-05-22</DATE>
+    </MEETING>
+    <MEETING>
+        <LABEL>Meeting B</LABEL>
+        <IDENTIFIER>M002</IDENTIFIER>
+        <ROOM>R001</ROOM>
+        <DATE>2026-05-22</DATE>
+    </MEETING>
+</SYSTEM>

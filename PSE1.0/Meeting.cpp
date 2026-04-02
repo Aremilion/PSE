@@ -9,9 +9,9 @@ bool Meeting::isValid() const {
     if (identifier.empty() || isWhitespaceOnly(identifier) ||
         roomId.empty() || isWhitespaceOnly(roomId) ||
         label.empty() || isWhitespaceOnly(label) ||
-        !date.ok()) {
+        !date.ok() || ParticipationCount < 0) {
         return false;
-    }
+        }
     return true;
 }
 

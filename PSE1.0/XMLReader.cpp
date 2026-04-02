@@ -19,7 +19,6 @@ bool XMLReader::parseFile(const string& filename, SystemData& system) {
 
     TiXmlDocument doc(filename.c_str());
     if(!doc.LoadFile()){
-        e.cantOpenFile();
         cout << "Error: cannot open XML file.\n";
         return false;
     }

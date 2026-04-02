@@ -1,0 +1,11 @@
+<SYSTEM>
+    <ROOM>
+        <NAME>Room1</NAME>
+        <IDENTIFIER>R001</IDENTIFIER>
+        <CAPACITY>10</CAPACITY>
+    </ROOM>
+    <PARTICIPATION>
+        <MEETING>doesnotexist</MEETING>
+        <USER>Alice</USER>
+    </PARTICIPATION>
+</SYSTEM>

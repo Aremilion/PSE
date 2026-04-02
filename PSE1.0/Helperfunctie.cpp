@@ -13,12 +13,12 @@ bool isWhitespaceOnly(const std::string& s){
     }
     return true;
 }
-std::chrono::year_month_day createValidDate() {
-    return std::chrono::year_month_day{
-        std::chrono::year{2025},
-        std::chrono::month{5},
-        std::chrono::day{20}
-    };
+    std::chrono::year_month_day createValidDate() {
+        return std::chrono::year_month_day{
+            std::chrono::year{2025},
+            std::chrono::month{5},
+            std::chrono::day{20}
+        };
 
 }
 std::chrono::year_month_day createInvalidDate() {
@@ -26,5 +26,13 @@ std::chrono::year_month_day createInvalidDate() {
         std::chrono::year{2025},
         std::chrono::month{2},
         std::chrono::day{29}
+    };
+}
+
+std::chrono::year_month_day createDate(int y, unsigned m, unsigned d) {
+    return std::chrono::year_month_day{
+        std::chrono::year{y},
+        std::chrono::month{m},
+        std::chrono::day{d}
     };
 }

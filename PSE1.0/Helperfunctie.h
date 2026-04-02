@@ -12,5 +12,6 @@
 bool isWhitespaceOnly(const std::string& s);
 std::chrono::year_month_day createInvalidDate();
 std::chrono::year_month_day createValidDate();
+std::chrono::year_month_day createDate(int y , unsigned m , unsigned d);
 
 #endif //PSE1_0_WHITESPACEREMOVE_H

@@ -1,6 +1,3 @@
-//
-// Created by jules on 5/03/2026.
-//
 #include "gtest/gtest.h"
 #include "../Helperfunctie.h"
 #include "../Participation.h"
@@ -9,51 +6,81 @@
 #include "../SystemData.h"
 #include "../XMLReader.h"
 
-
-
 class HelperFunctieTest: public ::testing::Test {
 protected:
-    // You should make the members protected s.t. they can be
-    // accessed from sub-classes.
-
-    // virtual void SetUp() will be called before each test is run.  You
-    // should define it if you need to initialize the variables.
-    // Otherwise, this can be skipped.
-    virtual void SetUp() {
-    }
-
-    // virtual void TearDown() will be called after each test is run.
-    // You should define it if there is cleanup work to do.  Otherwise,
-    // you don't have to provide it.
-    virtual void TearDown() {
-    }
-
-
+    virtual void SetUp() {}
+    virtual void TearDown() {}
 };
 
-/*
------------------------------------
-meeting
------------------------------------
- */
+// isWhitespaceOnly
 
-TEST_F(HelperFunctieTest , isWhitespaceOnlyTests) {
+TEST_F(HelperFunctieTest, IsWhitespaceOnlyEmptyString) {
+    EXPECT_TRUE(isWhitespaceOnly(""));
+}
+
+TEST_F(HelperFunctieTest, IsWhitespaceOnlySingleSpace) {
+    EXPECT_TRUE(isWhitespaceOnly(" "));
+}
+
+TEST_F(HelperFunctieTest, IsWhitespaceOnlyMultipleSpaces) {
+    EXPECT_TRUE(isWhitespaceOnly("     "));
+}
+
+TEST_F(HelperFunctieTest, IsWhitespaceOnlySingleTab) {
+    EXPECT_TRUE(isWhitespaceOnly("\t"));
+}
+
+TEST_F(HelperFunctieTest, IsWhitespaceOnlySingleNewline) {
+    EXPECT_TRUE(isWhitespaceOnly("\n"));
+}
+
+TEST_F(HelperFunctieTest, IsWhitespaceOnlyMixedWhitespace) {
+    EXPECT_TRUE(isWhitespaceOnly(" \t\n "));
+}
+
+TEST_F(HelperFunctieTest, IsWhitespaceOnlySingleChar) {
+    EXPECT_FALSE(isWhitespaceOnly("a"));
+}
+
+TEST_F(HelperFunctieTest, IsWhitespaceOnlyLeadingSpaceThenText) {
     EXPECT_FALSE(isWhitespaceOnly(" test"));
+}
+
+TEST_F(HelperFunctieTest, IsWhitespaceOnlyTextThenTrailingSpace) {
+    EXPECT_FALSE(isWhitespaceOnly("test "));
+}
+
+TEST_F(HelperFunctieTest, IsWhitespaceOnlyTextWithInternalSpaces) {
     EXPECT_FALSE(isWhitespaceOnly("test spatie test"));
-    EXPECT_TRUE(isWhitespaceOnly("     " ));
 }
-/*
------------------------------------
-create (in)valid date test
------------------------------------
- */
-TEST_F(HelperFunctieTest, createValidDateTest) {
+
+// createValidDate
+
+TEST_F(HelperFunctieTest, CreateValidDateIsOk) {
+    EXPECT_TRUE(createValidDate().ok());
+}
+
+TEST_F(HelperFunctieTest, CreateValidDateMonthInRange) {
     auto d = createValidDate();
-    EXPECT_TRUE(d.ok());
-    EXPECT_FALSE(!d.ok());
+    EXPECT_TRUE((unsigned)d.month() >= 1 && (unsigned)d.month() <= 12);
 }
-TEST_F(HelperFunctieTest, createInvalidDateTest) {
+
+TEST_F(HelperFunctieTest, CreateValidDateDayInRange) {
+    auto d = createValidDate();
+    EXPECT_TRUE((unsigned)d.day() >= 1 && (unsigned)d.day() <= 31);
+}
+
+TEST_F(HelperFunctieTest, CreateValidDateUsableInMeeting) {
+    EXPECT_NO_FATAL_FAILURE(Meeting("Label", "M001", "Room1", createValidDate(), 1));
+}
+
+// createInvalidDate
+
+TEST_F(HelperFunctieTest, CreateInvalidDateHasOutOfRangeField) {
     auto d = createInvalidDate();
     EXPECT_FALSE(d.ok());
-    EXPECT_TRUE(!d.ok());
+}
+
+TEST_F(HelperFunctieTest, CreateInvalidDateCrashesInMeeting) {
+    EXPECT_DEATH(Meeting("Label", "M001", "Room1", createInvalidDate(), 1), ".*");
 }

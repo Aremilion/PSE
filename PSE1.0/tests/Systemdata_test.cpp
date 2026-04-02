@@ -31,6 +31,20 @@ protected:
     }
 };
 
+// happy day
+
+TEST_F(SystemDataTest, EmptySystemIsValid) {
+    EXPECT_TRUE(sys.isValid());
+}
+
+TEST_F(SystemDataTest, SystemWithRoomAndMeetingIsValid) {
+    addBasicRoom();
+    addBasicMeeting();
+    EXPECT_TRUE(sys.isValid());
+}
+
+// addRoom
+
 TEST_F(SystemDataTest, AddRoomHappyDay) {
     addBasicRoom();
     EXPECT_NE(sys.findRoomById("R001"), nullptr);
@@ -43,6 +57,21 @@ TEST_F(SystemDataTest, AddRoomZeroCapacity) {
     EXPECT_EQ(result->getCapacity(), 0);
 }
 
+TEST_F(SystemDataTest, AddRoomCapacityOne) {
+    sys.addRoom(Room("Room A", "R001", 1));
+    EXPECT_EQ(sys.findRoomById("R001")->getCapacity(), 1);
+}
+
+TEST_F(SystemDataTest, AddRoomCorrectCapacityStored) {
+    sys.addRoom(Room("Room A", "R001", 42));
+    EXPECT_EQ(sys.findRoomById("R001")->getCapacity(), 42);
+}
+
+TEST_F(SystemDataTest, AddRoomLargeCapacity) {
+    sys.addRoom(Room("Room A", "R001", 1000));
+    EXPECT_EQ(sys.findRoomById("R001")->getCapacity(), 1000);
+}
+
 TEST_F(SystemDataTest, AddMultipleRooms) {
     sys.addRoom(Room("Room A", "R001", 5));
     sys.addRoom(Room("Room B", "R002", 10));
@@ -50,10 +79,7 @@ TEST_F(SystemDataTest, AddMultipleRooms) {
     EXPECT_NE(sys.findRoomById("R002"), nullptr);
 }
 
-TEST_F(SystemDataTest, AddRoomCorrectCapacityStored) {
-    sys.addRoom(Room("Room A", "R001", 42));
-    EXPECT_EQ(sys.findRoomById("R001")->getCapacity(), 42);
-}
+// addMeeting
 
 TEST_F(SystemDataTest, AddMeetingHappyDay) {
     addBasicRoom();
@@ -71,6 +97,14 @@ TEST_F(SystemDataTest, AddMultipleMeetingsDifferentDates) {
     EXPECT_NE(sys.findMeetingById("M002"), nullptr);
 }
 
+TEST_F(SystemDataTest, AddMeetingDuplicateRoomAndDateDies) {
+    addBasicRoom("R001", 10);
+    sys.addMeeting(Meeting("A", "M001", "R001", createValidDate(), 0));
+    EXPECT_DEATH(sys.addMeeting(Meeting("B", "M002", "R001", createValidDate(), 0)), ".*");
+}
+
+// findRoomById
+
 TEST_F(SystemDataTest, FindRoomByIdHappyDay) {
     addBasicRoom("R001");
     EXPECT_EQ(sys.findRoomById("R001")->getIdentifier(), "R001");
@@ -80,12 +114,18 @@ TEST_F(SystemDataTest, FindRoomByIdNotFound) {
     EXPECT_EQ(sys.findRoomById("nonexistent"), nullptr);
 }
 
+TEST_F(SystemDataTest, FindRoomByIdEmptySystem) {
+    EXPECT_EQ(sys.findRoomById("R001"), nullptr);
+}
+
 TEST_F(SystemDataTest, FindRoomByIdCorrectRoomReturned) {
     sys.addRoom(Room("Room A", "R001", 5));
     sys.addRoom(Room("Room B", "R002", 10));
     EXPECT_EQ(sys.findRoomById("R002")->getCapacity(), 10);
     EXPECT_NE(sys.findRoomById("R002")->getCapacity(), 5);
 }
+
+// findMeetingById
 
 TEST_F(SystemDataTest, FindMeetingByIdHappyDay) {
     addBasicRoom();
@@ -97,6 +137,10 @@ TEST_F(SystemDataTest, FindMeetingByIdNotFound) {
     EXPECT_EQ(sys.findMeetingById("nonexistent"), nullptr);
 }
 
+TEST_F(SystemDataTest, FindMeetingByIdEmptySystem) {
+    EXPECT_EQ(sys.findMeetingById("M001"), nullptr);
+}
+
 TEST_F(SystemDataTest, FindMeetingByIdCorrectMeetingReturned) {
     addBasicRoom();
     sys.addMeeting(Meeting("Alpha", "M001", "R001", createValidDate(), 0));
@@ -105,7 +149,7 @@ TEST_F(SystemDataTest, FindMeetingByIdCorrectMeetingReturned) {
     EXPECT_NE(sys.findMeetingById("M002")->getLabel(), "Alpha");
 }
 
-// ─── addParticipation / countParticipants ───────────────────────────────────
+// addParticipation / countParticipants
 
 TEST_F(SystemDataTest, AddParticipationHappyDay) {
     addBasicRoom("R001", 10);
@@ -125,60 +169,38 @@ TEST_F(SystemDataTest, AddMultipleParticipantsWithinCapacity) {
     EXPECT_EQ(sys.countParticipants("M001"), 3);
 }
 
+TEST_F(SystemDataTest, AddParticipationExactlyAtCapacity) {
+    addBasicRoom("R001", 2);
+    addBasicMeeting("M001", "R001");
+    Meeting* mp = sys.findMeetingById("M001");
+    sys.addParticipation(Participation("M001", "Alice"), *mp);
+    sys.addParticipation(Participation("M001", "Bob"), *mp);
+    EXPECT_EQ(sys.countParticipants("M001"), 2);
+}
+
+TEST_F(SystemDataTest, AddParticipationOverCapacityDies) {
+    addBasicRoom("R001", 1);
+    addBasicMeeting("M001", "R001");
+    Meeting* mp = sys.findMeetingById("M001");
+    sys.addParticipation(Participation("M001", "Alice"), *mp);
+    EXPECT_DEATH(sys.addParticipation(Participation("M001", "Bob"), *mp), ".*");
+}
+
+TEST_F(SystemDataTest, AddDuplicateParticipantDies) {
+    addBasicRoom("R001", 10);
+    sys.addMeeting(Meeting("A", "M001", "R001", createValidDate(), 0));
+    Meeting* mp = sys.findMeetingById("M001");
+    sys.addParticipation(Participation("M001", "Bob"), *mp);
+    EXPECT_DEATH(sys.addParticipation(Participation("M001", "Bob"), *mp), ".*");
+}
+
 TEST_F(SystemDataTest, CountParticipantsNoParticipations) {
     addBasicRoom();
     addBasicMeeting("M001");
     EXPECT_EQ(sys.countParticipants("M001"), 0);
 }
 
-TEST_F(SystemDataTest, AddParticipationOverCapacityInvalidatesSystem) {
-    addBasicRoom("R001", 1);
-    addBasicMeeting("M001", "R001");
-    Meeting* mp = sys.findMeetingById("M001");
-    sys.addParticipation(Participation("M001", "Alice"), *mp);
-    // second participant exceeds capacity of 1 → isValid() should die
-
-    EXPECT_DEATH(sys.addParticipation(Participation("M001", "Bob"), *mp), ".*");
-}
-
-TEST_F(SystemDataTest, EmptySystemIsValid) {
-    EXPECT_TRUE(sys.isValid());
-}
-
-TEST_F(SystemDataTest, SystemWithRoomAndMeetingIsValid) {
-    addBasicRoom();
-    addBasicMeeting();
-    EXPECT_TRUE(sys.isValid());
-}
-
-TEST_F(SystemDataTest, TwoMeetingsSameRoomSameDateInvalidatesSystem) {
-    addBasicRoom("R001", 10);
-    sys.addMeeting(Meeting("A", "M001", "R001", createValidDate(), 0));
-    // adding second meeting same room+date bypasses addMeeting's precondition
-    // so we test isValid() directly detects the conflict
-    EXPECT_DEATH(sys.addMeeting(Meeting("B", "M002", "R001", createValidDate(), 0));, ".*");
-}
-
-TEST_F(SystemDataTest, OnePersonInTwoMeetingsInvalidatesSystem) {
-    addBasicRoom("R001", 10);
-    sys.addMeeting(Meeting("A", "M001", "R001", createValidDate(), 0));
-    Meeting* mp = sys.findMeetingById("M001");  // grab AFTER adding
-
-    sys.addParticipation(Participation("M001", "Bob"), *mp);
-
-    EXPECT_DEATH(sys.addParticipation(Participation("M001", "Bob"), *mp), ".*");
-}
-
-TEST_F(SystemDataTest, ProcessMeetingsConflictRemovesSecondMeeting) {
-    addBasicRoom("R001", 10);
-    auto date = createValidDate();
-    sys.addMeeting(Meeting("A", "M001", "R001", date, 0));
-
-    EXPECT_DEATH(
-        sys.addMeeting(Meeting("B", "M002", "R001", date, 0)),
-        ".*"
-    );
-}
+// writeStatusReport
 
 TEST_F(SystemDataTest, WriteStatusReportHappyDay) {
     addBasicRoom();
@@ -195,24 +217,37 @@ TEST_F(SystemDataTest, WriteStatusReportCreatesFile) {
     EXPECT_TRUE(f.is_open());
 }
 
+TEST_F(SystemDataTest, WriteStatusReportEmptySystem) {
+    EXPECT_TRUE(sys.writeStatusReport("test_report_empty.txt"));
+}
+
 TEST_F(SystemDataTest, WriteStatusReportInvalidPathReturnsFalse) {
     EXPECT_FALSE(sys.writeStatusReport("/nonexistent_dir/report.txt"));
 }
 
+// ymd_to_dmy
+
 TEST_F(SystemDataTest, YmdToDmyHappyDay) {
-    auto date = std::chrono::year_month_day(
-        std::chrono::year(2026), std::chrono::month(3), std::chrono::day(10));
+    auto date = createDate(2026, 3, 10);
     EXPECT_EQ(SystemData::ymd_to_dmy(date), "10/03/2026");
 }
 
 TEST_F(SystemDataTest, YmdToDmyLeadingZeroes) {
-    auto date = std::chrono::year_month_day(
-        std::chrono::year(2025), std::chrono::month(1), std::chrono::day(5));
+    auto date = createDate(2025, 1, 5);
     EXPECT_EQ(SystemData::ymd_to_dmy(date), "05/01/2025");
 }
 
-TEST_F(SystemDataTest, YmdToDmyEndOfYear) {
-    auto date = std::chrono::year_month_day(
-        std::chrono::year(2024), std::chrono::month(12), std::chrono::day(31));
+TEST_F(SystemDataTest, YmdToDmyFirstDayOfYear) {
+    auto date = createDate(2025, 1, 1);
+    EXPECT_EQ(SystemData::ymd_to_dmy(date), "01/01/2025");
+}
+
+TEST_F(SystemDataTest, YmdToDmyLastDayOfYear) {
+    auto date = createDate(2024, 12, 31);
+    EXPECT_EQ(SystemData::ymd_to_dmy(date), "31/12/2024");
+}
+
+TEST_F(SystemDataTest, YmdToDmyEndOfYearNotAmericanFormat) {
+    auto date = createDate(2024, 12, 31);
     EXPECT_NE(SystemData::ymd_to_dmy(date), "12/31/2024");
 }
