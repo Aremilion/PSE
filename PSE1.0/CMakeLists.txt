@@ -86,7 +86,7 @@ add_executable(generate_contracts generate_contracts.cpp)
 target_compile_features(generate_contracts PRIVATE cxx_std_20)
 
 add_custom_target(contracts
-        COMMAND doxygen Doxyfile
+        COMMAND doxygen docs/Doxyfile
         COMMAND generate_contracts ${CMAKE_SOURCE_DIR}
         DEPENDS generate_contracts
         COMMENT "Contracts genereren..."
@@ -95,5 +95,5 @@ add_custom_target(contracts
 
 
 target_compile_definitions(debug_target PRIVATE
-        TEST_XML_PATH="${CMAKE_SOURCE_DIR}/tests/XML-testfiles/"
+        TEST_XML_PATH=\"${CMAKE_SOURCE_DIR}/tests/XML-testfiles/\"
 )
