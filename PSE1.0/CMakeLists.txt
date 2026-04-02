@@ -81,6 +81,18 @@ add_executable(debug_target ${DEBUG_SOURCE_FILES}
 # Link library
 target_link_libraries(debug_target gtest libgtest_main.a)
 
+# Contract generator
+add_executable(generate_contracts generate_contracts.cpp)
+target_compile_features(generate_contracts PRIVATE cxx_std_20)
+
+add_custom_target(contracts
+        COMMAND doxygen Doxyfile
+        COMMAND generate_contracts ${CMAKE_SOURCE_DIR}
+        DEPENDS generate_contracts
+        COMMENT "Contracts genereren..."
+        WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
+)
+
 
 target_compile_definitions(debug_target PRIVATE
         TEST_XML_PATH="${CMAKE_SOURCE_DIR}/tests/XML-testfiles/"
