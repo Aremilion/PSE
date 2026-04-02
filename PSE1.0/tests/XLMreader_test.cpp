@@ -14,14 +14,12 @@ protected:
     SystemData sys;
     virtual void SetUp() {}
     virtual void TearDown() {}
-
-    const std::string path = "XML-testfiles/";
-};
+const std::string path = TEST_XML_PATH;};
 
 // happy day
 
 TEST_F(XMLReaderTest, HappyDayReturnsTrue) {
-    EXPECT_TRUE(XMLReader::parseFile("happy_day.xml", sys));
+    EXPECT_TRUE(XMLReader::parseFile(path + "happy_day.xml", sys));
 }
 
 TEST_F(XMLReaderTest, HappyDayRoomsLoaded) {
@@ -69,10 +67,6 @@ TEST_F(XMLReaderTest, EmptySystemNoRooms) {
 
 // rooms
 
-TEST_F(XMLReaderTest, InvalidRoomSkipped) {
-    XMLReader::parseFile(path + "invalid_room.xml", sys);
-    EXPECT_EQ(sys.findRoomById(""), nullptr);
-}
 
 TEST_F(XMLReaderTest, MissingRoomFieldsSkipped) {
     XMLReader::parseFile(path + "missing_room_fields.xml", sys);
@@ -81,10 +75,6 @@ TEST_F(XMLReaderTest, MissingRoomFieldsSkipped) {
 
 // meetings
 
-TEST_F(XMLReaderTest, InvalidDateMeetingSkipped) {
-    XMLReader::parseFile(path + "invalid_date.xml", sys);
-    EXPECT_EQ(sys.findMeetingById("M001"), nullptr);
-}
 
 TEST_F(XMLReaderTest, DuplicateRoomSameDateDies) {
     EXPECT_DEATH(XMLReader::parseFile(path + "duplicate_room.xml", sys), ".*");

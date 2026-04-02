@@ -5,6 +5,11 @@
 #include <map>
 using namespace std;
 
+static string safeGetText(TiXmlElement* elem) {
+    const char* text = elem->GetText();
+    return text ? text : "";
+}
+
 
 std::chrono::year_month_day XMLReader::parseDate(const string& DateString) {
     int year,month,day;
@@ -47,10 +52,9 @@ void XMLReader::parseRooms(TiXmlElement* root, SystemData& system) {
         if(!roomElem->FirstChildElement("NAME") || !roomElem->FirstChildElement("IDENTIFIER") || !roomElem->FirstChildElement("CAPACITY"))
             continue;
 
-        string name = roomElem->FirstChildElement("NAME")->GetText();
-        string id = roomElem->FirstChildElement("IDENTIFIER")->GetText();
-        int cap = atoi(roomElem->FirstChildElement("CAPACITY")->GetText());  //atoi maakt van een string een int
-
+        string name = safeGetText(roomElem->FirstChildElement("NAME"));
+        string id   = safeGetText(roomElem->FirstChildElement("IDENTIFIER"));
+        int cap     = atoi(safeGetText(roomElem->FirstChildElement("CAPACITY")).c_str());
 
         Room r(name, id, cap);
         if(r.isValid())
@@ -61,44 +65,40 @@ void XMLReader::parseRooms(TiXmlElement* root, SystemData& system) {
 }
 
 void XMLReader::parseMeetingsAndParticipations(TiXmlElement* root, SystemData& system) {
-    // Eerst alle meetings parsen
-    std::map<std::string, Meeting*> meetingMap; // map: meetingId -> Meeting*
+    std::map<std::string, Meeting*> meetingMap;
     for (TiXmlElement* mElem = root->FirstChildElement("MEETING"); mElem; mElem = mElem->NextSiblingElement("MEETING")) {
         if (!mElem->FirstChildElement("LABEL") || !mElem->FirstChildElement("IDENTIFIER") ||
             !mElem->FirstChildElement("ROOM") || !mElem->FirstChildElement("DATE"))
             continue;
 
-        string label = mElem->FirstChildElement("LABEL")->GetText();
-        string id = mElem->FirstChildElement("IDENTIFIER")->GetText();
-        string room = mElem->FirstChildElement("ROOM")->GetText();
-        string date = mElem->FirstChildElement("DATE")->GetText();
+        string label = safeGetText(mElem->FirstChildElement("LABEL"));
+        string id    = safeGetText(mElem->FirstChildElement("IDENTIFIER"));
+        string room  = safeGetText(mElem->FirstChildElement("ROOM"));
+        string date  = safeGetText(mElem->FirstChildElement("DATE"));
 
         auto parsedDate = parseDate(date);
-        Meeting mt(label, id, room, parsedDate , 0 );
+        Meeting mt(label, id, room, parsedDate, 0);
 
         if (mt.isValid()) {
             system.addMeeting(mt);
-            // voeg pointer naar meeting toe in map zodat participations de meeting kunnen vinden
             meetingMap[id] = system.findMeetingById(id);
         } else {
             cout << "Warning: invalid meeting skipped.\n";
         }
     }
 
-    // Daarna alle participations parsen
     for (TiXmlElement* pElem = root->FirstChildElement("PARTICIPATION"); pElem; pElem = pElem->NextSiblingElement("PARTICIPATION")) {
         if (!pElem->FirstChildElement("MEETING") || !pElem->FirstChildElement("USER"))
             continue;
 
-        string meetingId = pElem->FirstChildElement("MEETING")->GetText();
-        string user = pElem->FirstChildElement("USER")->GetText();
+        string meetingId = safeGetText(pElem->FirstChildElement("MEETING"));
+        string user      = safeGetText(pElem->FirstChildElement("USER"));
 
         Participation p(meetingId, user);
 
-        // check of de meeting bestaat
         auto it = meetingMap.find(meetingId);
         if (p.isValid() && it != meetingMap.end()) {
-            system.addParticipation(p, *(it->second)); // nu kennen we de meeting
+            system.addParticipation(p, *(it->second));
         } else {
             cout << "Warning: invalid participation or unknown meeting skipped.\n";
         }

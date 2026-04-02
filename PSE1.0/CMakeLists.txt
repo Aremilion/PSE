@@ -80,3 +80,8 @@ add_executable(debug_target ${DEBUG_SOURCE_FILES}
 )
 # Link library
 target_link_libraries(debug_target gtest libgtest_main.a)
+
+
+target_compile_definitions(debug_target PRIVATE
+        TEST_XML_PATH="${CMAKE_SOURCE_DIR}/tests/XML-testfiles/"
+)
