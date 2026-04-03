@@ -1,4 +1,7 @@
 #include "XMLReader.h"
+#include "Campus.h"
+#include "Building.h"
+#include "Room.h"
 #include <iostream>
 #include <sstream>
 #include <chrono>
@@ -12,7 +15,7 @@ static string safeGetText(TiXmlElement* elem) {
 
 
 std::chrono::year_month_day XMLReader::parseDate(const string& DateString) {
-    int year,month,day;
+    int year, month, day;
     char dash;
     std::stringstream ss(DateString);
     ss >> year >> dash >> month >> dash >> day;
@@ -23,20 +26,22 @@ std::chrono::year_month_day XMLReader::parseDate(const string& DateString) {
 bool XMLReader::parseFile(const string& filename, SystemData& system) {
 
     TiXmlDocument doc(filename.c_str());
-    if(!doc.LoadFile()){
+    if (!doc.LoadFile()) {
         return false;
     }
 
     TiXmlElement* root = doc.FirstChildElement("SYSTEM");
-    if(!root){
+    if (!root) {
         return false;
     }
 
+    // Extension: parse campuses and buildings BEFORE rooms (as per use-case extension)
+    parseCampuses(root, system);
+    parseBuildings(root, system);
     parseRooms(root, system);
     parseMeetingsAndParticipations(root, system);
 
-
-    if(!system.isValid()){
+    if (!system.isValid()) {
         cout << "Error: system consistency check failed.\n";
         return false;
     }
@@ -45,26 +50,126 @@ bool XMLReader::parseFile(const string& filename, SystemData& system) {
 }
 
 
-void XMLReader::parseRooms(TiXmlElement* root, SystemData& system) {
-    for(TiXmlElement* roomElem = root->FirstChildElement("ROOM"); roomElem; roomElem = roomElem->NextSiblingElement("ROOM")){
-        if(!roomElem->FirstChildElement("NAME") || !roomElem->FirstChildElement("IDENTIFIER") || !roomElem->FirstChildElement("CAPACITY"))
+// C. FOR EACH CAMPUS element
+void XMLReader::parseCampuses(TiXmlElement* root, SystemData& system) {
+    for (TiXmlElement* campusElem = root->FirstChildElement("CAMPUS");
+         campusElem;
+         campusElem = campusElem->NextSiblingElement("CAMPUS"))
+    {
+        // Step 1: Read information about the campus
+        if (!campusElem->FirstChildElement("NAME") || !campusElem->FirstChildElement("IDENTIFIER")) {
+            cout << "Error: CAMPUS element is missing NAME or IDENTIFIER — skipping.\n";
             continue;
+        }
 
-        string name = safeGetText(roomElem->FirstChildElement("NAME"));
-        string id   = safeGetText(roomElem->FirstChildElement("IDENTIFIER"));
-        int cap     = atoi(safeGetText(roomElem->FirstChildElement("CAPACITY")).c_str());
+        string name = safeGetText(campusElem->FirstChildElement("NAME"));
+        string id   = safeGetText(campusElem->FirstChildElement("IDENTIFIER"));
 
-        Room r(name, id, cap);
-        if(r.isValid())
+        Campus campus(name, id);
+
+        // Step 2 & 3: Check validity; add or print error
+        if (campus.isValid()) {
+            system.addCampus(campus);
+        } else {
+            cout << "Error: invalid campus data (name='" << name
+                 << "', id='" << id << "') — skipping.\n";
+        }
+    }
+}
+
+void XMLReader::parseBuildings(TiXmlElement* root, SystemData& system) {
+    for (TiXmlElement* buildingElem = root->FirstChildElement("BUILDING");
+         buildingElem;
+         buildingElem = buildingElem->NextSiblingElement("BUILDING"))
+    {
+        if (!buildingElem->FirstChildElement("NAME")       ||
+            !buildingElem->FirstChildElement("IDENTIFIER") ||
+            !buildingElem->FirstChildElement("CAMPUS"))
+        {
+            cout << "Error: BUILDING element is missing NAME, IDENTIFIER, or CAMPUS — skipping.\n";
+            continue;
+        }
+
+        string name     = safeGetText(buildingElem->FirstChildElement("NAME"));
+        string id       = safeGetText(buildingElem->FirstChildElement("IDENTIFIER"));
+        string campusId = safeGetText(buildingElem->FirstChildElement("CAMPUS"));
+
+        // Look up the Campus object by its identifier
+        Campus* campus = system.findCampusById(campusId);
+        if (!campus) {
+            cout << "Error: building '" << name << "' references unknown campus '"
+                 << campusId << "' — skipping.\n";
+            continue;
+        }
+
+        Building building(name, id, campus);
+
+        if (building.isValid()) {
+            system.addBuilding(building);
+        } else {
+            cout << "Error: invalid building data (name='" << name
+                 << "', id='" << id << "') — skipping.\n";
+        }
+    }
+}
+
+void XMLReader::parseRooms(TiXmlElement* root, SystemData& system) {
+    for (TiXmlElement* roomElem = root->FirstChildElement("ROOM");
+         roomElem;
+         roomElem = roomElem->NextSiblingElement("ROOM"))
+    {
+        if (!roomElem->FirstChildElement("NAME")       ||
+            !roomElem->FirstChildElement("IDENTIFIER") ||
+            !roomElem->FirstChildElement("CAPACITY")   ||
+            !roomElem->FirstChildElement("CAMPUS")     ||
+            !roomElem->FirstChildElement("BUILDING"))
+        {
+            cout << "Error: ROOM element is missing required fields — skipping.\n";
+            continue;
+        }
+
+        string name       = safeGetText(roomElem->FirstChildElement("NAME"));
+        string id         = safeGetText(roomElem->FirstChildElement("IDENTIFIER"));
+        int    cap        = atoi(safeGetText(roomElem->FirstChildElement("CAPACITY")).c_str());
+        string campusId   = safeGetText(roomElem->FirstChildElement("CAMPUS"));
+        string buildingId = safeGetText(roomElem->FirstChildElement("BUILDING"));
+
+        Campus* campus = system.findCampusById(campusId);
+        if (!campus) {
+            cout << "Error: room '" << name << "' references unknown campus '"
+                 << campusId << "' — skipping.\n";
+            continue;
+        }
+
+        Building* building = system.findBuildingById(buildingId);
+        if (!building) {
+            cout << "Error: room '" << name << "' references unknown building '"
+                 << buildingId << "' — skipping.\n";
+            continue;
+        }
+
+        Room r(name, id, cap, building, campus);
+
+        if (r.isValid()) {
             system.addRoom(r);
+        } else {
+            cout << "Error: invalid room data (name='" << name
+                 << "', id='" << id << "') — skipping.\n";
+        }
     }
 }
 
 void XMLReader::parseMeetingsAndParticipations(TiXmlElement* root, SystemData& system) {
     std::map<std::string, Meeting*> meetingMap;
-    for (TiXmlElement* mElem = root->FirstChildElement("MEETING"); mElem; mElem = mElem->NextSiblingElement("MEETING")) {
-        if (!mElem->FirstChildElement("LABEL") || !mElem->FirstChildElement("IDENTIFIER") ||
-            !mElem->FirstChildElement("ROOM") || !mElem->FirstChildElement("DATE"))
+
+    for (TiXmlElement* mElem = root->FirstChildElement("MEETING");
+         mElem;
+         mElem = mElem->NextSiblingElement("MEETING"))
+    {
+        if (!mElem->FirstChildElement("LABEL")      ||
+            !mElem->FirstChildElement("IDENTIFIER") ||
+            !mElem->FirstChildElement("ROOM")       ||
+            !mElem->FirstChildElement("DATE"))
             continue;
 
         string label = safeGetText(mElem->FirstChildElement("LABEL"));
@@ -81,7 +186,10 @@ void XMLReader::parseMeetingsAndParticipations(TiXmlElement* root, SystemData& s
         }
     }
 
-    for (TiXmlElement* pElem = root->FirstChildElement("PARTICIPATION"); pElem; pElem = pElem->NextSiblingElement("PARTICIPATION")) {
+    for (TiXmlElement* pElem = root->FirstChildElement("PARTICIPATION");
+         pElem;
+         pElem = pElem->NextSiblingElement("PARTICIPATION"))
+    {
         if (!pElem->FirstChildElement("MEETING") || !pElem->FirstChildElement("USER"))
             continue;
 

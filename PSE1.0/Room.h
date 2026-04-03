@@ -2,6 +2,8 @@
 #define ROOM_H
 
 #include <string>
+#include "Campus.h"
+#include "Building.h"
 
 using namespace std;
 
@@ -10,6 +12,8 @@ private:
     string name;
     string identifier;
     int capacity;
+    Campus* campus;
+    Building* building;
 
 public:
 
@@ -20,7 +24,7 @@ public:
     * @param capacity De capaciteit van de room.
     * @pre De aangemaakte Room moet valid zijn.
     */
-    Room(const string& name, const string& id, int capacity);
+    Room(const string& name, const string& id, int capacity , Building* building , Campus* campus );
 
     /**
     * @brief Deze functie geeft de naam van de Room terug.
@@ -42,6 +46,20 @@ public:
     * @pre Room is valid.
     */
     [[nodiscard]] int getCapacity() const;
+
+    /**
+* @brief Deze functie geeft de campus van de Room terug.
+* @return De Campus van de Room als Campus-element.
+* @pre Room is valid.
+*/
+    [[nodiscard]] Campus* getCampus() const;
+
+    /**
+* @brief Deze functie geeft de Building van de Room terug.
+* @return De Building van de Room als Building element.
+* @pre Room is valid.
+*/
+    [[nodiscard]] Building* getBuilding() const;
 
     /**
     * @brief Deze functie controleert of de Room geldig is.

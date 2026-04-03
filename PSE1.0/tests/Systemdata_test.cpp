@@ -5,6 +5,8 @@
 #include "../Participation.h"
 #include "../DesignByContract.h"
 #include "../Helperfunctie.h"
+#include "../Campus.h"
+#include "../Building.h"
 
 #include <string>
 #include <chrono>
@@ -14,20 +16,28 @@
 class SystemDataTest : public ::testing::Test {
 protected:
     SystemData sys;
+    Campus* campus;
+    Building* building;
 
-    void SetUp() override {}
+    void SetUp() override {
+        campus   = new Campus("Campus Drie Eiken", "Campus_CDE");
+        building = new Building("Gebouw R", "CDE_R", campus);
+    }
+
     void TearDown() override {
         std::remove("test_report.txt");
         std::remove("test_report_exists.txt");
         std::remove("test_report_empty.txt");
+        delete building;
+        delete campus;
     }
 
     void addBasicRoom(const string& id = "R001", int capacity = 10) {
-        sys.addRoom(Room("Room1", id, capacity));
+        sys.addRoom(Room("Room1", id, capacity, building, campus));
     }
 
     Meeting addBasicMeeting(const string& meetingId = "M001",
-                            const string& roomId   = "R001",
+                            const string& roomId    = "R001",
                             std::chrono::year_month_day date = createValidDate(),
                             int participationCount = 0) {
         Meeting m("Team Meeting", meetingId, roomId, date, participationCount);
@@ -56,30 +66,30 @@ TEST_F(SystemDataTest, AddRoomHappyDay) {
 }
 
 TEST_F(SystemDataTest, AddRoomZeroCapacity) {
-    sys.addRoom(Room("Room B", "R002", 0));
+    sys.addRoom(Room("Room B", "R002", 0, building, campus));
     Room* result = sys.findRoomById("R002");
     EXPECT_NE(result, nullptr);
     EXPECT_EQ(result->getCapacity(), 0);
 }
 
 TEST_F(SystemDataTest, AddRoomCapacityOne) {
-    sys.addRoom(Room("Room A", "R001", 1));
+    sys.addRoom(Room("Room A", "R001", 1, building, campus));
     EXPECT_EQ(sys.findRoomById("R001")->getCapacity(), 1);
 }
 
 TEST_F(SystemDataTest, AddRoomCorrectCapacityStored) {
-    sys.addRoom(Room("Room A", "R001", 42));
+    sys.addRoom(Room("Room A", "R001", 42, building, campus));
     EXPECT_EQ(sys.findRoomById("R001")->getCapacity(), 42);
 }
 
 TEST_F(SystemDataTest, AddRoomLargeCapacity) {
-    sys.addRoom(Room("Room A", "R001", 1000));
+    sys.addRoom(Room("Room A", "R001", 1000, building, campus));
     EXPECT_EQ(sys.findRoomById("R001")->getCapacity(), 1000);
 }
 
 TEST_F(SystemDataTest, AddMultipleRooms) {
-    sys.addRoom(Room("Room A", "R001", 5));
-    sys.addRoom(Room("Room B", "R002", 10));
+    sys.addRoom(Room("Room A", "R001", 5,  building, campus));
+    sys.addRoom(Room("Room B", "R002", 10, building, campus));
     EXPECT_NE(sys.findRoomById("R001"), nullptr);
     EXPECT_NE(sys.findRoomById("R002"), nullptr);
 }
@@ -124,8 +134,8 @@ TEST_F(SystemDataTest, FindRoomByIdEmptySystem) {
 }
 
 TEST_F(SystemDataTest, FindRoomByIdCorrectRoomReturned) {
-    sys.addRoom(Room("Room A", "R001", 5));
-    sys.addRoom(Room("Room B", "R002", 10));
+    sys.addRoom(Room("Room A", "R001", 5,  building, campus));
+    sys.addRoom(Room("Room B", "R002", 10, building, campus));
     EXPECT_EQ(sys.findRoomById("R002")->getCapacity(), 10);
     EXPECT_NE(sys.findRoomById("R002")->getCapacity(), 5);
 }
@@ -179,7 +189,7 @@ TEST_F(SystemDataTest, AddParticipationExactlyAtCapacity) {
     addBasicMeeting("M001", "R001");
     Meeting* mp = sys.findMeetingById("M001");
     sys.addParticipation(Participation("M001", "Alice"), *mp);
-    sys.addParticipation(Participation("M001", "Bob"), *mp);
+    sys.addParticipation(Participation("M001", "Bob"),   *mp);
     EXPECT_EQ(sys.countParticipants("M001"), 2);
 }
 

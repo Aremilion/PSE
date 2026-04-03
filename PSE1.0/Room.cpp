@@ -2,13 +2,15 @@
 #include "Helperfunctie.h"
 #include <cassert>
 #include "DesignByContract.h"
+#include "Campus.h"
+#include "Building.h"
 
 
 
 bool Room::isValid() const {
     if (name.empty() || isWhitespaceOnly(name) ||
         identifier.empty() || isWhitespaceOnly(identifier) ||
-        capacity<0) {
+        capacity<0 ||  campus == nullptr || building == nullptr) {
         return false;
     }
 
@@ -19,12 +21,16 @@ bool Room::isValid() const {
 
 
 
-Room::Room(const string& name, const string& id, int capacity){
+Room::Room(const string& name, const string& id, int capacity ,  Building* building , Campus* campus){
     this->name = name;
     this->identifier = id;
     this->capacity = capacity;
+    this ->campus = campus;
+    this-> building = building;
     ENSURE(isValid() , "All rooms should have valid data.");
 }
+
+
 
 string Room::getName() const {
     REQUIRE(isValid(),
@@ -41,4 +47,15 @@ int Room::getCapacity() const {
     REQUIRE(isValid(),
         "Room element should be valid to get a Room Capacity. ");
     return capacity;
+}
+
+Campus* Room::getCampus() const {
+
+    REQUIRE(isValid(), "Room element needs to be valid to get the Campus.") ;
+    return campus ;
+}
+
+Building* Room::getBuilding() const {
+    REQUIRE(isValid() , "Room element needs to be valid to get the Building.") ;
+    return building ;
 }

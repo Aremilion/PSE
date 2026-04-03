@@ -46,6 +46,10 @@ set(DEBUG_SOURCE_FILES Room.cpp
         tests/DEBUG_main.cpp
         tests/HelperFunctie_test.cpp
         tests/XLMreader_test.cpp
+        Building.cpp
+        Building.h
+        Campus.cpp
+        Campus.h
 )
 # Create RELEASE target
 add_executable(release_target ${RELEASE_SOURCE_FILES}

@@ -54,6 +54,24 @@ private:
     * @return De datum als std::chrono::year_month_day.
     */
     static std::chrono::year_month_day parseDate(const string &DateString);
+
+    /**
+     * @brief deze functie parsed een xml bestand tot een campus-object
+     * @details verwacht een xml-bestand met campussen in.
+     * @param root
+     * @param system
+     * @return een campus element
+     */
+    static void parseCampuses(TiXmlElement* root, SystemData& system) ;
+
+    /**
+    * @brief deze functie parsed een xml bestand tot een buidling-object
+    * @details verwacht een xml-bestand met Buidlings in.
+    * @param root
+    * @param system
+    * @return een Buildings element
+    */
+    static void parseBuildings(TiXmlElement* root, SystemData& system);
 };
 
 #endif

@@ -37,6 +37,34 @@ bool SystemData::isValid()  {
     return true;
 };
 
+void SystemData::addCampus(const Campus& c) {
+    REQUIRE(isValid(), "SystemData should be valid before adding a campus.");
+    campuses.push_back(c);
+    ENSURE(isValid(), "SystemData must be valid after adding a campus.");
+}
+
+void SystemData::addBuilding(const Building& b) {
+    REQUIRE(isValid(), "SystemData should be valid before adding a building.");
+    buildings.push_back(b);
+    ENSURE(isValid(), "SystemData must be valid after adding a building.");
+}
+
+Campus* SystemData::findCampusById(const string& id) {
+    for (auto& c : campuses) {
+        if (c.getIdentifier() == id)
+            return &c;
+    }
+    return nullptr;
+}
+
+Building* SystemData::findBuildingById(const string& id) {
+    for (auto& b : buildings) {
+        if (b.getIdentifier() == id)
+            return &b;
+    }
+    return nullptr;
+}
+
 
 void SystemData::addRoom(const Room& r) {
     REQUIRE(isValid(),

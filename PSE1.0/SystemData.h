@@ -12,6 +12,8 @@ using namespace std;
 class Meeting;
 class Room;
 class Participation;
+class Campus;
+class Building;
 
 class SystemData {
 
@@ -19,6 +21,8 @@ private:
     vector<Room> rooms;
     vector<Meeting> meetings;
     vector<Participation> participations;
+    vector<Building> buildings;
+    vector<Campus> campuses;
 
 
 public:
@@ -55,14 +59,32 @@ public:
     */
     void addParticipation(const Participation& p , Meeting& m);
 
+
     /**
-    * @brief Deze functie verwerkt alle meetings(m) in het systeem en detecteert conflicten.
-    * @details Overloopt alle meetings en controleert of een room op een bepaalde datum
-    * al bezet is. Bij een conflict wordt de meeting geannuleerd en verwijderd uit het systeem.
-    * Succesvolle meetings worden uitgeprint naar de console.
+* @brief Deze functie voegt een Participation element toe aan het systeem.
+* @param p een Participation element dat als input waarde van de functie gegeven wordt. Dit is het element dat,
+* indien alle SystemData valid is, wordt toegevoegd aan de vector participations, bevattende alle participations die reeds
+* aan het systeem zijn toegevoegd.
+* @pre SystemData is valid.
+* @post Participation p is toegevoegd aan participations. SystemData blijft valid.
+* @see Participation
+*/
+    void addCampus(const Campus& c);
+
+    /**
+    * @brief Deze functie verwerkt alle Campussen in het systeem en detecteert conflicten.
+    * @details Overloopt alle Campussen. En voegt toe aan het systeem
     * @pre SystemData is valid.
-    * @post Alle meetings met een roomconflict zijn verwijderd. SystemData blijft valid.
-    * @see Meeting, Room
+    * @post Alle campussen met een roomconflict zijn verwijderd. SystemData blijft valid.
+    */
+
+    void addBuilding(const Building& b);
+
+    /**
+    * @brief Deze functie verwerkt alle Buildings in het systeem en detecteert conflicten.
+    * @details Overloopt alle Buildings, in campussen. En voegt toe aan het systeem
+    * @pre SystemData is valid.
+    * @post Alle campussen met een roomconflict zijn verwijderd. SystemData blijft valid.
     */
     void processMeetings();
 
@@ -81,6 +103,22 @@ public:
     * @see Meeting
     */
     Meeting* findMeetingById(const string& id);
+
+    /**
+    * @brief Deze functie zoekt een Campus op basis van zijn identifier.
+    * @param id De identifier van de te zoeken Campus.
+    * @return Een pointer naar de gevonden Campus, of nullptr als er geen Campus met die id bestaat.
+    * @see Campus
+    */
+    Campus* findCampusById(const string& id);
+
+    /**
+    * @brief Deze functie zoekt een Building op basis van zijn identifier.
+    * @param id De identifier van de te zoeken Building.
+    * @return Een pointer naar de gevonden Building, of nullptr als er geen Building met die id bestaat.
+    * @see Meeting
+    */
+    Building* findBuildingById(const string& id);
 
     /**
     * @brief Telt het aantal participations voor een specifieke meeting.
