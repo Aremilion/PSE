@@ -6,6 +6,7 @@
 #include "Room.h"
 #include "Meeting.h"
 #include "Participation.h"
+#include "Renovation.h"
 
 using namespace std;
 
@@ -14,6 +15,7 @@ class Room;
 class Participation;
 class Campus;
 class Building;
+class Renovation;
 
 class SystemData {
 
@@ -23,6 +25,7 @@ private:
     vector<Participation> participations;
     vector<Building> buildings;
     vector<Campus> campuses;
+    vector<Renovation> renovations;
 
 
 public:
@@ -61,24 +64,50 @@ public:
 
 
     /**
-* @brief Deze functie voegt een Participation element toe aan het systeem.
-* @param p een Participation element dat als input waarde van de functie gegeven wordt. Dit is het element dat,
-* indien alle SystemData valid is, wordt toegevoegd aan de vector participations, bevattende alle participations die reeds
-* aan het systeem zijn toegevoegd.
-* @pre SystemData is valid.
-* @post Participation p is toegevoegd aan participations. SystemData blijft valid.
-* @see Participation
-*/
+     * @brief Deze functie voegt een Campus element toe aan het systeem.
+     * @param c een Campus element dat als input waarde van de functie gegeven wordt. Dit is het element dat,
+     * indien alle SystemData valid is, wordt toegevoegd aan de vector Campus, bevattende alle campussen die reeds
+     * aan het systeem zijn toegevoegd.
+     * @pre SystemData is valid.
+     * @post Campus c is toegevoegd aan meetings. SystemData blijft valid.
+     * @see Campus
+     */
+
     void addCampus(const Campus& c);
 
     /**
-    * @brief Deze functie verwerkt alle Campussen in het systeem en detecteert conflicten.
-    * @details Overloopt alle Campussen. En voegt toe aan het systeem
+    * @brief Deze functie voegt een Building element toe aan het systeem.
+    * @param b een Building element dat als input waarde van de functie gegeven wordt. Dit is het element dat,
+    * indien alle SystemData valid is, wordt toegevoegd aan de vector Buildings, bevattende alle Buidlings die reeds
+    * aan het systeem zijn toegevoegd.
     * @pre SystemData is valid.
-    * @post Alle campussen met een roomconflict zijn verwijderd. SystemData blijft valid.
+    * @post Building b is toegevoegd aan meetings. SystemData blijft valid.
+    * @see Building
     */
 
     void addBuilding(const Building& b);
+
+    /**
+     * @brief Deze functie voegt een Renovation element toe aan het systeem.
+     * @param r een Renovation element dat als input waarde van de functie gegeven wordt. Dit is het element dat,
+     * indien alle SystemData valid is, wordt toegevoegd aan de vector Renovation, bevattende alle Renovation die reeds
+     * aan het systeem zijn toegevoegd.
+     * @pre SystemData is valid.
+     * @post Renovation r is toegevoegd aan meetings. SystemData blijft valid.
+     * @see Renovation
+     */
+
+    void addRenovation(const Renovation& r);
+
+    /**
+    * @brief Deze functie controleerd of een kamer in renovatie is.
+    * @param string RoomId, bevattende de id van een kamer.
+    * @param std::chrono::year_month_day date, een datum element. deze zijn beide afkomstig van een meeting.
+    * @pre SystemData is valid.
+    * @post meetings die in kamers plaatsvinden waar er renovaties zijn krijgen een foutmelding.
+    * @see Renovation
+    */
+    bool isUnderRenovation(const string& roomId, chrono::year_month_day date) const;
 
     /**
     * @brief Deze functie verwerkt alle Buildings in het systeem en detecteert conflicten.

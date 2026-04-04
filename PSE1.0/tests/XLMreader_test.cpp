@@ -5,15 +5,18 @@
 #include "../Campus.h"
 #include "../Building.h"
 #include "../Room.h"
+#include "../Renovation.h"
 
 #include <string>
+#include <chrono>
 
 class XMLReaderTest : public ::testing::Test {
 protected:
     SystemData sys;
     const std::string path = TEST_XML_PATH;
-    virtual void SetUp() {}
-    virtual void TearDown() {}
+
+    void SetUp() override {}
+    void TearDown() override {}
 };
 
 
@@ -46,21 +49,21 @@ TEST_F(XMLReaderTest, HappyDayBuildingLoaded) {
 TEST_F(XMLReaderTest, HappyDayRoomLinkedToBuilding) {
     XMLReader::parseFile(path + "happy_day.xml", sys);
     Room* r = sys.findRoomById("M.G.025");
-    ASSERT_NE(r, nullptr);
+    EXPECT_NE(r, nullptr);
     EXPECT_EQ(r->getBuilding(), sys.findBuildingById("CMI_M"));
 }
 
 TEST_F(XMLReaderTest, HappyDayRoomLinkedToCampus) {
     XMLReader::parseFile(path + "happy_day.xml", sys);
     Room* r = sys.findRoomById("M.G.025");
-    ASSERT_NE(r, nullptr);
+    EXPECT_NE(r, nullptr);
     EXPECT_EQ(r->getCampus(), sys.findCampusById("Campus_CMI"));
 }
 
 TEST_F(XMLReaderTest, HappyDayBuildingLinkedToCampus) {
     XMLReader::parseFile(path + "happy_day.xml", sys);
     Building* b = sys.findBuildingById("CMI_M");
-    ASSERT_NE(b, nullptr);
+    EXPECT_NE(b, nullptr);
     EXPECT_EQ(b->getCampus(), sys.findCampusById("Campus_CMI"));
 }
 
@@ -74,7 +77,6 @@ TEST_F(XMLReaderTest, HappyDayParticipationLoaded) {
     EXPECT_EQ(sys.countParticipants("Meeting_478463"), 1);
 }
 
-
 TEST_F(XMLReaderTest, FileNotFoundReturnsFalse) {
     EXPECT_FALSE(XMLReader::parseFile(path + "doesnotexist.xml", sys));
 }
@@ -82,7 +84,6 @@ TEST_F(XMLReaderTest, FileNotFoundReturnsFalse) {
 TEST_F(XMLReaderTest, NoRootElementReturnsFalse) {
     EXPECT_FALSE(XMLReader::parseFile(path + "no_root.xml", sys));
 }
-
 
 TEST_F(XMLReaderTest, EmptySystemReturnsTrue) {
     EXPECT_TRUE(XMLReader::parseFile(path + "empty_system.xml", sys));
@@ -103,7 +104,6 @@ TEST_F(XMLReaderTest, EmptySystemNoBuildings) {
     EXPECT_EQ(sys.findBuildingById("anything"), nullptr);
 }
 
-
 TEST_F(XMLReaderTest, CampusIsLoaded) {
     XMLReader::parseFile(path + "valid_campus.xml", sys);
     EXPECT_NE(sys.findCampusById("Campus_CDE"), nullptr);
@@ -115,6 +115,7 @@ TEST_F(XMLReaderTest, CampusNameCorrect) {
     ASSERT_NE(c, nullptr);
     EXPECT_EQ(c->getName(), "Campus Drie Eiken");
 }
+
 
 TEST_F(XMLReaderTest, BuildingIsLoaded) {
     XMLReader::parseFile(path + "valid_campus.xml", sys);
@@ -170,10 +171,47 @@ TEST_F(XMLReaderTest, MissingRoomFieldsSkipped) {
     EXPECT_EQ(sys.findRoomById("R001"), nullptr);
 }
 
+
 TEST_F(XMLReaderTest, DuplicateRoomSameDateDies) {
     EXPECT_DEATH(XMLReader::parseFile(path + "duplicate_room.xml", sys), ".*");
 }
+
+
 TEST_F(XMLReaderTest, UnknownMeetingInParticipationSkipped) {
     XMLReader::parseFile(path + "unknown_meeting_in_participation.xml", sys);
     EXPECT_EQ(sys.countParticipants("doesnotexist"), 0);
+}
+
+
+TEST_F(XMLReaderTest, HappyDayRenovationLoaded) {
+    XMLReader::parseFile(path + "renovation_happy_day.xml", sys);
+    EXPECT_TRUE(sys.isUnderRenovation("R001", chrono::year{2026}/7/10));
+}
+
+TEST_F(XMLReaderTest, HappyDayNotUnderRenovationOutsideRange) {
+    XMLReader::parseFile(path + "renovation_happy_day.xml", sys);
+    EXPECT_FALSE(sys.isUnderRenovation("R001", chrono::year{2026}/7/1));
+}
+
+TEST_F(XMLReaderTest, RenovationUnknownRoomSkipped) {
+    XMLReader::parseFile(path + "renovation_unknown_room.xml", sys);
+    EXPECT_FALSE(sys.isUnderRenovation("DOES_NOT_EXIST", chrono::year{2026}/7/10));
+}
+
+TEST_F(XMLReaderTest, RenovationEndBeforeStartSkipped) {
+    XMLReader::parseFile(path + "renovation_end_before_start.xml", sys);
+    EXPECT_FALSE(sys.isUnderRenovation("R001", chrono::year{2026}/7/10));
+}
+
+TEST_F(XMLReaderTest, RenovationMissingFieldsSkipped) {
+    XMLReader::parseFile(path + "renovation_missing_fields.xml", sys);
+    EXPECT_FALSE(sys.isUnderRenovation("R001", chrono::year{2026}/7/10));
+}
+
+TEST_F(XMLReaderTest, MultipleRenovationsLoaded) {
+    XMLReader::parseFile(path + "renovation_multiple.xml", sys);
+    EXPECT_TRUE(sys.isUnderRenovation("R001",  chrono::year{2026}/7/5));
+    EXPECT_TRUE(sys.isUnderRenovation("R002",  chrono::year{2026}/8/15));
+    EXPECT_FALSE(sys.isUnderRenovation("R001", chrono::year{2026}/8/15));
+    EXPECT_FALSE(sys.isUnderRenovation("R002", chrono::year{2026}/7/5));
 }

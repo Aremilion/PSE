@@ -306,4 +306,23 @@ void SystemData::processMeetings() {
 
 }
 
+void SystemData::addRenovation(const Renovation& r) {
+    REQUIRE(isValid(), "SystemData should be valid before adding a renovation.");
+    // Room must exist
+    REQUIRE(findRoomById(r.getRoomId()) != nullptr,
+            "Renovation must reference an existing room.");
+    renovations.push_back(r);
+    ENSURE(isValid(), "SystemData must be valid after adding a renovation.");
+}
 
+bool SystemData::isUnderRenovation(const string& roomId,
+                                    chrono::year_month_day date) const {
+    for (const auto& r : renovations) {
+        if (r.getRoomId() == roomId &&
+            r.getStartDate() <= date &&
+            date <= r.getEndDate()) {
+            return true;
+            }
+    }
+    return false;
+}

@@ -1,6 +1,7 @@
 #include "XMLReader.h"
 #include "Campus.h"
 #include "Building.h"
+#include "Renovation.h"
 #include "Room.h"
 #include <iostream>
 #include <sstream>
@@ -13,6 +14,44 @@ static string safeGetText(TiXmlElement* elem) {
     return text ? text : "";
 }
 
+void XMLReader::parseRenovations(TiXmlElement* root, SystemData& system) {
+    for (TiXmlElement* renElem = root->FirstChildElement("RENOVATION");
+         renElem;
+         renElem = renElem->NextSiblingElement("RENOVATION"))
+    {
+        if (!renElem->FirstChildElement("ROOM")  ||
+            !renElem->FirstChildElement("START") ||
+            !renElem->FirstChildElement("END"))
+        {
+            cout << "Error: RENOVATION element is missing ROOM, START, or END — skipping.\n";
+            continue;
+        }
+
+        string roomId = safeGetText(renElem->FirstChildElement("ROOM"));
+        string start  = safeGetText(renElem->FirstChildElement("START"));
+        string end    = safeGetText(renElem->FirstChildElement("END"));
+
+        Room* room = system.findRoomById(roomId);
+        if (!room) {
+            cout << "Error: renovation references unknown room '"
+                 << roomId << "' — skipping.\n";
+            continue;
+        }
+
+        auto startDate = parseDate(start);
+        auto endDate   = parseDate(end);
+
+        // Validate BEFORE constructing — constructor will die if end < start
+        if (endDate < startDate) {
+            cout << "Error: renovation for room '" << roomId
+                 << "' has end date before start date — skipping.\n";
+            continue;
+        }
+
+        Renovation r(roomId, startDate, endDate);
+        system.addRenovation(r);
+    }
+}
 
 std::chrono::year_month_day XMLReader::parseDate(const string& DateString) {
     int year, month, day;
@@ -39,6 +78,7 @@ bool XMLReader::parseFile(const string& filename, SystemData& system) {
     parseCampuses(root, system);
     parseBuildings(root, system);
     parseRooms(root, system);
+    parseRenovations(root ,system ) ;
     parseMeetingsAndParticipations(root, system);
 
     if (!system.isValid()) {

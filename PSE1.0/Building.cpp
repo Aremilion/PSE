@@ -1,6 +1,6 @@
 // Building.cpp
 #include "Building.h"
-
+#include "Helperfunctie.h"
 #include "DesignByContract.h"
 
 Building::Building(const string& name, const string& id, Campus* campus) {
@@ -11,7 +11,8 @@ Building::Building(const string& name, const string& id, Campus* campus) {
 }
 
 bool Building::isValid() const {
-    return !name.empty() && !identifier.empty() && campus != nullptr;
+    return !name.empty() && !identifier.empty() && campus != nullptr &&
+            !isWhitespaceOnly(name) && !isWhitespaceOnly(identifier) ;
 }
 
 const string& Building::getName() const { return name; }

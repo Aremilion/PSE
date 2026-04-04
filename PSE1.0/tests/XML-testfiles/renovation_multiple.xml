@@ -1,0 +1,35 @@
+<SYSTEM>
+    <CAMPUS>
+        <NAME>Campus Middelheim</NAME>
+        <IDENTIFIER>Campus_CMI</IDENTIFIER>
+    </CAMPUS>
+    <BUILDING>
+        <NAME>Gebouw M</NAME>
+        <IDENTIFIER>CMI_M</IDENTIFIER>
+        <CAMPUS>Campus_CMI</CAMPUS>
+    </BUILDING>
+    <ROOM>
+        <NAME>Room1</NAME>
+        <IDENTIFIER>R001</IDENTIFIER>
+        <CAPACITY>10</CAPACITY>
+        <CAMPUS>Campus_CMI</CAMPUS>
+        <BUILDING>CMI_M</BUILDING>
+    </ROOM>
+    <ROOM>
+        <NAME>Room2</NAME>
+        <IDENTIFIER>R002</IDENTIFIER>
+        <CAPACITY>20</CAPACITY>
+        <CAMPUS>Campus_CMI</CAMPUS>
+        <BUILDING>CMI_M</BUILDING>
+    </ROOM>
+    <RENOVATION>
+        <ROOM>R001</ROOM>
+        <START>2026-07-01</START>
+        <END>2026-07-10</END>
+    </RENOVATION>
+    <RENOVATION>
+        <ROOM>R002</ROOM>
+        <START>2026-08-01</START>
+        <END>2026-08-31</END>
+    </RENOVATION>
+</SYSTEM>

@@ -72,6 +72,10 @@ private:
     * @return een Buildings element
     */
     static void parseBuildings(TiXmlElement* root, SystemData& system);
+
+    static void parseRenovations(TiXmlElement* root, SystemData& system);
 };
+
+
 
 #endif

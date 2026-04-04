@@ -1,7 +1,7 @@
 // Campus.cpp
 #include "Campus.h"
 #include <stdexcept>
-
+#include "Helperfunctie.h"
 #include "DesignByContract.h"
 
 Campus::Campus(const string& name, const string& id) {
@@ -11,7 +11,8 @@ Campus::Campus(const string& name, const string& id) {
 }
 
 bool Campus::isValid() const {
-    return !name.empty() && !identifier.empty();
+    return !name.empty() && !identifier.empty() &&
+        !isWhitespaceOnly(name) && !isWhitespaceOnly(identifier);
 }
 
 const string& Campus::getName() const { return name; }
