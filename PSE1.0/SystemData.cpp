@@ -270,9 +270,9 @@ bool SystemData::writeStatusReport(const std::string& filename)  {
 void SystemData::processMeetings() {
     unordered_set<string> occupied;
 
-    REQUIRE(isValid(),
-        "SystemData should be valid before processing meetings. ");
-    for (auto it = meetings.begin(); it != meetings.end(); ){
+    REQUIRE(isValid(), "SystemData should be valid before processing meetings.");
+
+    for (auto it = meetings.begin(); it != meetings.end(); ) {
 
         auto d = it->getDate();
 
@@ -280,30 +280,54 @@ void SystemData::processMeetings() {
             to_string(static_cast<unsigned int>(d.day())) + "/" +
             to_string(static_cast<unsigned int>(d.month())) + "/" +
             to_string(static_cast<int>(d.year()));
+
         string key = it->getRoomId() + "@" + dateStr;
-        if (occupied.contains(key)) {
+        if (isUnderRenovation(it->getRoomId(), d)) {
+            cerr << "ERROR: Room '" << it->getRoomId()
+                 << "' is under renovation on '" << dateStr
+                 << "'. Meeting '" << it->getIdentifier()
+                 << "' cancelled.\n";
+            it = meetings.erase(it);
+        }
+        else if (occupied.contains(key)) {
             cerr << "ERROR: Room '" << it->getRoomId()
                  << "' already occupied on '" << dateStr
                  << "'. Meeting in room '" << it->getRoomId()
                  << "' cancelled.\n";
-
             it = meetings.erase(it);
         }
         else {
             occupied.insert(key);
 
-            cout << "Meeting '" << dateStr
-                 << "' (" << it->getIdentifier()
-                 << ") took place in room '" << it->getRoomId()
-                 << "' on '" << dateStr
-                 << "'.\n";
+            Room* room = findRoomById(it->getRoomId());
+            if (room != nullptr) {
+                OccupancyRecord record;
+                record.meetingId    = it->getIdentifier();
+                record.roomId       = it->getRoomId();
+                record.participants = it->getParticipationCount();
+                record.capacity     = room->getCapacity();
+                record.date         = d;
+                occupancyRecords.push_back(record);
+
+                cout << "Meeting '" << dateStr
+                     << "' (" << it->getIdentifier()
+                     << ") took place in room '" << it->getRoomId()
+                     << "' on '" << dateStr
+                     << "'. Occupancy: " << record.participants
+                     << "/" << record.capacity
+                     << " (" << record.occupancyRate() << "%).\n";
+            } else {
+                cout << "Meeting '" << dateStr
+                     << "' (" << it->getIdentifier()
+                     << ") took place in room '" << it->getRoomId()
+                     << "' on '" << dateStr << "'.\n";
+            }
 
             ++it;
         }
     }
-    ENSURE(isValid(),
-        "SystemData should still be valid after processing meetings. ");
 
+    ENSURE(isValid(), "SystemData should still be valid after processing meetings.");
 }
 
 void SystemData::addRenovation(const Renovation& r) {
@@ -325,4 +349,8 @@ bool SystemData::isUnderRenovation(const string& roomId,
             }
     }
     return false;
+}
+
+const vector<OccupancyRecord>& SystemData::getOccupancyRecords() const {
+    return occupancyRecords;
 }

@@ -266,3 +266,86 @@ TEST_F(SystemDataTest, YmdToDmyEndOfYearNotAmericanFormat) {
     auto date = createDate(2024, 12, 31);
     EXPECT_NE(SystemData::ymd_to_dmy(date), "12/31/2024");
 }
+
+
+TEST_F(SystemDataTest, OccupancyRecordedAfterProcessing) {
+    addBasicRoom("R001", 10);
+    addBasicMeeting("M001", "R001");
+    Meeting* mp = sys.findMeetingById("M001");
+    sys.addParticipation(Participation("M001", "Alice"), *mp);
+    sys.addParticipation(Participation("M001", "Bob"),   *mp);
+    sys.processMeetings();
+    EXPECT_EQ(sys.getOccupancyRecords().size(), 1u);  //1u is gwn unsigned, anders error
+}
+
+TEST_F(SystemDataTest, OccupancyParticipantsCorrect) {
+    addBasicRoom("R001", 10);
+    addBasicMeeting("M001", "R001");
+    Meeting* mp = sys.findMeetingById("M001");
+    sys.addParticipation(Participation("M001", "Alice"), *mp);
+    sys.addParticipation(Participation("M001", "Bob"),   *mp);
+    sys.processMeetings();
+    EXPECT_EQ(sys.getOccupancyRecords()[0].participants, 2);
+}
+
+TEST_F(SystemDataTest, OccupancyCapacityCorrect) {
+    addBasicRoom("R001", 10);
+    addBasicMeeting("M001", "R001");
+    sys.processMeetings();
+    EXPECT_EQ(sys.getOccupancyRecords()[0].capacity, 10);
+}
+
+TEST_F(SystemDataTest, OccupancyRateCorrect) {
+    addBasicRoom("R001", 10);
+    addBasicMeeting("M001", "R001");
+    Meeting* mp = sys.findMeetingById("M001");
+    sys.addParticipation(Participation("M001", "Alice"), *mp);
+    sys.addParticipation(Participation("M001", "Bob"),   *mp);
+    sys.processMeetings();
+    EXPECT_DOUBLE_EQ(sys.getOccupancyRecords()[0].occupancyRate(), 20.0);
+}
+
+TEST_F(SystemDataTest, OccupancyRateFullRoom) {
+    addBasicRoom("R001", 2);
+    addBasicMeeting("M001", "R001");
+    Meeting* mp = sys.findMeetingById("M001");
+    sys.addParticipation(Participation("M001", "Alice"), *mp);
+    sys.addParticipation(Participation("M001", "Bob"),   *mp);
+    sys.processMeetings();
+    EXPECT_DOUBLE_EQ(sys.getOccupancyRecords()[0].occupancyRate(), 100.0);
+}
+
+TEST_F(SystemDataTest, OccupancyRateEmptyMeeting) {
+    addBasicRoom("R001", 10);
+    addBasicMeeting("M001", "R001");
+    sys.processMeetings();
+    EXPECT_DOUBLE_EQ(sys.getOccupancyRecords()[0].occupancyRate(), 0.0);
+}
+
+TEST_F(SystemDataTest, OccupancyNotRecordedForRenovatedMeeting) {
+    addBasicRoom("R001", 10);
+    sys.addCampus(*campus);
+    sys.addBuilding(*building);
+    addBasicMeeting("M001", "R001");
+    sys.addRenovation(Renovation("R001",
+        chrono::year_month_day(createValidDate()),
+        chrono::year_month_day(createValidDate())));
+    sys.processMeetings();
+    EXPECT_EQ(sys.getOccupancyRecords().size(), 0u);
+}
+
+TEST_F(SystemDataTest, MultipleOccupancyRecordsMultipleMeetings) {
+    addBasicRoom("R001", 10);
+    sys.addRoom(Room("Room2", "R002", 20, building, campus));
+    sys.addMeeting(Meeting("A", "M001", "R001", createValidDate(),        0));
+    sys.addMeeting(Meeting("B", "M002", "R002", chrono::year{2027}/1/1,   0));
+    sys.processMeetings();
+    EXPECT_EQ(sys.getOccupancyRecords().size(), 2u);
+}
+
+TEST_F(SystemDataTest, OccupancyRoomIdCorrect) {
+    addBasicRoom("R001", 10);
+    addBasicMeeting("M001", "R001");
+    sys.processMeetings();
+    EXPECT_EQ(sys.getOccupancyRecords()[0].roomId, "R001");
+}

@@ -16,6 +16,7 @@ class Participation;
 class Campus;
 class Building;
 class Renovation;
+struct OccupancyRecord ;
 
 class SystemData {
 
@@ -26,6 +27,7 @@ private:
     vector<Building> buildings;
     vector<Campus> campuses;
     vector<Renovation> renovations;
+    vector<OccupancyRecord> occupancyRecords;
 
 
 public:
@@ -186,6 +188,23 @@ public:
     * @return Een string met de datum in "dd/mm/yyyy" formaat.
     */
     static string ymd_to_dmy(std::chrono::year_month_day date);
+
+    const vector<OccupancyRecord>& getOccupancyRecords() const;
+
+};
+
+
+struct OccupancyRecord {
+    string meetingId;
+    string roomId;
+    int participants;
+    int capacity;
+    chrono::year_month_day date;
+
+    double occupancyRate() const {
+        if (capacity == 0) return 0.0;
+        return (static_cast<double>(participants) / capacity) * 100.0;
+    }
 
 };
 
