@@ -74,7 +74,7 @@ TEST_F(XMLReaderTest, HappyDayMeetingLoaded) {
 
 TEST_F(XMLReaderTest, HappyDayParticipationLoaded) {
     XMLReader::parseFile(path + "happy_day.xml", sys);
-    EXPECT_EQ(sys.countParticipants("Meeting_478463"), 1);
+    EXPECT_EQ(sys.countParticipants("Meeting_478463"), 2);
 }
 
 TEST_F(XMLReaderTest, FileNotFoundReturnsFalse) {

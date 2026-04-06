@@ -40,7 +40,7 @@ protected:
                             const string& roomId    = "R001",
                             std::chrono::year_month_day date = createValidDate(),
                             int participationCount = 0) {
-        Meeting m("Team Meeting", meetingId, roomId, date, participationCount);
+        Meeting m("Team Meeting", meetingId, roomId, date, participationCount, false);
         sys.addMeeting(m);
         return m;
     }
@@ -106,16 +106,16 @@ TEST_F(SystemDataTest, AddMultipleMeetingsDifferentDates) {
     addBasicRoom();
     auto date1 = createValidDate();
     auto date2 = std::chrono::year{2027}/1/1;
-    sys.addMeeting(Meeting("A", "M001", "R001", date1, 0));
-    sys.addMeeting(Meeting("B", "M002", "R001", date2, 0));
+    sys.addMeeting(Meeting("A", "M001", "R001", date1, 0, false));
+    sys.addMeeting(Meeting("B", "M002", "R001", date2, 0, false));
     EXPECT_NE(sys.findMeetingById("M001"), nullptr);
     EXPECT_NE(sys.findMeetingById("M002"), nullptr);
 }
 
 TEST_F(SystemDataTest, AddMeetingDuplicateRoomAndDateDies) {
     addBasicRoom("R001", 10);
-    sys.addMeeting(Meeting("A", "M001", "R001", createValidDate(), 0));
-    EXPECT_DEATH(sys.addMeeting(Meeting("B", "M002", "R001", createValidDate(), 0)), ".*");
+    sys.addMeeting(Meeting("A", "M001", "R001", createValidDate(), 0, false));
+    EXPECT_DEATH(sys.addMeeting(Meeting("B", "M002", "R001", createValidDate(), 0, false)), ".*");
 }
 
 // findRoomById
@@ -158,8 +158,8 @@ TEST_F(SystemDataTest, FindMeetingByIdEmptySystem) {
 
 TEST_F(SystemDataTest, FindMeetingByIdCorrectMeetingReturned) {
     addBasicRoom();
-    sys.addMeeting(Meeting("Alpha", "M001", "R001", createValidDate(), 0));
-    sys.addMeeting(Meeting("Beta",  "M002", "R001", std::chrono::year{2027}/1/1, 0));
+    sys.addMeeting(Meeting("Alpha", "M001", "R001", createValidDate(), 0, false));
+    sys.addMeeting(Meeting("Beta",  "M002", "R001", std::chrono::year{2027}/1/1, 0, false));
     EXPECT_EQ(sys.findMeetingById("M002")->getLabel(), "Beta");
     EXPECT_NE(sys.findMeetingById("M002")->getLabel(), "Alpha");
 }
@@ -170,7 +170,7 @@ TEST_F(SystemDataTest, AddParticipationHappyDay) {
     addBasicRoom("R001", 10);
     Meeting m = addBasicMeeting("M001", "R001");
     Meeting* mp = sys.findMeetingById("M001");
-    sys.addParticipation(Participation("M001", "Alice"), *mp);
+    sys.addParticipation(Participation("M001", "Alice", false), *mp);
     EXPECT_EQ(sys.countParticipants("M001"), 1);
 }
 
@@ -178,9 +178,9 @@ TEST_F(SystemDataTest, AddMultipleParticipantsWithinCapacity) {
     addBasicRoom("R001", 10);
     Meeting m = addBasicMeeting("M001", "R001");
     Meeting* mp = sys.findMeetingById("M001");
-    sys.addParticipation(Participation("M001", "Alice"), *mp);
-    sys.addParticipation(Participation("M001", "Bob"),   *mp);
-    sys.addParticipation(Participation("M001", "Carol"), *mp);
+    sys.addParticipation(Participation("M001", "Alice", false), *mp);
+    sys.addParticipation(Participation("M001", "Bob", false),   *mp);
+    sys.addParticipation(Participation("M001", "Carol", false), *mp);
     EXPECT_EQ(sys.countParticipants("M001"), 3);
 }
 
@@ -188,8 +188,8 @@ TEST_F(SystemDataTest, AddParticipationExactlyAtCapacity) {
     addBasicRoom("R001", 2);
     addBasicMeeting("M001", "R001");
     Meeting* mp = sys.findMeetingById("M001");
-    sys.addParticipation(Participation("M001", "Alice"), *mp);
-    sys.addParticipation(Participation("M001", "Bob"),   *mp);
+    sys.addParticipation(Participation("M001", "Alice", false), *mp);
+    sys.addParticipation(Participation("M001", "Bob", false),   *mp);
     EXPECT_EQ(sys.countParticipants("M001"), 2);
 }
 
@@ -197,16 +197,16 @@ TEST_F(SystemDataTest, AddParticipationOverCapacityDies) {
     addBasicRoom("R001", 1);
     addBasicMeeting("M001", "R001");
     Meeting* mp = sys.findMeetingById("M001");
-    sys.addParticipation(Participation("M001", "Alice"), *mp);
-    EXPECT_DEATH(sys.addParticipation(Participation("M001", "Bob"), *mp), ".*");
+    sys.addParticipation(Participation("M001", "Alice", false), *mp);
+    EXPECT_DEATH(sys.addParticipation(Participation("M001", "Bob", false), *mp), ".*");
 }
 
 TEST_F(SystemDataTest, AddDuplicateParticipantDies) {
     addBasicRoom("R001", 10);
-    sys.addMeeting(Meeting("A", "M001", "R001", createValidDate(), 0));
+    sys.addMeeting(Meeting("A", "M001", "R001", createValidDate(), 0, false));
     Meeting* mp = sys.findMeetingById("M001");
-    sys.addParticipation(Participation("M001", "Bob"), *mp);
-    EXPECT_DEATH(sys.addParticipation(Participation("M001", "Bob"), *mp), ".*");
+    sys.addParticipation(Participation("M001", "Bob", false), *mp);
+    EXPECT_DEATH(sys.addParticipation(Participation("M001", "Bob", false), *mp), ".*");
 }
 
 TEST_F(SystemDataTest, CountParticipantsNoParticipations) {
@@ -272,8 +272,8 @@ TEST_F(SystemDataTest, OccupancyRecordedAfterProcessing) {
     addBasicRoom("R001", 10);
     addBasicMeeting("M001", "R001");
     Meeting* mp = sys.findMeetingById("M001");
-    sys.addParticipation(Participation("M001", "Alice"), *mp);
-    sys.addParticipation(Participation("M001", "Bob"),   *mp);
+    sys.addParticipation(Participation("M001", "Alice", false), *mp);
+    sys.addParticipation(Participation("M001", "Bob", false),   *mp);
     sys.processMeetings();
     EXPECT_EQ(sys.getOccupancyRecords().size(), 1u);  //1u is gwn unsigned, anders error
 }
@@ -282,8 +282,8 @@ TEST_F(SystemDataTest, OccupancyParticipantsCorrect) {
     addBasicRoom("R001", 10);
     addBasicMeeting("M001", "R001");
     Meeting* mp = sys.findMeetingById("M001");
-    sys.addParticipation(Participation("M001", "Alice"), *mp);
-    sys.addParticipation(Participation("M001", "Bob"),   *mp);
+    sys.addParticipation(Participation("M001", "Alice", false), *mp);
+    sys.addParticipation(Participation("M001", "Bob", false),   *mp);
     sys.processMeetings();
     EXPECT_EQ(sys.getOccupancyRecords()[0].participants, 2);
 }
@@ -299,8 +299,8 @@ TEST_F(SystemDataTest, OccupancyRateCorrect) {
     addBasicRoom("R001", 10);
     addBasicMeeting("M001", "R001");
     Meeting* mp = sys.findMeetingById("M001");
-    sys.addParticipation(Participation("M001", "Alice"), *mp);
-    sys.addParticipation(Participation("M001", "Bob"),   *mp);
+    sys.addParticipation(Participation("M001", "Alice", false), *mp);
+    sys.addParticipation(Participation("M001", "Bob", false),   *mp);
     sys.processMeetings();
     EXPECT_DOUBLE_EQ(sys.getOccupancyRecords()[0].occupancyRate(), 20.0);
 }
@@ -309,8 +309,8 @@ TEST_F(SystemDataTest, OccupancyRateFullRoom) {
     addBasicRoom("R001", 2);
     addBasicMeeting("M001", "R001");
     Meeting* mp = sys.findMeetingById("M001");
-    sys.addParticipation(Participation("M001", "Alice"), *mp);
-    sys.addParticipation(Participation("M001", "Bob"),   *mp);
+    sys.addParticipation(Participation("M001", "Alice", false), *mp);
+    sys.addParticipation(Participation("M001", "Bob", false),   *mp);
     sys.processMeetings();
     EXPECT_DOUBLE_EQ(sys.getOccupancyRecords()[0].occupancyRate(), 100.0);
 }
@@ -337,8 +337,8 @@ TEST_F(SystemDataTest, OccupancyNotRecordedForRenovatedMeeting) {
 TEST_F(SystemDataTest, MultipleOccupancyRecordsMultipleMeetings) {
     addBasicRoom("R001", 10);
     sys.addRoom(Room("Room2", "R002", 20, building, campus));
-    sys.addMeeting(Meeting("A", "M001", "R001", createValidDate(),        0));
-    sys.addMeeting(Meeting("B", "M002", "R002", chrono::year{2027}/1/1,   0));
+    sys.addMeeting(Meeting("A", "M001", "R001", createValidDate(), 0, false));
+    sys.addMeeting(Meeting("B", "M002", "R002", chrono::year{2027}/1/1,0, false));
     sys.processMeetings();
     EXPECT_EQ(sys.getOccupancyRecords().size(), 2u);
 }

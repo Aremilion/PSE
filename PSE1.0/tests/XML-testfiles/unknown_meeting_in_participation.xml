@@ -18,5 +18,6 @@
     <PARTICIPATION>
         <MEETING>doesnotexist</MEETING>
         <USER>Alice</USER>
+        <EXTERNALS>false</EXTERNALS>
     </PARTICIPATION>
 </SYSTEM>

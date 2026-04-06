@@ -31,10 +31,17 @@
         <IDENTIFIER>Meeting_478463</IDENTIFIER>
         <ROOM>Room98732</ROOM>
         <DATE>2026-05-22</DATE>
+        <EXTERNALS>true</EXTERNALS>
     </MEETING>
 
     <PARTICIPATION>
         <MEETING>Meeting_478463</MEETING>
         <USER>Peter Selie</USER>
+    </PARTICIPATION>
+
+    <PARTICIPATION>
+        <MEETING>Meeting_478463</MEETING>
+        <USER>Alice KULeuven</USER>
+        <EXTERNAL>true</EXTERNAL>
     </PARTICIPATION>
 </SYSTEM>

@@ -9,5 +9,6 @@
         <IDENTIFIER>M001</IDENTIFIER>
         <ROOM>R001</ROOM>
         <DATE>2025-13-01</DATE>
+        <EXTERNALS>false</EXTERNALS>
     </MEETING>
 </SYSTEM>

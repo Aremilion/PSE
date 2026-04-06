@@ -9,6 +9,7 @@ class Participation {
 private:
     string meetingId;
     string userName;
+    bool isExternal;
 
 public:
     /**
@@ -22,7 +23,7 @@ public:
     * @param userName De naam van de deelnemer.
     * @post De Participation moet valid zijn.
     */
-    Participation(const string& meetingId, const string& userName);
+    Participation(const string& meetingId, const string& userName , bool isExternal);
 
     /**
     * @brief Deze functie geeft de meeting identifier van de Participation terug.
@@ -37,6 +38,8 @@ public:
     * @pre Participation is valid.
     */
     [[nodiscard]] string getUserName() const;
+
+    [[nodiscard]] bool getIsExternal() const;
 
     /**
     * @brief Deze functie controleert of de Participation geldig is.

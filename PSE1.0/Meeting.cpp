@@ -16,12 +16,13 @@ bool Meeting::isValid() const {
 }
 
 
-Meeting::Meeting(const string& label, const string& id, const string& roomId, std::chrono::year_month_day date , int ParticipationCount){
+Meeting::Meeting(const string& label, const string& id, const string& roomId, std::chrono::year_month_day date , int ParticipationCount , bool extrernals){
     this->label = label;
     this->identifier = id;
     this->roomId = roomId;
     this->date = date;
     this->ParticipationCount = ParticipationCount;
+    this->allowsExternals = extrernals;
     ENSURE(isValid() , "All meetings should have valid data.");
 
 }
@@ -50,8 +51,14 @@ int Meeting::getParticipationCount() const {
     return ParticipationCount;
 }
 
+bool Meeting::getAllowsExternals() const {
+    REQUIRE(isValid(), "AllowsExternals needs to be valid.");
+    return allowsExternals;
+}
+
 void Meeting::setParticipationCount(int participation_count) {
     ParticipationCount = participation_count;
+    ENSURE(isValid(), "ParticipationCount needs to be valid.");
 }
 
 

@@ -14,6 +14,7 @@ private:
     string roomId;
     std::chrono::year_month_day date{};
     int ParticipationCount ;
+    bool allowsExternals ;
 
 
 public:
@@ -27,7 +28,7 @@ public:
     * @post De aangemaakte Meeting moet valid zijn.
     *     ENSURE(isValid() , "All meetings should have valid data.");
     */
-    Meeting(const string& label, const string& id, const string& roomId, std::chrono::year_month_day date , int ParticipationCount);
+    Meeting(const string& label, const string& id, const string& roomId, std::chrono::year_month_day date , int ParticipationCount , bool externals);
 
     /**
     * @brief Deze functie geeft het label van de Meeting terug.
@@ -73,6 +74,8 @@ public:
     * @pre Meeting is valid.
     */
     [[nodiscard]] int getParticipationCount() const ;
+
+    [[nodiscard]] bool getAllowsExternals() const;
 
     /**
     * @brief Deze functie stelt het aantal participants van de Meeting in.

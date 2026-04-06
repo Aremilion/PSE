@@ -24,7 +24,7 @@ int main(){
     SystemData data;
 
     // Rooms
-    data.addRoom(Room("Aula A", "R1", 2));
+    data.addRoom(Room("Aula A", "R1", 2 , ));
     data.addRoom(Room("Aula B", "R2", 10));
 
     // Datums (year_month_day)
@@ -33,10 +33,10 @@ int main(){
 
     // Meetings
 
-    data.addMeeting(Meeting("Math",    "M1", "R1", d1 , 3));
-    data.addMeeting(Meeting("Physics", "M2", "R2", d2 , 3)); // conflict: zelfde room + zelfde date
-    data.addMeeting(Meeting("CS",      "M3", "R1", d2 , 2)); // ok: andere date
-    data.addMeeting(Meeting("AI",      "M4", "R2", d1 , 50));// ok: andere room
+    data.addMeeting(Meeting("Math",    "M1", "R1", d1 , 3, false));
+    data.addMeeting(Meeting("Physics", "M2", "R2", d2 , 3, false)); // conflict: zelfde room + zelfde date
+    data.addMeeting(Meeting("CS",      "M3", "R1", d2 , 2, false)); // ok: andere date
+    data.addMeeting(Meeting("AI",      "M4", "R2", d1 , 50, false));// ok: andere room
 
 
     cout << boolalpha << "isValid(): " << data.isValid() << "\n\n";

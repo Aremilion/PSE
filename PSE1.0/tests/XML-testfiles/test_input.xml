@@ -23,10 +23,12 @@
         <IDENTIFIER>Meeting_001</IDENTIFIER>
         <ROOM>Room_001</ROOM>
         <DATE>2026-06-01</DATE>
+        <EXTERNALS>false</EXTERNALS>
     </MEETING>
 
     <PARTICIPATION>
         <MEETING>Meeting_001</MEETING>
         <USER>alice</USER>
+        <EXTERNALS>false</EXTERNALS>
     </PARTICIPATION>
 </SYSTEM>
