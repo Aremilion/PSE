@@ -6,6 +6,7 @@
 #include <iostream>
 #include "SystemData.h"
 #include "Meeting.h"
+#include "Building.h"
 
 
 using namespace std::chrono;
@@ -22,10 +23,11 @@ int main(){
         cout << "Parsing failed\n";
     }
     SystemData data;
-
+    Campus *c = new Campus("Campus Drie Eiken", "Campus_CDE");
+    Building *b = new Building("Gebouw R", "CDE_R", c);
     // Rooms
-    data.addRoom(Room("Aula A", "R1", 2 , ));
-    data.addRoom(Room("Aula B", "R2", 10));
+    data.addRoom(Room("Aula A", "R1", 2 , b ,c ));
+    data.addRoom(Room("Aula B", "R2", 10 ,b ,c));
 
     // Datums (year_month_day)
     year_month_day d1{year{2026}, month{3}, day{2}};

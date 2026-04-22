@@ -13,7 +13,8 @@ link_directories(./gtest/lib)
 # Only add cpp files, no h files!
 # Only add files with functionality here, no test files!
 # Make sure the "main" function is in "main_release"!
-set(RELEASE_SOURCE_FILES Room.cpp
+set(RELEASE_SOURCE_FILES
+        Room.cpp
         XMLparser/tinyxmlparser.cpp
         XMLparser/tinyxml.cpp
         XMLparser/tinystr.cpp
@@ -24,7 +25,11 @@ set(RELEASE_SOURCE_FILES Room.cpp
         SystemData.cpp
         Helperfunctie.cpp
         main.cpp
+        Campus.cpp
+        Building.cpp
+        Renovation.cpp
 )
+
 # Set source files for DEBUG target
 # Only add cpp files, no h files!
 # Make sure the "main" function is in "main_debug"!
