@@ -24,6 +24,9 @@ set(RELEASE_SOURCE_FILES
         XMLReader.cpp
         SystemData.cpp
         Helperfunctie.cpp
+        Campus.cpp
+        Building.cpp
+        Renovation.cpp
         main.cpp
         Campus.cpp
         Building.cpp
