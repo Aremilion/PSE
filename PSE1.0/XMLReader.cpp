@@ -313,7 +313,7 @@ void XMLReader::parseMeetingsAndParticipations(TiXmlElement* root, SystemData& s
             Catering cat(campusId, co2Value);
 
             if (cat.isValid()) {
-                system.addCatering(cat);
+                system.addCatering(cat, campusPtr);
             }
         }
     }

@@ -119,7 +119,7 @@ public:
  * @see Catering
  */
 
-    void addCatering(const Catering& c , Meeting& m);
+    void addCatering(const Catering& c , Campus* campus);
 
     /**
     * @brief Deze functie voegt een Cateringrecord element toe aan het systeem.

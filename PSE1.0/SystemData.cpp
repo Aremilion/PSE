@@ -107,10 +107,10 @@ void SystemData::addParticipation(const Participation& p, Meeting& m){
 
 }
 
-void SystemData::addCatering(const Catering &c ,  Meeting& m ) {
+void SystemData::addCatering(const Catering &c ,  Campus* campus ) {
     REQUIRE(isValid(),
         "SystemData should be valid before adding catering.");
-    m.setCateringTrue();
+    campus->setCampusHasCatering(*campus);
     caterings.push_back(c);
 }
 Room* SystemData::findRoomById(const string& id){

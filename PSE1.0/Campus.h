@@ -19,7 +19,7 @@ public:
     * @post De aangemaakte Campus moet valid zijn.
     *     ENSURE(isValid() , "Campus should have valid data.");
     */
-    Campus(const string& name, const string& id , bool campusHasCatering);
+    Campus(const string& name, const string& id);
 
     /**
     * @brief Deze functie controleert of de huidige Campus geldig is.

@@ -7,10 +7,10 @@
 
 
 
-Campus::Campus(const string& name, const string& id , bool campusHasCatering) {
+Campus::Campus(const string& name, const string& id) {
     this->name = name;
     this->identifier = id;
-    this->campusHasCatering = campusHasCatering;
+    this->campusHasCatering = false;
     ENSURE(isValid(), "Campus should have valid data.");
 }
 
