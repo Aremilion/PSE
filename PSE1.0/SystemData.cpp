@@ -121,6 +121,16 @@ Room* SystemData::findRoomById(const string& id){
     return nullptr;  //there is no correct room in the vector
 }
 
+Catering *SystemData::findCateringByCampus(const Campus &c) {
+    for (auto& l : caterings) {
+        if (l.getCampusId() == c.getIdentifier()) {
+            return &l ;
+        }
+
+    }
+    return nullptr;
+}
+
 Meeting* SystemData::findMeetingById(const string& id){
     for(auto& m : meetings){
         if(m.getIdentifier() == id)

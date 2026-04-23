@@ -123,28 +123,28 @@ TEST_F(RenovationTest, MultipleRenovationsSameRoom) {
 TEST_F(RenovationTest, MeetingDuringRenovationIsCancelled) {
     // renovation covers 2026-07-06 to 2026-07-14
     sys.addRenovation(Renovation("R001", start, end));
-    sys.addMeeting(Meeting("Team", "M001", "R001", chrono::year{2026}/7/10, 0 , false));
+    sys.addMeeting(Meeting("Team", "M001", "R001", chrono::year{2026}/7/10, 0 , false, false));
     sys.processMeetings();
     EXPECT_EQ(sys.findMeetingById("M001"), nullptr);
 }
 
 TEST_F(RenovationTest, MeetingOutsideRenovationProceeds) {
     sys.addRenovation(Renovation("R001", start, end));
-    sys.addMeeting(Meeting("Team", "M001", "R001", chrono::year{2026}/7/20, 0 , false));
+    sys.addMeeting(Meeting("Team", "M001", "R001", chrono::year{2026}/7/20, 0 , false, false));
     sys.processMeetings();
     EXPECT_NE(sys.findMeetingById("M001"), nullptr);
 }
 
 TEST_F(RenovationTest, MeetingOnRenovationStartDateIsCancelled) {
     sys.addRenovation(Renovation("R001", start, end));
-    sys.addMeeting(Meeting("Team", "M001", "R001", start, 0 , false));
+    sys.addMeeting(Meeting("Team", "M001", "R001", start, 0 , false, false));
     sys.processMeetings();
     EXPECT_EQ(sys.findMeetingById("M001"), nullptr);
 }
 
 TEST_F(RenovationTest, MeetingOnRenovationEndDateIsCancelled) {
     sys.addRenovation(Renovation("R001", start, end));
-    sys.addMeeting(Meeting("Team", "M001", "R001", end, 0, false));
+    sys.addMeeting(Meeting("Team", "M001", "R001", end, 0, false, false));
     sys.processMeetings();
     EXPECT_EQ(sys.findMeetingById("M001"), nullptr);
 }
@@ -153,13 +153,13 @@ TEST_F(RenovationTest, MeetingInDifferentRoomNotAffectedByRenovation) {
     // R001 is under renovation, but R002 is not — need to add R002 first
     sys.addRoom(Room("Room2", "R002", 10, building, campus));
     sys.addRenovation(Renovation("R001", start, end));
-    sys.addMeeting(Meeting("Team", "M001", "R002", chrono::year{2026}/7/10, 0, false));
+    sys.addMeeting(Meeting("Team", "M001", "R002", chrono::year{2026}/7/10, 0, false, false));
     sys.processMeetings();
     EXPECT_NE(sys.findMeetingById("M001"), nullptr);
 }
 
 TEST_F(RenovationTest, NoRenovationMeetingProceeds) {
-    sys.addMeeting(Meeting("Team", "M001", "R001", chrono::year{2026}/7/10, 0, false));
+    sys.addMeeting(Meeting("Team", "M001", "R001", chrono::year{2026}/7/10, 0, false, false));
     sys.processMeetings();
     EXPECT_NE(sys.findMeetingById("M001"), nullptr);
 }

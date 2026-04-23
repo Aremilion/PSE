@@ -117,7 +117,6 @@ TEST_F(XMLReaderTest, CampusNameCorrect) {
     EXPECT_EQ(c->getName(), "Campus Drie Eiken");
 }
 
-
 TEST_F(XMLReaderTest, BuildingIsLoaded) {
     XMLReader::parseFile(path + "valid_campus.xml", sys);
     EXPECT_NE(sys.findBuildingById("CDE_R"), nullptr);
@@ -141,7 +140,6 @@ TEST_F(XMLReaderTest, BuildingWithUnknownCampusIsSkipped) {
     XMLReader::parseFile(path + "bad_building.xml", sys);
     EXPECT_EQ(sys.findBuildingById("CDE_R"), nullptr);
 }
-
 
 TEST_F(XMLReaderTest, RoomIsLoaded) {
     XMLReader::parseFile(path + "valid_campus.xml", sys);
@@ -172,78 +170,88 @@ TEST_F(XMLReaderTest, MissingRoomFieldsSkipped) {
     EXPECT_EQ(sys.findRoomById("R001"), nullptr);
 }
 
-
 TEST_F(XMLReaderTest, DuplicateRoomSameDateDies) {
     EXPECT_DEATH(XMLReader::parseFile(path + "duplicate_room.xml", sys), ".*");
 }
-
 
 TEST_F(XMLReaderTest, UnknownMeetingInParticipationSkipped) {
     XMLReader::parseFile(path + "unknown_meeting_in_participation.xml", sys);
     EXPECT_EQ(sys.countParticipants("doesnotexist"), 0);
 }
 
-
 TEST_F(XMLReaderTest, HappyDayRenovationLoaded) {
     XMLReader::parseFile(path + "renovation_happy_day.xml", sys);
-    EXPECT_TRUE(sys.isUnderRenovation("R001", chrono::year{2026}/7/10));
+    EXPECT_TRUE(sys.isUnderRenovation("R001", std::chrono::year{2026}/7/10));
 }
 
 TEST_F(XMLReaderTest, HappyDayNotUnderRenovationOutsideRange) {
     XMLReader::parseFile(path + "renovation_happy_day.xml", sys);
-    EXPECT_FALSE(sys.isUnderRenovation("R001", chrono::year{2026}/7/1));
+    EXPECT_FALSE(sys.isUnderRenovation("R001", std::chrono::year{2026}/7/1));
 }
 
 TEST_F(XMLReaderTest, RenovationUnknownRoomSkipped) {
     XMLReader::parseFile(path + "renovation_unknown_room.xml", sys);
-    EXPECT_FALSE(sys.isUnderRenovation("DOES_NOT_EXIST", chrono::year{2026}/7/10));
+    EXPECT_FALSE(sys.isUnderRenovation("DOES_NOT_EXIST", std::chrono::year{2026}/7/10));
 }
 
 TEST_F(XMLReaderTest, RenovationEndBeforeStartSkipped) {
     XMLReader::parseFile(path + "renovation_end_before_start.xml", sys);
-    EXPECT_FALSE(sys.isUnderRenovation("R001", chrono::year{2026}/7/10));
+    EXPECT_FALSE(sys.isUnderRenovation("R001", std::chrono::year{2026}/7/10));
 }
 
 TEST_F(XMLReaderTest, RenovationMissingFieldsSkipped) {
     XMLReader::parseFile(path + "renovation_missing_fields.xml", sys);
-    EXPECT_FALSE(sys.isUnderRenovation("R001", chrono::year{2026}/7/10));
+    EXPECT_FALSE(sys.isUnderRenovation("R001", std::chrono::year{2026}/7/10));
 }
 
 TEST_F(XMLReaderTest, MultipleRenovationsLoaded) {
     XMLReader::parseFile(path + "renovation_multiple.xml", sys);
-    EXPECT_TRUE(sys.isUnderRenovation("R001",  chrono::year{2026}/7/5));
-    EXPECT_TRUE(sys.isUnderRenovation("R002",  chrono::year{2026}/8/15));
-    EXPECT_FALSE(sys.isUnderRenovation("R001", chrono::year{2026}/8/15));
-    EXPECT_FALSE(sys.isUnderRenovation("R002", chrono::year{2026}/7/5));
+    EXPECT_TRUE(sys.isUnderRenovation("R001", std::chrono::year{2026}/7/5));
+    EXPECT_TRUE(sys.isUnderRenovation("R002", std::chrono::year{2026}/8/15));
+    EXPECT_FALSE(sys.isUnderRenovation("R001", std::chrono::year{2026}/8/15));
+    EXPECT_FALSE(sys.isUnderRenovation("R002", std::chrono::year{2026}/7/5));
 }
 
 TEST_F(XMLReaderTest, CateringLoaded) {
     XMLReader::parseFile(path + "catering_happy_day.xml", sys);
-    EXPECT_NE(sys.findCateringByCampus("Campus_CDE"), nullptr);
+    Campus* campus = sys.findCampusById("Campus_CDE");
+    ASSERT_NE(campus, nullptr);
+    EXPECT_NE(sys.findCateringByCampus(*campus), nullptr);
 }
 
 TEST_F(XMLReaderTest, CateringCO2Correct) {
     XMLReader::parseFile(path + "catering_happy_day.xml", sys);
-    Catering* c = sys.findCateringByCampus("Campus_CDE");
-    ASSERT_NE(c, nullptr);
-    EXPECT_EQ(c->getCO2(), 20);
+    Campus* campus = sys.findCampusById("Campus_CDE");
+    ASSERT_NE(campus, nullptr);
+
+    Catering* cat = sys.findCateringByCampus(*campus);
+    ASSERT_NE(cat, nullptr);
+    EXPECT_EQ(cat->getCO2(), 20);
 }
 
 TEST_F(XMLReaderTest, CateringUnknownCampusSkipped) {
     XMLReader::parseFile(path + "catering_unknown_campus.xml", sys);
-    EXPECT_EQ(sys.findCateringByCampus("Campus_DOES_NOT_EXIST"), nullptr);
+    Campus dummy("x", "y");
+    EXPECT_EQ(sys.findCateringByCampus(dummy), nullptr);
 }
 
 TEST_F(XMLReaderTest, CateringMissingFieldsSkipped) {
     XMLReader::parseFile(path + "catering_missing_fields.xml", sys);
-    EXPECT_EQ(sys.findCateringByCampus("Campus_CDE"), nullptr);
+    Campus dummy("x", "y");
+    EXPECT_EQ(sys.findCateringByCampus(dummy), nullptr);
 }
 
 TEST_F(XMLReaderTest, MultipleCateringEntriesLoaded) {
     XMLReader::parseFile(path + "catering_multiple.xml", sys);
 
-    Catering* c1 = sys.findCateringByCampus("Campus_CDE");
-    Catering* c2 = sys.findCateringByCampus("Campus_CMI");
+    Campus* c1_campus = sys.findCampusById("Campus_CDE");
+    Campus* c2_campus = sys.findCampusById("Campus_CMI");
+
+    ASSERT_NE(c1_campus, nullptr);
+    ASSERT_NE(c2_campus, nullptr);
+
+    Catering* c1 = sys.findCateringByCampus(*c1_campus);
+    Catering* c2 = sys.findCateringByCampus(*c2_campus);
 
     ASSERT_NE(c1, nullptr);
     ASSERT_NE(c2, nullptr);

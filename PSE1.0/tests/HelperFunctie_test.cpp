@@ -71,7 +71,7 @@ TEST_F(HelperFunctieTest, CreateValidDateDayInRange) {
 }
 
 TEST_F(HelperFunctieTest, CreateValidDateUsableInMeeting) {
-    EXPECT_NO_FATAL_FAILURE(Meeting("Label", "M001", "Room1", createValidDate(), 1 , false));
+    EXPECT_NO_FATAL_FAILURE(Meeting("Label", "M001", "Room1", createValidDate(), 1 , false, false));
 }
 
 // createInvalidDate
@@ -82,5 +82,5 @@ TEST_F(HelperFunctieTest, CreateInvalidDateHasOutOfRangeField) {
 }
 
 TEST_F(HelperFunctieTest, CreateInvalidDateCrashesInMeeting) {
-    EXPECT_DEATH(Meeting("Label", "M001", "Room1", createInvalidDate(), 1,  false), ".*");
+    EXPECT_DEATH(Meeting("Label", "M001", "Room1", createInvalidDate(), 1,  false, false), ".*");
 }

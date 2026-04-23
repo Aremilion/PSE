@@ -64,7 +64,7 @@ std::chrono::year_month_day XMLReader::parseDate(const string& DateString) {
 }
 
 bool XMLReader::parseFile(const string& filename, SystemData& system) {
-
+    std::cout << filename << std::endl;
     TiXmlDocument doc(filename.c_str());
     if (!doc.LoadFile()) {
         return false;
