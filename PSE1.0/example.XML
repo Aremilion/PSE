@@ -23,12 +23,37 @@
         <IDENTIFIER>DE</IDENTIFIER>
     </CAMPUS>
 
+    <!-- ==================== -->
+    <!-- ===== CATERING ===== -->
+    <!-- ==================== -->
+    <CATERING>
+        <CAMPUS>GroenenBorger</CAMPUS>
+        <CO2>67</CO2>
+    </CATERING>
     <!-- ===================== -->
     <!-- ===== BUILDINGS ===== -->
     <!-- ===================== -->
     <BUILDING>
         <NAME>M-Blok</NAME>
-        <IDENTIFIER>M</IDENTIFIER>
+        <IDENTIFIER>M.GB</IDENTIFIER>
+        <CAMPUS>GB</CAMPUS>
+    </BUILDING>
+    <!-- ::::::::::::::::::::::::: -->
+    <BUILDING>
+        <NAME>G-Blok</NAME>
+        <IDENTIFIER>G.MH</IDENTIFIER>
+        <CAMPUS>MH</CAMPUS>
+    </BUILDING>
+    <!-- ::::::::::::::::::::::::: -->
+    <BUILDING>
+        <NAME>A-Blok</NAME>
+        <IDENTIFIER>A.MH</IDENTIFIER>
+        <CAMPUS>MH</CAMPUS>
+    </BUILDING>
+    <!-- ::::::::::::::::::::::::: -->
+    <BUILDING>
+        <NAME>Z-Blok</NAME>
+        <IDENTIFIER>Z.GB</IDENTIFIER>
         <CAMPUS>GB</CAMPUS>
     </BUILDING>
 
@@ -40,7 +65,7 @@
         <IDENTIFIER>M.G.025</IDENTIFIER>
         <CAPACITY>55</CAPACITY>
         <CAMPUS>GB</CAMPUS>
-        <BUILDING>M</BUILDING>
+        <BUILDING>M.GB</BUILDING>
     </ROOM>
     <!-- ::::::::::::::::::::::::: -->
     <ROOM>
@@ -48,7 +73,7 @@
         <IDENTIFIER>Room98732</IDENTIFIER>
         <CAPACITY>10</CAPACITY>
         <CAMPUS>GB</CAMPUS>
-        <BUILDING>M</BUILDING>
+        <BUILDING>M.GB</BUILDING>
     </ROOM>
 
     <!-- ==================== -->
@@ -57,7 +82,6 @@
     <MEETING>
         <LABEL>Weekly meeting</LABEL>
         <IDENTIFIER>Meeting_478463</IDENTIFIER>
-        <ROOM>Room98732</ROOM>
         <DATE>2026-03-22</DATE>
         <ONLINE>true</ONLINE>
     </MEETING>

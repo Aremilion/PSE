@@ -80,6 +80,7 @@ bool XMLReader::parseFile(const string& filename, SystemData& system) {
     parseBuildings(root, system);
     parseRooms(root, system);
     parseRenovations(root ,system ) ;
+    parseCatering(root, system);
     parseMeetingsAndParticipations(root, system);
 
     if (!system.isValid()) {
@@ -209,16 +210,24 @@ void XMLReader::parseMeetingsAndParticipations(TiXmlElement* root, SystemData& s
     {
         if (!mElem->FirstChildElement("LABEL")      ||
             !mElem->FirstChildElement("IDENTIFIER") ||
-            !mElem->FirstChildElement("ROOM")       ||
             !mElem->FirstChildElement("DATE"))
             continue;
 
+        // Online bepalen vooraleer we ROOM afdwingen: enkel fysieke meetings hebben een room.
+        TiXmlElement* onlineElem = mElem->FirstChildElement("ONLINE");
+        string online = onlineElem ? safeGetText(onlineElem) : "";
+        bool isOnline = (online == "true" || online == "1");
+
+        TiXmlElement* roomElem = mElem->FirstChildElement("ROOM");
+        if (!isOnline && !roomElem) {
+            cout << "Error: non-online MEETING is missing ROOM — skipping.\n";
+            continue;
+        }
+
         string label = safeGetText(mElem->FirstChildElement("LABEL"));
         string id    = safeGetText(mElem->FirstChildElement("IDENTIFIER"));
-        string room  = safeGetText(mElem->FirstChildElement("ROOM"));
+        string room  = roomElem ? safeGetText(roomElem) : "";
         string date  = safeGetText(mElem->FirstChildElement("DATE"));
-        string online = safeGetText(mElem->FirstChildElement("ONLINE"));
-        bool isOnline = (online == "true" || online == "1");
 
 
 
@@ -275,47 +284,55 @@ void XMLReader::parseMeetingsAndParticipations(TiXmlElement* root, SystemData& s
     }
 }
 
-    void parseCatering(TiXmlElement* root, SystemData& system) {
+void XMLReader::parseCatering(TiXmlElement* root, SystemData& system) {
 
-        for (TiXmlElement* cElem = root->FirstChildElement("CATERING");
-             cElem;
-             cElem = cElem->NextSiblingElement("CATERING"))
-        {
-            // Required fields
-            TiXmlElement* campusElem = cElem->FirstChildElement("CAMPUS");
-            TiXmlElement* co2Elem    = cElem->FirstChildElement("CO2");
+    for (TiXmlElement* cElem = root->FirstChildElement("CATERING");
+         cElem;
+         cElem = cElem->NextSiblingElement("CATERING"))
+    {
+        // Required fields
+        TiXmlElement* campusElem = cElem->FirstChildElement("CAMPUS");
+        TiXmlElement* co2Elem    = cElem->FirstChildElement("CO2");
 
-            if (!campusElem || !co2Elem)
-                continue;
+        if (!campusElem || !co2Elem) {
+            std::cout << "Error: CATERING element is missing CAMPUS or CO2 — skipping.\n";
+            continue;
+        }
 
-            std::string campusId = safeGetText(campusElem);
-            std::string co2Text  = safeGetText(co2Elem);
+        std::string campusId = safeGetText(campusElem);
+        std::string co2Text  = safeGetText(co2Elem);
 
-            // Convert CO2 to integer (default 0 if invalid)
-            int co2Value = 0;
-            try {
-                co2Value = std::stoi(co2Text);
-            } catch (...) {
-                std::cout << "Error: invalid CO2 value '" << co2Text
-                          << "' for catering entry.\n";
-                continue;
-            }
+        // Convert CO2 to integer (default 0 if invalid)
+        int co2Value = 0;
+        try {
+            co2Value = std::stoi(co2Text);
+        } catch (...) {
+            std::cout << "Error: invalid CO2 value '" << co2Text
+                      << "' for catering entry.\n";
+            continue;
+        }
 
-            // Check if campus exists
-            Campus* campusPtr = system.findCampusById(campusId);
-            if (!campusPtr) {
-                std::cout << "Error: catering refers to unknown campus '"
-                          << campusId << "'.\n";
-                continue;
-            }
+        // Check if campus exists — probeer eerst op identifier (vb. "GB"),
+        // daarna als fallback op naam (vb. "GroenenBorger").
+        Campus* campusPtr = system.findCampusById(campusId);
+        if (!campusPtr) {
+            campusPtr = system.findCampusByName(campusId);
+        }
+        if (!campusPtr) {
+            std::cout << "Error: catering refers to unknown campus '"
+                      << campusId << "'.\n";
+            continue;
+        }
 
-            // Create and store catering info
-            Catering cat(campusId, co2Value);
+        Catering cat(campusPtr->getIdentifier(), co2Value);
 
-            if (cat.isValid()) {
-                system.addCatering(cat, campusPtr);
-            }
+        if (cat.isValid()) {
+            system.addCatering(cat, campusPtr);
+        } else {
+            std::cout << "Error: invalid catering data (campus='" << campusId
+                      << "', co2=" << co2Value << ") — skipping.\n";
         }
     }
+}
 
 

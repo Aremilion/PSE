@@ -175,6 +175,14 @@ public:
     Campus* findCampusById(const string& id);
 
     /**
+    * @brief Deze functie zoekt een Campus op basis van zijn naam.
+    * @param name De naam van de te zoeken Campus.
+    * @return Een pointer naar de gevonden Campus, of nullptr als er geen Campus met die naam bestaat.
+    * @see Campus
+    */
+    Campus* findCampusByName(const string& name);
+
+    /**
 * @brief Deze functie zoekt een Catering op basis van zijn Campus.
 * @param Campus De identifier van de te zoeken Catering.
 * @return Een pointer naar de gevonden Catering, of nullptr als er geen Catering met die campus bestaat.

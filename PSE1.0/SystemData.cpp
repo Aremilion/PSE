@@ -18,12 +18,15 @@ bool SystemData::isValid()  {
 
     for(auto& m : meetings){
 
-        //MEETING MOET IN EEN BESTAANDE ROOM PLAATSVINDEN
-        Room* room = const_cast<SystemData*>(this)->findRoomById(m.getRoomId());
-        auto resultMeeting = alreadySeenMeeting.insert({m.getRoomId(), m.getDate()});
-        REQUIRE(room != nullptr , "Meeting should be taking place in an existing room.") ;
-        REQUIRE(resultMeeting.second, "No 2 meetings in the same room at the same time");
-
+        // Fysieke meetings: room moet bestaan, en geen dubbele bezetting.
+        // Online meetings: geen room, dus deze checks overslaan.
+        Room* room = nullptr;
+        if (!m.get_isOnline()) {
+            room = const_cast<SystemData*>(this)->findRoomById(m.getRoomId());
+            auto resultMeeting = alreadySeenMeeting.insert({m.getRoomId(), m.getDate()});
+            REQUIRE(room != nullptr , "Meeting should be taking place in an existing room.") ;
+            REQUIRE(resultMeeting.second, "No 2 meetings in the same room at the same time");
+        }
 
         // Deel 2 initialiseren vr participations
         std::set<std::pair<std::string, std::string>> alreadySeenParticipation;
@@ -34,9 +37,11 @@ bool SystemData::isValid()  {
             REQUIRE(resultParticipation.second,    //.second is de bool voor of de insert lukt, lukt die niet => id zal er al in
                 "A user cannot participate twice in the same meeting.");
 
-            //ALLE PARTICIPANTS MOETEN IN DE ROOM PASSEN
-            ENSURE(room->getCapacity() >= m.getParticipationCount() ,
-                "All participants should be able to fit into one room. ");
+            // Capacity-check geldt enkel voor fysieke meetings (online heeft geen room).
+            if (room != nullptr) {
+                ENSURE(room->getCapacity() >= m.getParticipationCount() ,
+                    "All participants should be able to fit into one room. ");
+            }
         }
     }
     return true;
@@ -57,6 +62,14 @@ void SystemData::addBuilding(const Building& b) {
 Campus* SystemData::findCampusById(const string& id) {
     for (auto& c : campuses) {
         if (c.getIdentifier() == id)
+            return &c;
+    }
+    return nullptr;
+}
+
+Campus* SystemData::findCampusByName(const string& name) {
+    for (auto& c : campuses) {
+        if (c.getName() == name)
             return &c;
     }
     return nullptr;
@@ -110,7 +123,8 @@ void SystemData::addParticipation(const Participation& p, Meeting& m){
 void SystemData::addCatering(const Catering &c ,  Campus* campus ) {
     REQUIRE(isValid(),
         "SystemData should be valid before adding catering.");
-    campus->setCampusHasCatering(*campus);
+    REQUIRE(campus != nullptr, "Campus pointer should not be null when adding catering.");
+    campus->setCampusHasCatering(true);
     caterings.push_back(c);
 }
 Room* SystemData::findRoomById(const string& id){
@@ -176,12 +190,29 @@ bool SystemData::writeStatusReport(const std::string& filename)  {
 
         file << "[Meeting " << displayId << "]\n";
         file << "- Time: "     << ymd_to_dmy(meeting.getDate())   << "\n";
-        file << "- Location: " << meeting.getRoomId()             << "\n";
+        if (meeting.get_isOnline()) {
+            file << "- Location: online\n";
+        } else {
+            file << "- Location: " << meeting.getRoomId() << "\n";
+        }
         if(meeting.getAllowsExternals()){
             file << "- Externals allowed\n";
         }
-        file << "- Catering: "             << "\n";
-        file << "- CO2 emitted:: "         << "\n";
+
+        // Catering status: een online meeting heeft geen fysieke campus, dus nooit catering.
+        // Anders: Present als de campus van de room van deze meeting catering heeft.
+        std::string cateringStatus = "Not Present";
+        if (!meeting.get_isOnline()) {
+            Room* room = findRoomById(meeting.getRoomId());
+            if (room != nullptr) {
+                Campus* campus = room->getCampus();
+                if (campus != nullptr && campus->getCampusHasCatering()) {
+                    cateringStatus = "Present";
+                }
+            }
+        }
+        file << "- Catering: "     << cateringStatus << "\n";
+        file << "- CO2 emitted:: " << "\n";
         file << "\n";
     }
 
@@ -204,6 +235,15 @@ void SystemData::processMeetings() {
     REQUIRE(isValid(), "SystemData should be valid before processing meetings.");
 
     for (auto it = meetings.begin(); it != meetings.end(); ) {
+
+        // Online meetings hebben geen room/campus, dus geen catering, geen renovatie-
+        // of bezettingscheck, en geen occupancy-record.
+        if (it->get_isOnline()) {
+            cout << "Meeting '" << it->getIdentifier()
+                 << "' is online — no physical room involvement.\n";
+            ++it;
+            continue;
+        }
 
         if (it->get_hasCatering()) {
             Room* room = findRoomById(it->getRoomId());
@@ -326,7 +366,6 @@ const vector<OccupancyRecord>& SystemData::getOccupancyRecords() const {
 void SystemData::addCateringRecord(const CateringRecord& rec) {
     cateringRecords.push_back(rec);
 }
-
 
 bool SystemData::writeCateringFile(const std::string& filename) {
     std::ofstream out(filename);

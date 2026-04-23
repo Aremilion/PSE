@@ -25,7 +25,10 @@ const string& Campus::getName() const { return name; }
 
 const string& Campus::getIdentifier() const { return identifier; }
 
-void Campus::setCampusHasCatering(Campus campus) {
-    campus.campusHasCatering = true;
+bool Campus::getCampusHasCatering() const {
+    return campusHasCatering;
+}
 
+void Campus::setCampusHasCatering(bool value) {
+    this->campusHasCatering = value;
 }

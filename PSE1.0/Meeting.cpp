@@ -6,11 +6,14 @@
 
 bool Meeting::isValid() const {
     if (identifier.empty() || isWhitespaceOnly(identifier) ||
-        roomId.empty() || isWhitespaceOnly(roomId) ||
         label.empty() || isWhitespaceOnly(label) ||
         !date.ok() || ParticipationCount < 0) {
         return false;
-        }
+    }
+    // Fysieke meetings hebben een room nodig; online meetings niet.
+    if (!isOnline && (roomId.empty() || isWhitespaceOnly(roomId))) {
+        return false;
+    }
     return true;
 }
 

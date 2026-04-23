@@ -44,7 +44,19 @@ public:
     */
     const string& getIdentifier() const;
 
-    void setCampusHasCatering(Campus campus);
+    /**
+    * @brief Deze functie geeft terug of de Campus catering heeft.
+    * @return true als de campus catering heeft, anders false.
+    * @pre Campus is valid.
+    */
+    bool getCampusHasCatering() const;
+
+    /**
+    * @brief Deze functie zet de catering-flag van de Campus.
+    * @param value De nieuwe waarde voor de catering-flag (default true).
+    * @post campusHasCatering == value.
+    */
+    void setCampusHasCatering(bool value = true);
 };
 
 
