@@ -6,6 +6,12 @@
 #include "DesignByContract.h"
 using namespace std;
 
+/*
+ *
+ *CATERING COSTS ARE MAGIC NUMBERS
+ *INTERNAL : 10.59
+ *EXTERNAL : 20.79
+*/
 bool SystemData::isValid()  {
     //Loop 1 initialiseren meetings
     std::set<std::pair<std::string, std::chrono::year_month_day >> alreadySeenMeeting;
@@ -189,6 +195,41 @@ void SystemData::processMeetings() {
 
     for (auto it = meetings.begin(); it != meetings.end(); ) {
 
+        if (it->get_hasCatering()) {
+            Room* room = findRoomById(it->getRoomId());
+            if (room) {
+                Campus* campus = room->getCampus();
+                if (campus) {
+                    double internalCost = 10.59;
+                    double externalCost = 20.79;
+
+                    int internalCount = 0;
+                    int externalCount = 0;
+
+                    for (const auto& p : participations) {
+                        if (p.getMeetingId() == it->getIdentifier()) {
+                            if (p.getIsExternal()) externalCount++;
+                            else internalCount++;
+                        }
+                    }
+
+                    double totalCost = internalCount * internalCost +
+                                       externalCount * externalCost;
+
+                    CateringRecord rec;
+                    rec.meetingId = it->getIdentifier();
+                    rec.roomId = it->getRoomId();
+                    rec.campusId = campus->getIdentifier();
+                    rec.date = it->getDate();
+                    rec.participants = internalCount + externalCount;
+                    rec.cost = totalCost;
+
+                    addCateringRecord(rec);
+                }
+            }
+        }
+
+
         auto d = it->getDate();
 
         string dateStr =
@@ -242,6 +283,8 @@ void SystemData::processMeetings() {
         }
     }
 
+
+
     ENSURE(isValid(), "SystemData should still be valid after processing meetings.");
 }
 
@@ -268,4 +311,24 @@ bool SystemData::isUnderRenovation(const string& roomId,
 
 const vector<OccupancyRecord>& SystemData::getOccupancyRecords() const {
     return occupancyRecords;
+}
+
+void SystemData::addCateringRecord(const CateringRecord& rec) {
+    cateringRecords.push_back(rec);
+}
+
+
+bool SystemData::writeCateringFile(const std::string& filename) {
+    std::ofstream out(filename);
+    if (!out) return false;
+
+    for (const auto& r : cateringRecords) {
+        out << r.meetingId << ";"
+            << r.roomId << ";"
+            << r.campusId << ";"
+            << ymd_to_dmy(r.date) << ";"
+            << r.participants << ";"
+            << r.cost << "\n";
+    }
+    return true;
 }

@@ -37,16 +37,17 @@ int main(){
 
     // Meetings
 
-    data.addMeeting(Meeting("Math",    "M1", "R1", d1 , 3, false));
-    data.addMeeting(Meeting("Physics", "M2", "R2", d2 , 3, false)); // conflict: zelfde room + zelfde date
-    data.addMeeting(Meeting("CS",      "M3", "R1", d2 , 2, false)); // ok: andere date
-    data.addMeeting(Meeting("AI",      "M4", "R2", d1 , 50, false));// ok: andere room
+    data.addMeeting(Meeting("Math",    "M1", "R1", d1 , 3, false , false));
+    data.addMeeting(Meeting("Physics", "M2", "R2", d2 , 3, false , false)); // conflict: zelfde room + zelfde date
+    data.addMeeting(Meeting("CS",      "M3", "R1", d2 , 2, false , false)); // ok: andere date
+    data.addMeeting(Meeting("AI",      "M4", "R2", d1 , 50, false , false));// ok: andere room
 
 
     //cout << boolalpha << "isValid(): " << data.isValid() << "\n\n";
 
     cout << "Processing meetings:\n";
     data.processMeetings();
+    data.writeCateringFile("Cateringcosts") ;
 
     return 0;
 }

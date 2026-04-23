@@ -230,7 +230,7 @@ void XMLReader::parseMeetingsAndParticipations(TiXmlElement* root, SystemData& s
         }
 
         auto parsedDate = parseDate(date);
-        Meeting mt(label, id, room, parsedDate, 0, externalsAllowed);
+        Meeting mt(label, id, room, parsedDate, 0, externalsAllowed , isOnline);
 
         if (mt.isValid()) {
             system.addMeeting(mt);

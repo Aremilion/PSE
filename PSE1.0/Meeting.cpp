@@ -57,6 +57,11 @@ bool Meeting::getAllowsExternals() const {
     return allowsExternals;
 }
 
+bool Meeting::getHasCatering() const {
+    REQUIRE(isValid(), "HasCatering needs to be valid.");
+    return hasCatering;
+}
+
 void Meeting::setParticipationCount(int participation_count) {
     ParticipationCount = participation_count;
     ENSURE(isValid(), "ParticipationCount needs to be valid.");

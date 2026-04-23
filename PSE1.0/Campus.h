@@ -9,6 +9,7 @@ class Campus {
 private:
     string name;
     string identifier;
+    bool campusHasCatering;
 
 public:
     /**
@@ -18,7 +19,7 @@ public:
     * @post De aangemaakte Campus moet valid zijn.
     *     ENSURE(isValid() , "Campus should have valid data.");
     */
-    Campus(const string& name, const string& id);
+    Campus(const string& name, const string& id , bool campusHasCatering);
 
     /**
     * @brief Deze functie controleert of de huidige Campus geldig is.
@@ -42,6 +43,10 @@ public:
     * @pre Campus is valid.
     */
     const string& getIdentifier() const;
+
+    void setCampusHasCatering(Campus campus);
 };
+
+
 
 #endif

@@ -7,9 +7,10 @@
 
 
 
-Campus::Campus(const string& name, const string& id) {
+Campus::Campus(const string& name, const string& id , bool campusHasCatering) {
     this->name = name;
     this->identifier = id;
+    this->campusHasCatering = campusHasCatering;
     ENSURE(isValid(), "Campus should have valid data.");
 }
 
@@ -23,3 +24,8 @@ const string& Campus::getName() const { return name; }
 
 
 const string& Campus::getIdentifier() const { return identifier; }
+
+void Campus::setCampusHasCatering(Campus campus) {
+    campus.campusHasCatering = true;
+
+}

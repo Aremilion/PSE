@@ -19,7 +19,7 @@ class Building;
 class Renovation;
 class Catering;
 struct OccupancyRecord ;
-
+struct CateringRecord ;
 
 class SystemData {
 
@@ -32,6 +32,7 @@ private:
     vector<Renovation> renovations;
     vector<Catering> caterings;
     vector<OccupancyRecord> occupancyRecords;
+    vector<CateringRecord> cateringRecords;
 
 
 public:
@@ -119,6 +120,19 @@ public:
  */
 
     void addCatering(const Catering& c , Meeting& m);
+
+    /**
+    * @brief Deze functie voegt een Cateringrecord element toe aan het systeem.
+    * @param rec een Cateringrecord element dat als input waarde van de functie gegeven wordt. Dit is het element dat,
+    * indien alle SystemData valid is, wordt toegevoegd aan de vector Cateringrecords, bevattende alle Cateringrecords die reeds
+    * aan het systeem zijn toegevoegd.
+    * @pre SystemData is valid.
+    * @post Cateringrecord rec is toegevoegd aan Cateringrecords. SystemData blijft valid.
+    * @see Catering
+    */
+    void addCateringRecord(const CateringRecord& rec);
+
+    bool writeCateringFile(const std::string& filename);
 
     /**
     * @brief Deze functie controleerd of een kamer in renovatie is.
@@ -238,6 +252,16 @@ struct OccupancyRecord {
         if (capacity == 0) return 0.0;
         return (static_cast<double>(participants) / capacity) * 100.0;
     }
+
+};
+
+struct CateringRecord {
+    string meetingId;
+    string roomId;
+    string campusId;
+    int participants;
+    int cost ;
+    chrono::year_month_day date;
 
 };
 

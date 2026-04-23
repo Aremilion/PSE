@@ -85,6 +85,13 @@ public:
     */
     [[nodiscard]] bool getAllowsExternals() const;
 
+    /**
+* @brief Deze functie geeft terug of er 'catering' aanwezig moet zijn
+* @return Bool of het mag.
+* @pre Meeting is valid.
+*/
+    [[nodiscard]] bool getHasCatering() const;
+
     [[nodiscard]] bool get_isOnline() const;
 
     [[nodiscard]] bool get_hasCatering() const;
