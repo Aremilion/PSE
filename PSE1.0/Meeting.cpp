@@ -1,6 +1,5 @@
 #include "Meeting.h"
 #include <fstream>
-#include <iostream>
 
 #include "DesignByContract.h"
 #include"Helperfunctie.h"
@@ -16,13 +15,15 @@ bool Meeting::isValid() const {
 }
 
 
-Meeting::Meeting(const string& label, const string& id, const string& roomId, std::chrono::year_month_day date , int ParticipationCount , bool extrernals){
+Meeting::Meeting(const string& label, const string& id, const string& roomId, std::chrono::year_month_day date , int ParticipationCount , bool externals, bool isOnline){
     this->label = label;
     this->identifier = id;
     this->roomId = roomId;
     this->date = date;
     this->ParticipationCount = ParticipationCount;
-    this->allowsExternals = extrernals;
+    this->allowsExternals = externals;
+    this->isOnline = isOnline;
+    this->hasCatering = false;
     ENSURE(isValid() , "All meetings should have valid data.");
 
 }
@@ -65,6 +66,14 @@ void Meeting::setCateringTrue() {
     hasCatering = true;
     ENSURE(isValid(), "ParticipationCount needs to be valid.");
 
+}
+
+bool Meeting::get_isOnline() const {
+    return isOnline;
+}
+
+bool Meeting::get_hasCatering() const {
+    return hasCatering;
 }
 
 

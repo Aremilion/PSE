@@ -46,6 +46,8 @@ public:
     */
     void addRoom(const Room& r);
 
+    std::vector<Meeting>& getMeetings() { return meetings; }
+
     /**
     * @brief Deze functie voegt een Meeting element toe aan het systeem.
     * @param m een Meeting element dat als input waarde van de functie gegeven wordt. Dit is het element dat,

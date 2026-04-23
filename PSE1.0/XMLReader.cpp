@@ -201,7 +201,7 @@ void XMLReader::parseRooms(TiXmlElement* root, SystemData& system) {
 }
 
 void XMLReader::parseMeetingsAndParticipations(TiXmlElement* root, SystemData& system) {
-    std::map<std::string, Meeting*> meetingMap;
+    std::map<std::string, std::size_t> meetingMap;
 
     for (TiXmlElement* mElem = root->FirstChildElement("MEETING");
          mElem;
@@ -217,8 +217,11 @@ void XMLReader::parseMeetingsAndParticipations(TiXmlElement* root, SystemData& s
         string id    = safeGetText(mElem->FirstChildElement("IDENTIFIER"));
         string room  = safeGetText(mElem->FirstChildElement("ROOM"));
         string date  = safeGetText(mElem->FirstChildElement("DATE"));
+        string online = safeGetText(mElem->FirstChildElement("ONLINE"));
+        bool isOnline = (online == "true" || online == "1");
 
-        // UC 3.7: read EXTERNALS child element — default false if absent
+
+
         bool externalsAllowed = false;
         TiXmlElement* extElem = mElem->FirstChildElement("EXTERNALS");
         if (extElem) {
@@ -227,11 +230,11 @@ void XMLReader::parseMeetingsAndParticipations(TiXmlElement* root, SystemData& s
         }
 
         auto parsedDate = parseDate(date);
-        Meeting mt(label, id, room, parsedDate, 0 ,  externalsAllowed);
+        Meeting mt(label, id, room, parsedDate, 0, externalsAllowed);
 
         if (mt.isValid()) {
             system.addMeeting(mt);
-            meetingMap[id] = system.findMeetingById(id);
+            meetingMap[id] = system.getMeetings().size() - 1;
         }
     }
 
@@ -245,7 +248,6 @@ void XMLReader::parseMeetingsAndParticipations(TiXmlElement* root, SystemData& s
         string meetingId = safeGetText(pElem->FirstChildElement("MEETING"));
         string user      = safeGetText(pElem->FirstChildElement("USER"));
 
-        // UC 3.7: read EXTERNAL child element — default false if absent
         bool isExternal = false;
         TiXmlElement* extElem = pElem->FirstChildElement("EXTERNAL");
         if (extElem) {
@@ -253,9 +255,13 @@ void XMLReader::parseMeetingsAndParticipations(TiXmlElement* root, SystemData& s
             isExternal = (val == "true" || val == "1");
         }
 
-        // UC 3.7: reject external participant if meeting doesn't allow it
         auto it = meetingMap.find(meetingId);
-        if (it != meetingMap.end() && isExternal && !it->second->getAllowsExternals()) {
+        if (it == meetingMap.end()) continue;                 // meeting niet gevonden → overslaan
+
+        Meeting& meeting = system.getMeetings()[it->second];  // veilig: index blijft geldig
+
+        // UC 3.7: externe user weigeren als meeting het niet toelaat
+        if (isExternal && !meeting.getAllowsExternals()) {
             cout << "Error: external user '" << user
                  << "' cannot join meeting '" << meetingId
                  << "' — externals not allowed.\n";
@@ -263,9 +269,8 @@ void XMLReader::parseMeetingsAndParticipations(TiXmlElement* root, SystemData& s
         }
 
         Participation p(meetingId, user, isExternal);
-
-        if (p.isValid() && it != meetingMap.end()) {
-            system.addParticipation(p, *(it->second));
+        if (p.isValid()) {
+            system.addParticipation(p, meeting);
         }
     }
 }

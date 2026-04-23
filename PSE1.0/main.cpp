@@ -1,4 +1,4 @@
-//
+    //
 // Created by jules on 5/03/2026.
 //
 
@@ -23,11 +23,13 @@ int main(){
         cout << "Parsing failed\n";
     }
     SystemData data;
-    Campus *c = new Campus("Campus Drie Eiken", "Campus_CDE");
-    Building *b = new Building("Gebouw R", "CDE_R", c);
+
+    Campus GB ("GroenenBorger", "GB");
+    Building Z ("Z-Blok", "Z", &GB);
+
     // Rooms
-    data.addRoom(Room("Aula A", "R1", 2 , b ,c ));
-    data.addRoom(Room("Aula B", "R2", 10 ,b ,c));
+    data.addRoom(Room("Aula A", "R1", 2 , &Z, &GB));
+    data.addRoom(Room("Aula B", "R2", 10, &Z,  &GB));
 
     // Datums (year_month_day)
     year_month_day d1{year{2026}, month{3}, day{2}};
@@ -41,7 +43,7 @@ int main(){
     data.addMeeting(Meeting("AI",      "M4", "R2", d1 , 50, false));// ok: andere room
 
 
-    cout << boolalpha << "isValid(): " << data.isValid() << "\n\n";
+    //cout << boolalpha << "isValid(): " << data.isValid() << "\n\n";
 
     cout << "Processing meetings:\n";
     data.processMeetings();

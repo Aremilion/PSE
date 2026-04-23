@@ -149,129 +149,39 @@ bool SystemData::writeStatusReport(const std::string& filename)  {
         return false;
     }
 
-    auto today = std::chrono::system_clock::now();
-    auto today_date = std::chrono::floor<std::chrono::days>(today);  //wss een makkelijkere manier mr ik ben blij dat het werkt
-
-    file <<"Past meetings:";
+    file << "## ==== [SYSTEM STATUS] ==== ##\n\n";
+    file << "--== Meetings ==--\n\n";
 
     for(const auto& meeting : meetings){
-
-
-        Room* room = findRoomById(meeting.getRoomId());
-
-        // Convert date to comparable value
-        std::chrono::year_month_day ymd = meeting.getDate();
-        auto meeting_days = std::chrono::sys_days(ymd);
-
-        if(meeting_days <= today_date){
-
-            // Past meetings
-            if(room){
-                file << "\n" << "\t"<< "- " << room->getIdentifier()
-                     << "\t"<<", " << ymd_to_dmy(meeting.getDate()) << "\n";
-            }
-
-            file <<"\t"  "  " << meeting.getLabel() << "\n";
-
-            bool first = true;
-            for(const auto& p : participations){
-                if(p.getMeetingId() == meeting.getIdentifier()){
-                    if (first) file << "\t" "  ";
-                    if(!first) file << ", ";
-                    file << p.getUserName();
-                    first = false;
-                }
-            }
-
-            file << "\n";
-            file << "\t" "  " << "Meeting ID: " << meeting.getIdentifier() << "\n";
+        std::string displayId = meeting.getIdentifier();
+        if (displayId.rfind("Meeting_", 0) == 0) {
+            displayId = displayId.substr(8);
         }
 
-
-    }
-    file << "\n" ;
-
-
-    file << "Future meetings:\n";
-
-    for(const auto& meeting : meetings){
-
-        std::chrono::sys_days meeting_days =
-            std::chrono::sys_days(meeting.getDate());
-            Room* room = findRoomById(meeting.getRoomId());
-
-        //future meeting
-        if(meeting_days > today_date){
-
-            if(room){
-                file << "\t" << "- " << room->getIdentifier()
-                     << ", " << ymd_to_dmy(meeting.getDate()) << "\n";
-            }
-
-            file << "\t" "  "<<meeting.getLabel() << "\n";
-
-            bool first = true;
-            for(const auto& p : participations){
-                if(p.getMeetingId() == meeting.getIdentifier()){
-                    if (first)file << "\t" "  ";
-                    if(!first)file << ", ";
-                    file << p.getUserName();
-                    first = false;
-                }
-            }
-
-            file << "\n";
-            file << "\t" "  " << "Meeting ID: " << meeting.getIdentifier() << "\n";
+        file << "[Meeting " << displayId << "]\n";
+        file << "- Time: "     << ymd_to_dmy(meeting.getDate())   << "\n";
+        file << "- Location: " << meeting.getRoomId()             << "\n";
+        if(meeting.getAllowsExternals()){
+            file << "- Externals allowed\n";
         }
-        file << "\n" ;
+        file << "- Catering: "             << "\n";
+        file << "- CO2 emitted:: "         << "\n";
+        file << "\n";
     }
 
-    file <<"\n"<< "Conflicts:\n";
-
-    for(size_t i = 0; i < meetings.size(); i++){
-        for(size_t j = i+1; j < meetings.size(); j++){
-
-            const auto& m1 = meetings[i];
-            const auto& m2 = meetings[j];
-
-            if(m1.getRoomId() == m2.getRoomId() &&
-               m1.getDate() == m2.getDate()){
-
-
-                file << "\t" << "- " << m1.getRoomId()
-                     << ", " << ymd_to_dmy(m1.getDate()) << "\n";
-
-                file << "\t" "  " << m1.getLabel() << "\n";
-
-                bool first = true;
-                for(const auto& p : participations){
-                    if(p.getMeetingId() == m1.getIdentifier()){
-                        if (first) file << "\t" "  ";
-                        if(!first) file << ", ";
-                        file << p.getUserName();
-                        first = false;
-                    }
-                }
-
-                file << "\n";
-                file << "\t" "  " << "Meeting ID: " << m1.getIdentifier() << "\n";
-                file << "\t" "  " << "Reason: conflict with meeting "
-                     << m2.getIdentifier() << "\n";
-            }
-        }
-
-    }
-
-    file << "\n" << "Rooms:\n";
-
+    file << "\n" << "--== Rooms ==--\n";
     for(const auto& room : rooms){
-        file << "\t" << "- " << room.getIdentifier() << "\n"
-             << "\t" "  " << "Capacity: " << room.getCapacity() << " people\n";
+        file << "- " << room.getIdentifier() << "\n"
+             << "  " << "Capacity: " << room.getCapacity() << " people\n";
     }
+
+    file << "\n" << "--== CO2 summary ==--\n";
 
     file.close();
     return true;
 }
+
+
 void SystemData::processMeetings() {
     unordered_set<string> occupied;
 

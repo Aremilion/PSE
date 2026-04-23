@@ -1,22 +1,121 @@
 <SYSTEM>
+
+    <!-- ===================== -->
+    <!-- ===== CAMPUSSEN ===== -->
+    <!-- ===================== -->
+    <CAMPUS>
+        <NAME>GroenenBorger</NAME>
+        <IDENTIFIER>GB</IDENTIFIER>
+    </CAMPUS>
+    <!-- ::::::::::::::::::::::::: -->
+    <CAMPUS>
+        <NAME>MiddelHeim</NAME>
+        <IDENTIFIER>MH</IDENTIFIER>
+    </CAMPUS>
+    <!-- ::::::::::::::::::::::::: -->
+    <CAMPUS>
+        <NAME>StadsCampus</NAME>
+        <IDENTIFIER>SC</IDENTIFIER>
+    </CAMPUS>
+    <!-- ::::::::::::::::::::::::: -->
+    <CAMPUS>
+        <NAME>DrieEiken</NAME>
+        <IDENTIFIER>DE</IDENTIFIER>
+    </CAMPUS>
+
+    <!-- ===================== -->
+    <!-- ===== BUILDINGS ===== -->
+    <!-- ===================== -->
+    <BUILDING>
+        <NAME>M-Blok</NAME>
+        <IDENTIFIER>M</IDENTIFIER>
+        <CAMPUS>GB</CAMPUS>
+    </BUILDING>
+
+    <!-- ================= -->
+    <!-- ===== ROOMS ===== -->
+    <!-- ================= -->
     <ROOM>
         <NAME>M.G.025</NAME>
         <IDENTIFIER>M.G.025</IDENTIFIER>
         <CAPACITY>55</CAPACITY>
+        <CAMPUS>GB</CAMPUS>
+        <BUILDING>M</BUILDING>
     </ROOM>
+    <!-- ::::::::::::::::::::::::: -->
     <ROOM>
         <NAME>M.G.023</NAME>
         <IDENTIFIER>Room98732</IDENTIFIER>
         <CAPACITY>10</CAPACITY>
+        <CAMPUS>GB</CAMPUS>
+        <BUILDING>M</BUILDING>
     </ROOM>
+
+    <!-- ==================== -->
+    <!-- ===== MEETINGS ===== -->
+    <!-- ==================== -->
     <MEETING>
         <LABEL>Weekly meeting</LABEL>
         <IDENTIFIER>Meeting_478463</IDENTIFIER>
         <ROOM>Room98732</ROOM>
-        <DATE>2026-05-22</DATE>
+        <DATE>2026-03-22</DATE>
+        <ONLINE>true</ONLINE>
     </MEETING>
+    <!-- ::::::::::::::::::::::::: -->
+    <MEETING>
+        <LABEL>Kickoff 2026</LABEL>
+        <IDENTIFIER>Meeting_200</IDENTIFIER>
+        <ROOM>M.G.025</ROOM>
+        <DATE>2026-02-10</DATE>
+        <ONLINE>false</ONLINE>
+    </MEETING>
+    <!-- ::::::::::::::::::::::::: -->
+    <MEETING>
+        <LABEL>Release retro</LABEL>
+        <IDENTIFIER>Meeting_300</IDENTIFIER>
+        <ROOM>Room98732</ROOM>
+        <DATE>2026-06-15</DATE>
+        <ONLINE>false</ONLINE>
+    </MEETING>
+    <!-- ::::::::::::::::::::::::: -->
+    <MEETING>
+        <LABEL>Summer planning</LABEL>
+        <IDENTIFIER>Meeting_400</IDENTIFIER>
+        <ROOM>M.G.025</ROOM>
+        <DATE>2026-07-01</DATE>
+        <ONLINE>false</ONLINE>
+    </MEETING>
+
+    <!-- ========================== -->
+    <!-- ===== PARTICIPATIONS ===== -->
+    <!-- ========================== -->
     <PARTICIPATION>
         <MEETING>Meeting_478463</MEETING>
         <USER>Peter Selie</USER>
+    </PARTICIPATION>
+    <!-- ::::::::::::::::::::::::: -->
+    <PARTICIPATION>
+        <MEETING>Meeting_200</MEETING>
+        <USER>Alice De Smet</USER>
+    </PARTICIPATION>
+    <!-- ::::::::::::::::::::::::: -->
+    <PARTICIPATION>
+        <MEETING>Meeting_200</MEETING>
+        <USER>Bob Jansen</USER>
+    </PARTICIPATION>
+    <!-- ::::::::::::::::::::::::: -->
+    <PARTICIPATION>
+        <MEETING>Meeting_300</MEETING>
+        <USER>Carol Peeters</USER>
+    </PARTICIPATION>
+    <!-- ::::::::::::::::::::::::: -->
+    <PARTICIPATION>
+        <MEETING>Meeting_400</MEETING>
+        <USER>Dave Martens</USER>
+    </PARTICIPATION>
+    <!-- ::::::::::::::::::::::::: -->
+    <PARTICIPATION>
+        <MEETING>Meeting_400</MEETING>
+        <USER>Eve Daems</USER>
     </PARTICIPATION>
 </SYSTEM>
