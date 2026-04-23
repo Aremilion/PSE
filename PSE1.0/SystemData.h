@@ -7,6 +7,7 @@
 #include "Meeting.h"
 #include "Participation.h"
 #include "Renovation.h"
+#include "Catering.h"
 
 using namespace std;
 
@@ -16,7 +17,9 @@ class Participation;
 class Campus;
 class Building;
 class Renovation;
+class Catering;
 struct OccupancyRecord ;
+
 
 class SystemData {
 
@@ -27,6 +30,7 @@ private:
     vector<Building> buildings;
     vector<Campus> campuses;
     vector<Renovation> renovations;
+    vector<Catering> caterings;
     vector<OccupancyRecord> occupancyRecords;
 
 
@@ -103,6 +107,18 @@ public:
     void addRenovation(const Renovation& r);
 
     /**
+ * @brief Deze functie voegt een Catering element toe aan het systeem.
+ * @param c een Catering element dat als input waarde van de functie gegeven wordt. Dit is het element dat,
+ * indien alle SystemData valid is, wordt toegevoegd aan de vector Caterings, bevattende alle Catering die reeds
+ * aan het systeem zijn toegevoegd.
+ * @pre SystemData is valid.
+ * @post Catering c is toegevoegd aan Caterings. SystemData blijft valid.
+ * @see Catering
+ */
+
+    void addCatering(const Catering& c , Meeting& m);
+
+    /**
     * @brief Deze functie controleerd of een kamer in renovatie is.
     * @param string RoomId, bevattende de id van een kamer.
     * @param std::chrono::year_month_day date, een datum element. deze zijn beide afkomstig van een meeting.
@@ -141,6 +157,14 @@ public:
     * @see Campus
     */
     Campus* findCampusById(const string& id);
+
+    /**
+* @brief Deze functie zoekt een Catering op basis van zijn Campus.
+* @param Campus De identifier van de te zoeken Catering.
+* @return Een pointer naar de gevonden Catering, of nullptr als er geen Catering met die campus bestaat.
+* @see Catering
+*/
+    Catering* findCateringByCampus(const Campus& c);
 
     /**
     * @brief Deze functie zoekt een Building op basis van zijn identifier.
@@ -195,6 +219,8 @@ public:
      * @return een double met het percentage.
      */
     const vector<OccupancyRecord>& getOccupancyRecords() const;
+
+
 
 };
 

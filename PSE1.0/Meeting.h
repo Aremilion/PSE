@@ -89,5 +89,11 @@ public:
     * @pre IsValid()
     */
     void setParticipationCount(int participation_count) ;
+
+    /**
+    * @brief Deze functie stelt het aantal Catering van de Meeting in.
+    * @pre IsValid()
+    */
+    void setCateringTrue() ;
 };
 #endif

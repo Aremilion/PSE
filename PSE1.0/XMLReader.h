@@ -72,9 +72,26 @@ private:
      * @return Void
     */
     static void parseBuildings(TiXmlElement* root, SystemData& system);
-
+    /**
+   * @brief deze functie parsed een xml bestand tot een Renovations-object
+   * @details verwacht een xml-bestand met Renovations in.
+   * @param root, start van de XML
+    * @param system , ons Systeem(systemdata
+    * @return Void
+   */
     static void parseRenovations(TiXmlElement* root, SystemData& system);
+
+    /**
+    * @brief deze functie parsed een xml bestand tot een Catering-object
+    * @details verwacht een xml-bestand met Renovations in.
+    * @param root, start van de XML
+    * @param system , ons Systeem(systemdata
+    * @return Void
+    */
+    static void parseCatering(TiXmlElement* root , SystemData& system);
 };
+
+
 
 
 

@@ -61,6 +61,11 @@ void Meeting::setParticipationCount(int participation_count) {
     ENSURE(isValid(), "ParticipationCount needs to be valid.");
 }
 
+void Meeting::setCateringTrue() {
+    hasCatering = true;
+    ENSURE(isValid(), "ParticipationCount needs to be valid.");
+
+}
 
 
 

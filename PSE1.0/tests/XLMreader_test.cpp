@@ -6,6 +6,7 @@
 #include "../Building.h"
 #include "../Room.h"
 #include "../Renovation.h"
+#include "../Catering.h"
 
 #include <string>
 #include <chrono>
@@ -214,4 +215,39 @@ TEST_F(XMLReaderTest, MultipleRenovationsLoaded) {
     EXPECT_TRUE(sys.isUnderRenovation("R002",  chrono::year{2026}/8/15));
     EXPECT_FALSE(sys.isUnderRenovation("R001", chrono::year{2026}/8/15));
     EXPECT_FALSE(sys.isUnderRenovation("R002", chrono::year{2026}/7/5));
+}
+
+TEST_F(XMLReaderTest, CateringLoaded) {
+    XMLReader::parseFile(path + "catering_happy_day.xml", sys);
+    EXPECT_NE(sys.findCateringByCampus("Campus_CDE"), nullptr);
+}
+
+TEST_F(XMLReaderTest, CateringCO2Correct) {
+    XMLReader::parseFile(path + "catering_happy_day.xml", sys);
+    Catering* c = sys.findCateringByCampus("Campus_CDE");
+    ASSERT_NE(c, nullptr);
+    EXPECT_EQ(c->getCO2(), 20);
+}
+
+TEST_F(XMLReaderTest, CateringUnknownCampusSkipped) {
+    XMLReader::parseFile(path + "catering_unknown_campus.xml", sys);
+    EXPECT_EQ(sys.findCateringByCampus("Campus_DOES_NOT_EXIST"), nullptr);
+}
+
+TEST_F(XMLReaderTest, CateringMissingFieldsSkipped) {
+    XMLReader::parseFile(path + "catering_missing_fields.xml", sys);
+    EXPECT_EQ(sys.findCateringByCampus("Campus_CDE"), nullptr);
+}
+
+TEST_F(XMLReaderTest, MultipleCateringEntriesLoaded) {
+    XMLReader::parseFile(path + "catering_multiple.xml", sys);
+
+    Catering* c1 = sys.findCateringByCampus("Campus_CDE");
+    Catering* c2 = sys.findCateringByCampus("Campus_CMI");
+
+    ASSERT_NE(c1, nullptr);
+    ASSERT_NE(c2, nullptr);
+
+    EXPECT_EQ(c1->getCO2(), 20);
+    EXPECT_EQ(c2->getCO2(), 35);
 }

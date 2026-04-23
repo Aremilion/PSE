@@ -60,6 +60,8 @@ set(DEBUG_SOURCE_FILES Room.cpp
         tests/Renovation_test.cpp
         tests/Campus_test.cpp
         tests/Building_test.cpp
+        Catering.cpp
+        Catering.h
 )
 # Create RELEASE target
 add_executable(release_target ${RELEASE_SOURCE_FILES}
