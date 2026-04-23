@@ -33,7 +33,7 @@ private:
     * @details Ongeldige of onvolledige room-elementen worden overgeslagen met een warning.
     * @param root Het root XML-element van het te parsen bestand.
     * @param system De SystemData instantie waaraan de rooms toegevoegd worden.
-    * @see Room, SystemData
+    * @see Room, SystemData, Campuses, Buildings
     */
     static void parseRooms(TiXmlElement* root, SystemData& system);
 
@@ -58,18 +58,18 @@ private:
     /**
      * @brief deze functie parsed een xml bestand tot een campus-object
      * @details verwacht een xml-bestand met campussen in.
-     * @param root
-     * @param system
-     * @return een campus element
+     * @param root, start van de XML
+     * @param system , ons Systeem(systemdata
+     * @return Void
      */
     static void parseCampuses(TiXmlElement* root, SystemData& system) ;
 
     /**
     * @brief deze functie parsed een xml bestand tot een buidling-object
     * @details verwacht een xml-bestand met Buidlings in.
-    * @param root
-    * @param system
-    * @return een Buildings element
+    * @param root, start van de XML
+     * @param system , ons Systeem(systemdata
+     * @return Void
     */
     static void parseBuildings(TiXmlElement* root, SystemData& system);
 

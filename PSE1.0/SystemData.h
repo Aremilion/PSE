@@ -58,6 +58,7 @@ public:
     * @param p een Participation element dat als input waarde van de functie gegeven wordt. Dit is het element dat,
     * indien alle SystemData valid is, wordt toegevoegd aan de vector participations, bevattende alle participations die reeds
     * aan het systeem zijn toegevoegd.
+    * @param m een Meeting element aan welke de Participation wordt toegevoegd.
     * @pre SystemData is valid.
     * @post Participation p is toegevoegd aan participations. SystemData blijft valid.
     * @see Participation
@@ -71,7 +72,7 @@ public:
      * indien alle SystemData valid is, wordt toegevoegd aan de vector Campus, bevattende alle campussen die reeds
      * aan het systeem zijn toegevoegd.
      * @pre SystemData is valid.
-     * @post Campus c is toegevoegd aan meetings. SystemData blijft valid.
+     * @post Campus c is toegevoegd aan campuses. SystemData blijft valid.
      * @see Campus
      */
 
@@ -83,7 +84,7 @@ public:
     * indien alle SystemData valid is, wordt toegevoegd aan de vector Buildings, bevattende alle Buidlings die reeds
     * aan het systeem zijn toegevoegd.
     * @pre SystemData is valid.
-    * @post Building b is toegevoegd aan meetings. SystemData blijft valid.
+    * @post Building b is toegevoegd aan Buildings. SystemData blijft valid.
     * @see Building
     */
 
@@ -95,7 +96,7 @@ public:
      * indien alle SystemData valid is, wordt toegevoegd aan de vector Renovation, bevattende alle Renovation die reeds
      * aan het systeem zijn toegevoegd.
      * @pre SystemData is valid.
-     * @post Renovation r is toegevoegd aan meetings. SystemData blijft valid.
+     * @post Renovation r is toegevoegd aan Renovations. SystemData blijft valid.
      * @see Renovation
      */
 
@@ -106,16 +107,14 @@ public:
     * @param string RoomId, bevattende de id van een kamer.
     * @param std::chrono::year_month_day date, een datum element. deze zijn beide afkomstig van een meeting.
     * @pre SystemData is valid.
-    * @post meetings die in kamers plaatsvinden waar er renovaties zijn krijgen een foutmelding.
     * @see Renovation
     */
     bool isUnderRenovation(const string& roomId, chrono::year_month_day date) const;
 
     /**
-    * @brief Deze functie verwerkt alle Buildings in het systeem en detecteert conflicten.
-    * @details Overloopt alle Buildings, in campussen. En voegt toe aan het systeem
+    * @brief De functie loopt over meetings, schrapt meetings die in gerenoveerde rooms staan of dubbel bezet zijn, bouwt occupancy records op en print
     * @pre SystemData is valid.
-    * @post Alle campussen met een roomconflict zijn verwijderd. SystemData blijft valid.
+    * @post Terminal is gevuld met output.
     */
     void processMeetings();
 
@@ -189,6 +188,12 @@ public:
     */
     static string ymd_to_dmy(std::chrono::year_month_day date);
 
+
+    /**
+     * @brief Deze functie berekent en geeft de verhouding tussen de @param room.capacity en @param participations.
+     * @details uitgedrukt in %
+     * @return een double met het percentage.
+     */
     const vector<OccupancyRecord>& getOccupancyRecords() const;
 
 };

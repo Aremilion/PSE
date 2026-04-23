@@ -75,11 +75,18 @@ public:
     */
     [[nodiscard]] int getParticipationCount() const ;
 
+
+    /**
+    * @brief Deze functie geeft terug of er 'externals' aanwezig mogen zijn
+    * @return Bool of het mag.
+    * @pre Meeting is valid.
+    */
     [[nodiscard]] bool getAllowsExternals() const;
 
     /**
     * @brief Deze functie stelt het aantal participants van de Meeting in.
     * @param participation_count Het nieuwe aantal participanten.
+    * @pre IsValid()
     */
     void setParticipationCount(int participation_count) ;
 };

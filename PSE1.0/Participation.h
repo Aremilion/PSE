@@ -38,7 +38,11 @@ public:
     * @pre Participation is valid.
     */
     [[nodiscard]] string getUserName() const;
-
+    /**
+    * @brief Deze functie geeft terug of een participant extern is.
+    * @return bool of hij/zij extern is.
+    * @pre Participation is valid.
+    */
     [[nodiscard]] bool getIsExternal() const;
 
     /**

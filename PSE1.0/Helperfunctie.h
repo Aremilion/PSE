@@ -2,16 +2,38 @@
 // Created by jules on 4/03/2026.
 //
 
-#ifndef PSE1_0_WHITESPACEREMOVE_H
-#define PSE1_0_WHITESPACEREMOVE_H
+#ifndef HELPERFUNCTIE_H
+#define HELPERFUNCTIE_H
 
-#pragma once
 #include <string>
 #include <chrono>
 
+/**
+ * @brief Controleert of een string enkel uit witruimtes bestaat.
+ * @param s De te controleren string.
+ * @return true als enkel spaties/tab/newline/carriage return, anders false.
+ */
 bool isWhitespaceOnly(const std::string& s);
-std::chrono::year_month_day createInvalidDate();
-std::chrono::year_month_day createValidDate();
-std::chrono::year_month_day createDate(int y , unsigned m , unsigned d);
 
-#endif //PSE1_0_WHITESPACEREMOVE_H
+/**
+ * @brief Maakt een opzettelijk ongeldige datum (29/02/2025).
+ * @return Ongeldige year_month_day.
+ */
+std::chrono::year_month_day createInvalidDate();
+
+/**
+ * @brief Maakt een geldige vaste datum (20/05/2025).
+ * @return Geldige year_month_day.
+ */
+std::chrono::year_month_day createValidDate();
+
+/**
+ * @brief Maakt een datum op basis van jaar, maand en dag.
+ * @param y Jaar.
+ * @param m Maand (1–12).
+ * @param d Dag (1–31).
+ * @return year_month_day zonder validatie.
+ */
+std::chrono::year_month_day createDate(int y, unsigned m, unsigned d);
+
+#endif // HELPERFUNCTIE_H
