@@ -212,7 +212,7 @@ bool SystemData::writeStatusReport(const std::string& filename)  {
             }
         }
         file << "- Catering: "     << cateringStatus << "\n";
-        file << "- CO2 emitted:: " << "\n";
+        file << "- CO2 emitted: " << "\n";
         file << "\n";
     }
 
