@@ -14,8 +14,8 @@ bool Participation::isValid() const{
 Participation::Participation()= default;
 
 Participation::Participation(const string& meetingId, const string& userName , bool isExternal ){
-    this->meetingId = meetingId;
-    this->userName = userName;
+    this->meetingId = trim(meetingId);
+    this->userName = trim(userName);
     this->isExternal = isExternal;
     ENSURE(isValid(), "All data for participation object should be valid.");
 }

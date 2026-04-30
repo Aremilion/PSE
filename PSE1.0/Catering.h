@@ -9,16 +9,45 @@ private:
     float co2;
 
 public:
-    Catering() : campusId(""), co2(0) {}
 
+    /**
+* @brief Constructor voor Catering.
+* @param campusId  identifier van de Campus.
+* @param CO2 hoeveelheid CO2 uitstoot.
+* @post De aangemaakte Catering moet valid zijn.
+*     ENSURE(isValid() , "Catering should have valid data.");
+*/
+    Catering() : campusId(""), co2(0) {}
+    /**
+* @brief Constructor voor Catering.
+* @param campusId  identifier van de Campus.
+* @param CO2 hoeveelheid CO2 uitstoot.
+* @post De aangemaakte Catering moet valid zijn.
+*     ENSURE(isValid() , "Catering should have valid data.");
+*/
     Catering(const std::string& campusId, float co2)
         : campusId(campusId), co2(co2) {}
-
+    /**
+     * @brief Deze functie controleert of de huidige Catering geldig is.
+     * @details Verifieert of er niets uit de constructor nutteloze data bezit.
+     * @return true als de Catering valid is.
+     * @pre alle Campissen hebben een niet-lege identifier.
+     * @post Er is een valid Catering object.
+     */
     bool isValid() const {
         return !campusId.empty() && co2 > 0;
     }
-
+    /**
+    * @brief Deze functie geeft de naam van de CampusID terug.
+    * @return De naam als string.
+    * @pre Campus is valid.
+    */
     const std::string& getCampusId() const { return campusId; }
+    /**
+* @brief Deze functie geeft de CO2 uitstoot terug.
+* @return De CO2 als CO2-object.
+* @pre Catering is valid.
+*/
     int getCO2() const { return co2; }
 };
 

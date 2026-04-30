@@ -8,6 +8,7 @@
 #include <sstream>
 #include <chrono>
 #include <map>
+#include "Helperfunctie.h"
 using namespace std;
 
 static string safeGetText(TiXmlElement* elem) {

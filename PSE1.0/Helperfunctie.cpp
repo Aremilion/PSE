@@ -5,13 +5,24 @@
 #include "Helperfunctie.h"
 #include <string>
 
-bool isWhitespaceOnly(const std::string& s){
+#include <string>
+#include <algorithm>
+#include <cctype>
 
-    for(auto c : s){
-        if(c != ' ' && c != '\t' && c != '\n' && c != '\r')
-            return false;
-    }
-    return true;
+// Verwijdert leading en trailing whitespace
+std::string trim(const std::string& s) {
+    auto start = std::find_if_not(s.begin(), s.end(),
+        [](unsigned char c) { return std::isspace(c); });
+
+    auto end = std::find_if_not(s.rbegin(), s.rend(),
+        [](unsigned char c) { return std::isspace(c); }).base();
+
+    return (start < end) ? std::string(start, end) : "";
+}
+
+// Controleert of string enkel whitespace bevat
+bool isWhitespaceOnly(const std::string& s) {
+    return trim(s).empty();
 }
     std::chrono::year_month_day createValidDate() {
         return std::chrono::year_month_day{

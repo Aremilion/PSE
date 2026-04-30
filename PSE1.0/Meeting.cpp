@@ -19,9 +19,9 @@ bool Meeting::isValid() const {
 
 
 Meeting::Meeting(const string& label, const string& id, const string& roomId, std::chrono::year_month_day date , int ParticipationCount , bool externals, bool isOnline){
-    this->label = label;
-    this->identifier = id;
-    this->roomId = roomId;
+    this->label = trim(label);
+    this->identifier = trim(id);
+    this->roomId = trim(roomId);
     this->date = date;
     this->ParticipationCount = ParticipationCount;
     this->allowsExternals = externals;

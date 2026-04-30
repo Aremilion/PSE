@@ -8,9 +8,12 @@ using namespace std;
 
 /*
  *
- *CATERING COSTS ARE MAGIC NUMBERS
+ *CATERING COSTS ARE MAGIC NUMBERS AND SO ARE CO2
  *INTERNAL : 10.59
  *EXTERNAL : 20.79
+ *CO2 ONLINE : 30G
+ *CO2 INTERNAl : 120g
+ *CO2 EXTERNAL : 1200g
 */
 double internalCost = 10.59;
 double externalCost = 20.79;

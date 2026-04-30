@@ -22,8 +22,8 @@ bool Room::isValid() const {
 
 
 Room::Room(const string& name, const string& id, int capacity ,  Building* building , Campus* campus){
-    this->name = name;
-    this->identifier = id;
+    this->name = trim(name);
+    this->identifier = trim(id);
     this->capacity = capacity;
     this ->campus = campus;
     this-> building = building;

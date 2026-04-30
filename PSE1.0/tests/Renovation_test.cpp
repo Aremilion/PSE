@@ -1,10 +1,11 @@
 #include <gtest/gtest.h>
 #include "../Renovation.h"
 #include "../SystemData.h"
-#include "../XMLReader.h"
 #include "../Campus.h"
 #include "../Building.h"
 #include "../Room.h"
+#include "../Meeting.h"
+#include "../Helperfunctie.h"
 
 #include <string>
 #include <chrono>
@@ -65,39 +66,38 @@ TEST_F(RenovationTest, GetEndDate) {
 }
 
 TEST_F(RenovationTest, AddRenovationHappyDay) {
-    Renovation r("R001", start, end);
-    sys.addRenovation(r);
+    sys.addRenovation(Renovation("R001", start, end));
     EXPECT_TRUE(sys.isUnderRenovation("R001", chrono::year{2026}/7/10));
 }
 
 TEST_F(RenovationTest, NotUnderRenovationBeforeStart) {
-    Renovation r("R001", start, end);
-    sys.addRenovation(r);
+    sys.addRenovation(Renovation("R001", start, end));
     EXPECT_FALSE(sys.isUnderRenovation("R001", chrono::year{2026}/7/5));
 }
 
 TEST_F(RenovationTest, NotUnderRenovationAfterEnd) {
-    Renovation r("R001", start, end);
-    sys.addRenovation(r);
+    sys.addRenovation(Renovation("R001", start, end));
     EXPECT_FALSE(sys.isUnderRenovation("R001", chrono::year{2026}/7/15));
 }
 
 TEST_F(RenovationTest, UnderRenovationOnStartDate) {
-    Renovation r("R001", start, end);
-    sys.addRenovation(r);
+    sys.addRenovation(Renovation("R001", start, end));
     EXPECT_TRUE(sys.isUnderRenovation("R001", start));
 }
 
 TEST_F(RenovationTest, UnderRenovationOnEndDate) {
-    Renovation r("R001", start, end);
-    sys.addRenovation(r);
+    sys.addRenovation(Renovation("R001", start, end));
     EXPECT_TRUE(sys.isUnderRenovation("R001", end));
 }
 
 TEST_F(RenovationTest, DifferentRoomNotAffected) {
-    Renovation r("R001", start, end);
-    sys.addRenovation(r);
+    sys.addRenovation(Renovation("R001", start, end));
     EXPECT_FALSE(sys.isUnderRenovation("R002", chrono::year{2026}/7/10));
+}
+
+TEST_F(RenovationTest, RoomNeverAddedToSystemNotUnderRenovation) {
+    sys.addRenovation(Renovation("R001", start, end));
+    EXPECT_FALSE(sys.isUnderRenovation("UNKNOWN_ROOM", chrono::year{2026}/7/10));
 }
 
 TEST_F(RenovationTest, NoRenovationsReturnsFalse) {
@@ -105,39 +105,30 @@ TEST_F(RenovationTest, NoRenovationsReturnsFalse) {
 }
 
 TEST_F(RenovationTest, MultipleRenovationsSameRoom) {
-    Renovation r1("R001", chrono::year{2026}/7/1,  chrono::year{2026}/7/10);
-    Renovation r2("R001", chrono::year{2026}/8/1,  chrono::year{2026}/8/31);
-    sys.addRenovation(r1);
-    sys.addRenovation(r2);
+    sys.addRenovation(Renovation("R001", chrono::year{2026}/7/1,  chrono::year{2026}/7/10));
+    sys.addRenovation(Renovation("R001", chrono::year{2026}/8/1,  chrono::year{2026}/8/31));
     EXPECT_TRUE(sys.isUnderRenovation("R001",  chrono::year{2026}/7/5));
     EXPECT_TRUE(sys.isUnderRenovation("R001",  chrono::year{2026}/8/15));
     EXPECT_FALSE(sys.isUnderRenovation("R001", chrono::year{2026}/7/15));
 }
 
-
-
-// systemdata::procesmeeting tests
-// staan hier wegens gemak.... zo hoef ik niet opnieuw data aan te maken
-
-
 TEST_F(RenovationTest, MeetingDuringRenovationIsCancelled) {
-    // renovation covers 2026-07-06 to 2026-07-14
     sys.addRenovation(Renovation("R001", start, end));
-    sys.addMeeting(Meeting("Team", "M001", "R001", chrono::year{2026}/7/10, 0 , false, false));
+    sys.addMeeting(Meeting("Team", "M001", "R001", chrono::year{2026}/7/10, 0, false, false));
     sys.processMeetings();
     EXPECT_EQ(sys.findMeetingById("M001"), nullptr);
 }
 
 TEST_F(RenovationTest, MeetingOutsideRenovationProceeds) {
     sys.addRenovation(Renovation("R001", start, end));
-    sys.addMeeting(Meeting("Team", "M001", "R001", chrono::year{2026}/7/20, 0 , false, false));
+    sys.addMeeting(Meeting("Team", "M001", "R001", chrono::year{2026}/7/20, 0, false, false));
     sys.processMeetings();
     EXPECT_NE(sys.findMeetingById("M001"), nullptr);
 }
 
 TEST_F(RenovationTest, MeetingOnRenovationStartDateIsCancelled) {
     sys.addRenovation(Renovation("R001", start, end));
-    sys.addMeeting(Meeting("Team", "M001", "R001", start, 0 , false, false));
+    sys.addMeeting(Meeting("Team", "M001", "R001", start, 0, false, false));
     sys.processMeetings();
     EXPECT_EQ(sys.findMeetingById("M001"), nullptr);
 }
@@ -150,7 +141,6 @@ TEST_F(RenovationTest, MeetingOnRenovationEndDateIsCancelled) {
 }
 
 TEST_F(RenovationTest, MeetingInDifferentRoomNotAffectedByRenovation) {
-    // R001 is under renovation, but R002 is not — need to add R002 first
     sys.addRoom(Room("Room2", "R002", 10, building, campus));
     sys.addRenovation(Renovation("R001", start, end));
     sys.addMeeting(Meeting("Team", "M001", "R002", chrono::year{2026}/7/10, 0, false, false));
@@ -162,4 +152,15 @@ TEST_F(RenovationTest, NoRenovationMeetingProceeds) {
     sys.addMeeting(Meeting("Team", "M001", "R001", chrono::year{2026}/7/10, 0, false, false));
     sys.processMeetings();
     EXPECT_NE(sys.findMeetingById("M001"), nullptr);
+}
+
+TEST_F(RenovationTest, MultipleMeetingsSameRoomSomeCancelledSomeNot) {
+    sys.addRenovation(Renovation("R001", start, end));
+    sys.addMeeting(Meeting("During", "M001", "R001", chrono::year{2026}/7/10, 0, false, false));
+    sys.addMeeting(Meeting("After",  "M002", "R001", chrono::year{2026}/7/20, 0, false, false));
+    sys.addMeeting(Meeting("Before", "M003", "R001", chrono::year{2026}/7/1,  0, false, false));
+    sys.processMeetings();
+    EXPECT_EQ(sys.findMeetingById("M001"), nullptr);
+    EXPECT_NE(sys.findMeetingById("M002"), nullptr);
+    EXPECT_NE(sys.findMeetingById("M003"), nullptr);
 }

@@ -8,8 +8,8 @@
 
 
 Campus::Campus(const string& name, const string& id) {
-    this->name = name;
-    this->identifier = id;
+    this->name = trim(name);
+    this->identifier = trim(id);
     this->campusHasCatering = false;
     ENSURE(isValid(), "Campus should have valid data.");
 }

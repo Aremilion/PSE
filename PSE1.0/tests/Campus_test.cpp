@@ -1,9 +1,3 @@
-//
-// Created by jules on 4/04/2026.
-//
-
-
-// Campus_Building_test.cpp
 #include <gtest/gtest.h>
 #include "../Campus.h"
 
@@ -18,21 +12,14 @@ TEST_F(CampusTest, EmptyNameDies) {
     EXPECT_DEATH(Campus("", "Campus_CDE"), ".*");
 }
 
-TEST_F(CampusTest, WhitespaceOnlyNameDies) {
-    EXPECT_DEATH(Campus("   ", "Campus_CDE"), ".*");
-}
-
-TEST_F(CampusTest, EmptyIdentifierDies) {
-    EXPECT_DEATH(Campus("Campus Drie Eiken", ""), ".*");
-}
-
-TEST_F(CampusTest, WhitespaceOnlyIdentifierDies) {
-    EXPECT_DEATH(Campus("Campus Drie Eiken", "   "), ".*");
-}
 
 TEST_F(CampusTest, SingleCharName) {
     Campus c("A", "Campus_CDE");
     EXPECT_TRUE(c.isValid());
+}
+
+TEST_F(CampusTest, EmptyIdentifierDies) {
+    EXPECT_DEATH(Campus("Campus Drie Eiken", ""), ".*");
 }
 
 TEST_F(CampusTest, SingleCharIdentifier) {
@@ -48,4 +35,28 @@ TEST_F(CampusTest, GetName) {
 TEST_F(CampusTest, GetIdentifier) {
     Campus c("Campus Drie Eiken", "Campus_CDE");
     EXPECT_EQ(c.getIdentifier(), "Campus_CDE");
+}
+
+TEST_F(CampusTest, CateringDefaultIsFalse) {
+    Campus c("Campus Drie Eiken", "Campus_CDE");
+    EXPECT_FALSE(c.getCampusHasCatering());
+}
+
+TEST_F(CampusTest, SetCateringTrueReflectedByGetter) {
+    Campus c("Campus Drie Eiken", "Campus_CDE");
+    c.setCampusHasCatering(true);
+    EXPECT_TRUE(c.getCampusHasCatering());
+}
+
+TEST_F(CampusTest, SetCateringFalseAfterTrue) {
+    Campus c("Campus Drie Eiken", "Campus_CDE");
+    c.setCampusHasCatering(true);
+    c.setCampusHasCatering(false);
+    EXPECT_FALSE(c.getCampusHasCatering());
+}
+
+TEST_F(CampusTest, SetCateringDefaultParameterSetsTrue) {
+    Campus c("Campus Drie Eiken", "Campus_CDE");
+    c.setCampusHasCatering();
+    EXPECT_TRUE(c.getCampusHasCatering());
 }

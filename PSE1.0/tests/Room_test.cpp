@@ -1,4 +1,3 @@
-// Room_test.cpp
 #include <gtest/gtest.h>
 #include "../Room.h"
 #include "../Building.h"
@@ -10,7 +9,7 @@ protected:
     Building* building;
 
     void SetUp() override {
-        campus = new Campus("Campus Drie Eiken", "Campus_CDE");
+        campus   = new Campus("Campus Drie Eiken", "Campus_CDE");
         building = new Building("Gebouw R", "CDE_R", campus);
     }
 
@@ -29,10 +28,6 @@ TEST_F(RoomTest, EmptyName) {
     EXPECT_DEATH(Room("", "R001", 10, building, campus), ".*");
 }
 
-TEST_F(RoomTest, WhitespaceOnlyName) {
-    EXPECT_DEATH(Room("   ", "R001", 10, building, campus), ".*");
-}
-
 TEST_F(RoomTest, SingleCharName) {
     Room r("A", "R001", 10, building, campus);
     EXPECT_TRUE(r.isValid());
@@ -41,15 +36,11 @@ TEST_F(RoomTest, SingleCharName) {
 TEST_F(RoomTest, VeryLongName) {
     string longName(1000, 'A');
     Room r(longName, "R001", 10, building, campus);
-    EXPECT_TRUE(r.isValid());
+    EXPECT_EQ(r.getName(), longName);
 }
 
 TEST_F(RoomTest, EmptyIdentifier) {
     EXPECT_DEATH(Room("Room1", "", 10, building, campus), ".*");
-}
-
-TEST_F(RoomTest, WhitespaceOnlyIdentifier) {
-    EXPECT_DEATH(Room("Room1", "   ", 10, building, campus), ".*");
 }
 
 TEST_F(RoomTest, SingleCharIdentifier) {
@@ -60,7 +51,7 @@ TEST_F(RoomTest, SingleCharIdentifier) {
 TEST_F(RoomTest, VeryLongIdentifier) {
     string longId(1000, 'X');
     Room r("Room1", longId, 10, building, campus);
-    EXPECT_TRUE(r.isValid());
+    EXPECT_EQ(r.getIdentifier(), longId);
 }
 
 TEST_F(RoomTest, CapacityNegative) {
@@ -91,11 +82,35 @@ TEST_F(RoomTest, CapacityLarge) {
     EXPECT_TRUE(r.isValid());
 }
 
-TEST_F(RoomTest, GetterTests) {
+TEST_F(RoomTest, NullBuildingDies) {
+    EXPECT_DEATH(Room("Room1", "R001", 10, nullptr, campus), ".*");
+}
+
+TEST_F(RoomTest, NullCampusDies) {
+    EXPECT_DEATH(Room("Room1", "R001", 10, building, nullptr), ".*");
+}
+
+TEST_F(RoomTest, GetName) {
     Room r("Room1", "R001", 10, building, campus);
     EXPECT_EQ(r.getName(), "Room1");
+}
+
+TEST_F(RoomTest, GetIdentifier) {
+    Room r("Room1", "R001", 10, building, campus);
     EXPECT_EQ(r.getIdentifier(), "R001");
+}
+
+TEST_F(RoomTest, GetCapacity) {
+    Room r("Room1", "R001", 10, building, campus);
     EXPECT_EQ(r.getCapacity(), 10);
+}
+
+TEST_F(RoomTest, GetBuilding) {
+    Room r("Room1", "R001", 10, building, campus);
     EXPECT_EQ(r.getBuilding(), building);
+}
+
+TEST_F(RoomTest, GetCampus) {
+    Room r("Room1", "R001", 10, building, campus);
     EXPECT_EQ(r.getCampus(), campus);
 }

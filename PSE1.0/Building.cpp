@@ -6,8 +6,8 @@
 
 
 Building::Building(const string& name, const string& id, Campus* campus) {
-    this->name = name;
-    this->identifier = id;
+    this->name = trim(name);
+    this->identifier = trim(id);
     this->campus = campus;
     ENSURE(isValid(), "Building should have valid data.");
 }

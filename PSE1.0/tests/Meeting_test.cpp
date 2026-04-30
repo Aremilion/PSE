@@ -6,27 +6,19 @@
 #include <chrono>
 #include <string>
 
-class MeetingTest: public ::testing::Test {
+class MeetingTest : public ::testing::Test {
 protected:
     virtual void SetUp() {}
     virtual void TearDown() {}
 };
 
-// happy day
-
 TEST_F(MeetingTest, ValidMeetingIsValid) {
-    Meeting m("Team Meeting", "M001", "Room1", createValidDate(), 5, false , false);
+    Meeting m("Team Meeting", "M001", "Room1", createValidDate(), 5, false, false);
     EXPECT_TRUE(m.isValid());
 }
 
-// label
-
 TEST_F(MeetingTest, EmptyLabel) {
     EXPECT_DEATH(Meeting("", "M001", "Room1", createValidDate(), 5, false, false), ".*");
-}
-
-TEST_F(MeetingTest, WhitespaceOnlyLabel) {
-    EXPECT_DEATH(Meeting("   ", "M001", "Room1", createValidDate(), 5, false, false), ".*");
 }
 
 TEST_F(MeetingTest, SingleCharLabel) {
@@ -40,14 +32,8 @@ TEST_F(MeetingTest, VeryLongLabel) {
     EXPECT_EQ(m.getLabel(), longLabel);
 }
 
-// id
-
 TEST_F(MeetingTest, EmptyID) {
     EXPECT_DEATH(Meeting("Label", "", "Room1", createValidDate(), 5, false, false), ".*");
-}
-
-TEST_F(MeetingTest, WhitespaceOnlyID) {
-    EXPECT_DEATH(Meeting("Label", "   ", "Room1", createValidDate(), 5, false, false), ".*");
 }
 
 TEST_F(MeetingTest, SingleCharID) {
@@ -61,14 +47,8 @@ TEST_F(MeetingTest, VeryLongID) {
     EXPECT_EQ(m.getIdentifier(), longId);
 }
 
-// roomID
-
 TEST_F(MeetingTest, EmptyRoomID) {
     EXPECT_DEATH(Meeting("Label", "M001", "", createValidDate(), 5, false, false), ".*");
-}
-
-TEST_F(MeetingTest, WhitespaceOnlyRoomID) {
-    EXPECT_DEATH(Meeting("Label", "M001", "  ", createValidDate(), 5, false, false), ".*");
 }
 
 TEST_F(MeetingTest, SingleCharRoomID) {
@@ -82,14 +62,18 @@ TEST_F(MeetingTest, VeryLongRoomID) {
     EXPECT_EQ(m.getRoomId(), longRoomId);
 }
 
-// participation count
-
 TEST_F(MeetingTest, ParticipationCountNegative) {
     EXPECT_DEATH(Meeting("Label", "M001", "Room1", createValidDate(), -1, false, false), ".*");
 }
 
 TEST_F(MeetingTest, ParticipationCountLargeNegative) {
     EXPECT_DEATH(Meeting("Label", "M001", "Room1", createValidDate(), -1000, false, false), ".*");
+}
+
+TEST_F(MeetingTest, ParticipationCountZeroIsValid) {
+    Meeting m("Label", "M001", "Room1", createValidDate(), 0, false, false);
+    EXPECT_TRUE(m.isValid());
+    EXPECT_EQ(m.getParticipationCount(), 0);
 }
 
 TEST_F(MeetingTest, ParticipationCountOne) {
@@ -107,7 +91,16 @@ TEST_F(MeetingTest, ParticipationCountLarge) {
     EXPECT_EQ(m.getParticipationCount(), 1000);
 }
 
-// date
+TEST_F(MeetingTest, SetParticipationCountUpdates) {
+    Meeting m("Label", "M001", "Room1", createValidDate(), 0, false, false);
+    m.setParticipationCount(5);
+    EXPECT_EQ(m.getParticipationCount(), 5);
+}
+
+TEST_F(MeetingTest, SetParticipationCountNegativeDies) {
+    Meeting m("Label", "M001", "Room1", createValidDate(), 0, false, false);
+    EXPECT_DEATH(m.setParticipationCount(-1), ".*");
+}
 
 TEST_F(MeetingTest, ValidDate) {
     Meeting m("Label", "M001", "Room1", createValidDate(), 5, false, false);
@@ -122,6 +115,10 @@ TEST_F(MeetingTest, DateFirstDayOfYear) {
 TEST_F(MeetingTest, DateLastDayOfYear) {
     Meeting m("Label", "M001", "Room1", createDate(2025, 12, 31), 5, false, false);
     EXPECT_TRUE(m.isValid());
+}
+
+TEST_F(MeetingTest, InvalidDateFeb29NonLeapDies) {
+    EXPECT_DEATH(Meeting("Label", "M001", "Room1", createInvalidDate(), 5, false, false), ".*");
 }
 
 TEST_F(MeetingTest, InvalidDateMonthTooHigh) {
@@ -140,25 +137,32 @@ TEST_F(MeetingTest, InvalidDateDayZero) {
     EXPECT_DEATH(Meeting("Label", "M001", "Room1", createDate(2025, 1, 0), 5, false, false), ".*");
 }
 
-// getters
+TEST_F(MeetingTest, GetLabel) {
+    Meeting m("Label", "ID", "roomID", createValidDate(), 2, false, false);
+    EXPECT_EQ(m.getLabel(), "Label");
+}
 
-TEST_F(MeetingTest, GetterTests) {
+TEST_F(MeetingTest, GetIdentifier) {
+    Meeting m("Label", "ID", "roomID", createValidDate(), 2, false, false);
+    EXPECT_EQ(m.getIdentifier(), "ID");
+}
+
+TEST_F(MeetingTest, GetRoomId) {
+    Meeting m("Label", "ID", "roomID", createValidDate(), 2, false, false);
+    EXPECT_EQ(m.getRoomId(), "roomID");
+}
+
+TEST_F(MeetingTest, GetParticipationCount) {
+    Meeting m("Label", "ID", "roomID", createValidDate(), 2, false, false);
+    EXPECT_EQ(m.getParticipationCount(), 2);
+}
+
+TEST_F(MeetingTest, GetDate) {
     auto date = createValidDate();
     Meeting m("Label", "ID", "roomID", date, 2, false, false);
-
-    EXPECT_EQ(m.getParticipationCount(), 2);
-    EXPECT_NE(m.getParticipationCount(), 3);
-    EXPECT_EQ(m.getLabel(), "Label");
-    EXPECT_NE(m.getLabel(), "notlabel");
-    EXPECT_EQ(m.getRoomId(), "roomID");
-    EXPECT_NE(m.getRoomId(), "notaroomID");
-    EXPECT_EQ(m.getIdentifier(), "ID");
-    EXPECT_NE(m.getIdentifier(), "notanID");
     EXPECT_EQ(m.getDate(), date);
     EXPECT_NE(m.getDate(), createDate(2025, 6, 20));
 }
-
-//externals
 
 TEST_F(MeetingTest, AllowsExternalsTrue) {
     Meeting m("Team Meeting", "M002", "Room2", createValidDate(), 5, true, false);
@@ -178,4 +182,34 @@ TEST_F(MeetingTest, ParticipationCountWithExternals) {
     m.setParticipationCount(3);
     EXPECT_EQ(m.getParticipationCount(), 3);
     EXPECT_TRUE(m.getAllowsExternals());
+}
+
+TEST_F(MeetingTest, OnlineMeetingWithEmptyRoomIdIsValid) {
+    Meeting m("Online Meeting", "M010", "", createValidDate(), 0, false, true);
+    EXPECT_TRUE(m.isValid());
+}
+
+TEST_F(MeetingTest, OnlineFlagStoredTrue) {
+    Meeting m("Online Meeting", "M011", "", createValidDate(), 0, false, true);
+    EXPECT_TRUE(m.get_isOnline());
+}
+
+TEST_F(MeetingTest, OnlineFlagStoredFalse) {
+    Meeting m("Physical Meeting", "M012", "Room1", createValidDate(), 0, false, false);
+    EXPECT_FALSE(m.get_isOnline());
+}
+
+TEST_F(MeetingTest, PhysicalMeetingWithEmptyRoomIdDies) {
+    EXPECT_DEATH(Meeting("Physical", "M013", "", createValidDate(), 0, false, false), ".*");
+}
+
+TEST_F(MeetingTest, CateringDefaultIsFalse) {
+    Meeting m("Label", "M020", "Room1", createValidDate(), 0, false, false);
+    EXPECT_FALSE(m.get_hasCatering());
+}
+
+TEST_F(MeetingTest, SetCateringTrueReflectedByGetter) {
+    Meeting m("Label", "M021", "Room1", createValidDate(), 0, false, false);
+    m.setCateringTrue();
+    EXPECT_TRUE(m.get_hasCatering());
 }

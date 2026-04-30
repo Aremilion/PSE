@@ -35,5 +35,7 @@ std::chrono::year_month_day createValidDate();
  * @return year_month_day zonder validatie.
  */
 std::chrono::year_month_day createDate(int y, unsigned m, unsigned d);
+std::string trim(const std::string& s);
+
 
 #endif // HELPERFUNCTIE_H
