@@ -12,6 +12,13 @@ using namespace std;
  *INTERNAL : 10.59
  *EXTERNAL : 20.79
 */
+double internalCost = 10.59;
+double externalCost = 20.79;
+static constexpr int CO2_ONLINE   = 30;
+static constexpr int CO2_INTERNAL = 120;
+static constexpr int CO2_EXTERNAL = 1200;
+
+
 bool SystemData::isValid()  {
     //Loop 1 initialiseren meetings
     std::set<std::pair<std::string, std::chrono::year_month_day >> alreadySeenMeeting;
@@ -211,18 +218,40 @@ bool SystemData::writeStatusReport(const std::string& filename)  {
                 }
             }
         }
-        file << "- Catering: "     << cateringStatus << "\n";
-        file << "- CO2 emitted: " << "\n";
+        file << "- Catering: " << cateringStatus << "\n";
+
+        // CO2 voor deze specifieke meeting opzoeken in co2Records
+        int meetingTotalCO2 = 0;
+        for (const auto& rec : co2Records) {
+            if (rec.meetingId == meeting.getIdentifier()) {
+                meetingTotalCO2 = rec.totalCO2;
+                break;
+            }
+        }
+        file << "- CO2 emitted: " << meetingTotalCO2 << "g\n";
         file << "\n";
-    }
+    }   // <-- einde van de meetings-loop
 
     file << "\n" << "--== Rooms ==--\n";
-    for(const auto& room : rooms){
+    for (const auto& room : rooms) {
         file << "- " << room.getIdentifier() << "\n"
              << "  " << "Capacity: " << room.getCapacity() << " people\n";
     }
 
-    file << "\n" << "--== CO2 summary ==--\n";
+    file << "\n--== CO2 summary ==--\n";
+    file << "Total CO2 emitted by all processed meetings: "
+         << totalCO2Emissions << "g\n";
+    for (const auto& rec : co2Records) {
+        std::string displayId = rec.meetingId;
+        if (displayId.rfind("Meeting_", 0) == 0) {
+            displayId = displayId.substr(8);
+        }
+
+        file << "- [Meeting " << displayId << "]"
+             << ": meeting = "  << rec.meetingCO2  << "g"
+             << ", catering = " << rec.cateringCO2 << "g"
+             << ", total = "    << rec.totalCO2    << "g\n";
+    }
 
     file.close();
     return true;
@@ -236,35 +265,49 @@ void SystemData::processMeetings() {
 
     for (auto it = meetings.begin(); it != meetings.end(); ) {
 
-        // Online meetings hebben geen room/campus, dus geen catering, geen renovatie-
-        // of bezettingscheck, en geen occupancy-record.
+        //tellen hoeveel internal en hoeveel external participants
+        int internalCount = 0;
+        int externalCount = 0;
+        for (const auto& p : participations) {
+            if (p.getMeetingId() == it->getIdentifier()) {
+                if (p.getIsExternal()) externalCount++;
+                else internalCount++;
+            }
+        }
+        int totalParticipants = internalCount + externalCount;
+
+        //---------- MEETING IS ONLINE ----------
         if (it->get_isOnline()) {
+            int meetingCO2 = totalParticipants * CO2_ONLINE;
+
+            CO2Record co2rec;
+            co2rec.meetingId   = it->getIdentifier();
+            co2rec.roomId      = "";
+            co2rec.isOnline    = true;
+            co2rec.participants = totalParticipants;
+            co2rec.meetingCO2  = meetingCO2;
+            co2rec.cateringCO2 = 0; //want online
+            co2rec.totalCO2    = meetingCO2;
+            co2rec.date        = it->getDate();
+            addCO2Record(co2rec);
+
             cout << "Meeting '" << it->getIdentifier()
-                 << "' is online — no physical room involvement.\n";
+                 << "' is online — no physical room involvement. "
+                 << "CO2: " << meetingCO2 << "g\n";
             ++it;
             continue;
         }
+
+        //---------- MEETING IS IN PERSON ----------
+        int meetingCO2 = internalCount * CO2_INTERNAL + externalCount * CO2_EXTERNAL;
+        int cateringCO2 = 0;
 
         if (it->get_hasCatering()) {
             Room* room = findRoomById(it->getRoomId());
             if (room) {
                 Campus* campus = room->getCampus();
                 if (campus) {
-                    double internalCost = 10.59;
-                    double externalCost = 20.79;
-
-                    int internalCount = 0;
-                    int externalCount = 0;
-
-                    for (const auto& p : participations) {
-                        if (p.getMeetingId() == it->getIdentifier()) {
-                            if (p.getIsExternal()) externalCount++;
-                            else internalCount++;
-                        }
-                    }
-
-                    double totalCost = internalCount * internalCost +
-                                       externalCount * externalCost;
+                    double totalCost = internalCount * internalCost + externalCount * externalCost;
 
                     CateringRecord rec;
                     rec.meetingId = it->getIdentifier();
@@ -275,6 +318,11 @@ void SystemData::processMeetings() {
                     rec.cost = totalCost;
 
                     addCateringRecord(rec);
+
+                    Catering* cat = findCateringByCampus(*campus);
+                    if (cat != nullptr) {
+                        cateringCO2 = cat->getCO2() * totalParticipants;
+                    }
                 }
             }
         }
@@ -321,13 +369,26 @@ void SystemData::processMeetings() {
                      << "' on '" << dateStr
                      << "'. Occupancy: " << record.participants
                      << "/" << record.capacity
-                     << " (" << record.occupancyRate() << "%).\n";
+                     << " (" << record.occupancyRate() << "%). "
+                     << "CO2: meeting = " << meetingCO2
+                     << "g, catering = " << cateringCO2 << "g.\n";
             } else {
                 cout << "Meeting '" << dateStr
                      << "' (" << it->getIdentifier()
                      << ") took place in room '" << it->getRoomId()
                      << "' on '" << dateStr << "'.\n";
             }
+
+            CO2Record co2rec;
+            co2rec.meetingId    = it->getIdentifier();
+            co2rec.roomId       = it->getRoomId();
+            co2rec.isOnline     = false;
+            co2rec.participants = totalParticipants;
+            co2rec.meetingCO2   = meetingCO2;
+            co2rec.cateringCO2  = cateringCO2;
+            co2rec.totalCO2     = meetingCO2 + cateringCO2;
+            co2rec.date         = d;
+            addCO2Record(co2rec);
 
             ++it;
         }
@@ -380,4 +441,17 @@ bool SystemData::writeCateringFile(const std::string& filename) {
             << r.cost << "\n";
     }
     return true;
+}
+
+void SystemData::addCO2Record(const CO2Record& rec) {
+    co2Records.push_back(rec);
+    totalCO2Emissions += rec.totalCO2;
+}
+
+const vector<CO2Record>& SystemData::getCO2Records() const {
+    return co2Records;
+}
+
+int SystemData::getTotalCO2Emissions() const {
+    return totalCO2Emissions;
 }

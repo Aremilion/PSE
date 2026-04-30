@@ -20,6 +20,7 @@ class Renovation;
 class Catering;
 struct OccupancyRecord ;
 struct CateringRecord ;
+struct CO2Record;
 
 class SystemData {
 
@@ -33,6 +34,8 @@ private:
     vector<Catering> caterings;
     vector<OccupancyRecord> occupancyRecords;
     vector<CateringRecord> cateringRecords;
+    vector<CO2Record> co2Records;
+    int totalCO2Emissions = 0;
 
 
 public:
@@ -244,6 +247,23 @@ public:
      */
     const vector<OccupancyRecord>& getOccupancyRecords() const;
 
+    /**
+     * @brief Voegt een CO2Record toe aan het systeem.
+     * @pre SystemData is valid.
+     * @post Het CO2Record is toegevoegd, totalCO2Emissions is geüpdatet.
+     */
+    void addCO2Record(const CO2Record& rec);
+
+    /**
+     * @brief Geeft alle CO2-records terug.
+     */
+    const vector<CO2Record>& getCO2Records() const;
+
+    /**
+     * @brief Geeft de totale opgetelde CO2-uitstoot (in gram) terug.
+     */
+    [[nodiscard]] int getTotalCO2Emissions() const;
+
 
 
 };
@@ -271,6 +291,17 @@ struct CateringRecord {
     int cost ;
     chrono::year_month_day date;
 
+};
+
+struct CO2Record {
+    string meetingId;
+    string roomId;        //kan ook leeg zijn als online meeting
+    bool isOnline;
+    int participants;
+    int meetingCO2;       //uistoot van meeting zelf
+    int cateringCO2;      //uitstoot van catering (0 als niet aanwezig)
+    int totalCO2;         //meeting + catering uitstoot
+    chrono::year_month_day date;
 };
 
 #endif
