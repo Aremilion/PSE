@@ -213,3 +213,8 @@ TEST_F(MeetingTest, SetCateringTrueReflectedByGetter) {
     m.setCateringTrue();
     EXPECT_TRUE(m.get_hasCatering());
 }
+
+TEST_F(MeetingTest, OnlineMeetingCannotHaveCateringDies) {
+    Meeting m("Online Meeting", "M022", "", createValidDate(), 0, false, true);
+    EXPECT_DEATH(m.setCateringTrue(), ".*");
+}

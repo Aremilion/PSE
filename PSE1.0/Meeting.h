@@ -65,7 +65,8 @@ public:
     /**
     * @brief Deze functie controleert of de Meeting geldig is.
     * @details Een Meeting is valid als identifier, roomId en label niet leeg of whitespace zijn,
-    * en de datum geldig is.
+    * en de datum geldig is. Een fysieke meeting moet een roomId hebben; een online
+    * meeting mag geen catering hebben (catering wordt enkel op campussen voorzien).
     * @return true indien de Meeting valid is, anders false.
     */
     [[nodiscard]] bool isValid() const;
@@ -104,8 +105,11 @@ public:
     void setParticipationCount(int participation_count) ;
 
     /**
-    * @brief Deze functie stelt het aantal Catering van de Meeting in.
-    * @pre IsValid()
+    * @brief Deze functie zet hasCatering op true voor een fysieke meeting.
+    * @pre De meeting mag niet online zijn (catering wordt enkel op campussen voorzien).
+    *      REQUIRE(!isOnline, "Online meetings cannot have catering.");
+    * @post De meeting blijft valid.
+    *      ENSURE(isValid(), "Meeting needs to be valid after enabling catering.");
     */
     void setCateringTrue() ;
 };

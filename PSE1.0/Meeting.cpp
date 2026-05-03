@@ -14,6 +14,10 @@ bool Meeting::isValid() const {
     if (!isOnline && (roomId.empty() || isWhitespaceOnly(roomId))) {
         return false;
     }
+    //online & catering kan niet
+    if (isOnline && hasCatering) {
+        return false;
+    }
     return true;
 }
 
@@ -71,8 +75,9 @@ void Meeting::setParticipationCount(int participation_count) {
 }
 
 void Meeting::setCateringTrue() {
+    REQUIRE(!isOnline, "Online meetings cannot have catering.");
     hasCatering = true;
-    ENSURE(isValid(), "ParticipationCount needs to be valid.");
+    ENSURE(isValid(), "Meeting needs to be valid after enabling catering.");
 
 }
 
