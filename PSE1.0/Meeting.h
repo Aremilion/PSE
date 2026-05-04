@@ -11,10 +11,10 @@ class Meeting {
 private:
     string label;
     string identifier;
-    string roomId;
+    string roomId; //shoul be ointer
     std::chrono::year_month_day date{};
     int ParticipationCount ;
-    bool allowsExternals ;
+    bool allowsExternals ;  // should be classses
     bool isOnline;
     bool hasCatering;
 

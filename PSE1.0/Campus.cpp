@@ -16,6 +16,7 @@ Campus::Campus(const string& name, const string& id) {
 
 
 bool Campus::isValid() const {
+    //REQUIRE ....
     return !name.empty() && !identifier.empty() &&
         !isWhitespaceOnly(name) && !isWhitespaceOnly(identifier);
 }

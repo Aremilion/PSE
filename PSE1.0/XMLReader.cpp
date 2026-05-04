@@ -25,6 +25,7 @@ void XMLReader::parseRenovations(TiXmlElement* root, SystemData& system) {
             !renElem->FirstChildElement("START") ||
             !renElem->FirstChildElement("END"))
         {
+            err.reportmissing(roomid);
             cout << "Error: RENOVATION element is missing ROOM, START, or END — skipping.\n";
             continue;
         }

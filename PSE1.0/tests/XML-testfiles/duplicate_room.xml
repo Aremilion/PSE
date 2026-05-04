@@ -20,7 +20,7 @@
         <IDENTIFIER>M001</IDENTIFIER>
         <ROOM>R001</ROOM>
         <DATE>2026-05-22</DATE>
-        <EXTERNALS>false</EXTERNALS>
+        <EXTERNALS>false<EXTERNALS>
     </MEETING>
     <MEETING>
         <LABEL>Meeting B</LABEL>

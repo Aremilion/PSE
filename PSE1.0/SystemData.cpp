@@ -267,10 +267,11 @@ void SystemData::processMeetings() {
     REQUIRE(isValid(), "SystemData should be valid before processing meetings.");
 
     for (auto it = meetings.begin(); it != meetings.end(); ) {
-
+    meetng.process();
         //tellen hoeveel internal en hoeveel external participants
         int internalCount = 0;
         int externalCount = 0;
+        meeting.getpart()
         for (const auto& p : participations) {
             if (p.getMeetingId() == it->getIdentifier()) {
                 if (p.getIsExternal()) externalCount++;

@@ -6,25 +6,25 @@
 - Time: 22/03/2026
 - Location: online
 - Catering: Not Present
-- CO2 emitted: 
+- CO2 emitted: 30g
 
 [Meeting 200]
 - Time: 10/02/2026
 - Location: M.G.025
 - Catering: Present
-- CO2 emitted: 
+- CO2 emitted: 240g
 
 [Meeting 300]
 - Time: 15/06/2026
 - Location: Room98732
 - Catering: Present
-- CO2 emitted: 
+- CO2 emitted: 120g
 
 [Meeting 400]
 - Time: 01/07/2026
 - Location: M.G.025
 - Catering: Present
-- CO2 emitted: 
+- CO2 emitted: 240g
 
 
 --== Rooms ==--
@@ -34,3 +34,8 @@
   Capacity: 10 people
 
 --== CO2 summary ==--
+Total CO2 emitted by all processed meetings: 630g
+- [Meeting 478463]: meeting = 30g, catering = 0g, total = 30g
+- [Meeting 200]: meeting = 240g, catering = 0g, total = 240g
+- [Meeting 300]: meeting = 120g, catering = 0g, total = 120g
+- [Meeting 400]: meeting = 240g, catering = 0g, total = 240g
