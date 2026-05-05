@@ -36,6 +36,7 @@ std::chrono::year_month_day createValidDate();
  */
 std::chrono::year_month_day createDate(int y, unsigned m, unsigned d);
 std::string trim(const std::string& s);
+std::string ymd_to_dmy(std::chrono::year_month_day date);
 
 
 #endif // HELPERFUNCTIE_H

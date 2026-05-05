@@ -31,6 +31,7 @@ set(RELEASE_SOURCE_FILES
         Campus.cpp
         Building.cpp
         Renovation.cpp
+
 )
 
 # Set source files for DEBUG target
@@ -65,6 +66,13 @@ set(DEBUG_SOURCE_FILES Room.cpp
         tests/Building_test.cpp
         Catering.cpp
         Catering.h
+        OutputManager.cpp
+        OutputManager.h
+        CO2Record.h
+        OccupancyRecord.h
+        CateringRecord.h
+        CateringRecord.h
+
 )
 # Create RELEASE target
 add_executable(release_target ${RELEASE_SOURCE_FILES}
@@ -76,6 +84,7 @@ add_executable(release_target ${RELEASE_SOURCE_FILES}
         Participation.cpp
         XMLReader.cpp
         SystemData.cpp
+        OutputManager.cpp
         main.cpp
 )
 # Create DEBUG target

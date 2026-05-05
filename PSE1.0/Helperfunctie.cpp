@@ -47,3 +47,10 @@ std::chrono::year_month_day createDate(int y, unsigned m, unsigned d) {
         std::chrono::day{d}
     };
 }
+
+std::string ymd_to_dmy(std::chrono::year_month_day date) {
+    int y = static_cast<int>(date.year());
+    unsigned int m = static_cast<unsigned int>(date.month());
+    unsigned int d = static_cast<unsigned int>(date.day());
+    return std::format("{:02d}/{:02d}/{:04d}", d, m, y);
+}

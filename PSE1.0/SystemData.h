@@ -1,307 +1,186 @@
-#ifndef SYSTEMDATA_H
-#define SYSTEMDATA_H
+#pragma once
 
 #include <vector>
 #include <string>
+#include <chrono>
+#include <unordered_set>
+
+#include "Campus.h"
+#include "Building.h"
 #include "Room.h"
 #include "Meeting.h"
 #include "Participation.h"
-#include "Renovation.h"
 #include "Catering.h"
-
-using namespace std;
-
-class Meeting;
-class Room;
-class Participation;
-class Campus;
-class Building;
-class Renovation;
-class Catering;
-struct OccupancyRecord ;
-struct CateringRecord ;
-struct CO2Record;
+#include "Renovation.h"
+#include "CO2Record.h"
+#include "OccupancyRecord.h"
+#include "CateringRecord.h"
 
 class SystemData {
-
 private:
-    vector<Room> rooms;
-    vector<Meeting> meetings;
-    vector<Participation> participations;
-    vector<Building> buildings;
-    vector<Campus> campuses;
-    vector<Renovation> renovations;
-    vector<Catering> caterings;
-    vector<OccupancyRecord> occupancyRecords;
-    vector<CateringRecord> cateringRecords;
-    vector<CO2Record> co2Records;
-    int totalCO2Emissions = 0;
+    std::vector<Campus> campuses;
+    std::vector<Building> buildings;
+    std::vector<Room> rooms;
+    std::vector<Meeting> meetings;
+    std::vector<Participation> participations;
+    std::vector<Catering> caterings;
 
+    std::vector<CO2Record> co2Records;
+    std::vector<OccupancyRecord> occupancyRecords;
+    std::vector<CateringRecord> cateringRecords;
+
+    int totalCO2Emissions = 0;
 
 public:
     /**
-    * @brief Deze functie voegt een Room element toe aan het systeem.
-    * @param r een Room element dat als input waarde van de functie gegeven wordt. Dit is het element dat,
-    * indien alle SystemData valid is, wordt toegevoegd aan de vector rooms, bevattende alle rooms die reeds
-    * aan het systeem zijn toegevoegd.
-    * @pre SystemData is valid.
-    * @post Room r is toegevoegd aan rooms. SystemData blijft valid.
-    * @see Room
-    */
-    void addRoom(const Room& r);
-
-    std::vector<Meeting>& getMeetings() { return meetings; }
-
-    /**
-    * @brief Deze functie voegt een Meeting element toe aan het systeem.
-    * @param m een Meeting element dat als input waarde van de functie gegeven wordt. Dit is het element dat,
-    * indien alle SystemData valid is, wordt toegevoegd aan de vector meetings, bevattende alle meetings die reeds
-    * aan het systeem zijn toegevoegd.
-    * @pre SystemData is valid.
-    * @post Meeting m is toegevoegd aan meetings. SystemData blijft valid.
-    * @see Meeting
-    */
-    void addMeeting(const Meeting& m);
-
-    /**
-    * @brief Deze functie voegt een Participation element toe aan het systeem.
-    * @param p een Participation element dat als input waarde van de functie gegeven wordt. Dit is het element dat,
-    * indien alle SystemData valid is, wordt toegevoegd aan de vector participations, bevattende alle participations die reeds
-    * aan het systeem zijn toegevoegd.
-    * @param m een Meeting element aan welke de Participation wordt toegevoegd.
-    * @pre SystemData is valid.
-    * @post Participation p is toegevoegd aan participations. SystemData blijft valid.
-    * @see Participation
-    */
-    void addParticipation(const Participation& p , Meeting& m);
-
-
-    /**
-     * @brief Deze functie voegt een Campus element toe aan het systeem.
-     * @param c een Campus element dat als input waarde van de functie gegeven wordt. Dit is het element dat,
-     * indien alle SystemData valid is, wordt toegevoegd aan de vector Campus, bevattende alle campussen die reeds
-     * aan het systeem zijn toegevoegd.
-     * @pre SystemData is valid.
-     * @post Campus c is toegevoegd aan campuses. SystemData blijft valid.
-     * @see Campus
+     * @brief Controleert de interne consistentie van het systeem.
+     * @return true als alle data (rooms, meetings, participants) geldig zijn.
      */
+    bool isValid() const;
 
+    /**
+     * @brief Voegt een campus toe aan het systeem.
+     * @param c Campus die toegevoegd wordt.
+     */
     void addCampus(const Campus& c);
 
     /**
-    * @brief Deze functie voegt een Building element toe aan het systeem.
-    * @param b een Building element dat als input waarde van de functie gegeven wordt. Dit is het element dat,
-    * indien alle SystemData valid is, wordt toegevoegd aan de vector Buildings, bevattende alle Buidlings die reeds
-    * aan het systeem zijn toegevoegd.
-    * @pre SystemData is valid.
-    * @post Building b is toegevoegd aan Buildings. SystemData blijft valid.
-    * @see Building
-    */
+     * @brief Zoekt een campus op basis van ID.
+     * @param id Campus identifier.
+     * @return Pointer naar Campus of nullptr indien niet gevonden.
+     */
+    Campus* findCampusById(const std::string& id) const;
 
+    /**
+     * @brief Zoekt een campus op basis van naam.
+     * @param name Campus naam.
+     * @return Pointer naar Campus of nullptr.
+     */
+    Campus* findCampusByName(const std::string& name) const;
+
+    /**
+     * @brief Voegt een building toe aan het systeem.
+     * @param b Building object.
+     */
     void addBuilding(const Building& b);
 
     /**
-     * @brief Deze functie voegt een Renovation element toe aan het systeem.
-     * @param r een Renovation element dat als input waarde van de functie gegeven wordt. Dit is het element dat,
-     * indien alle SystemData valid is, wordt toegevoegd aan de vector Renovation, bevattende alle Renovation die reeds
-     * aan het systeem zijn toegevoegd.
-     * @pre SystemData is valid.
-     * @post Renovation r is toegevoegd aan Renovations. SystemData blijft valid.
-     * @see Renovation
+     * @brief Zoekt building op basis van ID.
+     * @param id Building identifier.
+     * @return Pointer naar Building of nullptr.
      */
+    Building* findBuildingById(const std::string& id) const;
 
+    /**
+     * @brief Voegt een room toe.
+     * @param r Room object.
+     */
+    void addRoom(const Room& r);
+
+    /**
+     * @brief Zoekt room op basis van ID.
+     * @param id Room identifier.
+     * @return Pointer naar Room of nullptr.
+     */
+    Room* findRoomById(const std::string& id) const;
+
+    /**
+     * @brief Voegt een meeting toe aan het systeem.
+     * @param m Meeting object.
+     */
+    void addMeeting(const Meeting& m);
+
+    /**
+     * @brief Zoekt meeting op basis van ID.
+     * @param id Meeting identifier.
+     * @return Pointer naar Meeting of nullptr.
+     */
+    Meeting* findMeetingById(const std::string& id) const;
+
+    /**
+     * @brief Voegt een participatie toe aan een meeting.
+     * @param p Participation object.
+     * @param m Meeting waarin de participatie wordt toegevoegd.
+     */
+    void addParticipation(const Participation& p, Meeting& m);
+
+    /**
+     * @brief Voegt catering toe aan een campus.
+     * @param c Catering object.
+     * @param campus Pointer naar bestaande campus.
+     */
+    void addCatering(const Catering& c, Campus* campus);
+
+    /**
+     * @brief Zoekt catering op basis van campus.
+     */
+    Catering* findCateringByCampus(const Campus& c) const;
+
+    /**
+     * @brief Zoekt catering op basis van room ID.
+     */
+    Catering* findCateringByRoom(const std::string& roomId) const;
+
+    /**
+     * @brief Voegt renovatie toe aan een room.
+     * @param r Renovation object.
+     */
     void addRenovation(const Renovation& r);
 
     /**
- * @brief Deze functie voegt een Catering element toe aan het systeem.
- * @param c een Catering element dat als input waarde van de functie gegeven wordt. Dit is het element dat,
- * indien alle SystemData valid is, wordt toegevoegd aan de vector Caterings, bevattende alle Catering die reeds
- * aan het systeem zijn toegevoegd.
- * @pre SystemData is valid.
- * @post Catering c is toegevoegd aan Caterings. SystemData blijft valid.
- * @see Catering
- */
-
-    void addCatering(const Catering& c , Campus* campus);
-
-    /**
-    * @brief Deze functie voegt een Cateringrecord element toe aan het systeem.
-    * @param rec een Cateringrecord element dat als input waarde van de functie gegeven wordt. Dit is het element dat,
-    * indien alle SystemData valid is, wordt toegevoegd aan de vector Cateringrecords, bevattende alle Cateringrecords die reeds
-    * aan het systeem zijn toegevoegd.
-    * @pre SystemData is valid.
-    * @post Cateringrecord rec is toegevoegd aan Cateringrecords. SystemData blijft valid.
-    * @see Catering
-    */
-    void addCateringRecord(const CateringRecord& rec);
-
-    bool writeCateringFile(const std::string& filename);
-
-    /**
-    * @brief Deze functie controleerd of een kamer in renovatie is.
-    * @param string RoomId, bevattende de id van een kamer.
-    * @param std::chrono::year_month_day date, een datum element. deze zijn beide afkomstig van een meeting.
-    * @pre SystemData is valid.
-    * @see Renovation
-    */
-    bool isUnderRenovation(const string& roomId, chrono::year_month_day date) const;
-
-    /**
-    * @brief De functie loopt over meetings, schrapt meetings die in gerenoveerde rooms staan of dubbel bezet zijn, bouwt occupancy records op en print
-    * @pre SystemData is valid.
-    * @post Terminal is gevuld met output.
-    */
+     * @brief Verwerkt alle meetings (planning + CO2 berekening).
+     */
     void processMeetings();
 
     /**
-    * @brief Deze functie zoekt een Room aan de hand van zijn identifier.
-    * @param id De identifier van de te zoeken Room.
-    * @return Een pointer naar de gevonden Room, of nullptr als er geen room met die id bestaat.
-    * @see Room
-    */
-    Room* findRoomById(const string& id);
-
-    /**
-    * @brief Deze functie zoekt een Meeting op basis van zijn identifier.
-    * @param id De identifier van de te zoeken Meeting.
-    * @return Een pointer naar de gevonden Meeting, of nullptr als er geen meeting met die id bestaat.
-    * @see Meeting
-    */
-    Meeting* findMeetingById(const string& id);
-
-    /**
-    * @brief Deze functie zoekt een Campus op basis van zijn identifier.
-    * @param id De identifier van de te zoeken Campus.
-    * @return Een pointer naar de gevonden Campus, of nullptr als er geen Campus met die id bestaat.
-    * @see Campus
-    */
-    Campus* findCampusById(const string& id);
-
-    /**
-    * @brief Deze functie zoekt een Campus op basis van zijn naam.
-    * @param name De naam van de te zoeken Campus.
-    * @return Een pointer naar de gevonden Campus, of nullptr als er geen Campus met die naam bestaat.
-    * @see Campus
-    */
-    Campus* findCampusByName(const string& name);
-
-    /**
-* @brief Deze functie zoekt een Catering op basis van zijn Campus.
-* @param Campus De identifier van de te zoeken Catering.
-* @return Een pointer naar de gevonden Catering, of nullptr als er geen Catering met die campus bestaat.
-* @see Catering
-*/
-    Catering* findCateringByCampus(const Campus& c);
-
-    /**
-    * @brief Deze functie zoekt een Building op basis van zijn identifier.
-    * @param id De identifier van de te zoeken Building.
-    * @return Een pointer naar de gevonden Building, of nullptr als er geen Building met die id bestaat.
-    * @see Meeting
-    */
-    Building* findBuildingById(const string& id);
-
-    /**
-    * @brief Telt het aantal participations voor een specifieke meeting.
-    * @param meetingId De identifier van de meeting.
-    * @return Het aantal participations gelinkt aan de gegeven meeting.
-    * @see Participation
-    */
-    [[nodiscard]] int countParticipants(const string& meetingId)const;
-
-    /**
-    * @brief Deze functie controleert of de huidige SystemData geldig is.
-    * @details Verifieert dat elke meeting plaatsvindt in een bestaande room,
-    * dat geen enkele gebruiker twee keer deelneemt aan dezelfde meeting,
-    * en dat het aantal participanten de capaciteit van de room niet overschrijdt.
-    * @return true als de SystemData valid is.
-    * @pre Alle meetings hebben een geldig room-id.
-    * @pre Geen enkele gebruiker neemt twee keer deel aan dezelfde meeting.
-    * @pre Het aantal participanten overschrijdt de capaciteit van de room niet.
-    */
-    bool isValid();
-
-    /**
-    * @brief Deze functie chrijft een statusrapport van het systeem naar een bestand.
-    * @details Het rapport bevat een overzicht van verleden meetings, toekomstige meetings,
-    * conflicten tussen meetings, en alle rooms in het systeem.
-    * @param filename De naam van het outputbestand.
-    * @return true als het bestand succesvol aangemaakt werd, false als het bestand niet geopend kon worden.
-    * @see Meeting, Room, Participation
-    */
-    bool writeStatusReport(const std::string& filename) ;
-
-    /**
-    * @brief Deze functie zet een datum van year_month_day formaat om naar een leesbare string.
-    * @details Zet een std::chrono::year_month_day om naar formaat "dd/mm/yyyy".
-    * @param date De datum in year_month_day formaat.
-    * @return Een string met de datum in "dd/mm/yyyy" formaat.
-    */
-    static string ymd_to_dmy(std::chrono::year_month_day date);
-
-
-    /**
-     * @brief Deze functie berekent en geeft de verhouding tussen de @param room.capacity en @param participations.
-     * @details uitgedrukt in %
-     * @return een double met het percentage.
-     */
-    const vector<OccupancyRecord>& getOccupancyRecords() const;
-
-    /**
-     * @brief Voegt een CO2Record toe aan het systeem.
-     * @pre SystemData is valid.
-     * @post Het CO2Record is toegevoegd, totalCO2Emissions is geüpdatet.
+     * @brief Voegt CO2 record toe.
+     * @param rec CO2Record dat opgeslagen wordt.
      */
     void addCO2Record(const CO2Record& rec);
 
     /**
-     * @brief Geeft alle CO2-records terug.
+     * @return Alle CO2 records.
      */
-    const vector<CO2Record>& getCO2Records() const;
+    const std::vector<CO2Record>& getCO2Records() const;
 
     /**
-     * @brief Geeft de totale opgetelde CO2-uitstoot (in gram) terug.
+     * @return Totale CO2 uitstoot van alle meetings.
      */
-    [[nodiscard]] int getTotalCO2Emissions() const;
+    int getTotalCO2Emissions() const;
 
+    /**
+     * @brief Voegt occupancy record toe.
+     */
+    void addOccupancyRecord(const OccupancyRecord& rec);
 
+    /**
+     * @return Alle occupancy records.
+     */
+    const std::vector<OccupancyRecord>& getOccupancyRecords() const;
 
+    /**
+     * @brief Voegt catering record toe.
+     */
+    void addCateringRecord(const CateringRecord& rec);
+
+    /**
+     * @brief Schrijft statusrapport naar bestand.
+     * @param filename Outputbestand.
+     * @return true indien succesvol geschreven.
+     */
+    bool writeStatusReport(const std::string& filename);
+
+    /**
+     * @brief Schrijft cateringdata naar bestand.
+     * @param filename Outputbestand.
+     * @return true indien succesvol geschreven.
+     */
+    bool writeCateringFile(const std::string& filename);
+
+    /**
+ * @brief Schrijft CO2 data naar bestand.
+ * @param filename Outputbestand.
+ * @return true indien succesvol geschreven.
+ */
+    bool writeCO2File(const string& filename);
 };
-
-
-struct OccupancyRecord {
-    string meetingId;
-    string roomId;
-    int participants;
-    int capacity;
-    chrono::year_month_day date;
-
-    double occupancyRate() const {
-        if (capacity == 0) return 0.0;
-        return (static_cast<double>(participants) / capacity) * 100.0;
-    }
-
-};
-
-struct CateringRecord {
-    string meetingId;
-    string roomId;
-    string campusId;
-    int participants;
-    int cost ;
-    chrono::year_month_day date;
-
-};
-
-struct CO2Record {
-    string meetingId;
-    string roomId;        //kan ook leeg zijn als online meeting
-    bool isOnline;
-    int participants;
-    int meetingCO2;       //uistoot van meeting zelf
-    int cateringCO2;      //uitstoot van catering (0 als niet aanwezig)
-    int totalCO2;         //meeting + catering uitstoot
-    chrono::year_month_day date;
-};
-
-#endif

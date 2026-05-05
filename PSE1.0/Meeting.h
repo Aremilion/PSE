@@ -1,116 +1,212 @@
-#ifndef MEETING_H
-#define MEETING_H
+#pragma once
 
-#include <chrono>
 #include <string>
+#include <vector>
+#include <chrono>
+#include <unordered_set>
 
+#include "Participation.h"
+#include "Catering.h"
 
-using namespace std;
+class Room;
+class SystemData;
 
+/**
+ * @enum MeetingType
+ * @brief Bepaalt het type meeting (online of fysiek, met of zonder externen).
+ */
+enum class MeetingType {
+    Online,
+    Physical,
+    PhysicalWithExternals
+};
+
+/**
+ * @class Meeting
+ * @brief Modelleert een meeting binnen het systeem inclusief deelnemers, locatie en CO2-berekeningen.
+ */
 class Meeting {
+public:
+
+    /**
+     * @struct ProcessResult
+     * @brief Resultaat van het verwerken van een meeting.
+     */
+    struct ProcessResult {
+        bool shouldRemove = false;
+    };
+
 private:
-    string label;
-    string identifier;
-    string roomId; //shoul be ointer
-    std::chrono::year_month_day date{};
-    int ParticipationCount ;
-    bool allowsExternals ;  // should be classses
-    bool isOnline;
+    std::string label;
+    std::string identifier;
+
+    Room* room;
+    std::string roomIdBackup;
+
+    std::chrono::year_month_day date;
+    MeetingType type;
+
     bool hasCatering;
 
+    std::vector<Participation> internalParticipants;
+    std::vector<Participation> externalParticipants;
 
 public:
-    /**
-    * @brief Constructor voor Meeting.
-    * @param label Het label van de meeting.
-    * @param id De identifier van de meeting.
-    * @param roomId De identifier van de room waarin de meeting plaatsvindt.
-    * @param date De datum van de meeting.
-    * @param ParticipationCount Het aantal participants van de meeting.
-    * @post De aangemaakte Meeting moet valid zijn.
-    *     ENSURE(isValid() , "All meetings should have valid data.");
-    */
-    Meeting(const string& label, const string& id, const string& roomId, std::chrono::year_month_day date , int ParticipationCount , bool externals, bool isOnline);
 
     /**
-    * @brief Deze functie geeft het label van de Meeting terug.
-    * @return Het label van de Meeting als string.
-    * @pre Meeting is valid.
-    *     REQUIRE(isValid() , "All meetings should have valid data.");
-
-    */
-    [[nodiscard]] string getLabel() const;
-
-    /**
-    * @brief Deze functie geeft de identifier van de Meeting terug.
-    * @return De identifier van de Meeting als string.
-    * @pre Meeting is valid.
-    */
-    [[nodiscard]] string getIdentifier() const;
-
-    /**
-    * @brief Deze functie geeft de room identifier van de Meeting terug.
-    * @return De room identifier als string.
-    * @pre Meeting is valid.
-    */
-    [[nodiscard]] string getRoomId() const;
+     * @brief Constructor voor een Meeting.
+     * @param label De naam van de meeting.
+     * @param id De unieke identifier van de meeting.
+     * @param room Pointer naar de bijhorende zaal (nullptr bij online meetings).
+     * @param date Datum van de meeting.
+     * @param type Type meeting (Online / Physical / PhysicalWithExternals).
+     * @param hasCatering allows a meeting to gain acces to the campus catering
+     */
+    Meeting(const std::string& label,
+            const std::string& id,
+            Room* room,
+            std::chrono::year_month_day date,
+            MeetingType type);
 
     /**
-    * @brief Deze functie geeft de datum van de Meeting terug.
-    * @return De datum van de Meeting als type std::chrono::year_month_day.
-    * @pre Meeting is valid.
-    */
-    [[nodiscard]] std::chrono::year_month_day getDate() const;
-
-    /**
-    * @brief Deze functie controleert of de Meeting geldig is.
-    * @details Een Meeting is valid als identifier, roomId en label niet leeg of whitespace zijn,
-    * en de datum geldig is. Een fysieke meeting moet een roomId hebben; een online
-    * meeting mag geen catering hebben (catering wordt enkel op campussen voorzien).
-    * @return true indien de Meeting valid is, anders false.
-    */
+     * @brief Controleert of het object geldig is volgens de businessregels.
+     * @return true indien geldig, anders false.
+     */
     [[nodiscard]] bool isValid() const;
 
     /**
-    * @brief Deze functie geeft het aantal participanten van de Meeting terug.
-    * @return Het aantal participants als integer.
-    * @pre Meeting is valid.
-    */
-    [[nodiscard]] int getParticipationCount() const ;
-
+     * @brief Geeft de titel van de meeting terug.
+     * @return label van de meeting.
+     */
+    [[nodiscard]] std::string getLabel() const;
 
     /**
-    * @brief Deze functie geeft terug of er 'externals' aanwezig mogen zijn
-    * @return Bool of het mag.
-    * @pre Meeting is valid.
-    */
+     * @brief Geeft de unieke identifier van de meeting terug.
+     * @return identifier string.
+     */
+    [[nodiscard]] std::string getIdentifier() const;
+
+    /**
+     * @brief Geeft pointer naar de room terug.
+     * @return Room pointer (nullptr indien online).
+     */
+    [[nodiscard]] Room* getRoom() const;
+
+    /**
+     * @brief Geeft de room-ID terug (fallback voor logging/XML).
+     * @return room identifier string.
+     */
+    [[nodiscard]] std::string getRoomId() const;
+
+    /**
+     * @brief Geeft de datum van de meeting terug.
+     * @return year_month_day datum.
+     */
+    [[nodiscard]] std::chrono::year_month_day getDate() const;
+
+    /**
+     * @brief Geeft het type meeting terug.
+     * @return MeetingType enum.
+     */
+    [[nodiscard]] MeetingType getType() const;
+
+    /**
+     * @brief Controleert of de meeting online is.
+     * @return true indien online.
+     */
+    [[nodiscard]] bool getIsOnline() const;
+
+    /**
+     * @brief Controleert of externen toegelaten zijn.
+     * @return true indien externen mogen deelnemen.
+     */
     [[nodiscard]] bool getAllowsExternals() const;
 
     /**
-* @brief Deze functie geeft terug of er 'catering' aanwezig moet zijn
-* @return Bool of het mag.
-* @pre Meeting is valid.
-*/
+     * @brief Geeft terug of catering aanwezig is.
+     * @return true indien catering actief is.
+     */
     [[nodiscard]] bool getHasCatering() const;
 
-    [[nodiscard]] bool get_isOnline() const;
-
-    [[nodiscard]] bool get_hasCatering() const;
+    /**
+     * @brief Aantal interne deelnemers.
+     * @return aantal interne participanten.
+     */
+    [[nodiscard]] int getInternalCount() const;
 
     /**
-    * @brief Deze functie stelt het aantal participants van de Meeting in.
-    * @param participation_count Het nieuwe aantal participanten.
-    * @pre IsValid()
-    */
-    void setParticipationCount(int participation_count) ;
+     * @brief Aantal externe deelnemers.
+     * @return aantal externe participanten.
+     */
+    [[nodiscard]] int getExternalCount() const;
 
     /**
-    * @brief Deze functie zet hasCatering op true voor een fysieke meeting.
-    * @pre De meeting mag niet online zijn (catering wordt enkel op campussen voorzien).
-    *      REQUIRE(!isOnline, "Online meetings cannot have catering.");
-    * @post De meeting blijft valid.
-    *      ENSURE(isValid(), "Meeting needs to be valid after enabling catering.");
-    */
-    void setCateringTrue() ;
+     * @brief Totaal aantal deelnemers.
+     * @return som van interne en externe deelnemers.
+     */
+    [[nodiscard]] int getTotalParticipants() const;
+
+    /**
+     * @brief Geeft alle interne participanten terug.
+     * @return vector met interne participaties.
+     */
+    [[nodiscard]] const std::vector<Participation>& getInternalParticipants() const;
+
+    /**
+     * @brief Geeft alle externe participanten terug.
+     * @return vector met externe participaties.
+     */
+    [[nodiscard]] const std::vector<Participation>& getExternalParticipants() const;
+
+    /**
+     * @brief Totaal aantal participaties.
+     * @return totaal aantal deelnemers.
+     */
+    [[nodiscard]] int getParticipationCount() const;
+
+    /**
+     * @brief Activeert catering voor deze meeting.
+     */
+    void setCateringTrue();
+
+    /**
+     * @brief Voegt een participant toe aan de meeting.
+     * @param p De participatie die toegevoegd wordt.
+     */
+    void addParticipant(const Participation& p);
+
+    /**
+     * @brief Berekent CO2-uitstoot van de meeting zelf.
+     * @return CO2 in gram.
+     */
+    [[nodiscard]] int calculateMeetingCO2() const;
+
+    /**
+     * @brief Berekent CO2 van catering.
+     * @param catering Pointer naar cateringobject.
+     * @return CO2 in gram.
+     */
+    int calculateCateringCO2(const Catering* catering) const;
+
+    /**
+     * @brief Berekent kost van catering.
+     * @return kost in euro.
+     */
+    [[nodiscard]] double calculateCateringCost() const;
+
+    /**
+     * @brief Maakt een CO2 record aan voor rapportage.
+     * @param catering Pointer naar catering.
+     * @return CO2Record struct.
+     */
+    struct CO2Record createCO2Record(const Catering* catering) const;
+
+    /**
+     * @brief Verwerkt de meeting in het systeem.
+     * @param systemData Pointer naar het systeem.
+     * @param occupied Set van reeds bezette ruimtes.
+     * @return ProcessResult met info of meeting verwijderd moet worden.
+     */
+    ProcessResult process(SystemData *systemData,
+                          unordered_set<std::string> &occupied);
 };
-#endif

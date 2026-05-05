@@ -1,96 +1,240 @@
 #include "Meeting.h"
-#include <fstream>
 
+#include <iostream>
+
+#include "Room.h"
+#include "SystemData.h"
+#include "OutputManager.h"
 #include "DesignByContract.h"
-#include"Helperfunctie.h"
+
+using namespace std;
+
+Meeting::Meeting(const string& label,
+                 const string& id,
+                 Room* room,
+                 chrono::year_month_day date,
+                 MeetingType type )
+    : label(label),
+      identifier(id),
+      room(room),
+      roomIdBackup(room ? room->getIdentifier() : ""),
+      date(date),
+      type(type),
+      hasCatering(false)
+
+{
+    ENSURE(isValid(), "Meeting must be valid after construction");
+}
 
 bool Meeting::isValid() const {
-    if (identifier.empty() || isWhitespaceOnly(identifier) ||
-        label.empty() || isWhitespaceOnly(label) ||
-        !date.ok() || ParticipationCount < 0) {
+    if (identifier.empty() || label.empty() || !date.ok()) {
         return false;
     }
-    // Fysieke meetings hebben een room nodig; online meetings niet.
-    if (!isOnline && (roomId.empty() || isWhitespaceOnly(roomId))) {
+
+    if (type != MeetingType::Online && room == nullptr) {
         return false;
     }
-    //online & catering kan niet
-    if (isOnline && hasCatering) {
+
+    if (type == MeetingType::Online && hasCatering) {
         return false;
     }
+
+    if (type != MeetingType::PhysicalWithExternals && !externalParticipants.empty()) {
+        return false;
+    }
+
     return true;
 }
 
+string Meeting::getLabel() const { return label; }
 
-Meeting::Meeting(const string& label, const string& id, const string& roomId, std::chrono::year_month_day date , int ParticipationCount , bool externals, bool isOnline){
-    this->label = trim(label);
-    this->identifier = trim(id);
-    this->roomId = trim(roomId);
-    this->date = date;
-    this->ParticipationCount = ParticipationCount;
-    this->allowsExternals = externals;
-    this->isOnline = isOnline;
-    this->hasCatering = false;
-    ENSURE(isValid() , "All meetings should have valid data.");
+string Meeting::getIdentifier() const { return identifier; }
 
-}
+Room* Meeting::getRoom() const { return room; }
 
-
-
-string Meeting::getLabel() const {
-    REQUIRE(isValid(), "Label needs to be valid.");
-    return label;
-}
-string Meeting::getIdentifier() const {
-    REQUIRE(isValid(), "Identifier needs to be valid.");
-    return identifier;
-}
 string Meeting::getRoomId() const {
-    REQUIRE(isValid(), "Roomidentifier needs to be valid.");
-    return roomId;
-}
-std::chrono::year_month_day Meeting::getDate() const {
-    REQUIRE(isValid(), "Date needs to be valid.");
-    return date;
+    return room ? room->getIdentifier() : roomIdBackup;
 }
 
-int Meeting::getParticipationCount() const {
-    REQUIRE(isValid(), "ParticipationCount needs to be valid.");
-    return ParticipationCount;
+chrono::year_month_day Meeting::getDate() const { return date; }
+
+MeetingType Meeting::getType() const { return type; }
+
+bool Meeting::getIsOnline() const {
+    return type == MeetingType::Online;
 }
 
 bool Meeting::getAllowsExternals() const {
-    REQUIRE(isValid(), "AllowsExternals needs to be valid.");
-    return allowsExternals;
+    return type == MeetingType::PhysicalWithExternals;
 }
 
 bool Meeting::getHasCatering() const {
-    REQUIRE(isValid(), "HasCatering needs to be valid.");
     return hasCatering;
 }
 
-void Meeting::setParticipationCount(int participation_count) {
-    ParticipationCount = participation_count;
-    ENSURE(isValid(), "ParticipationCount needs to be valid.");
+int Meeting::getInternalCount() const {
+    return (int)internalParticipants.size();
+}
+
+int Meeting::getExternalCount() const {
+    return (int)externalParticipants.size();
+}
+
+int Meeting::getTotalParticipants() const {
+    return getInternalCount() + getExternalCount();
+}
+
+const vector<Participation>& Meeting::getInternalParticipants() const {
+    return internalParticipants;
+}
+
+const vector<Participation>& Meeting::getExternalParticipants() const {
+    return externalParticipants;
+}
+
+int Meeting::getParticipationCount() const {
+    return getTotalParticipants();
 }
 
 void Meeting::setCateringTrue() {
-    REQUIRE(!isOnline, "Online meetings cannot have catering.");
+    REQUIRE(type != MeetingType::Online, "Online meetings cannot have catering");
+
     hasCatering = true;
-    ENSURE(isValid(), "Meeting needs to be valid after enabling catering.");
 
+    ENSURE(isValid(), "Meeting must remain valid");
 }
 
-bool Meeting::get_isOnline() const {
-    return isOnline;
+void Meeting::addParticipant(const Participation& p) {
+    REQUIRE(isValid(), "Meeting must be valid");
+
+    if (p.getIsExternal()) {
+        REQUIRE(type == MeetingType::PhysicalWithExternals,
+                "External participants not allowed");
+        externalParticipants.push_back(p);
+    } else {
+        internalParticipants.push_back(p);
+    }
+
+    ENSURE(isValid(), "Meeting must remain valid");
 }
 
-bool Meeting::get_hasCatering() const {
-    return hasCatering;
+int Meeting::calculateMeetingCO2() const {
+    if (type == MeetingType::Online) {
+        return getTotalParticipants() * 50;
+    }
+
+    return getInternalCount() * 100 +
+           getExternalCount() * 150;
 }
 
+int Meeting::calculateCateringCO2(const Catering* catering) const {
+    if (type == MeetingType::Online || !hasCatering || !catering) {
+        return 0;
+    }
+
+    return catering->getCO2() * getTotalParticipants();
+}
+
+double Meeting::calculateCateringCost() const {
+    if (type == MeetingType::Online || !hasCatering) {
+        return 0.0;
+    }
+
+    return getInternalCount() * 5.0 +
+           getExternalCount() * 8.0;
+}
+
+CO2Record Meeting::createCO2Record(const Catering* catering) const {
+    CO2Record rec;
+
+    rec.meetingId   = identifier;
+    rec.roomId      = getRoomId();
+    rec.isOnline    = getIsOnline();
+    rec.participants = getTotalParticipants();
+    rec.meetingCO2  = calculateMeetingCO2();
+    rec.cateringCO2 = calculateCateringCO2(catering);
+    rec.totalCO2    = rec.meetingCO2 + rec.cateringCO2;
+    rec.date        = date;
+
+    return rec;
+}
+
+Meeting::ProcessResult Meeting::process(
+    SystemData* systemData,
+    std::unordered_set<std::string>& occupied)
+{
+    ProcessResult result;
+    auto& out = OutputManager::getInstance();
 
 
+    if (type == MeetingType::Online) {
+        int totalCO2 = calculateMeetingCO2();
 
+        systemData->addCO2Record(
+            createCO2Record(nullptr)
+        );
 
+        out.printOnlineMeetingProcessed(identifier, totalCO2);
+        return result;
+    }
+    if (!room) {
+        result.shouldRemove = true;
+        out.print(OutputLevel::WARNING,
+                  "Meeting '" + identifier + "' has no valid room assigned.");
+        return result;
+    }
 
+    std::string roomId = room->getIdentifier();
+    if (occupied.count(roomId)) {
+        result.shouldRemove = true;
+        out.printMeetingCannotBeScheduled(identifier, roomId);
+        return result;
+    }
+
+    occupied.insert(roomId);
+    systemData->addOccupancyRecord(
+        OccupancyRecord{
+            identifier,
+            roomId,
+            date,
+            getTotalParticipants()
+        }
+    );
+    Catering* catering = systemData->findCateringByRoom(roomId);
+    int meetingCO2 = calculateMeetingCO2();
+    int cateringCO2 = calculateCateringCO2(catering);
+    int totalCO2 = meetingCO2 + cateringCO2;
+
+    systemData->addCO2Record(
+        createCO2Record(catering)
+    );
+
+    double cateringCost = 0.0;
+    if (hasCatering && catering != nullptr) {
+        cateringCost = calculateCateringCost();
+
+        systemData->addCateringRecord(
+            CateringRecord{
+                identifier,
+                roomId,
+                room->getCampus() ? room->getCampus()->getIdentifier() : "",
+                date,
+                getTotalParticipants(),
+                cateringCost
+            }
+        );
+    }
+
+    out.printPhysicalMeetingScheduled(
+        identifier,
+        roomId,
+        getTotalParticipants(),
+        getInternalCount(),
+        getExternalCount(),
+        meetingCO2,
+        cateringCost,
+        totalCO2
+    );
+
+    return result;
+}
