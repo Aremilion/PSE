@@ -1,12 +1,12 @@
 #include "Participation.h"
-#include "Helperfunctie.h"
+#include "HelperFunctie.h"
 #include <cassert>
 
 #include "DesignByContract.h"
 
 bool Participation::isValid() const{
-    if (meetingId.empty() || isWhitespaceOnly(meetingId) ||
-        userName.empty()  || isWhitespaceOnly(userName) ) {
+    if (meetingId.empty() || HelperFunctie::isWhitespaceOnly(meetingId) ||
+        userName.empty()  || HelperFunctie::isWhitespaceOnly(userName) ) {
         return false;
     }
     return true;
@@ -14,8 +14,8 @@ bool Participation::isValid() const{
 Participation::Participation()= default;
 
 Participation::Participation(const string& meetingId, const string& userName , bool isExternal ){
-    this->meetingId = trim(meetingId);
-    this->userName = trim(userName);
+    this->meetingId = HelperFunctie::trim(meetingId);
+    this->userName = HelperFunctie::trim(userName);
     this->isExternal = isExternal;
     ENSURE(isValid(), "All data for participation object should be valid.");
 }

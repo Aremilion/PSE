@@ -1,12 +1,12 @@
 #include "Room.h"
-#include "Helperfunctie.h"
+#include "HelperFunctie.h"
 #include "DesignByContract.h"
 #include "Campus.h"
 #include "Building.h"
 
 bool Room::isValid() const {
-    if (name.empty()       || isWhitespaceOnly(name)       ||
-        identifier.empty() || isWhitespaceOnly(identifier) ||
+    if (name.empty()       || HelperFunctie::isWhitespaceOnly(name)       ||
+        identifier.empty() || HelperFunctie::isWhitespaceOnly(identifier) ||
         capacity < 0       ||
         campus   == nullptr ||
         building == nullptr) {
@@ -17,8 +17,8 @@ bool Room::isValid() const {
 
 Room::Room(const string& name, const string& id, int capacity,
            Building* building, Campus* campus) {
-    this->name       = trim(name);
-    this->identifier = trim(id);
+    this->name       = HelperFunctie::trim(name);
+    this->identifier = HelperFunctie::trim(id);
     this->capacity   = capacity;
     this->campus     = campus;
     this->building   = building;

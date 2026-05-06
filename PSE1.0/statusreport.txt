@@ -22,7 +22,7 @@
 - Room98732 (cap: 10)
 
 -- CO2 summary --
-Total CO2: 350g
-- Meeting_478463: total 50g
-- Meeting_200: total 200g
-- Meeting_300: total 100g
+Total CO2: 390g
+- Meeting_478463: total 30g
+- Meeting_200: total 240g
+- Meeting_300: total 120g

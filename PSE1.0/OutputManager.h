@@ -34,6 +34,7 @@ enum class OutputDestination {
  * Dit maakt het makkelijk om output om te leiden zonder code aan te passen.
  */
 class OutputManager {
+
 public:
     /**
      * @brief Geeft het singleton-exemplaar van OutputManager terug.

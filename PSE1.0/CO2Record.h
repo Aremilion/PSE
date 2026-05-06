@@ -5,7 +5,7 @@
 #ifndef PSE1_0_CO2RECORD_H
 #define PSE1_0_CO2RECORD_H
 
-
+#include<chrono>
 /**
  * @struct CO2Record
  * @brief Houdt CO2-uitstootgegevens bij van een meeting.

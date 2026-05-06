@@ -144,6 +144,10 @@ public:
      * @return Alle CO2 records.
      */
     const std::vector<CO2Record>& getCO2Records() const;
+    /**
+ * @return Alle Catering records.
+ */
+    const std::vector<CateringRecord>& getCateringRecords() const;
 
     /**
      * @return Totale CO2 uitstoot van alle meetings.
@@ -159,6 +163,12 @@ public:
      * @return Alle occupancy records.
      */
     const std::vector<OccupancyRecord>& getOccupancyRecords() const;
+
+    /**
+ * @return Alle occupancy rate van 1 meeting.
+ * @param Meeting m , een meeting
+ */
+    double getOccupancyRate( Meeting m) const;
 
     /**
      * @brief Voegt catering record toe.

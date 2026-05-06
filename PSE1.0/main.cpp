@@ -3,7 +3,7 @@
 #include "Meeting.h"
 #include <iostream>
 
-#include "Helperfunctie.h"
+#include "HelperFunctie.h"
 #include "OutputManager.h"
 #include "WriteReport.h"
 
@@ -16,6 +16,9 @@ void runXMLMode() {
     if (reader.parseFile("../example.XML", system)) {
         system.processMeetings();
         system.writeStatusReport("../statusreport.txt");
+        system.writeCateringFile("../Cateringcosts");
+        system.writeCO2File("../CO2rapport") ;
+        OutputManager::getInstance().print(OutputLevel::INFO, "Test completed");
     } else {
         cout << "Parsing failed\n";
     }

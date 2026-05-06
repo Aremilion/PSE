@@ -1,12 +1,12 @@
 #include "Renovation.h"
 #include "DesignByContract.h"
-#include "Helperfunctie.h"
+#include "HelperFunctie.h"
 
 
 Renovation::Renovation(const string& roomId,
                        chrono::year_month_day start,
                        chrono::year_month_day end) {
-    this->roomId    = trim(roomId);
+    this->roomId    = HelperFunctie::trim(roomId);
     this->startDate = start;
     this->endDate   = end;
     ENSURE(isValid(), "Renovation should have valid data.");

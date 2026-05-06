@@ -1,13 +1,13 @@
 // Building.cpp
 #include "Building.h"
-#include "Helperfunctie.h"
+#include "HelperFunctie.h"
 #include "DesignByContract.h"
 
 
 
 Building::Building(const string& name, const string& id, Campus* campus) {
-    this->name = trim(name);
-    this->identifier = trim(id);
+    this->name = HelperFunctie::trim(name);
+    this->identifier = HelperFunctie::trim(id);
     this->campus = campus;
     ENSURE(isValid(), "Building should have valid data.");
 }
@@ -16,7 +16,7 @@ Building::Building(const string& name, const string& id, Campus* campus) {
 
 bool Building::isValid() const {
     return !name.empty() && !identifier.empty() && campus != nullptr &&
-            !isWhitespaceOnly(name) && !isWhitespaceOnly(identifier) ;
+            !HelperFunctie::isWhitespaceOnly(name) && !HelperFunctie::isWhitespaceOnly(identifier) ;
 }
 
 

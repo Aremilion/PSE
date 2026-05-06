@@ -5,7 +5,7 @@
 #ifndef PSE1_0_CATERINGRECORD_H
 #define PSE1_0_CATERINGRECORD_H
 
-
+#include <chrono>
 /**
  * @struct CateringRecord
  * @brief Houdt informatie bij over catering per meeting/room/campus.

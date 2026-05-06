@@ -9,11 +9,12 @@ using namespace std;
 
 //this XML wrapper is written bcs tinyxml cant convert the xml data straight into our C++ Objects(like Room etc)
 //this way by making a sort of wrapper function we can also check for the rules tied to our C++ objects.
-//for example this wrapper checks if there is any unvalid data
+//for example this wrapper checks if there is any unvalid data in the inputfiles.
 
-class XMLReader {
-
+class XMLReader  {
+    friend class XMLReaderUnitTest;
 public:
+
 
     /**
     * @brief Deze functie parsed een XML-bestand en vult het systeem met de ingelezen data.

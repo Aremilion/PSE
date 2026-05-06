@@ -4,7 +4,7 @@
 #include <map>
 #include "Meeting.h"
 #include "Room.h"
-#include "Helperfunctie.h"
+#include "HelperFunctie.h"
 #include "DesignByContract.h"
 
 using namespace std;
@@ -31,7 +31,7 @@ bool WriteReport::writeStatusReport(const string& filename,
         string id = meeting.getIdentifier();
 
         file << "[Meeting " << id << "]\n";
-        file << "- Date: " << ymd_to_dmy(meeting.getDate()) << "\n";
+        file << "- Date: " << HelperFunctie::ymd_to_dmy(meeting.getDate()) << "\n";
 
         if (meeting.getIsOnline()) {
             file << "- Location: online\n";
@@ -127,7 +127,7 @@ bool WriteReport::writeCateringReport(const string& filename,
         for (const auto& rec : records) {
             out << "\n[Meeting " << rec->meetingId << "]\n";
             out << "  Room: " << rec->roomId << "\n";
-            out << "  Date: " << ymd_to_dmy(rec->date) << "\n";
+            out << "  Date: " << HelperFunctie::ymd_to_dmy(rec->date) << "\n";
             out << "  Participants: " << rec->participants << "\n";
             out << "  Cost: €" << fixed << setprecision(2) << rec->cost << "\n";
 

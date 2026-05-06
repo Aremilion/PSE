@@ -5,7 +5,7 @@
 #include <unordered_set>
 #include <set>
 #include "DesignByContract.h"
-#include "Helperfunctie.h"
+#include "HelperFunctie.h"
 #include "OutputManager.h"
 #include "WriteReport.h"
 
@@ -179,6 +179,9 @@ void SystemData::addCO2Record(const CO2Record& rec) {
 const vector<CO2Record>& SystemData::getCO2Records() const {
     return co2Records;
 }
+const vector<CateringRecord>& SystemData::getCateringRecords() const {
+    return cateringRecords;
+}
 
 int SystemData::getTotalCO2Emissions() const {
     return totalCO2Emissions;
@@ -190,6 +193,12 @@ void SystemData::addOccupancyRecord(const OccupancyRecord& rec) {
 
 const vector<OccupancyRecord>& SystemData::getOccupancyRecords() const {
     return occupancyRecords;
+}
+double SystemData::getOccupancyRate(Meeting m) const {
+    int amountOfPeople = m.getParticipationCount() ;
+    Room* r = m.getRoom() ;
+    int capacity = r->getCapacity()  ;
+    return amountOfPeople/ double(capacity);
 }
 
 void SystemData::addCateringRecord(const CateringRecord& rec) {
