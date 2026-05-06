@@ -5,6 +5,7 @@
 
 #include "Helperfunctie.h"
 #include "OutputManager.h"
+#include "WriteReport.h"
 
 using namespace std;
 

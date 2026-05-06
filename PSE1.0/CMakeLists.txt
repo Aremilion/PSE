@@ -72,6 +72,10 @@ set(DEBUG_SOURCE_FILES Room.cpp
         OccupancyRecord.h
         CateringRecord.h
         CateringRecord.h
+        WriteReport.cpp
+        WriteReport.h
+        tests/Integrationtest/MeetingIntegrationTest.cpp
+        tests/Integrationtest/RoomIntergationtest.cpp
 
 )
 # Create RELEASE target

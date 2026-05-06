@@ -23,6 +23,8 @@ struct CO2Record {
     int totalCO2 = 0;
 
     std::chrono::year_month_day date{};
+
+
 };
 
 

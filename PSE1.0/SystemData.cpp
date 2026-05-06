@@ -7,6 +7,7 @@
 #include "DesignByContract.h"
 #include "Helperfunctie.h"
 #include "OutputManager.h"
+#include "WriteReport.h"
 
 using namespace std;
 
@@ -196,162 +197,19 @@ void SystemData::addCateringRecord(const CateringRecord& rec) {
 }
 
 bool SystemData::writeStatusReport(const string& filename) {
-    ofstream file(filename);
-    if (!file.is_open()) return false;
+    REQUIRE(!filename.empty(), "Filename cannot be empty");
 
-    file << "## SYSTEM STATUS ##\n\n";
-
-    file << "-- Meetings --\n\n";
-
-    for (const auto& meeting : meetings) {
-
-        string id = meeting.getIdentifier();
-
-        file << "[Meeting " << id << "]\n";
-        file << "- Date: " << ymd_to_dmy(meeting.getDate()) << "\n";
-
-        if (meeting.getIsOnline()) {
-            file << "- Location: online\n";
-        } else {
-            Room* room = meeting.getRoom();
-            file << "- Location: "
-                 << (room ? room->getIdentifier() : "unknown") << "\n";
-        }
-
-        file << "- Participants: " << meeting.getTotalParticipants() << "\n\n";
-    }
-
-    file << "-- Rooms --\n";
-
-    for (const auto& room : rooms) {
-        file << "- " << room.getIdentifier()
-             << " (cap: " << room.getCapacity() << ")\n";
-    }
-
-    file << "\n-- CO2 summary --\n";
-    file << "Total CO2: " << totalCO2Emissions << "g\n";
-
-    for (const auto& rec : co2Records) {
-        file << "- " << rec.meetingId
-             << ": total " << rec.totalCO2 << "g\n";
-    }
-
-    return true;
+    return writeReport.writeStatusReport(filename, meetings, rooms, co2Records);
 }
 
 bool SystemData::writeCateringFile(const string& filename) {
     REQUIRE(!filename.empty(), "Filename cannot be empty");
 
-    ofstream out(filename);
-    if (!out) return false;
-
-    // Header
-    out << "## CATERING REPORT ##\n\n";
-
-    // Group by campus
-    map<string, vector<const CateringRecord*>> byCampus;
-    for (const auto& r : cateringRecords) {
-        byCampus[r.campusId].push_back(&r);
-    }
-
-    // Write per campus
-    for (const auto& [campusId, records] : byCampus) {
-        out << "-- Campus: " << campusId << " --\n";
-
-        double totalCost = 0.0;
-        int totalParticipants = 0;
-
-        for (const auto& rec : records) {
-            out << "\n[Meeting " << rec->meetingId << "]\n";
-            out << "  Room: " << rec->roomId << "\n";
-            out << "  Date: " << ymd_to_dmy(rec->date) << "\n";
-            out << "  Participants: " << rec->participants << "\n";
-            out << "  Cost: €" << fixed << setprecision(2) << rec->cost << "\n";
-
-            totalCost += rec->cost;
-            totalParticipants += rec->participants;
-        }
-
-        out << "\n  Subtotal for " << campusId << ": "
-            << records.size() << " meetings, "
-            << totalParticipants << " participants, "
-            << "€" << fixed << setprecision(2) << totalCost << "\n";
-        out << "\n";
-    }
-
-    // Grand total
-    out << "-- TOTAL --\n";
-    double grandTotal = 0.0;
-    int totalMeetings = 0;
-    for (const auto& r : cateringRecords) {
-        grandTotal += r.cost;
-        totalMeetings++;
-    }
-    out << "Meetings with catering: " << totalMeetings << "\n";
-    out << "Total cost: €" << fixed << setprecision(2) << grandTotal << "\n";
-
-    out.close();
-    ENSURE(true, "Catering file written successfully");
-    return true;
+    return writeReport.writeCateringReport(filename, cateringRecords);
 }
-
 
 bool SystemData::writeCO2File(const string& filename) {
     REQUIRE(!filename.empty(), "Filename cannot be empty");
 
-    ofstream out(filename);
-    if (!out) return false;
-
-    out << "## SYSTEM STATUS ##\n\n";
-
-    // -- Meetings --
-    out << "-- Meetings --\n\n";
-    for (const auto& m : meetings) {
-        out << "[Meeting " << m.getIdentifier() << "]\n";
-        out << "- Date: " << ymd_to_dmy(m.getDate()) << "\n";
-
-        if (m.getIsOnline()) {
-            out << "- Location: online\n";
-        } else {
-            out << "- Location: " << m.getRoomId() << "\n";
-        }
-
-        out << "- Participants: " << m.getTotalParticipants();
-        if (m.getExternalCount() > 0) {
-            out << " (" << m.getInternalCount() << " internal, "
-                << m.getExternalCount() << " external)";
-        }
-        out << "\n\n";
-    }
-
-    // -- Rooms --
-    out << "-- Rooms --\n";
-    for (const auto& room : rooms) {
-        out << "- " << room.getIdentifier()
-            << " (cap: " << room.getCapacity() << ")\n";
-    }
-    out << "\n";
-
-    // -- CO2 summary --
-    out << "-- CO2 summary --\n";
-    int totalCO2 = 0;
-
-    for (const auto& co2rec : co2Records) {
-        totalCO2 += co2rec.totalCO2;
-    }
-
-    out << "Total CO2: " << totalCO2 << "g\n";
-
-    for (const auto& co2rec : co2Records) {
-        out << "- " << co2rec.meetingId << ": total " << co2rec.totalCO2 << "g";
-        if (co2rec.cateringCO2 > 0) {
-            out << " (meeting: " << co2rec.meetingCO2 << "g, catering: "
-                << co2rec.cateringCO2 << "g)";
-        }
-        out << "\n";
-    }
-
-    out.close();
-    ENSURE(true, "CO2 file written successfully");
-    return true;
+    return writeReport.writeCO2Report(filename, co2Records);
 }

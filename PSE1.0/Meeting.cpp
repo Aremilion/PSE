@@ -120,11 +120,11 @@ void Meeting::addParticipant(const Participation& p) {
 
 int Meeting::calculateMeetingCO2() const {
     if (type == MeetingType::Online) {
-        return getTotalParticipants() * 50;
+        return getTotalParticipants() * 30;
     }
 
-    return getInternalCount() * 100 +
-           getExternalCount() * 150;
+    return getInternalCount() * 120 +
+           getExternalCount() * 1200;
 }
 
 int Meeting::calculateCateringCO2(const Catering* catering) const {
@@ -140,8 +140,8 @@ double Meeting::calculateCateringCost() const {
         return 0.0;
     }
 
-    return getInternalCount() * 5.0 +
-           getExternalCount() * 8.0;
+    return getInternalCount() * CateringCostInternal +
+           getExternalCount() * CateringCostExternal ;
 }
 
 CO2Record Meeting::createCO2Record(const Catering* catering) const {

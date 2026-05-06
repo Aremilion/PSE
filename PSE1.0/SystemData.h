@@ -15,6 +15,7 @@
 #include "CO2Record.h"
 #include "OccupancyRecord.h"
 #include "CateringRecord.h"
+#include "WriteReport.h"
 
 class SystemData {
 private:
@@ -30,6 +31,7 @@ private:
     std::vector<CateringRecord> cateringRecords;
 
     int totalCO2Emissions = 0;
+    WriteReport writeReport;
 
 public:
     /**

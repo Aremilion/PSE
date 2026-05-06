@@ -51,6 +51,9 @@ private:
     std::vector<Participation> internalParticipants;
     std::vector<Participation> externalParticipants;
 
+    double CateringCostInternal = 10.59 ;
+    double CateringCostExternal = 20.79 ;
+
 public:
 
     /**
