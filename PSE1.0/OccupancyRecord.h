@@ -11,8 +11,8 @@
  * @brief Registreert het gebruik van een ruimte door een meeting.
  */
 struct OccupancyRecord {
-    std::string roomId;
     std::string meetingId;
+    std::string roomId;
 
     std::chrono::year_month_day date{};
 

@@ -93,8 +93,21 @@ target_link_libraries(debug_target gtest gtest_main pthread)
 # =========================
 
 target_compile_definitions(debug_target PRIVATE
-        TEST_XML_PATH=\"${CMAKE_SOURCE_DIR}/tests/XML-testfiles/\"
+        TEST_XML_PATH=\"${CMAKE_SOURCE_DIR}/tests/input/\"
 )
+
+# =========================
+# TEST DATA / OUTPUT DIRS
+# =========================
+# Tests draaien vanuit de build directory en gebruiken relatieve paden zoals
+# "expectedOutput/..." en "actualOutput/...". We kopieren de expected files
+# uit de source tree en zorgen dat de output mappen bestaan.
+file(MAKE_DIRECTORY ${CMAKE_BINARY_DIR}/actualOutput)
+file(MAKE_DIRECTORY ${CMAKE_BINARY_DIR}/test_output)
+file(COPY ${CMAKE_SOURCE_DIR}/tests/expectedOutput
+     DESTINATION ${CMAKE_BINARY_DIR})
+file(COPY ${CMAKE_SOURCE_DIR}/tests/test_expected
+     DESTINATION ${CMAKE_BINARY_DIR})
 
 # =========================
 # CONTRACT GENERATOR
@@ -104,7 +117,7 @@ add_executable(generate_contracts generate_contracts.cpp)
 target_compile_features(generate_contracts PRIVATE cxx_std_20)
 
 add_custom_target(contracts
-        COMMAND doxygen docs/Doxyfile
+        COMMAND doxygen Doxyfile
         COMMAND generate_contracts ${CMAKE_SOURCE_DIR}
         DEPENDS generate_contracts
         WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}

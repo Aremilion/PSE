@@ -28,11 +28,11 @@ TEST_F(OutputManagerUnitTest, InfoOutputContainsPrefix) {
 // ===================== WARNING =====================
 
 TEST_F(OutputManagerUnitTest, WarningOutputContainsPrefix) {
-    testing::internal::CaptureStdout();
+    testing::internal::CaptureStderr();
 
     om.print(OutputLevel::WARNING, "warn");
 
-    std::string output = testing::internal::GetCapturedStdout();
+    std::string output = testing::internal::GetCapturedStderr();
     EXPECT_NE(output.find("[WARNING]"), std::string::npos);
     EXPECT_NE(output.find("warn"), std::string::npos);
 }

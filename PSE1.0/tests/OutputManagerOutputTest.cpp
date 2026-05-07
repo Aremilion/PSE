@@ -2,6 +2,7 @@
 #include "../../OutputManager.h"
 #include <fstream>
 #include <sstream>
+#include <filesystem>
 
 class OutputManagerOutputTest : public ::testing::Test {
 protected:
@@ -15,6 +16,10 @@ protected:
     }
 
     void SetUp() override {
+        std::filesystem::create_directories("actualOutput");
+        // Truncate log.txt zodat elke test met een leeg bestand begint
+        // (OutputManager schrijft met ios::app)
+        std::ofstream("actualOutput/log.txt", std::ios::trunc).close();
         om.setDestination(OutputDestination::FILE, "actualOutput/log.txt");
     }
 };

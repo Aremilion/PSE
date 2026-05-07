@@ -112,27 +112,12 @@ TEST_F(MeetingIntegrationTest, ProcessPhysicalMeetingMarksRoomOccupied) {
     EXPECT_TRUE(occupied.count("TR1"));
 }
 
-TEST_F(MeetingIntegrationTest, ProcessTwoMeetingsSameRoomSameDateSecondRemoved) {
+TEST_F(MeetingIntegrationTest, AddSecondMeetingSameRoomSameDateDies) {
     Meeting m1("Meeting 1", "M004", testRoom, hf.createValidDate(), MeetingType::Physical);
     Meeting m2("Meeting 2", "M005", testRoom, hf.createValidDate(), MeetingType::Physical);
 
-    Participation p1("M004", "User1", false);
-    Participation p2("M005", "User2", false);
-
-    m1.addParticipant(p1);
-    m2.addParticipant(p2);
-
     systemData.addMeeting(m1);
-    systemData.addMeeting(m2);
-    systemData.addParticipation(p1, *systemData.findMeetingById("M004"));
-    systemData.addParticipation(p2, *systemData.findMeetingById("M005"));
-
-    std::unordered_set<std::string> occupied;
-    auto result1 = systemData.findMeetingById("M004")->process(&systemData, occupied);
-    auto result2 = systemData.findMeetingById("M005")->process(&systemData, occupied);
-
-    EXPECT_FALSE(result1.shouldRemove);
-    EXPECT_TRUE(result2.shouldRemove);
+    EXPECT_DEATH(systemData.addMeeting(m2), ".*");
 }
 
 TEST_F(MeetingIntegrationTest, ProcessPhysicalMeetingWithCatering) {
@@ -206,7 +191,7 @@ TEST_F(MeetingIntegrationTest, ProcessOnlineMeetingIgnoresCatering) {
     Meeting m("Online Meeting", "M012", nullptr, hf.createValidDate(), MeetingType::Online);
     Participation p("M012", "User", false);
     m.addParticipant(p);
-    EXPECT_DEATH(m.setCateringTrue() , "Online meetings cannot have Catering."); // Should be ignored for online
+    EXPECT_DEATH(m.setCateringTrue() , "Online meetings cannot have catering"); // Should be ignored for online
 
     systemData.addMeeting(m);
     systemData.addParticipation(p, *systemData.findMeetingById("M012"));
@@ -386,29 +371,22 @@ TEST_F(MeetingIntegrationTest, ProcessMultipleMeetingsAddsCO2) {
 
 // ============ Room Capacity Tests ============
 
-TEST_F(MeetingIntegrationTest, ProcessMeetingExceedsRoomCapacity) {
-    // Create a small room
+TEST_F(MeetingIntegrationTest, AddParticipationOverRoomCapacityDies) {
+    // Room met capacity 2, derde participant moet death geven
     Room smallRoom("Small", "SMALL", 2, testBuilding, testCampus);
     systemData.addRoom(smallRoom);
 
     Meeting m("Meeting", "M060", &smallRoom, hf.createValidDate(), MeetingType::Physical);
-    // Add 3 participants to a room with capacity 2
     Participation p1("M060", "User1", false);
     Participation p2("M060", "User2", false);
     Participation p3("M060", "User3", false);
-    
-    m.addParticipant(p1);
-    m.addParticipant(p2);
-    m.addParticipant(p3);
 
     systemData.addMeeting(m);
     systemData.addParticipation(p1, *systemData.findMeetingById("M060"));
     systemData.addParticipation(p2, *systemData.findMeetingById("M060"));
-    systemData.addParticipation(p3, *systemData.findMeetingById("M060"));
 
-    std::unordered_set<std::string> occupied;
-    auto result = systemData.findMeetingById("M060")->process(&systemData, occupied);
-
-    // System should detect capacity issue
-    EXPECT_FALSE(result.shouldRemove);
+    EXPECT_DEATH(
+        systemData.addParticipation(p3, *systemData.findMeetingById("M060")),
+        ".*"
+    );
 }

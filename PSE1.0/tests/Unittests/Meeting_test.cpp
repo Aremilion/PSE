@@ -89,7 +89,7 @@ TEST_F(MeetingUnitTest, OnlineMeetingWithNullRoomIsValid) {
 }
 
 TEST_F(MeetingUnitTest, InvalidDateDies) {
-    EXPECT_DEATH(Meeting("Label", "M001", testRoom, hf.createValidDate(), MeetingType::Physical), ".*");
+    EXPECT_DEATH(Meeting("Label", "M001", testRoom, hf.createInvalidDate(), MeetingType::Physical), ".*");
 }
 
 TEST_F(MeetingUnitTest, DateFirstDayOfYear) {

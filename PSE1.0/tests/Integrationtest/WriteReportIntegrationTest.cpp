@@ -5,6 +5,7 @@
 
 #include <fstream>
 #include <sstream>
+#include <filesystem>
 
 class WriteReportIntegrationTest : public ::testing::Test {
 protected:
@@ -17,7 +18,9 @@ protected:
         return s.str();
     }
 
-    void SetUp() override {}
+    void SetUp() override {
+        std::filesystem::create_directories("actualOutput");
+    }
 };
 
 

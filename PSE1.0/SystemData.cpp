@@ -92,11 +92,34 @@ void SystemData::addRoom(const Room& r) {
 
 void SystemData::addMeeting(const Meeting& m) {
     REQUIRE(m.isValid(), "Meeting must be valid");
+
+    // Voor fysieke meetings: dezelfde (room, date) combinatie mag maar 1x
+    // voorkomen. Online meetings hebben geen room, dus geen check nodig.
+    if (!m.getIsOnline() && m.getRoom() != nullptr) {
+        const string roomId = m.getRoom()->getIdentifier();
+        for (const auto& existing : meetings) {
+            if (!existing.getIsOnline()
+                && existing.getRoom() != nullptr
+                && existing.getRoom()->getIdentifier() == roomId
+                && existing.getDate() == m.getDate()) {
+                REQUIRE(false, "Room is al geboekt op deze datum");
+            }
+        }
+    }
+
     meetings.push_back(m);
 }
 
 void SystemData::addParticipation(const Participation& p, Meeting& m) {
     REQUIRE(p.isValid(), "Participation must be valid");
+
+    // Capacity-check: alleen voor meetings met een room (fysiek).
+    Room* room = m.getRoom();
+    if (room != nullptr) {
+        REQUIRE(m.getTotalParticipants() + 1 <= room->getCapacity(),
+                "Room capacity exceeded");
+    }
+
     m.addParticipant(p);
     participations.push_back(p);
 }
@@ -198,7 +221,7 @@ double SystemData::getOccupancyRate(Meeting m) const {
     int amountOfPeople = m.getParticipationCount() ;
     Room* r = m.getRoom() ;
     int capacity = r->getCapacity()  ;
-    return amountOfPeople/ double(capacity);
+    return amountOfPeople * 100.0 / capacity;
 }
 
 void SystemData::addCateringRecord(const CateringRecord& rec) {

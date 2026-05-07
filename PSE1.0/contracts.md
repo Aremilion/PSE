@@ -1,120 +1,586 @@
-# Contracts List
+# Contracts Lists
 
-Laatste versie: 02/04/2026
+Laatste versie: 07/05/2026
 
 ---
 
-## Meeting.h
+## Building.h
 
-### Meeting(const string &label, const string &id, const string &roomId, std::chrono::year_month_day date, int ParticipationCount)
+### Building(const string &name, const string &id, Campus *campus)
 
-Constructor voor Meeting .
+Constructor voor Building .
 
 **parameters:**
-- label: Het label van de meeting.
-- id: De identifier van de meeting.
-- roomId: De identifier van de room waarin de meeting plaatsvindt.
-- date: De datum van de meeting.
-- ParticipationCount: Het aantal participants van de meeting.
+- name: naam van het gebouw.
+- id: De identifier van de Building .
+- campus: de campus waar het gebouw zich plaatsvind.
 
 **precondities:**
-- REQUIRE(isValid()) - Label needs to be valid.
-- REQUIRE(isValid()) - Identifier needs to be valid.
-- REQUIRE(isValid()) - Roomidentifier needs to be valid.
-- REQUIRE(isValid()) - Date needs to be valid.
-- REQUIRE(isValid()) - ParticipationCount needs to be valid.
-- REQUIRE(isValid()) - Meetingidentifier data should be valid.
-- REQUIRE(isValid()) - SystemData should be valid before planning a meeting.
-- REQUIRE(isValid()) - SystemData should be valid before processing meetings.
+- REQUIRE(isValid()) - Room element needs to be valid to get the Building.
 
 **postcondities:**
-- De aangemaakte Meeting moet valid zijn. ENSURE( isValid() , "All meetings should have valid data.");
-- ENSURE(isValid()) - All meetings should have valid data.
-- ENSURE(isValid()) - SystemData must be valid after planning a meeting.
-- ENSURE(isValid()) - SystemData should still be valid after processing meetings.
-
----
-
-### string getLabel() const
-
-Deze functie geeft het label van de Meeting terug.
-
-**returns:** Het label van de Meeting als string.
-
-**precondities:**
-- Meeting is valid. REQUIRE( isValid() , "All meetings should have valid data.");
-- REQUIRE(isValid()) - Label needs to be valid.
-
----
-
-### string getIdentifier() const
-
-Deze functie geeft de identifier van de Meeting terug.
-
-**returns:** De identifier van de Meeting als string.
-
-**precondities:**
-- Meeting is valid.
-- REQUIRE(isValid()) - Identifier needs to be valid.
-- REQUIRE(isValid()) - Room element should be valid to get a Room Identifier.
-
----
-
-### string getRoomId() const
-
-Deze functie geeft de room identifier van de Meeting terug.
-
-**returns:** De room identifier als string.
-
-**precondities:**
-- Meeting is valid.
-- REQUIRE(isValid()) - Roomidentifier needs to be valid.
-
----
-
-### std::chrono::year_month_day getDate() const
-
-Deze functie geeft de datum van de Meeting terug.
-
-**returns:** De datum van de Meeting als type std::chrono::year_month_day.
-
-**precondities:**
-- Meeting is valid.
-- REQUIRE(isValid()) - Date needs to be valid.
+- De aangemaakte Building moet valid zijn. ENSURE( isValid() , "Building should have valid data.");
+- ENSURE(isValid()) - Building should have valid data.
 
 ---
 
 ### bool isValid() const
 
-Deze functie controleert of de Meeting geldig is.
+Deze functie controleert of de huidige Building geldig is.
 
-**returns:** true indien de Meeting valid is, anders false.
+**returns:** true als de Building valid is.
 
 **precondities:**
-- REQUIRE(room != nullptr) - Meeting should be taking place in an existing room.
-- REQUIRE(resultMeeting.second) - No 2 meetings in the same room at the same time
-- REQUIRE(resultParticipation.second, //.second is de bool voor of de insert lukt, lukt die niet => id zal er al in "A user cannot participate twice in the same meeting."); //ALLE PARTICIPANTS MOETEN IN DE ROOM PASSEN ENSURE(room->getCapacity() >= m.getParticipationCount()) - All participants should be able to fit into one room.
+- Alle Buildings hebben een niet lege naam.
+- alle BUildings hebben een niet-lege identifier.
+- alle Buildings hebben een niet-lege pointer nr de campus.
+
+---
+
+### const string & getName() const
+
+Deze functie geeft de name van de Building terug.
+
+**returns:** De naam als string.
+
+**precondities:**
+- Building is valid.
+- REQUIRE(isValid()) - Room element should be valid to get a Room Name.
+
+---
+
+### const string & getIdentifier() const
+
+Deze functie geeft de identifier van de Building terug.
+
+**returns:** De identifier als string.
+
+**precondities:**
+- Building is valid.
+- REQUIRE(isValid()) - Room element should be valid to get a Room Identifier.
+
+---
+
+### Campus * getCampus() const
+
+Deze functie geeft de campus van de Building terug.
+
+**returns:** De campus als pointer.
+
+**precondities:**
+- Building is valid.
+- REQUIRE(isValid()) - Room element needs to be valid to get the Campus.
+
+---
+
+## Campus.h
+
+### Campus(const string &name, const string &id)
+
+Constructor voor Campus .
+
+**parameters:**
+- name: naam van de Campus .
+- id: De identifier van de Campus .
+
+**precondities:**
+- REQUIRE(isValid()) - Room element needs to be valid to get the Campus.
+
+**postcondities:**
+- De aangemaakte Campus moet valid zijn. ENSURE( isValid() , "Campus should have valid data.");
+- ENSURE(isValid()) - Campus should have valid data.
+
+---
+
+### bool isValid() const
+
+Deze functie controleert of de huidige Campus geldig is.
+
+**returns:** true als de Campus valid is.
+
+**precondities:**
+- Alle Campussen hebben een niet lege naam.
+- alle Campissen hebben een niet-lege identifier.
+
+**postcondities:**
+- Er is een valid Campus object.
+
+---
+
+### const string & getName() const
+
+Deze functie geeft de naam van de Campus terug.
+
+**returns:** De naam als string.
+
+**precondities:**
+- Campus is valid.
+- REQUIRE(isValid()) - Room element should be valid to get a Room Name.
+
+---
+
+### const string & getIdentifier() const
+
+Deze functie geeft de identifier van de Campus terug.
+
+**returns:** De identifier als string.
+
+**precondities:**
+- Campus is valid.
+- REQUIRE(isValid()) - Room element should be valid to get a Room Identifier.
+
+---
+
+### bool getCampusHasCatering() const
+
+Deze functie geeft terug of de Campus catering heeft.
+
+**returns:** true als de campus catering heeft, anders false.
+
+**precondities:**
+- Campus is valid.
+
+---
+
+### void setCampusHasCatering(bool value=true)
+
+Deze functie zet de catering-flag van de Campus .
+
+**parameters:**
+- value: De nieuwe waarde voor de catering-flag (default true).
+
+**postcondities:**
+- campusHasCatering == value.
+
+---
+
+## Catering.h
+
+### Catering()
+
+Constructor voor Catering .
+
+**parameters:**
+- campusId: identifier van de Campus .
+- CO2: hoeveelheid CO2 uitstoot.
+
+**precondities:**
+- REQUIRE(type != MeetingType::Online) - Online meetings cannot have catering
+- REQUIRE(campus != nullptr) - Campus cannot be null
+- REQUIRE(!filename.empty()) - Filename cannot be empty
+- REQUIRE(isValid(filename)) - Filename cannot be empty
+
+**postcondities:**
+- De aangemaakte Catering moet valid zijn. ENSURE( isValid() , "Catering should have valid data.");
+- ENSURE(isValid()) - Meeting must remain valid
+- ENSURE(true) - Catering file written successfully
+
+---
+
+### Catering(const std::string &campusId, float co2)
+
+Constructor voor Catering .
+
+**parameters:**
+- campusId: identifier van de Campus .
+- CO2: hoeveelheid CO2 uitstoot.
+
+**precondities:**
+- REQUIRE(type != MeetingType::Online) - Online meetings cannot have catering
+- REQUIRE(campus != nullptr) - Campus cannot be null
+- REQUIRE(!filename.empty()) - Filename cannot be empty
+- REQUIRE(isValid(filename)) - Filename cannot be empty
+
+**postcondities:**
+- De aangemaakte Catering moet valid zijn. ENSURE( isValid() , "Catering should have valid data.");
+- ENSURE(isValid()) - Meeting must remain valid
+- ENSURE(true) - Catering file written successfully
+
+---
+
+### bool isValid() const
+
+Deze functie controleert of de huidige Catering geldig is.
+
+**returns:** true als de Catering valid is.
+
+**precondities:**
+- alle Campissen hebben een niet-lege identifier.
+
+**postcondities:**
+- Er is een valid Catering object.
+
+---
+
+### const std::string & getCampusId() const
+
+Deze functie geeft de naam van de CampusID terug.
+
+**returns:** De naam als string.
+
+**precondities:**
+- Campus is valid.
+
+---
+
+### int getCO2() const
+
+Deze functie geeft de CO2 uitstoot terug.
+
+**returns:** De CO2 als CO2-object.
+
+**precondities:**
+- Catering is valid.
+
+---
+
+## HelperFunctie.h
+
+### bool isWhitespaceOnly(const std::string &s)
+
+Controleert of een string enkel uit witruimtes bestaat.
+
+---
+
+### std::chrono::year_month_day createInvalidDate()
+
+Maakt een opzettelijk ongeldige datum (29/02/2025).
+
+---
+
+### std::chrono::year_month_day createValidDate()
+
+Maakt een geldige vaste datum (20/05/2025).
+
+---
+
+### std::chrono::year_month_day createDate(int y, unsigned m, unsigned d)
+
+Maakt een datum op basis van jaar, maand en dag.
+
+---
+
+### std::string trim(const std::string &s)
+
+Trimt whitespace rond string.
+
+---
+
+### std::string ymd_to_dmy(std::chrono::year_month_day date)
+
+Zet year_month_day om naar dd/mm/yyyy.
+
+---
+
+## Meeting.h
+
+### Meeting(const std::string &label, const std::string &id, Room *room, std::chrono::year_month_day date, MeetingType type)
+
+Constructor voor een Meeting .
+
+**parameters:**
+- label: De naam van de meeting.
+- id: De unieke identifier van de meeting.
+- room: Pointer naar de bijhorende zaal (nullptr bij online meetings).
+- date: Datum van de meeting.
+- type: Type meeting (Online / Physical / PhysicalWithExternals).
+- hasCatering: allows a meeting to gain acces to the campus catering
+
+**precondities:**
+- REQUIRE(type != MeetingType::Online) - Online meetings cannot have catering
+- REQUIRE(isValid()) - Meeting must be valid
+- REQUIRE(type == MeetingType::PhysicalWithExternals) - External participants not allowed
+- REQUIRE(isValid()) - Meetingidentifier data should be valid.
+- REQUIRE(m.isValid()) - Meeting must be valid
+- REQUIRE(isValid()) - Vectordata should be valid before processing.
+
+**postcondities:**
+- ENSURE(isValid()) - Meeting must remain valid
+- ENSURE(isValid()) - Meeting must remain valid
+
+---
+
+### bool isValid() const
+
+Controleert of het object geldig is volgens de businessregels.
+
+**returns:** true indien geldig, anders false.
+
+---
+
+### std::string getLabel() const
+
+Geeft de titel van de meeting terug.
+
+**returns:** label van de meeting.
+
+---
+
+### std::string getIdentifier() const
+
+Geeft de unieke identifier van de meeting terug.
+
+**returns:** identifier string.
+
+**precondities:**
+- REQUIRE(isValid()) - Room element should be valid to get a Room Identifier.
+
+---
+
+### Room * getRoom() const
+
+Geeft pointer naar de room terug.
+
+**returns:** Room pointer (nullptr indien online).
+
+**precondities:**
+- REQUIRE(isValid()) - Renovation must be valid to get room ID.
+
+---
+
+### std::string getRoomId() const
+
+Geeft de room-ID terug (fallback voor logging/XML).
+
+**returns:** room identifier string.
+
+**precondities:**
+- REQUIRE(isValid()) - Renovation must be valid to get room ID.
+
+---
+
+### std::chrono::year_month_day getDate() const
+
+Geeft de datum van de meeting terug.
+
+**returns:** year_month_day datum.
+
+---
+
+### MeetingType getType() const
+
+Geeft het type meeting terug.
+
+**returns:** MeetingType enum.
+
+---
+
+### bool getIsOnline() const
+
+Controleert of de meeting online is.
+
+**returns:** true indien online.
+
+---
+
+### bool getAllowsExternals() const
+
+Controleert of externen toegelaten zijn.
+
+**returns:** true indien externen mogen deelnemen.
+
+---
+
+### bool getHasCatering() const
+
+Geeft terug of catering aanwezig is.
+
+**returns:** true indien catering actief is.
+
+---
+
+### int getInternalCount() const
+
+Aantal interne deelnemers.
+
+**returns:** aantal interne participanten.
+
+---
+
+### int getExternalCount() const
+
+Aantal externe deelnemers.
+
+**returns:** aantal externe participanten.
+
+---
+
+### int getTotalParticipants() const
+
+Totaal aantal deelnemers.
+
+**returns:** som van interne en externe deelnemers.
+
+---
+
+### const std::vector< Participation > & getInternalParticipants() const
+
+Geeft alle interne participanten terug.
+
+**returns:** vector met interne participaties.
+
+---
+
+### const std::vector< Participation > & getExternalParticipants() const
+
+Geeft alle externe participanten terug.
+
+**returns:** vector met externe participaties.
 
 ---
 
 ### int getParticipationCount() const
 
-Deze functie geeft het aantal participanten van de Meeting terug.
+Totaal aantal participaties.
 
-**returns:** Het aantal participants als integer.
-
-**precondities:**
-- Meeting is valid.
-- REQUIRE(isValid()) - ParticipationCount needs to be valid.
+**returns:** totaal aantal deelnemers.
 
 ---
 
-### void setParticipationCount(int participation_count)
+### void setCateringTrue()
 
-Deze functie stelt het aantal participants van de Meeting in.
+Activeert catering voor deze meeting.
+
+**precondities:**
+- REQUIRE(type != MeetingType::Online) - Online meetings cannot have catering
+
+**postcondities:**
+- ENSURE(isValid()) - Meeting must remain valid
+
+---
+
+### void addParticipant(const Participation &p)
+
+Voegt een participant toe aan de meeting.
 
 **parameters:**
-- participation_count: Het nieuwe aantal participanten.
+- p: De participatie die toegevoegd wordt.
+
+**precondities:**
+- REQUIRE(isValid()) - Meeting must be valid
+- REQUIRE(type == MeetingType::PhysicalWithExternals) - External participants not allowed
+
+**postcondities:**
+- ENSURE(isValid()) - Meeting must remain valid
+
+---
+
+### int calculateMeetingCO2() const
+
+Berekent CO2-uitstoot van de meeting zelf.
+
+**returns:** CO2 in gram.
+
+---
+
+### int calculateCateringCO2(const Catering *catering) const
+
+Berekent CO2 van catering.
+
+**parameters:**
+- catering: Pointer naar cateringobject.
+
+**returns:** CO2 in gram.
+
+---
+
+### double calculateCateringCost() const
+
+Berekent kost van catering.
+
+**returns:** kost in euro.
+
+---
+
+### struct CO2Record createCO2Record(const Catering *catering) const
+
+Maakt een CO2 record aan voor rapportage.
+
+**parameters:**
+- catering: Pointer naar catering.
+
+**returns:** CO2Record struct.
+
+---
+
+### ProcessResult process(SystemData *systemData, unordered_set< std::string > &occupied)
+
+Verwerkt de meeting in het systeem.
+
+**parameters:**
+- systemData: Pointer naar het systeem.
+- occupied: Set van reeds bezette ruimtes.
+
+**returns:** ProcessResult met info of meeting verwijderd moet worden.
+
+**precondities:**
+- REQUIRE(isValid()) - Vectordata should be valid before processing.
+
+---
+
+## OutputManager.h
+
+### OutputManager & getInstance()
+
+Geeft het singleton-exemplaar van OutputManager terug.
+
+**returns:** Referentie naar de OutputManager instantie.
+
+---
+
+### void setDestination(OutputDestination destination, const std::string &filename="")
+
+Stelt de output bestemming in.
+
+**parameters:**
+- destination: Waar output naartoe moet gaan (CONSOLE, FILE, BOTH).
+- filename: Optionele bestandsnaam (nodig bij FILE of BOTH).
+
+---
+
+### void printOnlineMeetingProcessed(const std::string &meetingId, int totalCO2)
+
+Drukt een online meeting af na verwerking.
+
+**parameters:**
+- meetingId: De identifier van de meeting.
+- totalCO2: De totale CO2-uitstoot in grammen.
+
+---
+
+### void printMeetingCannotBeScheduled(const std::string &meetingId, const std::string &roomId)
+
+Drukt een bericht af dat een fysieke meeting niet kan worden gepland.
+
+**parameters:**
+- meetingId: De identifier van de meeting.
+- roomId: De identifier van de ruimte.
+
+---
+
+### void printPhysicalMeetingScheduled(const std::string &meetingId, const std::string &roomId, int totalParticipants, int internalCount, int externalCount, int meetingCO2, double cateringCost, int totalCO2)
+
+Drukt een bericht af dat een fysieke meeting is gepland.
+
+**parameters:**
+- meetingId: De identifier van de meeting.
+- roomId: De identifier van de ruimte.
+- totalParticipants: Het totaal aantal deelnemers.
+- internalCount: Het aantal interne deelnemers.
+- externalCount: Het aantal externe deelnemers.
+- meetingCO2: De CO2-uitstoot van de meeting zelf.
+- cateringCost: De cateringkosten (0.0 als geen catering).
+- totalCO2: De totale CO2-uitstoot.
+
+---
+
+### void print(OutputLevel level, const std::string &message)
+
+Drukt een algemeen bericht af.
+
+**parameters:**
+- level: Het output niveau (INFO, WARNING, ERROR).
+- message: Het bericht.
 
 ---
 
@@ -125,19 +591,17 @@ Deze functie stelt het aantal participants van de Meeting in.
 Default constructor voor Participation .
 
 **precondities:**
-- REQUIRE(isValid()) - ParticipationCount needs to be valid.
 - REQUIRE(isValid()) - Meetingidentifier data should be valid.
 - REQUIRE(isValid()) - Username data should be valid.
-- REQUIRE(isValid()) - SystemData should be valid before adding participants.
+- REQUIRE(isValid()) - External data should be valid.
+- REQUIRE(p.isValid()) - Participation must be valid
 
 **postcondities:**
 - ENSURE(isValid()) - All data for participation object should be valid.
-- ENSURE(isValid()) - SystemData must be valid after adding participants.
-- ENSURE(size(participations)>= 1) - Every meeting should have at least 1 participant
 
 ---
 
-### Participation(const string &meetingId, const string &userName)
+### Participation(const string &meetingId, const string &userName, bool isExternal)
 
 Constructor voor Participation .
 
@@ -146,16 +610,14 @@ Constructor voor Participation .
 - userName: De naam van de deelnemer.
 
 **precondities:**
-- REQUIRE(isValid()) - ParticipationCount needs to be valid.
 - REQUIRE(isValid()) - Meetingidentifier data should be valid.
 - REQUIRE(isValid()) - Username data should be valid.
-- REQUIRE(isValid()) - SystemData should be valid before adding participants.
+- REQUIRE(isValid()) - External data should be valid.
+- REQUIRE(p.isValid()) - Participation must be valid
 
 **postcondities:**
 - De Participation moet valid zijn.
 - ENSURE(isValid()) - All data for participation object should be valid.
-- ENSURE(isValid()) - SystemData must be valid after adding participants.
-- ENSURE(size(participations)>= 1) - Every meeting should have at least 1 participant
 
 ---
 
@@ -183,246 +645,552 @@ Deze functie geeft de gebruikersnaam van de Participation terug.
 
 ---
 
+### bool getIsExternal() const
+
+Deze functie geeft terug of een participant extern is.
+
+**returns:** bool of hij/zij extern is.
+
+**precondities:**
+- Participation is valid.
+- REQUIRE(isValid()) - External data should be valid.
+
+---
+
 ### bool isValid() const
 
 Deze functie controleert of de Participation geldig is.
 
 **returns:** true indien de Participation valid is, anders false.
 
+---
+
+## Renovation.h
+
+### Renovation(const string &roomId, chrono::year_month_day start, chrono::year_month_day end)
+
+Constructor voor Renovation .
+
+**parameters:**
+- roomId: identifier van de kamer.
+- start: startdatum van de renovatie.
+- end: eindddatum van de renovatie
+
 **precondities:**
-- REQUIRE(room != nullptr) - Meeting should be taking place in an existing room.
-- REQUIRE(resultMeeting.second) - No 2 meetings in the same room at the same time
-- REQUIRE(resultParticipation.second, //.second is de bool voor of de insert lukt, lukt die niet => id zal er al in "A user cannot participate twice in the same meeting."); //ALLE PARTICIPANTS MOETEN IN DE ROOM PASSEN ENSURE(room->getCapacity() >= m.getParticipationCount()) - All participants should be able to fit into one room.
+- REQUIRE(isValid()) - Renovation must be valid to get room ID.
+- REQUIRE(isValid()) - Renovation must be valid to get start date.
+- REQUIRE(isValid()) - Renovation must be valid to get end date.
+- REQUIRE(isValid()) - Room must be valid before adding a renovation.
+- REQUIRE(r.getRoomId() == identifier) - Renovation must belong to this room.
+- REQUIRE(isValid()) - Room must be valid to check renovation status.
+- REQUIRE(room != nullptr) - Room must exist
+
+**postcondities:**
+- De aangemaakte Renovation moet valid zijn. ENSURE( isValid() , "Renovations should have valid data.");
+- ENSURE(isValid()) - Renovation should have valid data.
+
+---
+
+### bool isValid() const
+
+Deze functie controleert of de huidige Renovation geldig is.
+
+**returns:** true als de Renovation valid is.
+
+**precondities:**
+- Alle Renovation hebben een niet lege Roomid.
+- alle einddata vallen na de begindatum.
+
+---
+
+### const string & getRoomId() const
+
+Deze functie geeft de Roomid van de Renovation terug.
+
+**returns:** De RoomID als string.
+
+**precondities:**
+- Renovation is valid.
+- REQUIRE(isValid()) - Renovation must be valid to get room ID.
+
+---
+
+### chrono::year_month_day getStartDate() const
+
+Deze functie geeft de startdatum van de Renovation terug.
+
+**returns:** De startdatum als chrono::year_month_day.
+
+**precondities:**
+- Renovation is valid.
+- REQUIRE(isValid()) - Renovation must be valid to get start date.
+
+---
+
+### chrono::year_month_day getEndDate() const
+
+Deze functie geeft de einddatum van de Renovation terug.
+
+**returns:** De einddatum als chrono::year_month_day.
+
+**precondities:**
+- Renovation is valid.
+- REQUIRE(isValid()) - Renovation must be valid to get end date.
 
 ---
 
 ## Room.h
 
-### Room(const string &name, const string &id, int capacity)
+### Room(const string &name, const string &id, int capacity, Building *building, Campus *campus)
 
 Constructor voor Room .
 
 **parameters:**
-- name: De naam van de room.
-- id: De identifier van de room.
-- capacity: De capaciteit van de room.
+- name: De naam van de Room .
+- id: De identifier van de Room .
+- capacity: De capaciteit van de Room .
+- building: Wijzer naar het gebouw waar de Room zich bevindt.
+- campus: Wijzer naar de campus waar de Room zich bevindt.
 
 **precondities:**
-- De aangemaakte Room moet valid zijn.
-- REQUIRE(isValid()) - Roomidentifier needs to be valid.
+- REQUIRE(isValid()) - Renovation must be valid to get room ID.
 - REQUIRE(isValid()) - Room element should be valid to get a Room Name.
 - REQUIRE(isValid()) - Room element should be valid to get a Room Identifier.
 - REQUIRE(isValid()) - Room element should be valid to get a Room Capacity.
-- REQUIRE(isValid()) - SystemData should be valid before adding a room.
+- REQUIRE(isValid()) - Room element needs to be valid to get the Campus.
+- REQUIRE(isValid()) - Room element needs to be valid to get the Building.
+- REQUIRE(isValid()) - Room must be valid before adding a renovation.
+- REQUIRE(r.getRoomId() == identifier) - Renovation must belong to this room.
+- REQUIRE(isValid()) - Room must be valid to check renovation status.
 
 **postcondities:**
+- De aangemaakte Room moet valid zijn.
 - ENSURE(isValid()) - All rooms should have valid data.
-- ENSURE(isValid()) - SystemData must be valid after adding a room.
 
 ---
 
 ### string getName() const
 
-Deze functie geeft de naam van de Room terug.
+Geeft de naam van de Room terug.
 
-**returns:** De naam van de Room als string.
+**returns:** De naam als string.
 
 **precondities:**
-- Room is valid.
+- isValid() moet waar zijn.
 - REQUIRE(isValid()) - Room element should be valid to get a Room Name.
 
 ---
 
 ### string getIdentifier() const
 
-Deze functie geeft de identifier van de Room terug.
+Geeft de identifier van de Room terug.
 
-**returns:** De identifier van de Room als string.
+**returns:** De identifier als string.
 
 **precondities:**
-- Room is valid.
-- REQUIRE(isValid()) - Identifier needs to be valid.
+- isValid() moet waar zijn.
 - REQUIRE(isValid()) - Room element should be valid to get a Room Identifier.
 
 ---
 
 ### int getCapacity() const
 
-Deze functie geeft de capacity van de Room terug.
+Geeft de capaciteit van de Room terug.
 
-**returns:** De capacity van de Room als integer.
+**returns:** De capaciteit als integer.
 
 **precondities:**
-- Room is valid.
+- isValid() moet waar zijn.
 - REQUIRE(isValid()) - Room element should be valid to get a Room Capacity.
+
+---
+
+### Campus * getCampus() const
+
+Geeft de campus van de Room terug.
+
+**returns:** Wijzer naar de Campus .
+
+**precondities:**
+- isValid() moet waar zijn.
+- REQUIRE(isValid()) - Room element needs to be valid to get the Campus.
+
+---
+
+### Building * getBuilding() const
+
+Geeft het gebouw van de Room terug.
+
+**returns:** Wijzer naar het Building .
+
+**precondities:**
+- isValid() moet waar zijn.
+- REQUIRE(isValid()) - Room element needs to be valid to get the Building.
+
+---
+
+### void addRenovation(const Renovation &r)
+
+Voegt een Renovation toe aan deze Room .
+
+**parameters:**
+- r: De Renovation om toe te voegen.
+
+**precondities:**
+- r.getRoomId() moet gelijk zijn aan de identifier van deze Room .
+- isValid() moet waar zijn.
+- REQUIRE(isValid()) - Room must be valid before adding a renovation.
+- REQUIRE(r.getRoomId() == identifier) - Renovation must belong to this room.
+- REQUIRE(room != nullptr) - Room must exist
+
+---
+
+### bool isUnderRenovation(chrono::year_month_day date) const
+
+Controleert of deze Room in renovatie is op een gegeven datum.
+
+**parameters:**
+- date: De datum om te controleren.
+
+**returns:** true als de Room in renovatie is op die datum, false anders.
+
+**precondities:**
+- isValid() moet waar zijn.
+- REQUIRE(isValid()) - Room must be valid to check renovation status.
 
 ---
 
 ### bool isValid() const
 
-Deze functie controleert of de Room geldig is.
+Controleert of de Room geldig is.
 
-**returns:** true als de Room valid is, false indien niet.
-
-**precondities:**
-- REQUIRE(room != nullptr) - Meeting should be taking place in an existing room.
-- REQUIRE(resultMeeting.second) - No 2 meetings in the same room at the same time
-- REQUIRE(resultParticipation.second, //.second is de bool voor of de insert lukt, lukt die niet => id zal er al in "A user cannot participate twice in the same meeting."); //ALLE PARTICIPANTS MOETEN IN DE ROOM PASSEN ENSURE(room->getCapacity() >= m.getParticipationCount()) - All participants should be able to fit into one room.
+**returns:** true als de Room valid is, false anders.
 
 ---
 
 ## SystemData.h
 
-### void addRoom(const Room &r)
+### bool isValid() const
 
-Deze functie voegt een Room element toe aan het systeem.
+Controleert de interne consistentie van het systeem.
+
+**returns:** true als alle data (rooms, meetings, participants) geldig zijn.
+
+---
+
+### void addCampus(const Campus &c)
+
+Voegt een campus toe aan het systeem.
 
 **parameters:**
-- r: een Room element dat als input waarde van de functie gegeven wordt. Dit is het element dat, indien alle SystemData valid is, wordt toegevoegd aan de vector rooms, bevattende alle rooms die reeds aan het systeem zijn toegevoegd.
+- c: Campus die toegevoegd wordt.
 
-**precondities:**
-- SystemData is valid.
-- REQUIRE(isValid()) - SystemData should be valid before adding a room.
+---
 
-**postcondities:**
-- Room r is toegevoegd aan rooms. SystemData blijft valid.
-- ENSURE(isValid()) - SystemData must be valid after adding a room.
+### Campus * findCampusById(const std::string &id) const
 
-**zie ook:** Room
+Zoekt een campus op basis van ID.
+
+**parameters:**
+- id: Campus identifier.
+
+**returns:** Pointer naar Campus of nullptr indien niet gevonden.
+
+---
+
+### Campus * findCampusByName(const std::string &name) const
+
+Zoekt een campus op basis van naam.
+
+**parameters:**
+- name: Campus naam.
+
+**returns:** Pointer naar Campus of nullptr.
+
+---
+
+### void addBuilding(const Building &b)
+
+Voegt een building toe aan het systeem.
+
+**parameters:**
+- b: Building object.
+
+---
+
+### Building * findBuildingById(const std::string &id) const
+
+Zoekt building op basis van ID.
+
+**parameters:**
+- id: Building identifier.
+
+**returns:** Pointer naar Building of nullptr.
+
+---
+
+### void addRoom(const Room &r)
+
+Voegt een room toe.
+
+**parameters:**
+- r: Room object.
+
+---
+
+### Room * findRoomById(const std::string &id) const
+
+Zoekt room op basis van ID.
+
+**parameters:**
+- id: Room identifier.
+
+**returns:** Pointer naar Room of nullptr.
 
 ---
 
 ### void addMeeting(const Meeting &m)
 
-Deze functie voegt een Meeting element toe aan het systeem.
+Voegt een meeting toe aan het systeem.
 
 **parameters:**
-- m: een Meeting element dat als input waarde van de functie gegeven wordt. Dit is het element dat, indien alle SystemData valid is, wordt toegevoegd aan de vector meetings, bevattende alle meetings die reeds aan het systeem zijn toegevoegd.
+- m: Meeting object.
 
 **precondities:**
-- SystemData is valid.
-- REQUIRE(isValid()) - SystemData should be valid before planning a meeting.
+- REQUIRE(m.isValid()) - Meeting must be valid
 
-**postcondities:**
-- Meeting m is toegevoegd aan meetings. SystemData blijft valid.
-- ENSURE(isValid()) - SystemData must be valid after planning a meeting.
+---
 
-**zie ook:** Meeting
+### Meeting * findMeetingById(const std::string &id) const
+
+Zoekt meeting op basis van ID.
+
+**parameters:**
+- id: Meeting identifier.
+
+**returns:** Pointer naar Meeting of nullptr.
 
 ---
 
 ### void addParticipation(const Participation &p, Meeting &m)
 
-Deze functie voegt een Participation element toe aan het systeem.
+Voegt een participatie toe aan een meeting.
 
 **parameters:**
-- p: een Participation element dat als input waarde van de functie gegeven wordt. Dit is het element dat, indien alle SystemData valid is, wordt toegevoegd aan de vector participations, bevattende alle participations die reeds aan het systeem zijn toegevoegd.
+- p: Participation object.
+- m: Meeting waarin de participatie wordt toegevoegd.
 
 **precondities:**
-- SystemData is valid.
-- REQUIRE(isValid()) - SystemData should be valid before adding participants.
+- REQUIRE(p.isValid()) - Participation must be valid
 
-**postcondities:**
-- Participation p is toegevoegd aan participations. SystemData blijft valid.
-- ENSURE(isValid()) - SystemData must be valid after adding participants.
-- ENSURE(size(participations)>= 1) - Every meeting should have at least 1 participant
+---
 
-**zie ook:** Participation
+### void addCatering(const Catering &c, Campus *campus)
+
+Voegt catering toe aan een campus.
+
+**parameters:**
+- c: Catering object.
+- campus: Pointer naar bestaande campus.
+
+**precondities:**
+- REQUIRE(campus != nullptr) - Campus cannot be null
+
+---
+
+### Catering * findCateringByCampus(const Campus &c) const
+
+Zoekt catering op basis van campus.
+
+---
+
+### Catering * findCateringByRoom(const std::string &roomId) const
+
+Zoekt catering op basis van room ID.
+
+---
+
+### void addRenovation(const Renovation &r)
+
+Voegt renovatie toe aan een room.
+
+**parameters:**
+- r: Renovation object.
+
+**precondities:**
+- REQUIRE(isValid()) - Room must be valid before adding a renovation.
+- REQUIRE(r.getRoomId() == identifier) - Renovation must belong to this room.
+- REQUIRE(room != nullptr) - Room must exist
 
 ---
 
 ### void processMeetings()
 
-Deze functie verwerkt alle meetings(m) in het systeem en detecteert conflicten.
+Verwerkt alle meetings (planning + CO2 berekening).
 
 **precondities:**
-- SystemData is valid.
-- REQUIRE(isValid()) - SystemData should be valid before processing meetings.
-
-**postcondities:**
-- Alle meetings met een roomconflict zijn verwijderd. SystemData blijft valid.
-- ENSURE(isValid()) - SystemData should still be valid after processing meetings.
-
-**zie ook:** Meeting , Room
+- REQUIRE(isValid()) - Vectordata should be valid before processing.
 
 ---
 
-### Room * findRoomById(const string &id)
+### void addCO2Record(const CO2Record &rec)
 
-Deze functie zoekt een Room aan de hand van zijn identifier.
+Voegt CO2 record toe.
 
 **parameters:**
-- id: De identifier van de te zoeken Room .
-
-**returns:** Een pointer naar de gevonden Room , of nullptr als er geen room met die id bestaat.
-
-**zie ook:** Room
+- rec: CO2Record dat opgeslagen wordt.
 
 ---
 
-### Meeting * findMeetingById(const string &id)
+### const std::vector< CO2Record > & getCO2Records() const
 
-Deze functie zoekt een Meeting op basis van zijn identifier.
+**returns:** Alle CO2 records.
+
+---
+
+### const std::vector< CateringRecord > & getCateringRecords() const
+
+**returns:** Alle Catering records.
+
+---
+
+### int getTotalCO2Emissions() const
+
+**returns:** Totale CO2 uitstoot van alle meetings.
+
+---
+
+### void addOccupancyRecord(const OccupancyRecord &rec)
+
+Voegt occupancy record toe.
+
+---
+
+### const std::vector< OccupancyRecord > & getOccupancyRecords() const
+
+**returns:** Alle occupancy records.
+
+---
+
+### double getOccupancyRate(Meeting m) const
 
 **parameters:**
-- id: De identifier van de te zoeken Meeting .
+- Meeting: m , een meeting
 
-**returns:** Een pointer naar de gevonden Meeting , of nullptr als er geen meeting met die id bestaat.
-
-**zie ook:** Meeting
+**returns:** Alle occupancy rate van 1 meeting.
 
 ---
 
-### int countParticipants(const string &meetingId) const
+### void addCateringRecord(const CateringRecord &rec)
 
-Telt het aantal participations voor een specifieke meeting.
-
-**parameters:**
-- meetingId: De identifier van de meeting.
-
-**returns:** Het aantal participations gelinkt aan de gegeven meeting.
-
-**zie ook:** Participation
-
----
-
-### bool isValid()
-
-Deze functie controleert of de huidige SystemData geldig is.
-
-**returns:** true als de SystemData valid is.
-
-**precondities:**
-- Alle meetings hebben een geldig room-id.
-- Geen enkele gebruiker neemt twee keer deel aan dezelfde meeting.
-- Het aantal participanten overschrijdt de capaciteit van de room niet.
-- REQUIRE(room != nullptr) - Meeting should be taking place in an existing room.
-- REQUIRE(resultMeeting.second) - No 2 meetings in the same room at the same time
-- REQUIRE(resultParticipation.second, //.second is de bool voor of de insert lukt, lukt die niet => id zal er al in "A user cannot participate twice in the same meeting."); //ALLE PARTICIPANTS MOETEN IN DE ROOM PASSEN ENSURE(room->getCapacity() >= m.getParticipationCount()) - All participants should be able to fit into one room.
+Voegt catering record toe.
 
 ---
 
 ### bool writeStatusReport(const std::string &filename)
 
-Deze functie chrijft een statusrapport van het systeem naar een bestand.
+Schrijft statusrapport naar bestand.
 
 **parameters:**
-- filename: De naam van het outputbestand.
+- filename: Outputbestand.
 
-**returns:** true als het bestand succesvol aangemaakt werd, false als het bestand niet geopend kon worden.
+**returns:** true indien succesvol geschreven.
 
-**zie ook:** Meeting , Room , Participation
+**precondities:**
+- REQUIRE(!filename.empty()) - Filename cannot be empty
+- REQUIRE(isValid(filename)) - Filename cannot be empty
+
+**postcondities:**
+- ENSURE(true) - Status report written successfully
 
 ---
 
-### string ymd_to_dmy(std::chrono::year_month_day date)
+### bool writeCateringFile(const std::string &filename)
 
-Deze functie zet een datum van year_month_day formaat om naar een leesbare string.
+Schrijft cateringdata naar bestand.
 
 **parameters:**
-- date: De datum in year_month_day formaat.
+- filename: Outputbestand.
 
-**returns:** Een string met de datum in "dd/mm/yyyy" formaat.
+**returns:** true indien succesvol geschreven.
+
+**precondities:**
+- REQUIRE(!filename.empty()) - Filename cannot be empty
+
+---
+
+### bool writeCO2File(const string &filename)
+
+Schrijft CO2 data naar bestand.
+
+**parameters:**
+- filename: Outputbestand.
+
+**returns:** true indien succesvol geschreven.
+
+**precondities:**
+- REQUIRE(!filename.empty()) - Filename cannot be empty
+
+---
+
+## WriteReport.h
+
+### bool isValid(const std::string &filename) const
+
+Controleert de interne consistentie van het outputsysteem.
+
+**returns:** true als alle data geldig zijn.
+
+---
+
+### bool writeStatusReport(const std::string &filename, const std::vector< Meeting > &meetings, const std::vector< Room > &rooms, const std::vector< CO2Record > &co2Records) const
+
+**parameters:**
+- filename: Doelbestand
+- meetings: Alle meetings
+- rooms: Alle rooms
+- co2Records: Alle CO2-records
+
+**returns:** true als succesvol, false als fout
+
+**precondities:**
+- REQUIRE(!filename.empty()) - Filename cannot be empty
+- REQUIRE(isValid(filename)) - Filename cannot be empty
+
+**postcondities:**
+- ENSURE(true) - Status report written successfully
+
+---
+
+### bool writeCO2Report(const std::string &filename, const std::vector< CO2Record > &co2Records) const
+
+**parameters:**
+- filename: Doelbestand
+- co2Records: Alle CO2-records
+
+**returns:** true als succesvol, false als fout
+
+**precondities:**
+- REQUIRE(isValid(filename)) - Filename cannot be empty
+
+**postcondities:**
+- ENSURE(true) - CO2 file written successfully
+
+---
+
+### bool writeCateringReport(const std::string &filename, const std::vector< CateringRecord > &cateringRecords) const
+
+**parameters:**
+- filename: Doelbestand
+- cateringRecords: Alle catering-records
+
+**returns:** true als succesvol, false als fout
+
+**precondities:**
+- REQUIRE(isValid(filename)) - Filename cannot be empty
+
+**postcondities:**
+- ENSURE(true) - Catering file written successfully
 
 ---
 
