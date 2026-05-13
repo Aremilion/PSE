@@ -1,0 +1,1 @@
+[INFO] Meeting 'M1' scheduled in room 'R1'. Participants: 10 (Internal: 8, External: 2). CO2: meeting = 50g, catering = 30g, total = 80g. Catering cost: €12.50

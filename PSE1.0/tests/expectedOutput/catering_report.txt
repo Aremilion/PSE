@@ -1,0 +1,5 @@
+## CATERING REPORT ##
+
+-- TOTAL --
+Meetings with catering: 0
+Total cost: €0.00
