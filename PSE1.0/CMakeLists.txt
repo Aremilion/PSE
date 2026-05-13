@@ -106,8 +106,8 @@ file(MAKE_DIRECTORY ${CMAKE_BINARY_DIR}/actualOutput)
 file(MAKE_DIRECTORY ${CMAKE_BINARY_DIR}/test_output)
 file(COPY ${CMAKE_SOURCE_DIR}/tests/expectedOutput
      DESTINATION ${CMAKE_BINARY_DIR})
-file(COPY ${CMAKE_SOURCE_DIR}/tests/test_expected
-     DESTINATION ${CMAKE_BINARY_DIR})
+#file(COPY ${CMAKE_SOURCE_DIR}/tests/test_expected
+    #DESTINATION ${CMAKE_BINARY_DIR})
 
 # =========================
 # CONTRACT GENERATOR

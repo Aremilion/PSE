@@ -24,11 +24,25 @@ protected:
     Building* building;
     HelperFunctie hf;
 
+    static void SetUpTestSuite() {
+        // Create test directories ONCE before all tests run
+        std::filesystem::create_directories("../tests/expectedOutput");
+        std::filesystem::create_directories("../tests/actualOutput");
+
+        // Clear ALL output files from previous test runs
+        std::string actualOutputDir = "../tests/actualOutput";
+        if (std::filesystem::exists(actualOutputDir)) {
+            for (const auto& entry : std::filesystem::directory_iterator(actualOutputDir)) {
+                if (entry.is_regular_file()) {
+                    std::filesystem::remove(entry.path());
+                }
+            }
+        }
+    }
+
     void SetUp() override {
-        campus   = new Campus("Campus Drie Eiken", "Campus_CDE");
+        campus = new Campus("Campus Drie Eiken", "Campus_CDE");
         building = new Building("Gebouw R", "CDE_R", campus);
-        std::filesystem::create_directories("test_output");
-        std::filesystem::create_directories("test_expected");
     }
 
     void TearDown() override {
@@ -75,7 +89,10 @@ protected:
 TEST_F(SystemDataIntegrationTest, WriteStatusReportHappyDay) {
     addBasicRoom();
     addBasicMeeting();
-    EXPECT_TRUE(sys.writeStatusReport("test_output/status.txt"));
+
+    EXPECT_TRUE(sys.writeStatusReport("../tests/actualOutput/status_actual.txt"));
+    EXPECT_TRUE(HelperFunctie::FileExists("../tests/actualOutput/status_actual.txt"));
+    EXPECT_FALSE(HelperFunctie::FileIsEmpty("../tests/actualOutput/status_actual.txt"));
 }
 
 // ===================== CATERING =====================
@@ -87,18 +104,20 @@ TEST_F(SystemDataIntegrationTest, WriteCateringFileHappyDay) {
     sys.addCatering(c, campus);
 
     CateringRecord rec{
-        "M001",          // meetingId
-        "R001",          // roomId
-        "Campus_CDE",    // campusId
-        hf.createValidDate(), // date
-        10,              // participants
-        50.0,            // cost
-        50               // co2
+        "M001",                  // meetingId
+        "R001",                  // roomId
+        "Campus_CDE",            // campusId
+        hf.createValidDate(),    // date
+        10,                      // participants
+        50.0,                    // cost
+        50                       // co2
     };
 
     sys.addCateringRecord(rec);
 
-    EXPECT_TRUE(sys.writeCateringFile("test_output/catering.txt"));
+    EXPECT_TRUE(sys.writeCateringFile("../tests/actualOutput/catering_happyDay.txt"));
+    EXPECT_TRUE(HelperFunctie::FileExists("../tests/actualOutput/catering_happyDay.txt"));
+    EXPECT_FALSE(HelperFunctie::FileIsEmpty("../tests/actualOutput/catering_happyDay.txt"));
 }
 
 TEST_F(SystemDataIntegrationTest, WriteCateringFileCreatesFile) {
@@ -115,11 +134,11 @@ TEST_F(SystemDataIntegrationTest, WriteCateringFileCreatesFile) {
 
     sys.addCateringRecord(rec);
 
-    std::string filename = "test_output/catering_exists.txt";
+    std::string filename = "../tests/actualOutput/catering_creates.txt";
     sys.writeCateringFile(filename);
 
-    std::ifstream f(filename);
-    EXPECT_TRUE(f.is_open());
+    EXPECT_TRUE(HelperFunctie::FileExists(filename));
+    EXPECT_FALSE(HelperFunctie::FileIsEmpty(filename));
 }
 
 TEST_F(SystemDataIntegrationTest, WriteCateringFileMatchesExpected) {
@@ -136,35 +155,38 @@ TEST_F(SystemDataIntegrationTest, WriteCateringFileMatchesExpected) {
 
     sys.addCateringRecord(rec);
 
-    sys.writeCateringFile("test_output/catering_compare.txt");
+    sys.writeCateringFile("../tests/actualOutput/catering_compare.txt");
 
-    std::string expected = readFile("test_expected/catering_expected.txt");
-    std::string actual = readFile("test_output/catering_compare.txt");
-
-    EXPECT_EQ(actual, expected);
+    EXPECT_TRUE(HelperFunctie::FileCompare("../tests/actualOutput/catering_compare.txt",
+                                           "../tests/expectedOutput/catering_expected.txt"));
 }
 
 TEST_F(SystemDataIntegrationTest, WriteCateringFileEmptyRecords) {
-    EXPECT_TRUE(sys.writeCateringFile("test_output/catering_empty.txt"));
+    EXPECT_TRUE(sys.writeCateringFile("../tests/actualOutput/catering_empty.txt"));
+    EXPECT_TRUE(HelperFunctie::FileExists("../tests/actualOutput/catering_empty.txt"));
 }
+
+// ===================== CO2 =====================
 
 TEST_F(SystemDataIntegrationTest, WriteCO2FileHappyDay) {
     sys.addCampus(*campus);
 
     CO2Record rec{
-        "M001",                 // meetingId
-        "R001",                 // roomId
-        false,                  // isOnline
-        10,                     // participants
-        100,                    // meetingCO2
-        0,                      // cateringCO2
-        100,                    // totalCO2
-        hf.createValidDate()    // date
+        "M001",                  // meetingId
+        "R001",                  // roomId
+        false,                   // isOnline
+        10,                      // participants
+        100,                     // meetingCO2
+        0,                       // cateringCO2
+        100,                     // totalCO2
+        hf.createValidDate()     // date
     };
 
     sys.addCO2Record(rec);
 
-    EXPECT_TRUE(sys.writeCO2File("test_output/co2.txt"));
+    EXPECT_TRUE(sys.writeCO2File("../tests/actualOutput/co2_happyDay.txt"));
+    EXPECT_TRUE(HelperFunctie::FileExists("../tests/actualOutput/co2_happyDay.txt"));
+    EXPECT_FALSE(HelperFunctie::FileIsEmpty("../tests/actualOutput/co2_happyDay.txt"));
 }
 
 TEST_F(SystemDataIntegrationTest, WriteCO2FileCreatesFile) {
@@ -183,11 +205,11 @@ TEST_F(SystemDataIntegrationTest, WriteCO2FileCreatesFile) {
 
     sys.addCO2Record(rec);
 
-    std::string filename = "test_output/co2_exists.txt";
+    std::string filename = "../tests/actualOutput/co2_creates.txt";
     sys.writeCO2File(filename);
 
-    std::ifstream f(filename);
-    EXPECT_TRUE(f.is_open());
+    EXPECT_TRUE(HelperFunctie::FileExists(filename));
+    EXPECT_FALSE(HelperFunctie::FileIsEmpty(filename));
 }
 
 TEST_F(SystemDataIntegrationTest, WriteCO2FileMatchesExpected) {
@@ -206,16 +228,15 @@ TEST_F(SystemDataIntegrationTest, WriteCO2FileMatchesExpected) {
 
     sys.addCO2Record(rec);
 
-    sys.writeCO2File("test_output/co2_compare.txt");
+    sys.writeCO2File("../tests/actualOutput/co2_compare.txt");
 
-    std::string expected = readFile("test_expected/co2_expected.txt");
-    std::string actual = readFile("test_output/co2_compare.txt");
-
-    EXPECT_EQ(actual, expected);
+    EXPECT_TRUE(HelperFunctie::FileCompare("../tests/actualOutput/co2_compare.txt",
+                                           "../tests/expectedOutput/co2_expected.txt"));
 }
 
 TEST_F(SystemDataIntegrationTest, WriteCO2FileEmptyRecords) {
-    EXPECT_TRUE(sys.writeCO2File("test_output/co2_empty.txt"));
+    EXPECT_TRUE(sys.writeCO2File("../tests/actualOutput/co2_empty.txt"));
+    EXPECT_TRUE(HelperFunctie::FileExists("../tests/actualOutput/co2_empty.txt"));
 }
 
 TEST_F(SystemDataIntegrationTest, WriteCO2FileMultipleRecords) {
@@ -240,10 +261,8 @@ TEST_F(SystemDataIntegrationTest, WriteCO2FileMultipleRecords) {
     sys.addCO2Record(rec2);
     sys.addCO2Record(rec3);
 
-    sys.writeCO2File("test_output/co2_multiple.txt");
+    sys.writeCO2File("../tests/actualOutput/co2_multiple.txt");
 
-    std::string expected = readFile("test_expected/co2_multiple_expected.txt");
-    std::string actual = readFile("test_output/co2_multiple.txt");
-
-    EXPECT_EQ(actual, expected);
+    EXPECT_TRUE(HelperFunctie::FileCompare("../tests/actualOutput/co2_multiple.txt",
+                                           "../tests/expectedOutput/co2_multiple_expected.txt"));
 }

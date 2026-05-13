@@ -206,10 +206,7 @@ TEST_F(MeetingIntegrationTest, ProcessOnlineMeetingMultipleParticipants) {
     Meeting m("Online Standup", "M013", nullptr, hf.createValidDate(), MeetingType::Online);
     Participation p1("M013", "User1", false);
     Participation p2("M013", "User2", false);
-    Participation p3("M013", "User3", false);
-    m.addParticipant(p1);
-    m.addParticipant(p2);
-    m.addParticipant(p3);
+    Participation p3("M013", "User3", false) ;
 
     systemData.addMeeting(m);
     systemData.addParticipation(p1, *systemData.findMeetingById("M013"));
@@ -229,8 +226,7 @@ TEST_F(MeetingIntegrationTest, ProcessPhysicalWithExternalsWritesRecord) {
     Meeting m("External Meeting", "M020", testRoom, hf.createValidDate(), MeetingType::PhysicalWithExternals);
     Participation pInt("M020", "Internal", false);
     Participation pExt("M020", "External", true);
-    m.addParticipant(pInt);
-    m.addParticipant(pExt);
+
 
     systemData.addMeeting(m);
     systemData.addParticipation(pInt, *systemData.findMeetingById("M020"));
@@ -247,8 +243,6 @@ TEST_F(MeetingIntegrationTest, ProcessPhysicalWithExternalsCalculatesCO2Correctl
     Meeting m("External Meeting", "M021", testRoom, hf.createValidDate(), MeetingType::PhysicalWithExternals);
     Participation pInt("M021", "Internal", false);
     Participation pExt("M021", "External", true);
-    m.addParticipant(pInt);
-    m.addParticipant(pExt);
 
     systemData.addMeeting(m);
     systemData.addParticipation(pInt, *systemData.findMeetingById("M021"));
@@ -351,9 +345,6 @@ TEST_F(MeetingIntegrationTest, ProcessMultipleMeetingsAddsCO2) {
 
     Participation p1("M051", "User1", false);
     Participation p2("M052", "User2", false);
-
-    m1.addParticipant(p1);
-    m2.addParticipant(p2);
 
     systemData.addMeeting(m1);
     systemData.addMeeting(m2);

@@ -51,8 +51,13 @@ private:
     std::vector<Participation> internalParticipants;
     std::vector<Participation> externalParticipants;
 
+
+    //MAGIC NUMBERSSS
     double CateringCostInternal = 10.59 ;
     double CateringCostExternal = 20.79 ;
+    int CO2CostOnline = 30 ;
+    int CO2CostExternal = 1200 ;
+    int CO2CostInternal = 120 ;
 
 public:
 

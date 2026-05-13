@@ -32,8 +32,8 @@ void OutputManager::writeMessage(OutputLevel level, const string& message) {
     string prefix = getLevelPrefix(level);
     string fullMessage = prefix + " " + message;
 
-    // Schrijf naar console
-    if (destination == OutputDestination::CONSOLE || 
+    // Write to console
+    if (destination == OutputDestination::CONSOLE ||
         destination == OutputDestination::BOTH) {
         if (level == OutputLevel::ERROR || level == OutputLevel::WARNING) {
             cerr << fullMessage << "\n";
@@ -42,12 +42,13 @@ void OutputManager::writeMessage(OutputLevel level, const string& message) {
         }
     }
 
-    // Schrijf naar bestand
-    if (destination == OutputDestination::FILE || 
+    // Write to file
+    if (destination == OutputDestination::FILE ||
         destination == OutputDestination::BOTH) {
         ofstream logFile(logFilename, ios::app);
         if (logFile.is_open()) {
             logFile << fullMessage << "\n";
+            logFile.flush();  // CRITICAL: Force the OS to write immediately
             logFile.close();
         }
     }
@@ -56,29 +57,6 @@ void OutputManager::writeMessage(OutputLevel level, const string& message) {
 void OutputManager::print(OutputLevel level, const string& message) {
     writeMessage(level, message);
 }
-
-// ============================================
-// In OutputManager.h voeg deze toe:
-// ============================================
-
-void printOnlineMeetingProcessed(const std::string& meetingId,
-                                  int totalCO2);
-
-void printPhysicalMeetingScheduled(const std::string& meetingId,
-                                    const std::string& roomId,
-                                    int totalParticipants,
-                                    int internalCount,
-                                    int externalCount,
-                                    int meetingCO2,
-                                    double cateringCost,
-                                    int totalCO2);
-
-void printMeetingCannotBeScheduled(const std::string& meetingId,
-                                    const std::string& roomId);
-
-// ============================================
-// In OutputManager.cpp, de implementaties:
-// ============================================
 
 void OutputManager::printOnlineMeetingProcessed(const std::string& meetingId,
                                                  int totalCO2) {

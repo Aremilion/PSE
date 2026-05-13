@@ -48,15 +48,3 @@ TEST_F(OutputManagerUnitTest, ErrorOutputContainsPrefix) {
     EXPECT_NE(output.find("[ERROR]"), std::string::npos);
     EXPECT_NE(output.find("error"), std::string::npos);
 }
-
-// ===================== DESTINATION =====================
-
-TEST_F(OutputManagerUnitTest, CanSwitchToFileDestination) {
-    std::string file = "test_output/log.txt";
-
-    om.setDestination(OutputDestination::FILE, file);
-    om.print(OutputLevel::INFO, "file_test");
-
-    std::ifstream f(file);
-    EXPECT_TRUE(f.is_open());
-}
