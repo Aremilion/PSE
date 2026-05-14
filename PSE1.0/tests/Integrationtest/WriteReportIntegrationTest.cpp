@@ -57,7 +57,7 @@ TEST_F(WriteReportIntegrationTest, StatusReportMatchesExpected) {
 
     EXPECT_TRUE(HelperFunctie::FileExists(out));
     EXPECT_FALSE(HelperFunctie::FileIsEmpty(out));
-    EXPECT_TRUE(HelperFunctie::FileCompare(out, "../tests/expectedOutput/status_report.txt"));
+    EXPECT_TRUE(HelperFunctie::FileCompare(out, "../tests/expectedOutput/output_1_statusReport.txt"));
 }
 
 /**
@@ -72,7 +72,7 @@ TEST_F(WriteReportIntegrationTest, CO2ReportMatchesExpected) {
 
     EXPECT_TRUE(HelperFunctie::FileExists(out));
     EXPECT_FALSE(HelperFunctie::FileIsEmpty(out));
-    EXPECT_TRUE(HelperFunctie::FileCompare(out, "../tests/expectedOutput/co2_report.txt"));
+    EXPECT_TRUE(HelperFunctie::FileCompare(out, "../tests/expectedOutput/output_2_co2Report.txt"));
 }
 
 /**
@@ -87,7 +87,7 @@ TEST_F(WriteReportIntegrationTest, CateringReportMatchesExpected) {
 
     EXPECT_TRUE(HelperFunctie::FileExists(out));
     EXPECT_FALSE(HelperFunctie::FileIsEmpty(out));
-    EXPECT_TRUE(HelperFunctie::FileCompare(out, "../tests/expectedOutput/catering_report.txt"));
+    EXPECT_TRUE(HelperFunctie::FileCompare(out, "../tests/expectedOutput/output_3_cateringReport.txt"));
 }
 
 /**

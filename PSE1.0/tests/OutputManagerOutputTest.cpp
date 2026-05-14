@@ -41,7 +41,7 @@ TEST_F(OutputManagerTest, InfoMessageLoggedCorrectly) {
 
     EXPECT_TRUE(HelperFunctie::FileExists("../tests/actualOutput/info_actual.txt"));
     EXPECT_FALSE(HelperFunctie::FileIsEmpty("../tests/actualOutput/info_actual.txt"));
-    EXPECT_TRUE(HelperFunctie::FileCompare("../tests/actualOutput/info_actual.txt", "../tests/expectedOutput/log_info.txt"));
+    EXPECT_TRUE(HelperFunctie::FileCompare("../tests/actualOutput/info_actual.txt", "../tests/expectedOutput/output_1_log_info.txt"));
 }
 
 /**
@@ -53,7 +53,7 @@ TEST_F(OutputManagerTest, WarningMessageLoggedCorrectly) {
 
     EXPECT_TRUE(HelperFunctie::FileExists("../tests/actualOutput/warning_actual.txt"));
     EXPECT_FALSE(HelperFunctie::FileIsEmpty("../tests/actualOutput/warning_actual.txt"));
-    EXPECT_TRUE(HelperFunctie::FileCompare("../tests/actualOutput/warning_actual.txt", "../tests/expectedOutput/log_warning.txt"));
+    EXPECT_TRUE(HelperFunctie::FileCompare("../tests/actualOutput/warning_actual.txt", "../tests/expectedOutput/output_2_log_warning.txt"));
 }
 
 /**
@@ -65,7 +65,7 @@ TEST_F(OutputManagerTest, ErrorMessageLoggedCorrectly) {
 
     EXPECT_TRUE(HelperFunctie::FileExists("../tests/actualOutput/error_actual.txt"));
     EXPECT_FALSE(HelperFunctie::FileIsEmpty("../tests/actualOutput/error_actual.txt"));
-    EXPECT_TRUE(HelperFunctie::FileCompare("../tests/actualOutput/error_actual.txt", "../tests/expectedOutput/log_error.txt"));
+    EXPECT_TRUE(HelperFunctie::FileCompare("../tests/actualOutput/error_actual.txt", "../tests/expectedOutput/output_3_log_error.txt"));
 }
 
 /**
@@ -77,7 +77,7 @@ TEST_F(OutputManagerTest, OnlineMeetingLoggedCorrectly) {
 
     EXPECT_TRUE(HelperFunctie::FileExists("../tests/actualOutput/onlineMeeting_actual.txt"));
     EXPECT_FALSE(HelperFunctie::FileIsEmpty("../tests/actualOutput/onlineMeeting_actual.txt"));
-    EXPECT_TRUE(HelperFunctie::FileCompare("../tests/actualOutput/onlineMeeting_actual.txt", "../tests/expectedOutput/log_online_meeting.txt"));
+    EXPECT_TRUE(HelperFunctie::FileCompare("../tests/actualOutput/onlineMeeting_actual.txt", "../tests/expectedOutput/output_4_log_online_meeting.txt"));
 }
 
 /**
@@ -89,7 +89,7 @@ TEST_F(OutputManagerTest, PhysicalMeetingLoggedCorrectly) {
 
     EXPECT_TRUE(HelperFunctie::FileExists("../tests/actualOutput/physicalMeeting_actual.txt"));
     EXPECT_FALSE(HelperFunctie::FileIsEmpty("../tests/actualOutput/physicalMeeting_actual.txt"));
-    EXPECT_TRUE(HelperFunctie::FileCompare("../tests/actualOutput/physicalMeeting_actual.txt", "../tests/expectedOutput/log_physical_meeting.txt"));
+    EXPECT_TRUE(HelperFunctie::FileCompare("../tests/actualOutput/physicalMeeting_actual.txt", "../tests/expectedOutput/output_5_log_physical_meeting.txt"));
 }
 
 /**
@@ -101,5 +101,5 @@ TEST_F(OutputManagerTest, CannotBeScheduledLoggedCorrectly) {
 
     EXPECT_TRUE(HelperFunctie::FileExists("../tests/actualOutput/cannotSchedule_actual.txt"));
     EXPECT_FALSE(HelperFunctie::FileIsEmpty("../tests/actualOutput/cannotSchedule_actual.txt"));
-    EXPECT_TRUE(HelperFunctie::FileCompare("../tests/actualOutput/cannotSchedule_actual.txt", "../tests/expectedOutput/log_cannot_schedule.txt"));
+    EXPECT_TRUE(HelperFunctie::FileCompare("../tests/actualOutput/cannotSchedule_actual.txt", "../tests/expectedOutput/output_6_log_cannot_schedule.txt"));
 }

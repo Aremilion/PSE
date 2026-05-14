@@ -1,5 +1,6 @@
 #include <gtest/gtest.h>
 #include "../../OutputManager.h"
+#include <functional>
 
 class OutputManagerIntegrationTest : public ::testing::Test {
 protected:
@@ -18,24 +19,21 @@ TEST_F(OutputManagerIntegrationTest, SetDestinationBothWorks) {
     EXPECT_NO_THROW(om.setDestination(OutputDestination::BOTH, "log.txt"));
 }
 
-TEST_F(OutputManagerIntegrationTest, PrintDoesNotCrash) {
-    EXPECT_NO_THROW(om.print(OutputLevel::INFO, "test message"));
-}
+// Tests: PrintDoesNotCrash, OnlineMeetingMessageDoesNotCrash,
+//        PhysicalMeetingMessageDoesNotCrash, MeetingCannotBeScheduledDoesNotCrash
+TEST_F(OutputManagerIntegrationTest, AllPrintMethodsDoNotCrash) {
+    using PrintAction = std::function<void(OutputManager&)>;
+    const std::vector<PrintAction> printActions = {
+        [](OutputManager& o) { o.print(OutputLevel::INFO, "test message"); },
+        [](OutputManager& o) { o.printOnlineMeetingProcessed("M1", 100); },
+        [](OutputManager& o) { o.printPhysicalMeetingScheduled("M1", "R1", 10, 8, 2, 50, 12.5, 80); },
+        [](OutputManager& o) { o.printMeetingCannotBeScheduled("M1", "R1"); }
+    };
 
-TEST_F(OutputManagerIntegrationTest, OnlineMeetingMessageDoesNotCrash) {
-    EXPECT_NO_THROW(om.printOnlineMeetingProcessed("M1", 100));
-}
-
-TEST_F(OutputManagerIntegrationTest, PhysicalMeetingMessageDoesNotCrash) {
-    EXPECT_NO_THROW(
-        om.printPhysicalMeetingScheduled(
-            "M1", "R1", 10, 8, 2, 50, 12.5, 80
-        )
-    );
-}
-
-TEST_F(OutputManagerIntegrationTest, MeetingCannotBeScheduledDoesNotCrash) {
-    EXPECT_NO_THROW(
-        om.printMeetingCannotBeScheduled("M1", "R1")
-    );
+    int counter = 1;
+    for (const auto& action : printActions) {
+        EXPECT_NO_THROW(action(om)) << "Print action " << counter << " should not throw";
+        counter++;
+    }
+    EXPECT_EQ(counter - 1, 4);
 }

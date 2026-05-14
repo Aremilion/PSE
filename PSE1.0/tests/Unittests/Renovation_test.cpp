@@ -50,17 +50,15 @@ TEST_F(RenovationUnitTest, GetEndDate) {
     EXPECT_EQ(r.getEndDate(), end);
 }
 
-TEST_F(RenovationUnitTest, RoomIdWithLeadingWhitespaceIsTrimmed) {
-    Renovation r("  R001", start, end);
-    EXPECT_EQ(r.getRoomId(), "R001");
-}
+// Tests: RoomIdWithLeadingWhitespaceIsTrimmed, RoomIdWithTrailingWhitespaceIsTrimmed, RoomIdWithBothWhitespaceIsTrimmed
+TEST_F(RenovationUnitTest, RoomIdWhitespaceIsTrimmed) {
+    const std::vector<std::string> inputs = {"  R001", "R001  ", "  R001  "};
 
-TEST_F(RenovationUnitTest, RoomIdWithTrailingWhitespaceIsTrimmed) {
-    Renovation r("R001  ", start, end);
-    EXPECT_EQ(r.getRoomId(), "R001");
-}
-
-TEST_F(RenovationUnitTest, RoomIdWithBothWhitespaceIsTrimmed) {
-    Renovation r("  R001  ", start, end);
-    EXPECT_EQ(r.getRoomId(), "R001");
+    int counter = 1;
+    for (const auto& input : inputs) {
+        Renovation r(input, start, end);
+        EXPECT_EQ(r.getRoomId(), "R001") << "Case " << counter << ": untrimmed input \"" << input << "\"";
+        counter++;
+    }
+    EXPECT_EQ(counter - 1, 3);
 }
