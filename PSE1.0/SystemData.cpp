@@ -228,20 +228,17 @@ void SystemData::addCateringRecord(const CateringRecord& rec) {
     cateringRecords.push_back(rec);
 }
 
-bool SystemData::writeStatusReport(const string& filename) {
+bool SystemData::writeStatusReport(const string& filename, OutputFormat format) {
     REQUIRE(!filename.empty(), "Filename cannot be empty");
-
-    return writeReport.writeStatusReport(filename, meetings, rooms, co2Records);
+    return writeReport.writeStatusReport(filename, meetings, rooms, co2Records, format);
 }
 
-bool SystemData::writeCateringFile(const string& filename) {
+bool SystemData::writeCateringFile(const string& filename, OutputFormat format) {
     REQUIRE(!filename.empty(), "Filename cannot be empty");
-
-    return writeReport.writeCateringReport(filename, cateringRecords);
+    return writeReport.writeCateringReport(filename, cateringRecords, format);
 }
 
-bool SystemData::writeCO2File(const string& filename) {
+bool SystemData::writeCO2File(const string& filename, OutputFormat format) {
     REQUIRE(!filename.empty(), "Filename cannot be empty");
-
-    return writeReport.writeCO2Report(filename, co2Records);
+    return writeReport.writeCO2Report(filename, co2Records, format);
 }

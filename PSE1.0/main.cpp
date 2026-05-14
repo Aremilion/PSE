@@ -16,8 +16,14 @@ void runXMLMode() {
     if (reader.parseFile("../example.XML", system)) {
         system.processMeetings();
         system.writeStatusReport("../statusreport.txt");
-        system.writeCateringFile("../Cateringcosts");
-        system.writeCO2File("../CO2rapport") ;
+        system.writeStatusReport("../statusreport.html", OutputFormat::HTML);
+        system.writeStatusReport("../statusreport.json", OutputFormat::JSON);
+        system.writeCateringFile("../Cateringcosts.txt");
+        system.writeCateringFile("../Cateringcosts.html", OutputFormat::HTML);
+        system.writeCateringFile("../Cateringcosts.json", OutputFormat::JSON);
+        system.writeCO2File("../CO2rapport.txt");
+        system.writeCO2File("../CO2rapport.html", OutputFormat::HTML);
+        system.writeCO2File("../CO2rapport.json", OutputFormat::JSON);
         OutputManager::getInstance().print(OutputLevel::INFO, "Test completed");
     } else {
         cout << "Parsing failed\n";

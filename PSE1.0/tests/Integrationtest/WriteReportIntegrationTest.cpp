@@ -90,6 +90,82 @@ TEST_F(WriteReportIntegrationTest, CateringReportMatchesExpected) {
     EXPECT_TRUE(HelperFunctie::FileCompare(out, "../tests/expectedOutput/output_3_cateringReport.txt"));
 }
 
+/* ─── HTML ──────────────────────────────────────────────────────────────── */
+
+TEST_F(WriteReportIntegrationTest, StatusReportHTMLMatchesExpected) {
+    std::vector<Meeting> meetings;
+    std::vector<Room> rooms;
+    std::vector<CO2Record> co2;
+
+    std::string out = "../tests/actualOutput/status_report_actual.html";
+    writer.writeStatusReport(out, meetings, rooms, co2, OutputFormat::HTML);
+
+    EXPECT_TRUE(HelperFunctie::FileExists(out));
+    EXPECT_FALSE(HelperFunctie::FileIsEmpty(out));
+    EXPECT_TRUE(HelperFunctie::FileCompare(out, "../tests/expectedOutput/output_1_statusReport.html"));
+}
+
+TEST_F(WriteReportIntegrationTest, CO2ReportHTMLMatchesExpected) {
+    std::vector<CO2Record> co2;
+
+    std::string out = "../tests/actualOutput/co2_report_actual.html";
+    writer.writeCO2Report(out, co2, OutputFormat::HTML);
+
+    EXPECT_TRUE(HelperFunctie::FileExists(out));
+    EXPECT_FALSE(HelperFunctie::FileIsEmpty(out));
+    EXPECT_TRUE(HelperFunctie::FileCompare(out, "../tests/expectedOutput/output_2_co2Report.html"));
+}
+
+TEST_F(WriteReportIntegrationTest, CateringReportHTMLMatchesExpected) {
+    std::vector<CateringRecord> cat;
+
+    std::string out = "../tests/actualOutput/catering_report_actual.html";
+    writer.writeCateringReport(out, cat, OutputFormat::HTML);
+
+    EXPECT_TRUE(HelperFunctie::FileExists(out));
+    EXPECT_FALSE(HelperFunctie::FileIsEmpty(out));
+    EXPECT_TRUE(HelperFunctie::FileCompare(out, "../tests/expectedOutput/output_3_cateringReport.html"));
+}
+
+/* ─── JSON ──────────────────────────────────────────────────────────────── */
+
+TEST_F(WriteReportIntegrationTest, StatusReportJSONMatchesExpected) {
+    std::vector<Meeting> meetings;
+    std::vector<Room> rooms;
+    std::vector<CO2Record> co2;
+
+    std::string out = "../tests/actualOutput/status_report_actual.json";
+    writer.writeStatusReport(out, meetings, rooms, co2, OutputFormat::JSON);
+
+    EXPECT_TRUE(HelperFunctie::FileExists(out));
+    EXPECT_FALSE(HelperFunctie::FileIsEmpty(out));
+    EXPECT_TRUE(HelperFunctie::FileCompare(out, "../tests/expectedOutput/output_1_statusReport.json"));
+}
+
+TEST_F(WriteReportIntegrationTest, CO2ReportJSONMatchesExpected) {
+    std::vector<CO2Record> co2;
+
+    std::string out = "../tests/actualOutput/co2_report_actual.json";
+    writer.writeCO2Report(out, co2, OutputFormat::JSON);
+
+    EXPECT_TRUE(HelperFunctie::FileExists(out));
+    EXPECT_FALSE(HelperFunctie::FileIsEmpty(out));
+    EXPECT_TRUE(HelperFunctie::FileCompare(out, "../tests/expectedOutput/output_2_co2Report.json"));
+}
+
+TEST_F(WriteReportIntegrationTest, CateringReportJSONMatchesExpected) {
+    std::vector<CateringRecord> cat;
+
+    std::string out = "../tests/actualOutput/catering_report_actual.json";
+    writer.writeCateringReport(out, cat, OutputFormat::JSON);
+
+    EXPECT_TRUE(HelperFunctie::FileExists(out));
+    EXPECT_FALSE(HelperFunctie::FileIsEmpty(out));
+    EXPECT_TRUE(HelperFunctie::FileCompare(out, "../tests/expectedOutput/output_3_cateringReport.json"));
+}
+
+/* ─────────────────────────────────────────────────────────────────────────── */
+
 /**
  * Tests that empty filename validation fails
  */

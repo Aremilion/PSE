@@ -180,19 +180,19 @@ public:
      * @param filename Outputbestand.
      * @return true indien succesvol geschreven.
      */
-    bool writeStatusReport(const std::string& filename);
+    bool writeStatusReport(const std::string& filename, OutputFormat format = OutputFormat::TXT);
 
     /**
      * @brief Schrijft cateringdata naar bestand.
      * @param filename Outputbestand.
      * @return true indien succesvol geschreven.
      */
-    bool writeCateringFile(const std::string& filename);
+    bool writeCateringFile(const std::string& filename, OutputFormat format = OutputFormat::TXT);
 
     /**
  * @brief Schrijft CO2 data naar bestand.
  * @param filename Outputbestand.
  * @return true indien succesvol geschreven.
  */
-    bool writeCO2File(const string& filename);
+    bool writeCO2File(const string& filename, OutputFormat format = OutputFormat::TXT);
 };
