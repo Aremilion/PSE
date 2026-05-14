@@ -18,7 +18,14 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-static inline void contract_fail(
+/**
+ * @brief Interne helperfunctie die een contractschending rapporteert en het programma afbreekt.
+ * @param expr De tekstvorm van de gefaalde expressie.
+ * @param file Het bronbestand waarin de schending optrad.
+ * @param line Het regelnummer van de schending.
+ * @param msg Optionele beschrijving van de contractvereiste.
+ */
+[[maybe_unused]] static void contract_fail(
     const char *expr,
     const char *file,
     int line,
@@ -37,12 +44,24 @@ static inline void contract_fail(
     abort();
 }
 
+/**
+ * @def REQUIRE(assertion, what)
+ * @brief Precondition-check: breekt het programma af als @p assertion niet geldt.
+ * @param assertion De te controleren expressie (moet true zijn).
+ * @param what      Beschrijving van de vereiste die geschonden is.
+ */
 #define REQUIRE(assertion, what) \
     do { \
         if (!(assertion)) \
             contract_fail(#assertion, __FILE__, __LINE__, what); \
     } while (0)
 
+/**
+ * @def ENSURE(assertion, what)
+ * @brief Postcondition-check: breekt het programma af als @p assertion niet geldt.
+ * @param assertion De te controleren expressie (moet true zijn).
+ * @param what      Beschrijving van de garantie die geschonden is.
+ */
 #define ENSURE(assertion, what) \
     do { \
         if (!(assertion)) \

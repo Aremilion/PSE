@@ -5,11 +5,22 @@
 
 using namespace std;
 
+/**
+ * @enum ParticipationType
+ * @brief Geeft aan of een deelnemer intern (medewerker) of extern (bezoeker) is.
+ */
 enum class ParticipationType {
-    Internal,
-    External
+    Internal, ///< Interne medewerker van de organisatie.
+    External  ///< Externe bezoeker of gast.
 };
 
+/**
+ * @class Participation
+ * @brief Stelt de deelname van één persoon aan een meeting voor.
+ *
+ * Bevat de meeting-identifier, de naam van de deelnemer en het type (intern/extern).
+ * Houdt ook de vaste CO2- en cateringkosten per deelnemertype bij als class-constanten.
+ */
 class Participation {
 private:
     string meetingId;
@@ -17,11 +28,11 @@ private:
     ParticipationType type;
 
 public:
-    static constexpr int    CO2_INTERNAL        = 120;
-    static constexpr int    CO2_EXTERNAL        = 1200;
-    static constexpr int    CO2_ONLINE          = 30;
-    static constexpr double CATERING_COST_INTERNAL = 10.59;
-    static constexpr double CATERING_COST_EXTERNAL = 20.79;
+    static constexpr int    CO2_INTERNAL           = 120;   ///< CO2-uitstoot (g) per interne deelnemer bij fysieke meeting.
+    static constexpr int    CO2_EXTERNAL           = 1200;  ///< CO2-uitstoot (g) per externe deelnemer bij fysieke meeting.
+    static constexpr int    CO2_ONLINE             = 30;    ///< CO2-uitstoot (g) per deelnemer bij online meeting.
+    static constexpr double CATERING_COST_INTERNAL = 10.59; ///< Cateringkost (€) per interne deelnemer.
+    static constexpr double CATERING_COST_EXTERNAL = 20.79; ///< Cateringkost (€) per externe deelnemer.
 
     /**
     * @brief Default constructor voor Participation.

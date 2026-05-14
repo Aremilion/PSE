@@ -10,6 +10,14 @@
 
 using namespace std;
 
+/**
+ * @class Room
+ * @brief Stelt een vergaderzaal voor binnen een gebouw op een campus.
+ *
+ * Een Room heeft een naam, een unieke identifier, een capaciteit en is gekoppeld
+ * aan een Building en een Campus. Renovaties kunnen worden bijgehouden om te
+ * bepalen of de zaal beschikbaar is op een bepaalde datum.
+ */
 class Room {
 private:
     string name;

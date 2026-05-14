@@ -11,6 +11,15 @@ using namespace std;
 //this way by making a sort of wrapper function we can also check for the rules tied to our C++ objects.
 //for example this wrapper checks if there is any unvalid data in the inputfiles.
 
+/**
+ * @class XMLReader
+ * @brief Parseert een XML-invoerbestand en vult een SystemData-object met de ingelezen data.
+ *
+ * Fungeert als wrapper rond TinyXML: leest campussen, gebouwen, zalen, meetings,
+ * participaties, renovaties en catering in vanuit XML en zet ze om naar de
+ * corresponderende domeinobjecten. Ongeldige of ontbrekende elementen worden
+ * overgeslagen met een waarschuwing via de OutputManager.
+ */
 class XMLReader  {
     friend class XMLReaderUnitTest;
 public:

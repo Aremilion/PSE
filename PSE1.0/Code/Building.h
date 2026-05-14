@@ -6,6 +6,13 @@
 #include "Campus.h"
 using namespace std;
 
+/**
+ * @class Building
+ * @brief Stelt een gebouw voor op een campus.
+ *
+ * Een Building heeft een naam en een unieke identifier, en is altijd gekoppeld
+ * aan precies één Campus. Zalen (Room) bevinden zich in een Building.
+ */
 class Building {
 private:
     string name;

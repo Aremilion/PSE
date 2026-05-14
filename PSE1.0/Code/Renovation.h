@@ -5,6 +5,13 @@
 #include <chrono>
 using namespace std;
 
+/**
+ * @class Renovation
+ * @brief Registreert een renovatieperiode voor een specifieke zaal.
+ *
+ * Tijdens een renovatie is een Room niet beschikbaar voor meetings.
+ * De periode wordt vastgelegd via een start- en einddatum.
+ */
 class Renovation {
 private:
     string roomId;

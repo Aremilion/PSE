@@ -3,6 +3,13 @@
 
 #include <string>
 
+/**
+ * @class Catering
+ * @brief Koppelt een cateringdienst aan een campus en slaat de bijbehorende CO2-kost op.
+ *
+ * Een Campus kan al dan niet catering aanbieden. Als dat zo is, wordt een Catering-object
+ * aangemaakt met de campus-identifier en de CO2-uitstoot van de cateringdienst.
+ */
 class Catering {
 private:
     std::string campusId;

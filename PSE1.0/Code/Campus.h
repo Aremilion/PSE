@@ -5,6 +5,14 @@
 #include <string>
 using namespace std;
 
+/**
+ * @class Campus
+ * @brief Stelt een universiteitscampus voor met een naam, identifier en catering-flag.
+ *
+ * Een Campus is de hoogste locatie-eenheid in het systeem. Gebouwen en zalen
+ * zijn eraan gekoppeld. De catering-flag geeft aan of er cateringdiensten
+ * beschikbaar zijn op deze campus.
+ */
 class Campus {
 private:
     string name;
@@ -17,7 +25,7 @@ public:
     * @param name  naam van de Campus.
     * @param id De identifier van de Campus.
     * @post De aangemaakte Campus moet valid zijn.
-    *     ENSURE(isValid() , "Campus should have valid data.");
+    * ENSURE(isValid() , "Campus should have valid data.");
     */
     Campus(const string& name, const string& id);
 

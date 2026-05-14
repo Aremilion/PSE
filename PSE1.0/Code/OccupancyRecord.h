@@ -11,12 +11,12 @@
  * @brief Registreert het gebruik van een ruimte door een meeting.
  */
 struct OccupancyRecord {
-    std::string meetingId;
-    std::string roomId;
+    std::string meetingId;  ///< Identifier van de meeting die de zaal bezette.
+    std::string roomId;     ///< Identifier van de bezette zaal.
 
-    std::chrono::year_month_day date{};
+    std::chrono::year_month_day date{}; ///< Datum waarop de zaal bezet was.
 
-    int participants = 0;
+    int participants = 0;   ///< Aantal aanwezige deelnemers.
 };
 
 #endif //PSE1_0_OCCUPANCYRECORD_H

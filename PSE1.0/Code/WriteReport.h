@@ -68,25 +68,43 @@ public:
                              OutputFormat format = OutputFormat::TXT) const;
 
 private:
+    /** @brief Escapet speciale tekens in een string voor gebruik in JSON-waarden. */
     static std::string jsonEscape(const std::string& s);
+
+    /** @brief Converteert een year_month_day naar ISO-8601 formaat (yyyy-mm-dd). */
     static std::string isoDate(std::chrono::year_month_day ymd);
 
+    /** @brief Schrijft het statusrapport in TXT-formaat naar de gegeven stream. */
     void writeStatusTXT     (std::ofstream& out, const std::vector<Meeting>& meetings,
                              const std::vector<Room>& rooms,
                              const std::vector<CO2Record>& co2Records) const;
+
+    /** @brief Schrijft het statusrapport in HTML-formaat naar de gegeven stream. */
     void writeStatusHTML    (std::ofstream& out, const std::vector<Meeting>& meetings,
                              const std::vector<Room>& rooms,
                              const std::vector<CO2Record>& co2Records) const;
+
+    /** @brief Schrijft het statusrapport in JSON-formaat naar de gegeven stream. */
     void writeStatusJSON    (std::ofstream& out, const std::vector<Meeting>& meetings,
                              const std::vector<Room>& rooms,
                              const std::vector<CO2Record>& co2Records) const;
 
+    /** @brief Schrijft het CO2-rapport in TXT-formaat naar de gegeven stream. */
     void writeCO2TXT        (std::ofstream& out, const std::vector<CO2Record>& co2Records) const;
+
+    /** @brief Schrijft het CO2-rapport in HTML-formaat naar de gegeven stream. */
     void writeCO2HTML       (std::ofstream& out, const std::vector<CO2Record>& co2Records) const;
+
+    /** @brief Schrijft het CO2-rapport in JSON-formaat naar de gegeven stream. */
     void writeCO2JSON       (std::ofstream& out, const std::vector<CO2Record>& co2Records) const;
 
+    /** @brief Schrijft het cateringrapport in TXT-formaat naar de gegeven stream. */
     void writeCateringTXT   (std::ofstream& out, const std::vector<CateringRecord>& records) const;
+
+    /** @brief Schrijft het cateringrapport in HTML-formaat naar de gegeven stream. */
     void writeCateringHTML  (std::ofstream& out, const std::vector<CateringRecord>& records) const;
+
+    /** @brief Schrijft het cateringrapport in JSON-formaat naar de gegeven stream. */
     void writeCateringJSON  (std::ofstream& out, const std::vector<CateringRecord>& records) const;
 };
 
