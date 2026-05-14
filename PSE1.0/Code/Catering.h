@@ -20,7 +20,7 @@ public:
     /**
 * @brief Constructor voor Catering.
 * @param campusId  identifier van de Campus.
-* @param CO2 hoeveelheid CO2 uitstoot.
+* @param co2 hoeveelheid CO2 uitstoot.
 * @post De aangemaakte Catering moet valid zijn.
 *     ENSURE(isValid() , "Catering should have valid data.");
 */
@@ -28,7 +28,7 @@ public:
     /**
 * @brief Constructor voor Catering.
 * @param campusId  identifier van de Campus.
-* @param CO2 hoeveelheid CO2 uitstoot.
+* @param co2 hoeveelheid CO2 uitstoot.
 * @post De aangemaakte Catering moet valid zijn.
 *     ENSURE(isValid() , "Catering should have valid data.");
 */

@@ -3,7 +3,6 @@
 #include <vector>
 #include <string>
 #include <chrono>
-#include <unordered_set>
 
 #include "Campus.h"
 #include "Building.h"
@@ -115,11 +114,13 @@ public:
 
     /**
      * @brief Zoekt catering op basis van campus.
+     * @param c Campus object.
      */
     Catering* findCateringByCampus(const Campus& c) const;
 
     /**
      * @brief Zoekt catering op basis van room ID.
+     * @param roomId string room-identifier.
      */
     Catering* findCateringByRoom(const std::string& roomId) const;
 
@@ -156,6 +157,7 @@ public:
 
     /**
      * @brief Voegt occupancy record toe.
+     * @param rec Occupancyrecord dat toegevoegd wordt.
      */
     void addOccupancyRecord(const OccupancyRecord& rec);
 
@@ -166,18 +168,20 @@ public:
 
     /**
  * @return Alle occupancy rate van 1 meeting.
- * @param Meeting m , een meeting
+ * @param m een meeting object vanwelke de ratio berekent word.
  */
     double getOccupancyRate( Meeting m) const;
 
     /**
      * @brief Voegt catering record toe.
+     * @param rec Cateringrecord dat toegevoegd wordt.
      */
     void addCateringRecord(const CateringRecord& rec);
 
     /**
      * @brief Schrijft statusrapport naar bestand.
      * @param filename Outputbestand.
+     * @param format OutputFormat , het format waarin de output weergegeven is.
      * @return true indien succesvol geschreven.
      */
     bool writeStatusReport(const std::string& filename, OutputFormat format = OutputFormat::TXT);
@@ -186,12 +190,14 @@ public:
      * @brief Schrijft cateringdata naar bestand.
      * @param filename Outputbestand.
      * @return true indien succesvol geschreven.
+     * @param format OutputFormat , het format waarin de output weergegeven is.
      */
     bool writeCateringFile(const std::string& filename, OutputFormat format = OutputFormat::TXT);
 
     /**
  * @brief Schrijft CO2 data naar bestand.
  * @param filename Outputbestand.
+ * @param format OutputFormat , het format waarin de output weergegeven is.
  * @return true indien succesvol geschreven.
  */
     bool writeCO2File(const string& filename, OutputFormat format = OutputFormat::TXT);
