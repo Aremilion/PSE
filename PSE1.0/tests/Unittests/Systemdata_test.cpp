@@ -165,7 +165,7 @@ TEST_F(SystemDataUnitTest, AddParticipationHappyDay) {
 
     Meeting* mp = sys.findMeetingById("M001");
 
-    sys.addParticipation(Participation("M001", "Alice", false), *mp);
+    sys.addParticipation(Participation("M001", "Alice", ParticipationType::Internal), *mp);
 
     EXPECT_EQ(mp->getParticipationCount(), 1);
 }
@@ -176,9 +176,9 @@ TEST_F(SystemDataUnitTest, AddMultipleParticipantsWithinCapacity) {
 
     Meeting* mp = sys.findMeetingById("M001");
 
-    sys.addParticipation(Participation("M001", "Alice", false), *mp);
-    sys.addParticipation(Participation("M001", "Bob", false), *mp);
-    sys.addParticipation(Participation("M001", "Carol", false), *mp);
+    sys.addParticipation(Participation("M001", "Alice", ParticipationType::Internal), *mp);
+    sys.addParticipation(Participation("M001", "Bob", ParticipationType::Internal), *mp);
+    sys.addParticipation(Participation("M001", "Carol", ParticipationType::Internal), *mp);
 
     EXPECT_EQ(mp->getParticipationCount(), 3);
 }
@@ -189,10 +189,10 @@ TEST_F(SystemDataUnitTest, AddParticipationOverCapacityDies) {
 
     Meeting* mp = sys.findMeetingById("M001");
 
-    sys.addParticipation(Participation("M001", "Alice", false), *mp);
+    sys.addParticipation(Participation("M001", "Alice", ParticipationType::Internal), *mp);
 
     EXPECT_DEATH(
-        sys.addParticipation(Participation("M001", "Bob", false), *mp),
+        sys.addParticipation(Participation("M001", "Bob", ParticipationType::Internal), *mp),
         ".*"
     );
 }
@@ -218,8 +218,8 @@ TEST_F(SystemDataUnitTest, OccupancyRateCorrect) {
 
     Meeting* mp = sys.findMeetingById("M001");
 
-    sys.addParticipation(Participation("M001", "Alice", false), *mp);
-    sys.addParticipation(Participation("M001", "Bob", false), *mp);
+    sys.addParticipation(Participation("M001", "Alice", ParticipationType::Internal), *mp);
+    sys.addParticipation(Participation("M001", "Bob", ParticipationType::Internal), *mp);
 
     sys.processMeetings();
 

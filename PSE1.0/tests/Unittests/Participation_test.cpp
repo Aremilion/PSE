@@ -11,54 +11,54 @@ protected:
 };
 
 TEST_F(ParticipationTest, ValidParticipationIsValid) {
-    Participation p("M001", "JohnDoe", false);
+    Participation p("M001", "JohnDoe", ParticipationType::Internal);
     EXPECT_TRUE(p.isValid());
 }
 
 TEST_F(ParticipationTest, EmptyMeetingId) {
-    EXPECT_DEATH(Participation("", "JohnDoe", false), ".*");
+    EXPECT_DEATH(Participation("", "JohnDoe", ParticipationType::Internal), ".*");
 }
 
 
 TEST_F(ParticipationTest, TabMeetingIdDies) {
-    EXPECT_DEATH(Participation("\t", "JohnDoe", false), ".*");
+    EXPECT_DEATH(Participation("\t", "JohnDoe", ParticipationType::Internal), ".*");
 }
 
 TEST_F(ParticipationTest, NewlineMeetingIdDies) {
-    EXPECT_DEATH(Participation("\n", "JohnDoe", false), ".*");
+    EXPECT_DEATH(Participation("\n", "JohnDoe", ParticipationType::Internal), ".*");
 }
 
 TEST_F(ParticipationTest, SingleCharMeetingId) {
-    Participation p("X", "JohnDoe", false);
+    Participation p("X", "JohnDoe", ParticipationType::Internal);
     EXPECT_TRUE(p.isValid());
 }
 
 TEST_F(ParticipationTest, VeryLongMeetingId) {
     std::string longMeetingId(1000, 'A');
-    Participation p(longMeetingId, "JohnDoe", false);
+    Participation p(longMeetingId, "JohnDoe", ParticipationType::Internal);
     EXPECT_EQ(p.getMeetingId(), longMeetingId);
 }
 
 TEST_F(ParticipationTest, EmptyUserName) {
-    EXPECT_DEATH(Participation("M001", "", false), ".*");
+    EXPECT_DEATH(Participation("M001", "", ParticipationType::Internal), ".*");
 }
 
 TEST_F(ParticipationTest, TabUserNameDies) {
-    EXPECT_DEATH(Participation("M001", "\t", false), ".*");
+    EXPECT_DEATH(Participation("M001", "\t", ParticipationType::Internal), ".*");
 }
 
 TEST_F(ParticipationTest, NewlineUserNameDies) {
-    EXPECT_DEATH(Participation("M001", "\n", false), ".*");
+    EXPECT_DEATH(Participation("M001", "\n", ParticipationType::Internal), ".*");
 }
 
 TEST_F(ParticipationTest, SingleCharUserName) {
-    Participation p("M001", "A", false);
+    Participation p("M001", "A", ParticipationType::Internal);
     EXPECT_TRUE(p.isValid());
 }
 
 TEST_F(ParticipationTest, VeryLongUserName) {
     std::string longUserName(1000, 'B');
-    Participation p("M001", longUserName, false);
+    Participation p("M001", longUserName, ParticipationType::Internal);
     EXPECT_EQ(p.getUserName(), longUserName);
 }
 
@@ -68,42 +68,42 @@ TEST_F(ParticipationTest, DefaultConstructorProducesInvalidObject) {
 }
 
 TEST_F(ParticipationTest, GetMeetingId) {
-    Participation p("M001", "JohnDoe", false);
+    Participation p("M001", "JohnDoe", ParticipationType::Internal);
     EXPECT_EQ(p.getMeetingId(), "M001");
 }
 
 TEST_F(ParticipationTest, GetUserName) {
-    Participation p("M001", "JohnDoe", false);
+    Participation p("M001", "JohnDoe", ParticipationType::Internal);
     EXPECT_EQ(p.getUserName(), "JohnDoe");
 }
 
 TEST_F(ParticipationTest, GetIsExternalFalse) {
-    Participation p("M001", "JohnDoe", false);
+    Participation p("M001", "JohnDoe", ParticipationType::Internal);
     EXPECT_FALSE(p.getIsExternal());
 }
 
 TEST_F(ParticipationTest, ExternalParticipant) {
-    Participation p("M005", "Alice", true);
+    Participation p("M005", "Alice", ParticipationType::External);
     EXPECT_TRUE(p.isValid());
     EXPECT_TRUE(p.getIsExternal());
 }
 
 TEST_F(ParticipationTest, InternalParticipant) {
-    Participation p("M006", "Bob", false);
+    Participation p("M006", "Bob", ParticipationType::Internal);
     EXPECT_TRUE(p.isValid());
     EXPECT_FALSE(p.getIsExternal());
 }
 
 TEST_F(ParticipationTest, ExternalFlagIndependentOfOtherFields) {
-    Participation pInt("M007", "Charlie", false);
-    Participation pExt("M007", "Charlie", true);
+    Participation pInt("M007", "Charlie", ParticipationType::Internal);
+    Participation pExt("M007", "Charlie", ParticipationType::External);
     EXPECT_FALSE(pInt.getIsExternal());
     EXPECT_TRUE(pExt.getIsExternal());
 }
 
 TEST_F(ParticipationTest, ExternalWithLongUserName) {
     std::string longUserName(1000, 'X');
-    Participation p("M007", longUserName, true);
+    Participation p("M007", longUserName, ParticipationType::External);
     EXPECT_TRUE(p.isValid());
     EXPECT_EQ(p.getUserName(), longUserName);
     EXPECT_TRUE(p.getIsExternal());

@@ -67,15 +67,15 @@ void runTestMode() {
     m1->setCateringTrue();
     m2->setCateringTrue();
 
-    data.addParticipation(Participation("M1", "Alice", false), *m1);
-    data.addParticipation(Participation("M1", "Bob", false), *m1);
-    data.addParticipation(Participation("M1", "Carol", true), *m1);
+    data.addParticipation(Participation("M1", "Alice", ParticipationType::Internal), *m1);
+    data.addParticipation(Participation("M1", "Bob", ParticipationType::Internal), *m1);
+    data.addParticipation(Participation("M1", "Carol", ParticipationType::External), *m1);
 
-    data.addParticipation(Participation("M2", "Dave", false), *m2);
-    data.addParticipation(Participation("M2", "Eve", false), *m2);
+    data.addParticipation(Participation("M2", "Dave", ParticipationType::Internal), *m2);
+    data.addParticipation(Participation("M2", "Eve", ParticipationType::Internal), *m2);
 
-    data.addParticipation(Participation("M3", "Gina", false), *m3);
-    data.addParticipation(Participation("M4", "Ivo", false), *m4);
+    data.addParticipation(Participation("M3", "Gina", ParticipationType::Internal), *m3);
+    data.addParticipation(Participation("M4", "Ivo", ParticipationType::Internal), *m4);
 
     OutputManager::getInstance().setDestination(OutputDestination::BOTH, "output.log");
 

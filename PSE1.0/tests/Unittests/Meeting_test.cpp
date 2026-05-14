@@ -227,7 +227,7 @@ TEST_F(MeetingUnitTest, GetTotalParticipantsInitiallyZero) {
 
 TEST_F(MeetingUnitTest, AddInternalParticipant) {
     Meeting m("Label", "M001", testRoom, hf.createValidDate(), MeetingType::Physical);
-    Participation p("M001", "John", false);
+    Participation p("M001", "John", ParticipationType::Internal);
     m.addParticipant(p);
     EXPECT_EQ(m.getInternalCount(), 1);
     EXPECT_EQ(m.getTotalParticipants(), 1);
@@ -235,8 +235,8 @@ TEST_F(MeetingUnitTest, AddInternalParticipant) {
 
 TEST_F(MeetingUnitTest, AddMultipleInternalParticipants) {
     Meeting m("Label", "M001", testRoom, hf.createValidDate(), MeetingType::Physical);
-    Participation p1("M001", "John", false);
-    Participation p2("M001", "Jane", false);
+    Participation p1("M001", "John", ParticipationType::Internal);
+    Participation p2("M001", "Jane", ParticipationType::Internal);
     m.addParticipant(p1);
     m.addParticipant(p2);
     EXPECT_EQ(m.getInternalCount(), 2);
@@ -245,7 +245,7 @@ TEST_F(MeetingUnitTest, AddMultipleInternalParticipants) {
 
 TEST_F(MeetingUnitTest, AddExternalParticipantOnlyToPhysicalWithExternals) {
     Meeting m("External Meeting", "M001", testRoom, hf.createValidDate(), MeetingType::PhysicalWithExternals);
-    Participation p("M001", "External", true);
+    Participation p("M001", "External", ParticipationType::External);
     m.addParticipant(p);
     EXPECT_EQ(m.getExternalCount(), 1);
     EXPECT_EQ(m.getTotalParticipants(), 1);
@@ -253,14 +253,14 @@ TEST_F(MeetingUnitTest, AddExternalParticipantOnlyToPhysicalWithExternals) {
 
 TEST_F(MeetingUnitTest, AddExternalToPhysicalWithoutExternalsDies) {
     Meeting m("Physical Meeting", "M001", testRoom, hf.createValidDate(), MeetingType::Physical);
-    Participation p("M001", "External", true);
+    Participation p("M001", "External", ParticipationType::External);
     EXPECT_DEATH(m.addParticipant(p), ".*");
 }
 
 TEST_F(MeetingUnitTest, MixedInternalAndExternalParticipants) {
     Meeting m("External Meeting", "M001", testRoom, hf.createValidDate(), MeetingType::PhysicalWithExternals);
-    Participation p1("M001", "John", false);
-    Participation p2("M001", "External", true);
+    Participation p1("M001", "John", ParticipationType::Internal);
+    Participation p2("M001", "External", ParticipationType::External);
     m.addParticipant(p1);
     m.addParticipant(p2);
     EXPECT_EQ(m.getInternalCount(), 1);
@@ -270,7 +270,7 @@ TEST_F(MeetingUnitTest, MixedInternalAndExternalParticipants) {
 
 TEST_F(MeetingUnitTest, GetInternalParticipantsVector) {
     Meeting m("Label", "M001", testRoom, hf.createValidDate(), MeetingType::Physical);
-    Participation p("M001", "John", false);
+    Participation p("M001", "John", ParticipationType::Internal);
     m.addParticipant(p);
     const auto& internals = m.getInternalParticipants();
     EXPECT_EQ(internals.size(), 1u);
@@ -279,7 +279,7 @@ TEST_F(MeetingUnitTest, GetInternalParticipantsVector) {
 
 TEST_F(MeetingUnitTest, GetExternalParticipantsVector) {
     Meeting m("External Meeting", "M001", testRoom, hf.createValidDate(), MeetingType::PhysicalWithExternals);
-    Participation p("M001", "External", true);
+    Participation p("M001", "External", ParticipationType::External);
     m.addParticipant(p);
     const auto& externals = m.getExternalParticipants();
     EXPECT_EQ(externals.size(), 1u);
@@ -295,15 +295,15 @@ TEST_F(MeetingUnitTest, CalculateMeetingCO2OnlineNoParticipants) {
 
 TEST_F(MeetingUnitTest, CalculateMeetingCO2OnlineOneParticipant) {
     Meeting m("Online Meeting", "M001", nullptr, hf.createValidDate(), MeetingType::Online);
-    Participation p("M001", "User1", false);
+    Participation p("M001", "User1", ParticipationType::Internal);
     m.addParticipant(p);
     EXPECT_EQ(m.calculateMeetingCO2(), 30);
 }
 
 TEST_F(MeetingUnitTest, CalculateMeetingCO2OnlineMultipleParticipants) {
     Meeting m("Online Meeting", "M001", nullptr, hf.createValidDate(), MeetingType::Online);
-    Participation p1("M001", "User1", false);
-    Participation p2("M001", "User2", false);
+    Participation p1("M001", "User1", ParticipationType::Internal);
+    Participation p2("M001", "User2", ParticipationType::Internal);
     m.addParticipant(p1);
     m.addParticipant(p2);
     EXPECT_EQ(m.calculateMeetingCO2(), 60);
@@ -311,15 +311,15 @@ TEST_F(MeetingUnitTest, CalculateMeetingCO2OnlineMultipleParticipants) {
 
 TEST_F(MeetingUnitTest, CalculateMeetingCO2PhysicalInternalOnly) {
     Meeting m("Physical Meeting", "M001", testRoom, hf.createValidDate(), MeetingType::Physical);
-    Participation p("M001", "User1", false);
+    Participation p("M001", "User1", ParticipationType::Internal);
     m.addParticipant(p);
     EXPECT_EQ(m.calculateMeetingCO2(), 120);
 }
 
 TEST_F(MeetingUnitTest, CalculateMeetingCO2PhysicalMultipleInternal) {
     Meeting m("Physical Meeting", "M001", testRoom, hf.createValidDate(), MeetingType::Physical);
-    Participation p1("M001", "User1", false);
-    Participation p2("M001", "User2", false);
+    Participation p1("M001", "User1", ParticipationType::Internal);
+    Participation p2("M001", "User2", ParticipationType::Internal);
     m.addParticipant(p1);
     m.addParticipant(p2);
     EXPECT_EQ(m.calculateMeetingCO2(), 240);
@@ -327,8 +327,8 @@ TEST_F(MeetingUnitTest, CalculateMeetingCO2PhysicalMultipleInternal) {
 
 TEST_F(MeetingUnitTest, CalculateMeetingCO2PhysicalWithExternals) {
     Meeting m("External Meeting", "M001", testRoom, hf.createValidDate(), MeetingType::PhysicalWithExternals);
-    Participation p1("M001", "Internal", false);
-    Participation p2("M001", "External", true);
+    Participation p1("M001", "Internal", ParticipationType::Internal);
+    Participation p2("M001", "External", ParticipationType::External);
     m.addParticipant(p1);
     m.addParticipant(p2);
     // Internal: 120, External: 1200
@@ -343,7 +343,7 @@ TEST_F(MeetingUnitTest, CalculateCateringCO2NoParticipants) {
 
 TEST_F(MeetingUnitTest, CalculateCateringCO2NoHasCateringFlag) {
     Meeting m("Physical Meeting", "M001", testRoom, hf.createValidDate(), MeetingType::Physical);
-    Participation p("M001", "User1", false);
+    Participation p("M001", "User1", ParticipationType::Internal);
     m.addParticipant(p);
     Catering c("TC", 50);
     EXPECT_EQ(m.calculateCateringCO2(&c), 0);
@@ -351,7 +351,7 @@ TEST_F(MeetingUnitTest, CalculateCateringCO2NoHasCateringFlag) {
 
 TEST_F(MeetingUnitTest, CalculateCateringCO2WithCatering) {
     Meeting m("Physical Meeting", "M001", testRoom, hf.createValidDate(), MeetingType::Physical);
-    Participation p("M001", "User1", false);
+    Participation p("M001", "User1", ParticipationType::Internal);
     m.addParticipant(p);
     m.setCateringTrue();
     Catering c("TC", 50);
@@ -360,8 +360,8 @@ TEST_F(MeetingUnitTest, CalculateCateringCO2WithCatering) {
 
 TEST_F(MeetingUnitTest, CalculateCateringCO2MultipleParticipants) {
     Meeting m("Physical Meeting", "M001", testRoom, hf.createValidDate(), MeetingType::Physical);
-    Participation p1("M001", "User1", false);
-    Participation p2("M001", "User2", false);
+    Participation p1("M001", "User1", ParticipationType::Internal);
+    Participation p2("M001", "User2", ParticipationType::Internal);
     m.addParticipant(p1);
     m.addParticipant(p2);
     m.setCateringTrue();
@@ -371,7 +371,7 @@ TEST_F(MeetingUnitTest, CalculateCateringCO2MultipleParticipants) {
 
 TEST_F(MeetingUnitTest, CalculateCateringCO2OnlineMeetingReturnsZero) {
     Meeting m("Online Meeting", "M001", nullptr, hf.createValidDate(), MeetingType::Online);
-    Participation p("M001", "User1", false);
+    Participation p("M001", "User1", ParticipationType::Internal);
     m.addParticipant(p);
     Catering c("TC", 50);
     EXPECT_EQ(m.calculateCateringCO2(&c), 0);
@@ -385,7 +385,7 @@ TEST_F(MeetingUnitTest, CalculateCateringCostNoParticipants) {
 
 TEST_F(MeetingUnitTest, CalculateCateringCostNoHasCateringFlag) {
     Meeting m("Physical Meeting", "M001", testRoom, hf.createValidDate(), MeetingType::Physical);
-    Participation p("M001", "User1", false);
+    Participation p("M001", "User1", ParticipationType::Internal);
     m.addParticipant(p);
     EXPECT_EQ(m.calculateCateringCost(), 0.0);
 }
@@ -399,7 +399,7 @@ TEST_F(MeetingUnitTest, CalculateCateringCostOnlineMeetingReturnsZero) {
 
 TEST_F(MeetingUnitTest, CreateCO2RecordFields) {
     Meeting m("Physical Meeting", "M001", testRoom, hf.createValidDate(), MeetingType::Physical);
-    Participation p("M001", "User1", false);
+    Participation p("M001", "User1", ParticipationType::Internal);
     m.addParticipant(p);
     m.setCateringTrue();
     Catering c("TC", 50);
@@ -416,7 +416,7 @@ TEST_F(MeetingUnitTest, CreateCO2RecordFields) {
 
 TEST_F(MeetingUnitTest, CreateCO2RecordOnline) {
     Meeting m("Online Meeting", "M001", nullptr, hf.createValidDate(), MeetingType::Online);
-    Participation p("M001", "User1", false);
+    Participation p("M001", "User1", ParticipationType::Internal);
     m.addParticipant(p);
 
     CO2Record rec = m.createCO2Record(nullptr);

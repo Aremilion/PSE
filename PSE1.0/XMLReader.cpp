@@ -211,18 +211,19 @@ void XMLReader::parseMeetingsAndParticipations(TiXmlElement* root, SystemData& s
         string mid  = safeGetText(elem->FirstChildElement("MEETING"));
         string user = safeGetText(elem->FirstChildElement("USER"));
 
-        bool ext = (safeGetText(elem->FirstChildElement("EXTERNAL")) == "true" ||
-                    safeGetText(elem->FirstChildElement("EXTERNAL")) == "1");
+        bool extFlag = (safeGetText(elem->FirstChildElement("EXTERNAL")) == "true" ||
+                        safeGetText(elem->FirstChildElement("EXTERNAL")) == "1");
+        ParticipationType pType = extFlag ? ParticipationType::External : ParticipationType::Internal;
 
         Meeting* meeting = system.findMeetingById(mid);
         if (!meeting) continue;
 
-        if (ext && !meeting->getAllowsExternals()) {
+        if (extFlag && !meeting->getAllowsExternals()) {
             out.print(OutputLevel::ERROR, "External not allowed for meeting '" + mid + "'.");
             continue;
         }
 
-        Participation p(mid, user, ext);
+        Participation p(mid, user, pType);
         if (p.isValid()) system.addParticipation(p, *meeting);
     }
 }
