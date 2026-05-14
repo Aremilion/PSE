@@ -13,10 +13,10 @@ bool Participation::isValid() const{
 }
 Participation::Participation()= default;
 
-Participation::Participation(const string& meetingId, const string& userName , bool isExternal ){
+Participation::Participation(const string& meetingId, const string& userName, ParticipationType type) {
     this->meetingId = HelperFunctie::trim(meetingId);
     this->userName = HelperFunctie::trim(userName);
-    this->isExternal = isExternal;
+    this->type = type;
     ENSURE(isValid(), "All data for participation object should be valid.");
 }
 
@@ -24,13 +24,18 @@ string Participation::getMeetingId() const {
     REQUIRE(isValid(), "Meetingidentifier data should be valid.");
     return meetingId;
 }
+
 string Participation::getUserName() const {
     REQUIRE(isValid(), "Username data should be valid.");
     return userName;
 }
 
-bool Participation::getIsExternal() const {
-    REQUIRE(isValid(), "External data should be valid.");
-    return isExternal;
+ParticipationType Participation::getType() const {
+    REQUIRE(isValid(), "Participation data should be valid.");
+    return type;
 }
 
+bool Participation::getIsExternal() const {
+    REQUIRE(isValid(), "External data should be valid.");
+    return type == ParticipationType::External;
+}

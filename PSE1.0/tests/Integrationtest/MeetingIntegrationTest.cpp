@@ -68,7 +68,7 @@ protected:
 
 TEST_F(MeetingIntegrationTest, ProcessPhysicalMeetingWritesCO2Record) {
     Meeting m("Team Meeting", "M001", testRoom, hf.createValidDate(), MeetingType::Physical);
-    Participation p("M001", "John", false);
+    Participation p("M001", "John", ParticipationType::Internal);
     m.addParticipant(p);
 
     systemData.addMeeting(m);
@@ -83,8 +83,8 @@ TEST_F(MeetingIntegrationTest, ProcessPhysicalMeetingWritesCO2Record) {
 
 TEST_F(MeetingIntegrationTest, ProcessPhysicalMeetingWithMultipleParticipants) {
     Meeting m("Team Meeting", "M002", testRoom, hf.createValidDate(), MeetingType::Physical);
-    Participation p1("M002", "John", false);
-    Participation p2("M002", "Jane", false);
+    Participation p1("M002", "John", ParticipationType::Internal);
+    Participation p2("M002", "Jane", ParticipationType::Internal);
     m.addParticipant(p1);
     m.addParticipant(p2);
 
@@ -100,7 +100,7 @@ TEST_F(MeetingIntegrationTest, ProcessPhysicalMeetingWithMultipleParticipants) {
 
 TEST_F(MeetingIntegrationTest, ProcessPhysicalMeetingMarksRoomOccupied) {
     Meeting m("Team Meeting", "M003", testRoom, hf.createValidDate(), MeetingType::Physical);
-    Participation p("M003", "John", false);
+    Participation p("M003", "John", ParticipationType::Internal);
     m.addParticipant(p);
 
     systemData.addMeeting(m);
@@ -122,7 +122,7 @@ TEST_F(MeetingIntegrationTest, AddSecondMeetingSameRoomSameDateDies) {
 
 TEST_F(MeetingIntegrationTest, ProcessPhysicalMeetingWithCatering) {
     Meeting m("Team Meeting", "M006", testRoom, hf.createValidDate(), MeetingType::Physical);
-    Participation p("M006", "John", false);
+    Participation p("M006", "John", ParticipationType::Internal);
     m.addParticipant(p);
     m.setCateringTrue();
 
@@ -141,7 +141,7 @@ TEST_F(MeetingIntegrationTest, ProcessPhysicalMeetingWithCatering) {
 
 TEST_F(MeetingIntegrationTest, ProcessPhysicalMeetingWithoutCatering) {
     Meeting m("Team Meeting", "M007", testRoom, hf.createValidDate(), MeetingType::Physical);
-    Participation p("M007", "John", false);
+    Participation p("M007", "John", ParticipationType::Internal);
     m.addParticipant(p);
 
     systemData.addMeeting(m);
@@ -159,7 +159,7 @@ TEST_F(MeetingIntegrationTest, ProcessPhysicalMeetingWithoutCatering) {
 
 TEST_F(MeetingIntegrationTest, ProcessOnlineMeetingWritesCO2Record) {
     Meeting m("Online Standup", "M010", nullptr, hf.createValidDate(), MeetingType::Online);
-    Participation p("M010", "Remote User", false);
+    Participation p("M010", "Remote User", ParticipationType::Internal);
     m.addParticipant(p);
 
     systemData.addMeeting(m);
@@ -175,7 +175,7 @@ TEST_F(MeetingIntegrationTest, ProcessOnlineMeetingWritesCO2Record) {
 
 TEST_F(MeetingIntegrationTest, ProcessOnlineMeetingDontOccupyRoom) {
     Meeting m("Online Standup", "M011", nullptr, hf.createValidDate(), MeetingType::Online);
-    Participation p("M011", "Remote User", false);
+    Participation p("M011", "Remote User", ParticipationType::Internal);
     m.addParticipant(p);
 
     systemData.addMeeting(m);
@@ -189,7 +189,7 @@ TEST_F(MeetingIntegrationTest, ProcessOnlineMeetingDontOccupyRoom) {
 
 TEST_F(MeetingIntegrationTest, ProcessOnlineMeetingIgnoresCatering) {
     Meeting m("Online Meeting", "M012", nullptr, hf.createValidDate(), MeetingType::Online);
-    Participation p("M012", "User", false);
+    Participation p("M012", "User", ParticipationType::Internal);
     m.addParticipant(p);
     EXPECT_DEATH(m.setCateringTrue() , "Online meetings cannot have catering"); // Should be ignored for online
 
@@ -204,9 +204,9 @@ TEST_F(MeetingIntegrationTest, ProcessOnlineMeetingIgnoresCatering) {
 
 TEST_F(MeetingIntegrationTest, ProcessOnlineMeetingMultipleParticipants) {
     Meeting m("Online Standup", "M013", nullptr, hf.createValidDate(), MeetingType::Online);
-    Participation p1("M013", "User1", false);
-    Participation p2("M013", "User2", false);
-    Participation p3("M013", "User3", false) ;
+    Participation p1("M013", "User1", ParticipationType::Internal);
+    Participation p2("M013", "User2", ParticipationType::Internal);
+    Participation p3("M013", "User3", ParticipationType::Internal) ;
 
     systemData.addMeeting(m);
     systemData.addParticipation(p1, *systemData.findMeetingById("M013"));
@@ -224,8 +224,8 @@ TEST_F(MeetingIntegrationTest, ProcessOnlineMeetingMultipleParticipants) {
 
 TEST_F(MeetingIntegrationTest, ProcessPhysicalWithExternalsWritesRecord) {
     Meeting m("External Meeting", "M020", testRoom, hf.createValidDate(), MeetingType::PhysicalWithExternals);
-    Participation pInt("M020", "Internal", false);
-    Participation pExt("M020", "External", true);
+    Participation pInt("M020", "Internal", ParticipationType::Internal);
+    Participation pExt("M020", "External", ParticipationType::External);
 
 
     systemData.addMeeting(m);
@@ -241,8 +241,8 @@ TEST_F(MeetingIntegrationTest, ProcessPhysicalWithExternalsWritesRecord) {
 
 TEST_F(MeetingIntegrationTest, ProcessPhysicalWithExternalsCalculatesCO2Correctly) {
     Meeting m("External Meeting", "M021", testRoom, hf.createValidDate(), MeetingType::PhysicalWithExternals);
-    Participation pInt("M021", "Internal", false);
-    Participation pExt("M021", "External", true);
+    Participation pInt("M021", "Internal", ParticipationType::Internal);
+    Participation pExt("M021", "External", ParticipationType::External);
 
     systemData.addMeeting(m);
     systemData.addParticipation(pInt, *systemData.findMeetingById("M021"));
@@ -257,8 +257,8 @@ TEST_F(MeetingIntegrationTest, ProcessPhysicalWithExternalsCalculatesCO2Correctl
 
 TEST_F(MeetingIntegrationTest, ProcessPhysicalWithExternalsCateringCostIncludesBoth) {
     Meeting m("External Meeting", "M022", testRoom, hf.createValidDate(), MeetingType::PhysicalWithExternals);
-    Participation pInt("M022", "Internal", false);
-    Participation pExt("M022", "External", true);
+    Participation pInt("M022", "Internal", ParticipationType::Internal);
+    Participation pExt("M022", "External", ParticipationType::External);
     m.addParticipant(pInt);
     m.addParticipant(pExt);
     m.setCateringTrue();
@@ -280,7 +280,7 @@ TEST_F(MeetingIntegrationTest, ProcessPhysicalWithExternalsCateringCostIncludesB
 
 TEST_F(MeetingIntegrationTest, ProcessCreatesOccupancyRecord) {
     Meeting m("Team Meeting", "M030", testRoom, hf.createValidDate(), MeetingType::Physical);
-    Participation p("M030", "John", false);
+    Participation p("M030", "John", ParticipationType::Internal);
     m.addParticipant(p);
 
     systemData.addMeeting(m);
@@ -296,8 +296,8 @@ TEST_F(MeetingIntegrationTest, ProcessCreatesOccupancyRecord) {
 
 TEST_F(MeetingIntegrationTest, ProcessOccupancyRecordHasCorrectParticipantCount) {
     Meeting m("Team Meeting", "M031", testRoom, hf.createValidDate(), MeetingType::Physical);
-    Participation p1("M031", "User1", false);
-    Participation p2("M031", "User2", false);
+    Participation p1("M031", "User1", ParticipationType::Internal);
+    Participation p2("M031", "User2", ParticipationType::Internal);
     m.addParticipant(p1);
     m.addParticipant(p2);
 
@@ -324,7 +324,7 @@ TEST_F(MeetingIntegrationTest, ProcessPhysicalMeetingWithoutRoomRemoved) {
 
 TEST_F(MeetingIntegrationTest, ProcessUpdatesTotalCO2Emissions) {
     Meeting m("Meeting", "M050", testRoom, hf.createValidDate(), MeetingType::Physical);
-    Participation p("M050", "John", false);
+    Participation p("M050", "John", ParticipationType::Internal);
     m.addParticipant(p);
 
     systemData.addMeeting(m);
@@ -343,8 +343,8 @@ TEST_F(MeetingIntegrationTest, ProcessMultipleMeetingsAddsCO2) {
     Meeting m1("Meeting1", "M051", testRoom, hf.createValidDate(), MeetingType::Online);
     Meeting m2("Meeting2", "M052", testRoom, hf.createDate(2025, 6, 15), MeetingType::Physical);
 
-    Participation p1("M051", "User1", false);
-    Participation p2("M052", "User2", false);
+    Participation p1("M051", "User1", ParticipationType::Internal);
+    Participation p2("M052", "User2", ParticipationType::Internal);
 
     systemData.addMeeting(m1);
     systemData.addMeeting(m2);
@@ -368,9 +368,9 @@ TEST_F(MeetingIntegrationTest, AddParticipationOverRoomCapacityDies) {
     systemData.addRoom(smallRoom);
 
     Meeting m("Meeting", "M060", &smallRoom, hf.createValidDate(), MeetingType::Physical);
-    Participation p1("M060", "User1", false);
-    Participation p2("M060", "User2", false);
-    Participation p3("M060", "User3", false);
+    Participation p1("M060", "User1", ParticipationType::Internal);
+    Participation p2("M060", "User2", ParticipationType::Internal);
+    Participation p3("M060", "User3", ParticipationType::Internal);
 
     systemData.addMeeting(m);
     systemData.addParticipation(p1, *systemData.findMeetingById("M060"));
