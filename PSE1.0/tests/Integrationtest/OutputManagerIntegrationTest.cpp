@@ -22,6 +22,8 @@ TEST_F(OutputManagerIntegrationTest, SetDestinationBothWorks) {
 // Tests: PrintDoesNotCrash, OnlineMeetingMessageDoesNotCrash,
 //        PhysicalMeetingMessageDoesNotCrash, MeetingCannotBeScheduledDoesNotCrash
 TEST_F(OutputManagerIntegrationTest, AllPrintMethodsDoNotCrash) {
+    om.setDestination(OutputDestination::FILE, "/dev/null");
+
     using PrintAction = std::function<void(OutputManager&)>;
     const std::vector<PrintAction> printActions = {
         [](OutputManager& o) { o.print(OutputLevel::INFO, "test message"); },
