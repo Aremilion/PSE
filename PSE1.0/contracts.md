@@ -1,6 +1,6 @@
 # Contracts Lists
 
-Laatste versie: 07/05/2026
+Laatste versie: 13/05/2026
 
 ---
 
@@ -292,6 +292,7 @@ Constructor voor een Meeting .
 - REQUIRE(type == MeetingType::PhysicalWithExternals) - External participants not allowed
 - REQUIRE(isValid()) - Meetingidentifier data should be valid.
 - REQUIRE(m.isValid()) - Meeting must be valid
+- REQUIRE(false) - Room is al geboekt op deze datum
 - REQUIRE(isValid()) - Vectordata should be valid before processing.
 
 **postcondities:**
@@ -595,6 +596,7 @@ Default constructor voor Participation .
 - REQUIRE(isValid()) - Username data should be valid.
 - REQUIRE(isValid()) - External data should be valid.
 - REQUIRE(p.isValid()) - Participation must be valid
+- REQUIRE(m.getTotalParticipants() + 1 <= room->getCapacity()) - Room capacity exceeded
 
 **postcondities:**
 - ENSURE(isValid()) - All data for participation object should be valid.
@@ -614,6 +616,7 @@ Constructor voor Participation .
 - REQUIRE(isValid()) - Username data should be valid.
 - REQUIRE(isValid()) - External data should be valid.
 - REQUIRE(p.isValid()) - Participation must be valid
+- REQUIRE(m.getTotalParticipants() + 1 <= room->getCapacity()) - Room capacity exceeded
 
 **postcondities:**
 - De Participation moet valid zijn.
@@ -958,6 +961,7 @@ Voegt een meeting toe aan het systeem.
 
 **precondities:**
 - REQUIRE(m.isValid()) - Meeting must be valid
+- REQUIRE(false) - Room is al geboekt op deze datum
 
 ---
 
@@ -982,6 +986,7 @@ Voegt een participatie toe aan een meeting.
 
 **precondities:**
 - REQUIRE(p.isValid()) - Participation must be valid
+- REQUIRE(m.getTotalParticipants() + 1 <= room->getCapacity()) - Room capacity exceeded
 
 ---
 

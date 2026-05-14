@@ -1,0 +1,32 @@
+{
+  "totalCO2": 390,
+  "records": [
+    {
+      "meetingId": "Meeting_478463",
+      "isOnline": true,
+      "participants": 1,
+      "meetingCO2": 30,
+      "cateringCO2": 0,
+      "totalCO2": 30,
+      "date": "2026-03-22"
+    },
+    {
+      "meetingId": "Meeting_200",
+      "isOnline": false,
+      "participants": 2,
+      "meetingCO2": 240,
+      "cateringCO2": 0,
+      "totalCO2": 240,
+      "date": "2026-02-10"
+    },
+    {
+      "meetingId": "Meeting_300",
+      "isOnline": false,
+      "participants": 1,
+      "meetingCO2": 120,
+      "cateringCO2": 0,
+      "totalCO2": 120,
+      "date": "2026-06-15"
+    }
+  ]
+}

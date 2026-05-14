@@ -1,0 +1,5 @@
+cmake-build-debug/
+gtest-1.7.0/
+docs/
+tests/actualOutput/
+*.o
