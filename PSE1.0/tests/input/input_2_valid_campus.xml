@@ -1,0 +1,19 @@
+<!-- Test: CampusesAreLoaded -->
+<SYSTEM>
+    <CAMPUS>
+        <NAME>Campus Drie Eiken</NAME>
+        <IDENTIFIER>Campus_CDE</IDENTIFIER>
+    </CAMPUS>
+    <BUILDING>
+        <NAME>Gebouw R</NAME>
+        <IDENTIFIER>CDE_R</IDENTIFIER>
+        <CAMPUS>Campus_CDE</CAMPUS>
+    </BUILDING>
+    <ROOM>
+        <NAME>R.014</NAME>
+        <IDENTIFIER>Room_001</IDENTIFIER>
+        <CAPACITY>30</CAPACITY>
+        <CAMPUS>Campus_CDE</CAMPUS>
+        <BUILDING>CDE_R</BUILDING>
+    </ROOM>
+</SYSTEM>
