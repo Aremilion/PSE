@@ -1,4 +1,0 @@
-## SYSTEM STATUS ##
-
--- CO2 summary --
-Total CO2: 0g

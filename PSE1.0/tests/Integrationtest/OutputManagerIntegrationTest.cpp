@@ -12,11 +12,11 @@ protected:
 };
 
 TEST_F(OutputManagerIntegrationTest, SetDestinationFileDoesNotCrash) {
-    EXPECT_NO_THROW(om.setDestination(OutputDestination::FILE, "log.txt"));
+    EXPECT_NO_THROW(om.setDestination(OutputDestination::FILE, "../tests/actualOutput/log.txt"));
 }
 
 TEST_F(OutputManagerIntegrationTest, SetDestinationBothWorks) {
-    EXPECT_NO_THROW(om.setDestination(OutputDestination::BOTH, "log.txt"));
+    EXPECT_NO_THROW(om.setDestination(OutputDestination::BOTH, "../tests/actualOutput/log.txt"));
 }
 
 // Tests: PrintDoesNotCrash, OnlineMeetingMessageDoesNotCrash,
