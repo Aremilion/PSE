@@ -1,0 +1,5 @@
+## SYSTEM STATUS ##
+
+-- CO2 summary --
+Total CO2: 100g
+- M001: total 100g

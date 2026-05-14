@@ -1,0 +1,15 @@
+## CATERING REPORT ##
+
+-- Campus: Campus_CDE --
+
+[Meeting M001]
+  Room: R001
+  Date: 20/05/2025
+  Participants: 10
+  Cost: €50.00
+
+  Subtotal for Campus_CDE: 1 meetings, 10 participants, €50.00
+
+-- TOTAL --
+Meetings with catering: 1
+Total cost: €50.00
