@@ -1,7 +1,7 @@
 #include <gtest/gtest.h>
-#include "../../Room.h"
-#include "../../Building.h"
-#include "../../Campus.h"
+#include "../../Code/Room.h"
+#include "../../Code/Building.h"
+#include "../../Code/Campus.h"
 
 class RoomUnitTest : public ::testing::Test {
 protected:

@@ -1,4 +1,6 @@
 ## SYSTEM STATUS ##
 
 -- CO2 summary --
-Total CO2: 0g
+Total CO2: 470g
+- M001: total 410g (meeting: 360g, catering: 50g)
+- M002: total 60g

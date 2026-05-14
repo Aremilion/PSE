@@ -1,4 +1,23 @@
 {
-  "totalCO2": 0,
-  "records": []
+  "totalCO2": 470,
+  "records": [
+    {
+      "meetingId": "M001",
+      "isOnline": false,
+      "participants": 3,
+      "meetingCO2": 360,
+      "cateringCO2": 50,
+      "totalCO2": 410,
+      "date": "2026-01-15"
+    },
+    {
+      "meetingId": "M002",
+      "isOnline": true,
+      "participants": 2,
+      "meetingCO2": 60,
+      "cateringCO2": 0,
+      "totalCO2": 60,
+      "date": "2026-01-16"
+    }
+  ]
 }

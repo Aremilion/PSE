@@ -1,5 +1,5 @@
 #include <gtest/gtest.h>
-#include "../../XMLReader.h"
+#include "../../Code/XMLReader.h"
 #include <chrono>
 
 class XMLReaderUnitTest : public ::testing::Test {

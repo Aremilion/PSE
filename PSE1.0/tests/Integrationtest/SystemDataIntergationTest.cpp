@@ -1,15 +1,15 @@
 #include <gtest/gtest.h>
-#include "../../SystemData.h"
-#include "../../Room.h"
-#include "../../Meeting.h"
-#include "../../Participation.h"
-#include "../../DesignByContract.h"
-#include "../../HelperFunctie.h"
-#include "../../Campus.h"
-#include "../../Building.h"
-#include "../../Catering.h"
-#include "../../CO2Record.h"
-#include "../../CateringRecord.h"
+#include "../../Code/SystemData.h"
+#include "../../Code/Room.h"
+#include "../../Code/Meeting.h"
+#include "../../Code/Participation.h"
+#include "../../Code/DesignByContract.h"
+#include "../../Code/HelperFunctie.h"
+#include "../../Code/Campus.h"
+#include "../../Code/Building.h"
+#include "../../Code/Catering.h"
+#include "../../Code/CO2Record.h"
+#include "../../Code/CateringRecord.h"
 
 #include <string>
 #include <chrono>
@@ -23,22 +23,6 @@ protected:
     Campus* campus;
     Building* building;
     HelperFunctie hf;
-
-    static void SetUpTestSuite() {
-        // Create test directories ONCE before all tests run
-        std::filesystem::create_directories("../tests/expectedOutput");
-        std::filesystem::create_directories("../tests/actualOutput");
-
-        // Clear ALL output files from previous test runs
-        std::string actualOutputDir = "../tests/actualOutput";
-        if (std::filesystem::exists(actualOutputDir)) {
-            for (const auto& entry : std::filesystem::directory_iterator(actualOutputDir)) {
-                if (entry.is_regular_file()) {
-                    std::filesystem::remove(entry.path());
-                }
-            }
-        }
-    }
 
     void SetUp() override {
         campus = new Campus("Campus Drie Eiken", "Campus_CDE");

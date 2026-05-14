@@ -14,24 +14,23 @@ link_directories(./gtest/lib)
 # =========================
 
 set(CORE_SOURCES
-        Room.cpp
-        Meeting.cpp
-        Participation.cpp
-        XMLReader.cpp
-        SystemData.cpp
-        HelperFunctie.cpp
-        Campus.cpp
-        Building.cpp
-        Renovation.cpp
-        Catering.cpp
-        OutputManager.cpp
-        WriteReport.cpp
+        Code/Room.cpp
+        Code/Meeting.cpp
+        Code/Participation.cpp
+        Code/XMLReader.cpp
+        Code/SystemData.cpp
+        Code/HelperFunctie.cpp
+        Code/Campus.cpp
+        Code/Building.cpp
+        Code/Renovation.cpp
+        Code/Catering.cpp
+        Code/OutputManager.cpp
+        Code/WriteReport.cpp
 
-
-        XMLparser/tinyxml.cpp
-        XMLparser/tinyxmlparser.cpp
-        XMLparser/tinyxmlerror.cpp
-        XMLparser/tinystr.cpp
+        Code/XMLparser/tinyxml.cpp
+        Code/XMLparser/tinyxmlparser.cpp
+        Code/XMLparser/tinyxmlerror.cpp
+        Code/XMLparser/tinystr.cpp
 )
 
 # =========================
@@ -40,7 +39,7 @@ set(CORE_SOURCES
 
 add_executable(release_target
         ${CORE_SOURCES}
-        main.cpp
+        Code/main.cpp
 )
 
 # =========================
@@ -113,7 +112,7 @@ file(COPY ${CMAKE_SOURCE_DIR}/tests/expectedOutput
 # CONTRACT GENERATOR
 # =========================
 
-add_executable(generate_contracts generate_contracts.cpp)
+add_executable(generate_contracts Code/generate_contracts.cpp)
 target_compile_features(generate_contracts PRIVATE cxx_std_20)
 
 add_custom_target(contracts

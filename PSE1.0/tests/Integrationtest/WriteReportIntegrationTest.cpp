@@ -1,8 +1,13 @@
 #include <gtest/gtest.h>
-#include "../../WriteReport.h"
-#include "../../Meeting.h"
-#include "../../Room.h"
-#include "../../HelperFunctie.h"
+#include "../../Code/WriteReport.h"
+#include "../../Code/Meeting.h"
+#include "../../Code/Room.h"
+#include "../../Code/Campus.h"
+#include "../../Code/Building.h"
+#include "../../Code/Participation.h"
+#include "../../Code/CO2Record.h"
+#include "../../Code/CateringRecord.h"
+#include "../../Code/HelperFunctie.h"
 
 #include <fstream>
 #include <sstream>
@@ -12,27 +17,47 @@ class WriteReportIntegrationTest : public ::testing::Test {
 protected:
     WriteReport writer;
 
-    static void SetUpTestSuite() {
-        // Create test directories ONCE before all tests run
-        std::filesystem::create_directories("../tests/expectedOutput");
-        std::filesystem::create_directories("../tests/actualOutput");
+    Campus   campus  {"Test Campus", "GB"};
+    Building building{"Test Building", "B1", &campus};
+    Room     room1   {"Room 1", "R001", 10, &building, &campus};
 
-        // Clear ALL output files from previous test runs
-        std::string actualOutputDir = "../tests/actualOutput";
-        if (std::filesystem::exists(actualOutputDir)) {
-            for (const auto& entry : std::filesystem::directory_iterator(actualOutputDir)) {
-                if (entry.is_regular_file()) {
-                    std::filesystem::remove(entry.path());
-                }
-            }
-        }
+    static std::chrono::year_month_day d1() {
+        return std::chrono::year_month_day{std::chrono::year{2026}, std::chrono::January, std::chrono::day{15}};
+    }
+    static std::chrono::year_month_day d2() {
+        return std::chrono::year_month_day{std::chrono::year{2026}, std::chrono::January, std::chrono::day{16}};
     }
 
-    void SetUp() override {
+    std::vector<CO2Record> buildCO2() const {
+        return {
+            {"M001", "R001", false, 3, 360, 50, 410, d1()},
+            {"M002", "",     true,  2,  60,  0,  60, d2()}
+        };
     }
 
-    void TearDown() override {
+    std::vector<CateringRecord> buildCatering() const {
+        return {
+            {"M001", "R001", "GB", d1(), 3, 31.77, 0}
+        };
     }
+
+    void buildStatusData(std::vector<Meeting>& meetings,
+                         std::vector<Room>& rooms,
+                         std::vector<CO2Record>& co2) {
+        Meeting m1("Meeting A", "M001", nullptr, d1(), MeetingType::Online);
+        m1.addParticipant(Participation("M001", "Alice", ParticipationType::Internal));
+        m1.addParticipant(Participation("M001", "Bob",   ParticipationType::Internal));
+
+        Meeting m2("Meeting B", "M002", &room1, d2(), MeetingType::Physical);
+        m2.addParticipant(Participation("M002", "Carol", ParticipationType::Internal));
+
+        meetings = {m1, m2};
+        rooms    = {room1};
+        co2      = buildCO2();
+    }
+
+    void SetUp() override {}
+    void TearDown() override {}
 
     std::string readFile(const std::string& path) {
         std::ifstream f(path);
@@ -43,16 +68,15 @@ protected:
     }
 };
 
-/**
- * Tests that the status report matches the expected output
- */
+/* ─── TXT ────────────────────────────────────────────────────────────────── */
+
 TEST_F(WriteReportIntegrationTest, StatusReportMatchesExpected) {
-    std::vector<Meeting> meetings;
-    std::vector<Room> rooms;
-    std::vector<CO2Record> co2;
+    std::vector<Meeting>       meetings;
+    std::vector<Room>          rooms;
+    std::vector<CO2Record>     co2;
+    buildStatusData(meetings, rooms, co2);
 
     std::string out = "../tests/actualOutput/status_report_actual.txt";
-
     writer.writeStatusReport(out, meetings, rooms, co2);
 
     EXPECT_TRUE(HelperFunctie::FileExists(out));
@@ -60,14 +84,9 @@ TEST_F(WriteReportIntegrationTest, StatusReportMatchesExpected) {
     EXPECT_TRUE(HelperFunctie::FileCompare(out, "../tests/expectedOutput/output_1_statusReport.txt"));
 }
 
-/**
- * Tests that the CO2 report matches the expected output
- */
 TEST_F(WriteReportIntegrationTest, CO2ReportMatchesExpected) {
-    std::vector<CO2Record> co2;
-
+    auto co2 = buildCO2();
     std::string out = "../tests/actualOutput/co2_report_actual.txt";
-
     writer.writeCO2Report(out, co2);
 
     EXPECT_TRUE(HelperFunctie::FileExists(out));
@@ -75,14 +94,9 @@ TEST_F(WriteReportIntegrationTest, CO2ReportMatchesExpected) {
     EXPECT_TRUE(HelperFunctie::FileCompare(out, "../tests/expectedOutput/output_2_co2Report.txt"));
 }
 
-/**
- * Tests that the catering report matches the expected output
- */
 TEST_F(WriteReportIntegrationTest, CateringReportMatchesExpected) {
-    std::vector<CateringRecord> cat;
-
+    auto cat = buildCatering();
     std::string out = "../tests/actualOutput/catering_report_actual.txt";
-
     writer.writeCateringReport(out, cat);
 
     EXPECT_TRUE(HelperFunctie::FileExists(out));
@@ -93,9 +107,10 @@ TEST_F(WriteReportIntegrationTest, CateringReportMatchesExpected) {
 /* ─── HTML ──────────────────────────────────────────────────────────────── */
 
 TEST_F(WriteReportIntegrationTest, StatusReportHTMLMatchesExpected) {
-    std::vector<Meeting> meetings;
-    std::vector<Room> rooms;
-    std::vector<CO2Record> co2;
+    std::vector<Meeting>       meetings;
+    std::vector<Room>          rooms;
+    std::vector<CO2Record>     co2;
+    buildStatusData(meetings, rooms, co2);
 
     std::string out = "../tests/actualOutput/status_report_actual.html";
     writer.writeStatusReport(out, meetings, rooms, co2, OutputFormat::HTML);
@@ -106,8 +121,7 @@ TEST_F(WriteReportIntegrationTest, StatusReportHTMLMatchesExpected) {
 }
 
 TEST_F(WriteReportIntegrationTest, CO2ReportHTMLMatchesExpected) {
-    std::vector<CO2Record> co2;
-
+    auto co2 = buildCO2();
     std::string out = "../tests/actualOutput/co2_report_actual.html";
     writer.writeCO2Report(out, co2, OutputFormat::HTML);
 
@@ -117,8 +131,7 @@ TEST_F(WriteReportIntegrationTest, CO2ReportHTMLMatchesExpected) {
 }
 
 TEST_F(WriteReportIntegrationTest, CateringReportHTMLMatchesExpected) {
-    std::vector<CateringRecord> cat;
-
+    auto cat = buildCatering();
     std::string out = "../tests/actualOutput/catering_report_actual.html";
     writer.writeCateringReport(out, cat, OutputFormat::HTML);
 
@@ -130,9 +143,10 @@ TEST_F(WriteReportIntegrationTest, CateringReportHTMLMatchesExpected) {
 /* ─── JSON ──────────────────────────────────────────────────────────────── */
 
 TEST_F(WriteReportIntegrationTest, StatusReportJSONMatchesExpected) {
-    std::vector<Meeting> meetings;
-    std::vector<Room> rooms;
-    std::vector<CO2Record> co2;
+    std::vector<Meeting>       meetings;
+    std::vector<Room>          rooms;
+    std::vector<CO2Record>     co2;
+    buildStatusData(meetings, rooms, co2);
 
     std::string out = "../tests/actualOutput/status_report_actual.json";
     writer.writeStatusReport(out, meetings, rooms, co2, OutputFormat::JSON);
@@ -143,8 +157,7 @@ TEST_F(WriteReportIntegrationTest, StatusReportJSONMatchesExpected) {
 }
 
 TEST_F(WriteReportIntegrationTest, CO2ReportJSONMatchesExpected) {
-    std::vector<CO2Record> co2;
-
+    auto co2 = buildCO2();
     std::string out = "../tests/actualOutput/co2_report_actual.json";
     writer.writeCO2Report(out, co2, OutputFormat::JSON);
 
@@ -154,8 +167,7 @@ TEST_F(WriteReportIntegrationTest, CO2ReportJSONMatchesExpected) {
 }
 
 TEST_F(WriteReportIntegrationTest, CateringReportJSONMatchesExpected) {
-    std::vector<CateringRecord> cat;
-
+    auto cat = buildCatering();
     std::string out = "../tests/actualOutput/catering_report_actual.json";
     writer.writeCateringReport(out, cat, OutputFormat::JSON);
 
@@ -166,9 +178,6 @@ TEST_F(WriteReportIntegrationTest, CateringReportJSONMatchesExpected) {
 
 /* ─────────────────────────────────────────────────────────────────────────── */
 
-/**
- * Tests that empty filename validation fails
- */
 TEST_F(WriteReportIntegrationTest, EmptyFilenameFails) {
     EXPECT_FALSE(writer.isValid(""));
 }

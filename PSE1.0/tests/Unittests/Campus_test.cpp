@@ -1,5 +1,5 @@
 #include <gtest/gtest.h>
-#include "../../Campus.h"
+#include "../../Code/Campus.h"
 
 class CampusTest : public ::testing::Test {};
 

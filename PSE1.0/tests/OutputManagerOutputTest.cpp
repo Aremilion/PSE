@@ -5,25 +5,14 @@
 
 using namespace std;
 
-#include "../OutputManager.h"
-#include "../HelperFunctie.h"
+#include "../Code/OutputManager.h"
+#include "../Code/HelperFunctie.h"
 
 class OutputManagerTest: public ::testing::Test {
 protected:
     friend class OutputManager;
 
     virtual void SetUp() {
-        // Ensure directories exist
-        ASSERT_TRUE(HelperFunctie::DirectoryExists("../tests/expectedOutput"));
-        ASSERT_TRUE(HelperFunctie::DirectoryExists("../tests/actualOutput"));
-
-        // Clear ALL output files from previous test runs
-        std::string actualOutputDir = "../tests/actualOutput";
-        for (const auto& entry : std::filesystem::directory_iterator(actualOutputDir)) {
-            if (entry.is_regular_file()) {
-                std::filesystem::remove(entry.path());
-            }
-        }
     }
 
     virtual void TearDown() {

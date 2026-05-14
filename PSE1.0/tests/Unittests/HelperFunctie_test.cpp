@@ -1,7 +1,7 @@
 #include <gtest/gtest.h>
-#include "../../HelperFunctie.h"
-#include "../../Meeting.h"
-#include "../../Room.h"
+#include "../../Code/HelperFunctie.h"
+#include "../../Code/Meeting.h"
+#include "../../Code/Room.h"
 
 class HelperFunctieTest : public ::testing::Test {
 protected:

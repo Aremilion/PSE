@@ -1,6 +1,6 @@
 #include <gtest/gtest.h>
-#include "../../Participation.h"
-#include "../../HelperFunctie.h"
+#include "../../Code/Participation.h"
+#include "../../Code/HelperFunctie.h"
 
 #include <string>
 

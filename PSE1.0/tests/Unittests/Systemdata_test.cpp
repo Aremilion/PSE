@@ -1,12 +1,12 @@
 #include <gtest/gtest.h>
-#include "../../SystemData.h"
-#include "../../Room.h"
-#include "../../Meeting.h"
-#include "../../Participation.h"
-#include "../../DesignByContract.h"
-#include "../../HelperFunctie.h"
-#include "../../Campus.h"
-#include "../../Building.h"
+#include "../../Code/SystemData.h"
+#include "../../Code/Room.h"
+#include "../../Code/Meeting.h"
+#include "../../Code/Participation.h"
+#include "../../Code/DesignByContract.h"
+#include "../../Code/HelperFunctie.h"
+#include "../../Code/Campus.h"
+#include "../../Code/Building.h"
 
 #include <string>
 #include <chrono>

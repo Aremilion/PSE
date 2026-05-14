@@ -1,4 +1,4 @@
-#include "../..//Building.h"
+#include "../../Code//Building.h"
 #include <gtest/gtest.h>
 
 class BuildingTest : public ::testing::Test {

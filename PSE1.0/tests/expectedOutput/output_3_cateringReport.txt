@@ -1,5 +1,15 @@
 ## CATERING REPORT ##
 
+-- Campus: GB --
+
+[Meeting M001]
+  Room: R001
+  Date: 15/01/2026
+  Participants: 3
+  Cost: €31.77
+
+  Subtotal for GB: 1 meetings, 3 participants, €31.77
+
 -- TOTAL --
-Meetings with catering: 0
-Total cost: €0.00
+Meetings with catering: 1
+Total cost: €31.77

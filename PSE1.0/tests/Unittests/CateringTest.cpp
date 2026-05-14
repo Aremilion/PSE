@@ -1,5 +1,5 @@
 #include <gtest/gtest.h>
-#include "../../Catering.h"
+#include "../../Code/Catering.h"
 
 class CateringUnitTest : public ::testing::Test {
 protected:

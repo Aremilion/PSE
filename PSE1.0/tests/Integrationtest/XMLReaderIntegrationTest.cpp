@@ -1,10 +1,10 @@
 #include <gtest/gtest.h>
-#include "../../XMLReader.h"
-#include "../../SystemData.h"
-#include "../../Campus.h"
-#include "../../Building.h"
-#include "../../Room.h"
-#include "../../Catering.h"
+#include "../../Code/XMLReader.h"
+#include "../../Code/SystemData.h"
+#include "../../Code/Campus.h"
+#include "../../Code/Building.h"
+#include "../../Code/Room.h"
+#include "../../Code/Catering.h"
 #include <chrono>
 
 class XMLReaderIntegrationTest : public ::testing::Test {

@@ -1,8 +1,8 @@
 #include <gtest/gtest.h>
-#include "../../Room.h"
-#include "../../Building.h"
-#include "../../Campus.h"
-#include "../../Renovation.h"
+#include "../../Code/Room.h"
+#include "../../Code/Building.h"
+#include "../../Code/Campus.h"
+#include "../../Code/Renovation.h"
 
 #include <chrono>
 

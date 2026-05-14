@@ -1,10 +1,10 @@
 #include <gtest/gtest.h>
-#include "../../Meeting.h"
-#include "../../Campus.h"
-#include "../../Building.h"
-#include "../../Room.h"
-#include "../../HelperFunctie.h"
-#include "../../CO2Record.h"
+#include "../../Code/Meeting.h"
+#include "../../Code/Campus.h"
+#include "../../Code/Building.h"
+#include "../../Code/Room.h"
+#include "../../Code/HelperFunctie.h"
+#include "../../Code/CO2Record.h"
 #include <chrono>
 #include <string>
 

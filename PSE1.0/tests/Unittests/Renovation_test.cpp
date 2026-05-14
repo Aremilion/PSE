@@ -1,6 +1,6 @@
 #include <gtest/gtest.h>
-#include "../../Renovation.h"
-#include "../../HelperFunctie.h"
+#include "../../Code/Renovation.h"
+#include "../../Code/HelperFunctie.h"
 
 #include <string>
 #include <chrono>

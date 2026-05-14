@@ -1,5 +1,5 @@
 #include <gtest/gtest.h>
-#include "../../WriteReport.h"
+#include "../../Code/WriteReport.h"
 
 class WriteReportUnitTest : public ::testing::Test {
 protected:
