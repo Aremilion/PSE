@@ -6,7 +6,6 @@
 #include <set>
 #include "DesignByContract.h"
 #include "HelperFunctie.h"
-#include "OutputManager.h"
 #include "WriteReport.h"
 
 using namespace std;
@@ -93,18 +92,8 @@ void SystemData::addRoom(const Room& r) {
 void SystemData::addMeeting(const Meeting& m) {
     REQUIRE(m.isValid(), "Meeting must be valid");
 
-    // Voor fysieke meetings: dezelfde (room, date) combinatie mag maar 1x
-    // voorkomen. Online meetings hebben geen room, dus geen check nodig.
-    if (!m.getIsOnline() && m.getRoom() != nullptr) {
-        const string roomId = m.getRoom()->getIdentifier();
-        for (const auto& existing : meetings) {
-            if (!existing.getIsOnline()
-                && existing.getRoom() != nullptr
-                && existing.getRoom()->getIdentifier() == roomId
-                && existing.getDate() == m.getDate()) {
-                REQUIRE(false, "Room is al geboekt op deze datum");
-            }
-        }
+    for (const auto& existing : meetings) {
+        REQUIRE(!m.conflictsWith(existing), "Room is al geboekt op deze datum");
     }
 
     meetings.push_back(m);
@@ -172,16 +161,16 @@ void SystemData::addRenovation(const Renovation& r) {
     room->addRenovation(r);
 }
 
-void SystemData::processMeetings() {
-    REQUIRE(isValid() , "Vectordata should be valid before processing.") ;
+void SystemData::processMeetings(OutputWriter* out) {
+    REQUIRE(isValid(), "Vectordata should be valid before processing.");
+    REQUIRE(out != nullptr, "OutputWriter cannot be null");
 
-    OutputManager::getInstance().print(OutputLevel::INFO,
-                                       "Starting meeting processing...");
+    out->print(OutputLevel::INFO, "Starting meeting processing...");
 
     std::unordered_set<std::string> occupiedRooms;
 
     for (auto it = meetings.begin(); it != meetings.end(); ) {
-        Meeting::ProcessResult result = it->process(this, occupiedRooms);
+        Meeting::ProcessResult result = it->process(this, occupiedRooms, out);
 
         if (result.shouldRemove) {
             it = meetings.erase(it);
@@ -190,8 +179,7 @@ void SystemData::processMeetings() {
         }
     }
 
-    OutputManager::getInstance().print(OutputLevel::INFO,
-                                       "Meeting processing completed.");
+    out->print(OutputLevel::INFO, "Meeting processing completed.");
 }
 
 void SystemData::addCO2Record(const CO2Record& rec) {
@@ -228,17 +216,17 @@ void SystemData::addCateringRecord(const CateringRecord& rec) {
     cateringRecords.push_back(rec);
 }
 
-bool SystemData::writeStatusReport(const string& filename, OutputFormat format) {
-    REQUIRE(!filename.empty(), "Filename cannot be empty");
-    return writeReport.writeStatusReport(filename, meetings, rooms, co2Records, format);
+bool SystemData::writeStatusReport(OutputWriter* output) {
+    REQUIRE(output != nullptr, "OutputWriter cannot be null");
+    return writeReport.writeStatusReport(meetings, rooms, co2Records, output);
 }
 
-bool SystemData::writeCateringFile(const string& filename, OutputFormat format) {
-    REQUIRE(!filename.empty(), "Filename cannot be empty");
-    return writeReport.writeCateringReport(filename, cateringRecords, format);
+bool SystemData::writeCateringFile(OutputWriter* output) {
+    REQUIRE(output != nullptr, "OutputWriter cannot be null");
+    return writeReport.writeCateringReport(cateringRecords, output);
 }
 
-bool SystemData::writeCO2File(const string& filename, OutputFormat format) {
-    REQUIRE(!filename.empty(), "Filename cannot be empty");
-    return writeReport.writeCO2Report(filename, co2Records, format);
+bool SystemData::writeCO2File(OutputWriter* output) {
+    REQUIRE(output != nullptr, "OutputWriter cannot be null");
+    return writeReport.writeCO2Report(co2Records, output);
 }

@@ -7,6 +7,7 @@
 #include "../../Code/HelperFunctie.h"
 #include "../../Code/Campus.h"
 #include "../../Code/Building.h"
+#include "../../Code/output/ConsoleOutputWriter.h"
 
 #include <string>
 #include <chrono>
@@ -17,6 +18,7 @@ protected:
     Campus* campus;
     Building* building;
     HelperFunctie hf;
+    ConsoleOutputWriter consoleOut;
 
     void SetUp() override {
         campus   = new Campus("Campus Drie Eiken", "Campus_CDE");
@@ -207,7 +209,7 @@ TEST_F(SystemDataUnitTest, OccupancyRecordedAfterProcessing) {
     addBasicRoom("R001", 10);
     addBasicMeeting("M001", "R001");
 
-    sys.processMeetings();
+    sys.processMeetings(&consoleOut);
 
     EXPECT_EQ(sys.getOccupancyRecords().size(), 1u);
 }
@@ -221,7 +223,7 @@ TEST_F(SystemDataUnitTest, OccupancyRateCorrect) {
     sys.addParticipation(Participation("M001", "Alice", ParticipationType::Internal), *mp);
     sys.addParticipation(Participation("M001", "Bob", ParticipationType::Internal), *mp);
 
-    sys.processMeetings();
+    sys.processMeetings(&consoleOut);
 
     EXPECT_DOUBLE_EQ(sys.getOccupancyRate(*mp), 20.0);
 }

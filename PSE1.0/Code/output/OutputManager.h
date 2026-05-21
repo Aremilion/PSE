@@ -5,15 +5,7 @@
 #include <memory>
 #include <vector>
 
-/**
- * @enum OutputLevel
- * @brief Bepaalt het niveau van output (INFO, WARNING, ERROR).
- */
-enum class OutputLevel {
-    INFO,
-    WARNING,
-    ERROR
-};
+#include "OutputWriter.h"
 
 /**
  * @enum OutputDestination

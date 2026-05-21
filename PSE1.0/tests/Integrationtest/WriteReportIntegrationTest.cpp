@@ -1,5 +1,8 @@
 #include <gtest/gtest.h>
-#include "../../Code/WriteReport.h"
+#include "../../Code/output/WriteReport.h"
+#include "../../Code/output/TxtOutputWriter.h"
+#include "../../Code/output/HtmlOutputWriter.h"
+#include "../../Code/output/JsonOutputWriter.h"
 #include "../../Code/Meeting.h"
 #include "../../Code/Room.h"
 #include "../../Code/Campus.h"
@@ -15,7 +18,7 @@
 
 class WriteReportIntegrationTest : public ::testing::Test {
 protected:
-    WriteReport writer;
+    WriteReport report;
 
     Campus   campus  {"Test Campus", "GB"};
     Building building{"Test Building", "B1", &campus};
@@ -58,26 +61,18 @@ protected:
 
     void SetUp() override {}
     void TearDown() override {}
-
-    std::string readFile(const std::string& path) {
-        std::ifstream f(path);
-        if (!f.is_open()) return "";
-        std::stringstream s;
-        s << f.rdbuf();
-        return s.str();
-    }
 };
 
 /* ─── TXT ────────────────────────────────────────────────────────────────── */
 
 TEST_F(WriteReportIntegrationTest, StatusReportMatchesExpected) {
-    std::vector<Meeting>       meetings;
-    std::vector<Room>          rooms;
-    std::vector<CO2Record>     co2;
+    std::vector<Meeting>   meetings;
+    std::vector<Room>      rooms;
+    std::vector<CO2Record> co2;
     buildStatusData(meetings, rooms, co2);
 
     std::string out = "../tests/actualOutput/status_report_actual.txt";
-    writer.writeStatusReport(out, meetings, rooms, co2);
+    { TxtOutputWriter w(out); report.writeStatusReport(meetings, rooms, co2, &w); }
 
     EXPECT_TRUE(HelperFunctie::FileExists(out));
     EXPECT_FALSE(HelperFunctie::FileIsEmpty(out));
@@ -87,7 +82,7 @@ TEST_F(WriteReportIntegrationTest, StatusReportMatchesExpected) {
 TEST_F(WriteReportIntegrationTest, CO2ReportMatchesExpected) {
     auto co2 = buildCO2();
     std::string out = "../tests/actualOutput/co2_report_actual.txt";
-    writer.writeCO2Report(out, co2);
+    { TxtOutputWriter w(out); report.writeCO2Report(co2, &w); }
 
     EXPECT_TRUE(HelperFunctie::FileExists(out));
     EXPECT_FALSE(HelperFunctie::FileIsEmpty(out));
@@ -97,7 +92,7 @@ TEST_F(WriteReportIntegrationTest, CO2ReportMatchesExpected) {
 TEST_F(WriteReportIntegrationTest, CateringReportMatchesExpected) {
     auto cat = buildCatering();
     std::string out = "../tests/actualOutput/catering_report_actual.txt";
-    writer.writeCateringReport(out, cat);
+    { TxtOutputWriter w(out); report.writeCateringReport(cat, &w); }
 
     EXPECT_TRUE(HelperFunctie::FileExists(out));
     EXPECT_FALSE(HelperFunctie::FileIsEmpty(out));
@@ -107,13 +102,13 @@ TEST_F(WriteReportIntegrationTest, CateringReportMatchesExpected) {
 /* ─── HTML ──────────────────────────────────────────────────────────────── */
 
 TEST_F(WriteReportIntegrationTest, StatusReportHTMLMatchesExpected) {
-    std::vector<Meeting>       meetings;
-    std::vector<Room>          rooms;
-    std::vector<CO2Record>     co2;
+    std::vector<Meeting>   meetings;
+    std::vector<Room>      rooms;
+    std::vector<CO2Record> co2;
     buildStatusData(meetings, rooms, co2);
 
     std::string out = "../tests/actualOutput/status_report_actual.html";
-    writer.writeStatusReport(out, meetings, rooms, co2, OutputFormat::HTML);
+    { HtmlOutputWriter w(out); report.writeStatusReport(meetings, rooms, co2, &w); }
 
     EXPECT_TRUE(HelperFunctie::FileExists(out));
     EXPECT_FALSE(HelperFunctie::FileIsEmpty(out));
@@ -123,7 +118,7 @@ TEST_F(WriteReportIntegrationTest, StatusReportHTMLMatchesExpected) {
 TEST_F(WriteReportIntegrationTest, CO2ReportHTMLMatchesExpected) {
     auto co2 = buildCO2();
     std::string out = "../tests/actualOutput/co2_report_actual.html";
-    writer.writeCO2Report(out, co2, OutputFormat::HTML);
+    { HtmlOutputWriter w(out); report.writeCO2Report(co2, &w); }
 
     EXPECT_TRUE(HelperFunctie::FileExists(out));
     EXPECT_FALSE(HelperFunctie::FileIsEmpty(out));
@@ -133,7 +128,7 @@ TEST_F(WriteReportIntegrationTest, CO2ReportHTMLMatchesExpected) {
 TEST_F(WriteReportIntegrationTest, CateringReportHTMLMatchesExpected) {
     auto cat = buildCatering();
     std::string out = "../tests/actualOutput/catering_report_actual.html";
-    writer.writeCateringReport(out, cat, OutputFormat::HTML);
+    { HtmlOutputWriter w(out); report.writeCateringReport(cat, &w); }
 
     EXPECT_TRUE(HelperFunctie::FileExists(out));
     EXPECT_FALSE(HelperFunctie::FileIsEmpty(out));
@@ -143,13 +138,13 @@ TEST_F(WriteReportIntegrationTest, CateringReportHTMLMatchesExpected) {
 /* ─── JSON ──────────────────────────────────────────────────────────────── */
 
 TEST_F(WriteReportIntegrationTest, StatusReportJSONMatchesExpected) {
-    std::vector<Meeting>       meetings;
-    std::vector<Room>          rooms;
-    std::vector<CO2Record>     co2;
+    std::vector<Meeting>   meetings;
+    std::vector<Room>      rooms;
+    std::vector<CO2Record> co2;
     buildStatusData(meetings, rooms, co2);
 
     std::string out = "../tests/actualOutput/status_report_actual.json";
-    writer.writeStatusReport(out, meetings, rooms, co2, OutputFormat::JSON);
+    { JsonOutputWriter w(out); report.writeStatusReport(meetings, rooms, co2, &w); }
 
     EXPECT_TRUE(HelperFunctie::FileExists(out));
     EXPECT_FALSE(HelperFunctie::FileIsEmpty(out));
@@ -159,7 +154,7 @@ TEST_F(WriteReportIntegrationTest, StatusReportJSONMatchesExpected) {
 TEST_F(WriteReportIntegrationTest, CO2ReportJSONMatchesExpected) {
     auto co2 = buildCO2();
     std::string out = "../tests/actualOutput/co2_report_actual.json";
-    writer.writeCO2Report(out, co2, OutputFormat::JSON);
+    { JsonOutputWriter w(out); report.writeCO2Report(co2, &w); }
 
     EXPECT_TRUE(HelperFunctie::FileExists(out));
     EXPECT_FALSE(HelperFunctie::FileIsEmpty(out));
@@ -169,7 +164,7 @@ TEST_F(WriteReportIntegrationTest, CO2ReportJSONMatchesExpected) {
 TEST_F(WriteReportIntegrationTest, CateringReportJSONMatchesExpected) {
     auto cat = buildCatering();
     std::string out = "../tests/actualOutput/catering_report_actual.json";
-    writer.writeCateringReport(out, cat, OutputFormat::JSON);
+    { JsonOutputWriter w(out); report.writeCateringReport(cat, &w); }
 
     EXPECT_TRUE(HelperFunctie::FileExists(out));
     EXPECT_FALSE(HelperFunctie::FileIsEmpty(out));
@@ -178,6 +173,6 @@ TEST_F(WriteReportIntegrationTest, CateringReportJSONMatchesExpected) {
 
 /* ─────────────────────────────────────────────────────────────────────────── */
 
-TEST_F(WriteReportIntegrationTest, EmptyFilenameFails) {
-    EXPECT_FALSE(writer.isValid(""));
+TEST_F(WriteReportIntegrationTest, NullWriterAsserts) {
+    EXPECT_DEATH(report.writeStatusReport({}, {}, {}, nullptr), ".*");
 }

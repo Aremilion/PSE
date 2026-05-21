@@ -5,7 +5,7 @@
 
 using namespace std;
 
-#include "../Code/OutputManager.h"
+#include "../Code/output/OutputManager.h"
 #include "../Code/HelperFunctie.h"
 
 class OutputManagerTest: public ::testing::Test {

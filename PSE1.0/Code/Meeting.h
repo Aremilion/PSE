@@ -7,6 +7,7 @@
 
 #include "Participation.h"
 #include "Catering.h"
+#include "OutputWriter.h"
 
 class Room;
 class SystemData;
@@ -119,6 +120,19 @@ public:
     [[nodiscard]] bool getIsOnline() const;
 
     /**
+     * @brief Geeft een label voor de locatie van de meeting.
+     * @return "online" voor online meetings, anders de room identifier (of "unknown").
+     */
+    [[nodiscard]] std::string getLocationLabel() const;
+
+    /**
+     * @brief Controleert of deze meeting een zaalconflict heeft met een andere meeting.
+     * @param other De meeting om mee te vergelijken.
+     * @return true als beide fysiek zijn, dezelfde zaal gebruiken en op dezelfde datum plaatsvinden.
+     */
+    [[nodiscard]] bool conflictsWith(const Meeting& other) const;
+
+    /**
      * @brief Controleert of externen toegelaten zijn.
      * @return true indien externen mogen deelnemen.
      */
@@ -206,9 +220,11 @@ public:
     /**
      * @brief Verwerkt de meeting in het systeem.
      * @param systemData Pointer naar het systeem.
-     * @param occupied Set van reeds bezette ruimtes.
+     * @param occupied   Set van reeds bezette ruimtes.
+     * @param out        OutputWriter voor proceslogging.
      * @return ProcessResult met info of meeting verwijderd moet worden.
      */
-    ProcessResult process(SystemData *systemData,
-                          unordered_set<std::string> &occupied);
+    ProcessResult process(SystemData* systemData,
+                          std::unordered_set<std::string>& occupied,
+                          OutputWriter* out);
 };

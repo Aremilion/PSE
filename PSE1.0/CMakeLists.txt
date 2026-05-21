@@ -7,6 +7,8 @@ set(CMAKE_CXX_FLAGS "-std=c++20 -Wall -Werror -O2")
 set(CMAKE_EXE_LINKER_FLAGS "-pthread")
 
 include_directories(./gtest/include)
+include_directories(./Code)
+include_directories(./Code/output)
 link_directories(./gtest/lib)
 
 # =========================
@@ -24,8 +26,12 @@ set(CORE_SOURCES
         Code/Building.cpp
         Code/Renovation.cpp
         Code/Catering.cpp
-        Code/OutputManager.cpp
-        Code/WriteReport.cpp
+        Code/output/OutputManager.cpp
+        Code/output/WriteReport.cpp
+        Code/output/TxtOutputWriter.cpp
+        Code/output/HtmlOutputWriter.cpp
+        Code/output/JsonOutputWriter.cpp
+        Code/output/ConsoleOutputWriter.cpp
 
         Code/XMLparser/tinyxml.cpp
         Code/XMLparser/tinyxmlparser.cpp

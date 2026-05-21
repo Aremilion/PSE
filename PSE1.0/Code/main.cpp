@@ -4,8 +4,10 @@
 #include <iostream>
 
 #include "HelperFunctie.h"
-#include "OutputManager.h"
-#include "WriteReport.h"
+#include "ConsoleOutputWriter.h"
+#include "TxtOutputWriter.h"
+#include "HtmlOutputWriter.h"
+#include "JsonOutputWriter.h"
 
 using namespace std;
 
@@ -14,17 +16,47 @@ void runXMLMode() {
     XMLReader reader;
 
     if (reader.parseFile("../example.XML", system)) {
-        system.processMeetings();
-        system.writeStatusReport("../releaseOutput/statusreport.txt");
-        system.writeStatusReport("../releaseOutput/statusreport.html", OutputFormat::HTML);
-        system.writeStatusReport("../releaseOutput/statusreport.json", OutputFormat::JSON);
-        system.writeCateringFile("../releaseOutput/Cateringcosts.txt");
-        system.writeCateringFile("../releaseOutput/Cateringcosts.html", OutputFormat::HTML);
-        system.writeCateringFile("../releaseOutput/Cateringcosts.json", OutputFormat::JSON);
-        system.writeCO2File("../releaseOutput/CO2rapport.txt");
-        system.writeCO2File("../releaseOutput/CO2rapport.html", OutputFormat::HTML);
-        system.writeCO2File("../releaseOutput/CO2rapport.json", OutputFormat::JSON);
-        OutputManager::getInstance().print(OutputLevel::INFO, "Test completed");
+        ConsoleOutputWriter consoleOut;
+        system.processMeetings(&consoleOut);
+
+        {
+            TxtOutputWriter  w("../releaseOutput/statusreport.txt");
+            system.writeStatusReport(&w);
+        }
+        {
+            HtmlOutputWriter w("../releaseOutput/statusreport.html");
+            system.writeStatusReport(&w);
+        }
+        {
+            JsonOutputWriter w("../releaseOutput/statusreport.json");
+            system.writeStatusReport(&w);
+        }
+        {
+            TxtOutputWriter  w("../releaseOutput/Cateringcosts.txt");
+            system.writeCateringFile(&w);
+        }
+        {
+            HtmlOutputWriter w("../releaseOutput/Cateringcosts.html");
+            system.writeCateringFile(&w);
+        }
+        {
+            JsonOutputWriter w("../releaseOutput/Cateringcosts.json");
+            system.writeCateringFile(&w);
+        }
+        {
+            TxtOutputWriter  w("../releaseOutput/CO2rapport.txt");
+            system.writeCO2File(&w);
+        }
+        {
+            HtmlOutputWriter w("../releaseOutput/CO2rapport.html");
+            system.writeCO2File(&w);
+        }
+        {
+            JsonOutputWriter w("../releaseOutput/CO2rapport.json");
+            system.writeCO2File(&w);
+        }
+
+        consoleOut.print(OutputLevel::INFO, "Test completed");
     } else {
         cout << "Parsing failed\n";
     }
@@ -36,34 +68,28 @@ void runTestMode() {
     Campus GB("GroenenBorger", "GB");
     Building Z("Z-Blok", "Z", &GB);
 
-    // Rooms
-    data.addRoom(Room("Aula A", "R1", 5, &Z, &GB));  // ← capacity 5 (niet 2!)
+    data.addRoom(Room("Aula A", "R1", 5, &Z, &GB));
     data.addRoom(Room("Aula B", "R2", 10, &Z, &GB));
 
     Room* r1 = data.findRoomById("R1");
     Room* r2 = data.findRoomById("R2");
 
-    // DEBUG: Check room/campus
     cout << "R1 campus: " << (r1->getCampus() ? r1->getCampus()->getIdentifier() : "NULL") << "\n";
 
-    // Catering per campus
-    // Correct: Catering(campusId, co2)
-    data.addCatering(Catering("GB", 250) , &GB);  // ← campusId is "GB", co2 is 250
+    data.addCatering(Catering("GB", 250), &GB);
 
-    // DEBUG: Check if catering exists
+    ConsoleOutputWriter consoleOut;
     Catering* testCat = data.findCateringByCampus(GB);
-    OutputManager::getInstance().print(OutputLevel::INFO,
-        testCat ? "Catering found" : "Catering NOT found");
+    consoleOut.print(OutputLevel::INFO, testCat ? "Catering found" : "Catering NOT found");
 
     using namespace std::chrono;
     year_month_day d1{year{2026}, month{3}, day{2}};
     year_month_day d2{year{2026}, month{3}, day{3}};
 
-    // Rest van je testdata...
-    data.addMeeting(Meeting("Math", "M1", r1, d1, MeetingType::PhysicalWithExternals));
+    data.addMeeting(Meeting("Math",    "M1", r1, d1, MeetingType::PhysicalWithExternals));
     data.addMeeting(Meeting("Physics", "M2", r2, d2, MeetingType::Physical));
-    data.addMeeting(Meeting("CS", "M3", r1, d2, MeetingType::Physical));
-    data.addMeeting(Meeting("AI", "M4", r2, d1, MeetingType::Physical));
+    data.addMeeting(Meeting("CS",      "M3", r1, d2, MeetingType::Physical));
+    data.addMeeting(Meeting("AI",      "M4", r2, d1, MeetingType::Physical));
 
     Meeting* m1 = data.findMeetingById("M1");
     Meeting* m2 = data.findMeetingById("M2");
@@ -74,25 +100,30 @@ void runTestMode() {
     m2->setCateringTrue();
 
     data.addParticipation(Participation("M1", "Alice", ParticipationType::Internal), *m1);
-    data.addParticipation(Participation("M1", "Bob", ParticipationType::Internal), *m1);
+    data.addParticipation(Participation("M1", "Bob",   ParticipationType::Internal), *m1);
     data.addParticipation(Participation("M1", "Carol", ParticipationType::External), *m1);
 
     data.addParticipation(Participation("M2", "Dave", ParticipationType::Internal), *m2);
-    data.addParticipation(Participation("M2", "Eve", ParticipationType::Internal), *m2);
+    data.addParticipation(Participation("M2", "Eve",  ParticipationType::Internal), *m2);
 
     data.addParticipation(Participation("M3", "Gina", ParticipationType::Internal), *m3);
-    data.addParticipation(Participation("M4", "Ivo", ParticipationType::Internal), *m4);
+    data.addParticipation(Participation("M4", "Ivo",  ParticipationType::Internal), *m4);
 
-    OutputManager::getInstance().setDestination(OutputDestination::BOTH, "output.log");
+    data.processMeetings(&consoleOut);
 
-    data.processMeetings();
+    {
+        TxtOutputWriter w("../releaseOutput/Cateringcosts.txt");
+        data.writeCateringFile(&w);
+    }
+    {
+        TxtOutputWriter w("../releaseOutput/CO2rapport.txt");
+        data.writeCO2File(&w);
+    }
 
-    data.writeCateringFile("../releaseOutput/Cateringcosts.txt");
-    data.writeCO2File("../releaseOutput/CO2rapport.txt");
-    OutputManager::getInstance().print(OutputLevel::INFO, "Test completed");
+    consoleOut.print(OutputLevel::INFO, "Test completed");
 }
-int main() {
 
+int main() {
     std::cout << "MAIN START\n";
     int mode;
     cout << "Choose mode (1 = XML, 2 = test): ";

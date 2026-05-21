@@ -2,6 +2,7 @@
 #define ROOM_H
 
 #include <string>
+#include <unordered_set>
 #include <vector>
 #include <chrono>
 #include "Campus.h"
@@ -90,6 +91,19 @@ public:
      * @return true als de Room in renovatie is op die datum, false anders.
      */
     [[nodiscard]] bool isUnderRenovation(chrono::year_month_day date) const;
+
+    /**
+     * @brief Controleert of de Room bezet is op basis van een set van bezette ruimtes.
+     * @param occupiedRooms Set van identifiers van bezette ruimtes.
+     * @return true als deze Room bezet is, false anders.
+     */
+    [[nodiscard]] bool isOccupied(const unordered_set<string>& occupiedRooms) const;
+
+    /**
+     * @brief Markeert deze Room als bezet in de gegeven set.
+     * @param occupiedRooms Set van identifiers van bezette ruimtes.
+     */
+    void markOccupied(unordered_set<string>& occupiedRooms) const;
 
     /**
      * @brief Controleert of de Room geldig is.

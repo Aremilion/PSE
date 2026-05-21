@@ -5,6 +5,7 @@
 #include "../../Code/Room.h"
 #include "../../Code/SystemData.h"
 #include "../../Code/HelperFunctie.h"
+#include "../../Code/output/ConsoleOutputWriter.h"
 #include <chrono>
 #include <string>
 #include <fstream>
@@ -21,6 +22,7 @@ protected:
     SystemData systemData;
     HelperFunctie hf ;
     std::string outputDir = "../tests/actualOutput";
+    ConsoleOutputWriter consoleOut;
 
     void SetUp() override {
         // Create test infrastructure
@@ -75,7 +77,7 @@ TEST_F(MeetingIntegrationTest, ProcessPhysicalMeetingWritesCO2Record) {
     systemData.addParticipation(p, *systemData.findMeetingById("M001"));
 
     std::unordered_set<std::string> occupied;
-    auto result = systemData.findMeetingById("M001")->process(&systemData, occupied);
+    auto result = systemData.findMeetingById("M001")->process(&systemData, occupied, &consoleOut);
 
     EXPECT_FALSE(result.shouldRemove);
     EXPECT_EQ(systemData.getCO2Records().size(), 1u);
@@ -91,7 +93,7 @@ TEST_F(MeetingIntegrationTest, ProcessPhysicalMeetingWithMultipleParticipants) {
     systemData.addMeeting(m);
 
     std::unordered_set<std::string> occupied;
-    auto result = systemData.findMeetingById("M002")->process(&systemData, occupied);
+    auto result = systemData.findMeetingById("M002")->process(&systemData, occupied, &consoleOut);
 
     EXPECT_FALSE(result.shouldRemove);
     EXPECT_EQ(systemData.getCO2Records().size(), 1u);
@@ -107,7 +109,7 @@ TEST_F(MeetingIntegrationTest, ProcessPhysicalMeetingMarksRoomOccupied) {
     systemData.addParticipation(p, *systemData.findMeetingById("M003"));
 
     std::unordered_set<std::string> occupied;
-    systemData.findMeetingById("M003")->process(&systemData, occupied);
+    systemData.findMeetingById("M003")->process(&systemData, occupied, &consoleOut);
 
     EXPECT_TRUE(occupied.count("TR1"));
 }
@@ -132,7 +134,7 @@ TEST_F(MeetingIntegrationTest, ProcessPhysicalMeetingWithCatering) {
     systemData.addMeeting(m);
 
     std::unordered_set<std::string> occupied;
-    systemData.findMeetingById("M006")->process(&systemData, occupied);
+    systemData.findMeetingById("M006")->process(&systemData, occupied, &consoleOut);
 
     EXPECT_EQ(systemData.getCO2Records().size(), 1u);
     EXPECT_EQ(systemData.getCO2Records()[0].cateringCO2, 50);
@@ -148,7 +150,7 @@ TEST_F(MeetingIntegrationTest, ProcessPhysicalMeetingWithoutCatering) {
     systemData.addParticipation(p, *systemData.findMeetingById("M007"));
 
     std::unordered_set<std::string> occupied;
-    systemData.findMeetingById("M007")->process(&systemData, occupied);
+    systemData.findMeetingById("M007")->process(&systemData, occupied, &consoleOut);
 
     EXPECT_EQ(systemData.getCO2Records().size(), 1u);
     EXPECT_EQ(systemData.getCO2Records()[0].cateringCO2, 0);
@@ -166,7 +168,7 @@ TEST_F(MeetingIntegrationTest, ProcessOnlineMeetingWritesCO2Record) {
     systemData.addParticipation(p, *systemData.findMeetingById("M010"));
 
     std::unordered_set<std::string> occupied;
-    auto result = systemData.findMeetingById("M010")->process(&systemData, occupied);
+    auto result = systemData.findMeetingById("M010")->process(&systemData, occupied, &consoleOut);
 
     EXPECT_FALSE(result.shouldRemove);
     EXPECT_EQ(systemData.getCO2Records().size(), 1u);
@@ -182,7 +184,7 @@ TEST_F(MeetingIntegrationTest, ProcessOnlineMeetingDontOccupyRoom) {
     systemData.addParticipation(p, *systemData.findMeetingById("M011"));
 
     std::unordered_set<std::string> occupied;
-    systemData.findMeetingById("M011")->process(&systemData, occupied);
+    systemData.findMeetingById("M011")->process(&systemData, occupied, &consoleOut);
 
     EXPECT_EQ(occupied.size(), 0u);
 }
@@ -197,7 +199,7 @@ TEST_F(MeetingIntegrationTest, ProcessOnlineMeetingIgnoresCatering) {
     systemData.addParticipation(p, *systemData.findMeetingById("M012"));
 
     std::unordered_set<std::string> occupied;
-    systemData.findMeetingById("M012")->process(&systemData, occupied);
+    systemData.findMeetingById("M012")->process(&systemData, occupied, &consoleOut);
 
     EXPECT_EQ(systemData.getCateringRecords().size(), 0u);
 }
@@ -214,7 +216,7 @@ TEST_F(MeetingIntegrationTest, ProcessOnlineMeetingMultipleParticipants) {
     systemData.addParticipation(p3, *systemData.findMeetingById("M013"));
 
     std::unordered_set<std::string> occupied;
-    systemData.findMeetingById("M013")->process(&systemData, occupied);
+    systemData.findMeetingById("M013")->process(&systemData, occupied, &consoleOut);
 
     EXPECT_EQ(systemData.getCO2Records()[0].participants, 3);
     EXPECT_EQ(systemData.getCO2Records()[0].meetingCO2, 90);
@@ -233,7 +235,7 @@ TEST_F(MeetingIntegrationTest, ProcessPhysicalWithExternalsWritesRecord) {
     systemData.addParticipation(pExt, *systemData.findMeetingById("M020"));
 
     std::unordered_set<std::string> occupied;
-    systemData.findMeetingById("M020")->process(&systemData, occupied);
+    systemData.findMeetingById("M020")->process(&systemData, occupied, &consoleOut);
 
     EXPECT_EQ(systemData.getCO2Records().size(), 1u);
     EXPECT_EQ(systemData.getCO2Records()[0].participants, 2);
@@ -249,7 +251,7 @@ TEST_F(MeetingIntegrationTest, ProcessPhysicalWithExternalsCalculatesCO2Correctl
     systemData.addParticipation(pExt, *systemData.findMeetingById("M021"));
 
     std::unordered_set<std::string> occupied;
-    systemData.findMeetingById("M021")->process(&systemData, occupied);
+    systemData.findMeetingById("M021")->process(&systemData, occupied, &consoleOut);
 
     // Internal: 120, External: 1200
     EXPECT_EQ(systemData.getCO2Records()[0].meetingCO2, 1320);
@@ -271,7 +273,7 @@ TEST_F(MeetingIntegrationTest, ProcessPhysicalWithExternalsCateringCostIncludesB
     systemData.addParticipation(pExt, *systemData.findMeetingById("M022"));
 
     std::unordered_set<std::string> occupied;
-    systemData.findMeetingById("M022")->process(&systemData, occupied);
+    systemData.findMeetingById("M022")->process(&systemData, occupied, &consoleOut);
 
     EXPECT_EQ(systemData.getCateringRecords().size(), 1u);
 }
@@ -287,7 +289,7 @@ TEST_F(MeetingIntegrationTest, ProcessCreatesOccupancyRecord) {
     systemData.addParticipation(p, *systemData.findMeetingById("M030"));
 
     std::unordered_set<std::string> occupied;
-    systemData.findMeetingById("M030")->process(&systemData, occupied);
+    systemData.findMeetingById("M030")->process(&systemData, occupied, &consoleOut);
 
     EXPECT_EQ(systemData.getOccupancyRecords().size(), 1u);
     EXPECT_EQ(systemData.getOccupancyRecords()[0].meetingId, "M030");
@@ -306,7 +308,7 @@ TEST_F(MeetingIntegrationTest, ProcessOccupancyRecordHasCorrectParticipantCount)
     systemData.addParticipation(p2, *systemData.findMeetingById("M031"));
 
     std::unordered_set<std::string> occupied;
-    systemData.findMeetingById("M031")->process(&systemData, occupied);
+    systemData.findMeetingById("M031")->process(&systemData, occupied, &consoleOut);
 
     // Check participant count in the CO2Record or OccupancyRecord
     EXPECT_EQ(m.getParticipationCount(), 2);
@@ -333,7 +335,7 @@ TEST_F(MeetingIntegrationTest, ProcessUpdatesTotalCO2Emissions) {
     int initialCO2 = systemData.getTotalCO2Emissions();
 
     std::unordered_set<std::string> occupied;
-    systemData.findMeetingById("M050")->process(&systemData, occupied);
+    systemData.findMeetingById("M050")->process(&systemData, occupied, &consoleOut);
 
     int finalCO2 = systemData.getTotalCO2Emissions();
     EXPECT_GT(finalCO2, initialCO2);
@@ -352,8 +354,8 @@ TEST_F(MeetingIntegrationTest, ProcessMultipleMeetingsAddsCO2) {
     systemData.addParticipation(p2, *systemData.findMeetingById("M052"));
 
     std::unordered_set<std::string> occupied;
-    systemData.findMeetingById("M051")->process(&systemData, occupied);
-    systemData.findMeetingById("M052")->process(&systemData, occupied);
+    systemData.findMeetingById("M051")->process(&systemData, occupied, &consoleOut);
+    systemData.findMeetingById("M052")->process(&systemData, occupied, &consoleOut);
 
     // Online: 30, Physical: 120, Total: 150
     EXPECT_EQ(systemData.getTotalCO2Emissions(), 150);

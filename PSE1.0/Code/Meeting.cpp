@@ -4,7 +4,6 @@
 
 #include "Room.h"
 #include "SystemData.h"
-#include "OutputManager.h"
 #include "DesignByContract.h"
 
 using namespace std;
@@ -62,6 +61,17 @@ MeetingType Meeting::getType() const { return type; }
 
 bool Meeting::getIsOnline() const {
     return type == MeetingType::Online;
+}
+
+string Meeting::getLocationLabel() const {
+    if (getIsOnline()) return "online";
+    return room ? room->getIdentifier() : "unknown";
+}
+
+bool Meeting::conflictsWith(const Meeting& other) const {
+    if (getIsOnline() || other.getIsOnline()) return false;
+    if (!room || !other.room) return false;
+    return room->getIdentifier() == other.room->getIdentifier() && date == other.date;
 }
 
 bool Meeting::getAllowsExternals() const {
@@ -161,58 +171,47 @@ CO2Record Meeting::createCO2Record(const Catering* catering) const {
 
 Meeting::ProcessResult Meeting::process(
     SystemData* systemData,
-    std::unordered_set<std::string>& occupied)
+    std::unordered_set<std::string>& occupied,
+    OutputWriter* out)
 {
     ProcessResult result;
-    auto& out = OutputManager::getInstance();
-
 
     if (type == MeetingType::Online) {
         int totalCO2 = calculateMeetingCO2();
-
-        systemData->addCO2Record(
-            createCO2Record(nullptr)
-        );
-
-        out.printOnlineMeetingProcessed(identifier, totalCO2);
+        systemData->addCO2Record(createCO2Record(nullptr));
+        out->printOnlineMeetingProcessed(identifier, totalCO2);
         return result;
     }
+
     if (!room) {
         result.shouldRemove = true;
-        out.print(OutputLevel::WARNING,
-                  "Meeting '" + identifier + "' has no valid room assigned.");
+        out->print(OutputLevel::WARNING,
+                   "Meeting '" + identifier + "' has no valid room assigned.");
         return result;
     }
 
     std::string roomId = room->getIdentifier();
-    if (occupied.count(roomId)) {
+    if (room->isOccupied(occupied)) {
         result.shouldRemove = true;
-        out.printMeetingCannotBeScheduled(identifier, roomId);
+        out->printMeetingCannotBeScheduled(identifier, roomId);
         return result;
     }
 
-    occupied.insert(roomId);
+    room->markOccupied(occupied);
     systemData->addOccupancyRecord(
-        OccupancyRecord{
-            identifier,
-            roomId,
-            date,
-            getTotalParticipants()
-        }
+        OccupancyRecord{ identifier, roomId, date, getTotalParticipants() }
     );
-    Catering* catering = systemData->findCateringByRoom(roomId);
-    int meetingCO2 = calculateMeetingCO2();
-    int cateringCO2 = calculateCateringCO2(catering);
-    int totalCO2 = meetingCO2 + cateringCO2;
 
-    systemData->addCO2Record(
-        createCO2Record(catering)
-    );
+    Catering* catering = systemData->findCateringByRoom(roomId);
+    int meetingCO2  = calculateMeetingCO2();
+    int cateringCO2 = calculateCateringCO2(catering);
+    int totalCO2    = meetingCO2 + cateringCO2;
+
+    systemData->addCO2Record(createCO2Record(catering));
 
     double cateringCost = 0.0;
     if (hasCatering && catering != nullptr) {
         cateringCost = calculateCateringCost();
-
         systemData->addCateringRecord(
             CateringRecord{
                 identifier,
@@ -225,15 +224,10 @@ Meeting::ProcessResult Meeting::process(
         );
     }
 
-    out.printPhysicalMeetingScheduled(
-        identifier,
-        roomId,
-        getTotalParticipants(),
-        getInternalCount(),
-        getExternalCount(),
-        meetingCO2,
-        cateringCost,
-        totalCO2
+    out->printPhysicalMeetingScheduled(
+        identifier, roomId,
+        getTotalParticipants(), getInternalCount(), getExternalCount(),
+        meetingCO2, cateringCost, totalCO2
     );
 
     return result;

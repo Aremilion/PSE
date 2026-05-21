@@ -1,5 +1,5 @@
 #include <gtest/gtest.h>
-#include "../../Code/OutputManager.h"
+#include "../../Code/output/OutputManager.h"
 #include <string>
 #include <fstream>
 

@@ -57,6 +57,14 @@ void Room::addRenovation(const Renovation& r) {
     renovations.push_back(r);
 }
 
+bool Room::isOccupied(const unordered_set<string>& occupiedRooms) const {
+    return occupiedRooms.count(identifier) > 0;
+}
+
+void Room::markOccupied(unordered_set<string>& occupiedRooms) const {
+    occupiedRooms.insert(identifier);
+}
+
 bool Room::isUnderRenovation(chrono::year_month_day date) const {
     REQUIRE(isValid(), "Room must be valid to check renovation status.");
     for (const auto& r : renovations) {

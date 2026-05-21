@@ -132,8 +132,9 @@ public:
 
     /**
      * @brief Verwerkt alle meetings (planning + CO2 berekening).
+     * @param out OutputWriter voor proceslogging.
      */
-    void processMeetings();
+    void processMeetings(OutputWriter* out);
 
     /**
      * @brief Voegt CO2 record toe.
@@ -179,26 +180,23 @@ public:
     void addCateringRecord(const CateringRecord& rec);
 
     /**
-     * @brief Schrijft statusrapport naar bestand.
-     * @param filename Outputbestand.
-     * @param format OutputFormat , het format waarin de output weergegeven is.
-     * @return true indien succesvol geschreven.
+     * @brief Schrijft statusrapport via de meegegeven writer.
+     * @param output Niet-null pointer naar de gewenste OutputWriter.
+     * @return true indien output niet null is.
      */
-    bool writeStatusReport(const std::string& filename, OutputFormat format = OutputFormat::TXT);
+    bool writeStatusReport(OutputWriter* output);
 
     /**
-     * @brief Schrijft cateringdata naar bestand.
-     * @param filename Outputbestand.
-     * @return true indien succesvol geschreven.
-     * @param format OutputFormat , het format waarin de output weergegeven is.
+     * @brief Schrijft cateringdata via de meegegeven writer.
+     * @param output Niet-null pointer naar de gewenste OutputWriter.
+     * @return true indien output niet null is.
      */
-    bool writeCateringFile(const std::string& filename, OutputFormat format = OutputFormat::TXT);
+    bool writeCateringFile(OutputWriter* output);
 
     /**
- * @brief Schrijft CO2 data naar bestand.
- * @param filename Outputbestand.
- * @param format OutputFormat , het format waarin de output weergegeven is.
- * @return true indien succesvol geschreven.
- */
-    bool writeCO2File(const string& filename, OutputFormat format = OutputFormat::TXT);
+     * @brief Schrijft CO2-data via de meegegeven writer.
+     * @param output Niet-null pointer naar de gewenste OutputWriter.
+     * @return true indien output niet null is.
+     */
+    bool writeCO2File(OutputWriter* output);
 };
