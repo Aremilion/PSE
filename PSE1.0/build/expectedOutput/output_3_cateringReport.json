@@ -1,0 +1,21 @@
+{
+  "campuses": [
+    {
+      "campusId": "GB",
+      "meetings": [
+        {
+          "meetingId": "M001",
+          "roomId": "R001",
+          "date": "2026-01-15",
+          "participants": 3,
+          "cost": 31.77
+        }
+      ],
+      "subtotalCost": 31.77
+    }
+  ],
+  "total": {
+    "meetingsWithCatering": 1,
+    "totalCost": 31.77
+  }
+}

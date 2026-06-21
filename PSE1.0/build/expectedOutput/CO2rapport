@@ -1,0 +1,22 @@
+## SYSTEM STATUS ##
+
+-- Meetings --
+
+[Meeting M1]
+- Date: 02/03/2026
+- Location: R1
+- Participants: 3 (2 internal, 1 external)
+
+[Meeting M2]
+- Date: 03/03/2026
+- Location: R2
+- Participants: 2
+
+-- Rooms --
+- R1 (cap: 5)
+- R2 (cap: 10)
+
+-- CO2 summary --
+Total CO2: 1800g
+- M1: total 1100g (meeting: 350g, catering: 750g)
+- M2: total 700g (meeting: 200g, catering: 500g)
