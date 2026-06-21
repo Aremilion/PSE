@@ -1,6 +1,6 @@
 # Contracts Lists
 
-Laatste versie: 13/05/2026
+Laatste versie: 21/06/2026
 
 ---
 
@@ -162,18 +162,17 @@ Constructor voor Catering .
 
 **parameters:**
 - campusId: identifier van de Campus .
-- CO2: hoeveelheid CO2 uitstoot.
+- co2: hoeveelheid CO2 uitstoot.
 
 **precondities:**
 - REQUIRE(type != MeetingType::Online) - Online meetings cannot have catering
 - REQUIRE(campus != nullptr) - Campus cannot be null
-- REQUIRE(!filename.empty()) - Filename cannot be empty
-- REQUIRE(isValid(filename)) - Filename cannot be empty
+- REQUIRE(output != nullptr) - OutputWriter cannot be null
+- REQUIRE(output != nullptr) - OutputWriter cannot be null
 
 **postcondities:**
 - De aangemaakte Catering moet valid zijn. ENSURE( isValid() , "Catering should have valid data.");
 - ENSURE(isValid()) - Meeting must remain valid
-- ENSURE(true) - Catering file written successfully
 
 ---
 
@@ -183,18 +182,17 @@ Constructor voor Catering .
 
 **parameters:**
 - campusId: identifier van de Campus .
-- CO2: hoeveelheid CO2 uitstoot.
+- co2: hoeveelheid CO2 uitstoot.
 
 **precondities:**
 - REQUIRE(type != MeetingType::Online) - Online meetings cannot have catering
 - REQUIRE(campus != nullptr) - Campus cannot be null
-- REQUIRE(!filename.empty()) - Filename cannot be empty
-- REQUIRE(isValid(filename)) - Filename cannot be empty
+- REQUIRE(output != nullptr) - OutputWriter cannot be null
+- REQUIRE(output != nullptr) - OutputWriter cannot be null
 
 **postcondities:**
 - De aangemaakte Catering moet valid zijn. ENSURE( isValid() , "Catering should have valid data.");
 - ENSURE(isValid()) - Meeting must remain valid
-- ENSURE(true) - Catering file written successfully
 
 ---
 
@@ -234,41 +232,246 @@ Deze functie geeft de CO2 uitstoot terug.
 
 ---
 
+## ConsoleOutputWriter.h
+
+### void writeStatus(const std::vector< Meeting > &meetings, const std::vector< Room > &rooms, const std::vector< CO2Record > &co2Records) override
+
+**precondities:**
+- REQUIRE(output != nullptr) - OutputWriter cannot be null
+- REQUIRE(output != nullptr) - OutputWriter cannot be null
+
+---
+
+### void writeCO2(const std::vector< CO2Record > &co2Records) override
+
+**precondities:**
+- REQUIRE(output != nullptr) - OutputWriter cannot be null
+- REQUIRE(output != nullptr) - OutputWriter cannot be null
+
+---
+
+### void writeCatering(const std::vector< CateringRecord > &cateringRecords) override
+
+**precondities:**
+- REQUIRE(output != nullptr) - OutputWriter cannot be null
+- REQUIRE(output != nullptr) - OutputWriter cannot be null
+
+---
+
+### void print(OutputLevel level, const std::string &message) override
+
+---
+
+### void printOnlineMeetingProcessed(const std::string &meetingId, int totalCO2) override
+
+---
+
+### void printMeetingCannotBeScheduled(const std::string &meetingId, const std::string &roomId) override
+
+---
+
+### void printPhysicalMeetingScheduled(const std::string &meetingId, const std::string &roomId, int totalParticipants, int internalCount, int externalCount, int meetingCO2, double cateringCost, int totalCO2) override
+
+---
+
 ## HelperFunctie.h
 
 ### bool isWhitespaceOnly(const std::string &s)
 
-Controleert of een string enkel uit witruimtes bestaat.
+Check if a string contains only whitespace.
 
----
+**parameters:**
+- s: The string to check
 
-### std::chrono::year_month_day createInvalidDate()
-
-Maakt een opzettelijk ongeldige datum (29/02/2025).
-
----
-
-### std::chrono::year_month_day createValidDate()
-
-Maakt een geldige vaste datum (20/05/2025).
-
----
-
-### std::chrono::year_month_day createDate(int y, unsigned m, unsigned d)
-
-Maakt een datum op basis van jaar, maand en dag.
+**returns:** True if string is whitespace only, false otherwise
 
 ---
 
 ### std::string trim(const std::string &s)
 
-Trimt whitespace rond string.
+Trim whitespace from both ends of a string.
+
+**parameters:**
+- s: The string to trim
+
+**returns:** Trimmed string
+
+---
+
+### std::chrono::year_month_day createDate(int y, unsigned m, unsigned d)
+
+Create a date from year, month, day.
+
+**parameters:**
+- y: Year
+- m: Month (1-12)
+- d: Day (1-31)
+
+**returns:** A year_month_day object
+
+---
+
+### std::chrono::year_month_day createValidDate()
+
+Create a valid test date.
+
+**returns:** A valid year_month_day (2025-05-20)
+
+---
+
+### std::chrono::year_month_day createInvalidDate()
+
+Create an invalid test date.
+
+**returns:** An invalid year_month_day (2025-02-29)
 
 ---
 
 ### std::string ymd_to_dmy(std::chrono::year_month_day date)
 
-Zet year_month_day om naar dd/mm/yyyy.
+Convert year_month_day to DD/MM/YYYY format.
+
+**parameters:**
+- date: The date to convert
+
+**returns:** String in DD/MM/YYYY format
+
+---
+
+### bool DirectoryExists(const std::string &dirname)
+
+Check if a directory exists.
+
+**parameters:**
+- dirname: The directory name to check
+
+**returns:** True if directory exists, false otherwise
+
+---
+
+### bool FileExists(const std::string &filename)
+
+Check if a file exists.
+
+**parameters:**
+- filename: The filename to check
+
+**returns:** True if file exists, false otherwise
+
+---
+
+### bool FileIsEmpty(const std::string &filename)
+
+Check if a file is empty.
+
+**parameters:**
+- filename: The filename to check
+
+**returns:** True if file is empty, false otherwise
+
+---
+
+### bool FileCompare(const std::string &file1, const std::string &file2)
+
+Compare two files byte-by-byte.
+
+**parameters:**
+- file1: Path to the first file
+- file2: Path to the second file
+
+**returns:** True if files are identical, false otherwise
+
+---
+
+## HtmlOutputWriter.h
+
+### HtmlOutputWriter(const std::string &filename)
+
+---
+
+### void writeStatus(const std::vector< Meeting > &meetings, const std::vector< Room > &rooms, const std::vector< CO2Record > &co2Records) override
+
+**precondities:**
+- REQUIRE(output != nullptr) - OutputWriter cannot be null
+- REQUIRE(output != nullptr) - OutputWriter cannot be null
+
+---
+
+### void writeCO2(const std::vector< CO2Record > &co2Records) override
+
+**precondities:**
+- REQUIRE(output != nullptr) - OutputWriter cannot be null
+- REQUIRE(output != nullptr) - OutputWriter cannot be null
+
+---
+
+### void writeCatering(const std::vector< CateringRecord > &cateringRecords) override
+
+**precondities:**
+- REQUIRE(output != nullptr) - OutputWriter cannot be null
+- REQUIRE(output != nullptr) - OutputWriter cannot be null
+
+---
+
+### void print(OutputLevel level, const std::string &message) override
+
+---
+
+### void printOnlineMeetingProcessed(const std::string &meetingId, int totalCO2) override
+
+---
+
+### void printMeetingCannotBeScheduled(const std::string &meetingId, const std::string &roomId) override
+
+---
+
+### void printPhysicalMeetingScheduled(const std::string &meetingId, const std::string &roomId, int totalParticipants, int internalCount, int externalCount, int meetingCO2, double cateringCost, int totalCO2) override
+
+---
+
+## JsonOutputWriter.h
+
+### JsonOutputWriter(const std::string &filename)
+
+---
+
+### void writeStatus(const std::vector< Meeting > &meetings, const std::vector< Room > &rooms, const std::vector< CO2Record > &co2Records) override
+
+**precondities:**
+- REQUIRE(output != nullptr) - OutputWriter cannot be null
+- REQUIRE(output != nullptr) - OutputWriter cannot be null
+
+---
+
+### void writeCO2(const std::vector< CO2Record > &co2Records) override
+
+**precondities:**
+- REQUIRE(output != nullptr) - OutputWriter cannot be null
+- REQUIRE(output != nullptr) - OutputWriter cannot be null
+
+---
+
+### void writeCatering(const std::vector< CateringRecord > &cateringRecords) override
+
+**precondities:**
+- REQUIRE(output != nullptr) - OutputWriter cannot be null
+- REQUIRE(output != nullptr) - OutputWriter cannot be null
+
+---
+
+### void print(OutputLevel level, const std::string &message) override
+
+---
+
+### void printOnlineMeetingProcessed(const std::string &meetingId, int totalCO2) override
+
+---
+
+### void printMeetingCannotBeScheduled(const std::string &meetingId, const std::string &roomId) override
+
+---
+
+### void printPhysicalMeetingScheduled(const std::string &meetingId, const std::string &roomId, int totalParticipants, int internalCount, int externalCount, int meetingCO2, double cateringCost, int totalCO2) override
 
 ---
 
@@ -292,8 +495,9 @@ Constructor voor een Meeting .
 - REQUIRE(type == MeetingType::PhysicalWithExternals) - External participants not allowed
 - REQUIRE(isValid()) - Meetingidentifier data should be valid.
 - REQUIRE(m.isValid()) - Meeting must be valid
-- REQUIRE(false) - Room is al geboekt op deze datum
+- REQUIRE(!m.conflictsWith(existing)) - Room is al geboekt op deze datum
 - REQUIRE(isValid()) - Vectordata should be valid before processing.
+- REQUIRE(out != nullptr) - OutputWriter cannot be null
 
 **postcondities:**
 - ENSURE(isValid()) - Meeting must remain valid
@@ -364,6 +568,9 @@ Geeft het type meeting terug.
 
 **returns:** MeetingType enum.
 
+**precondities:**
+- REQUIRE(isValid()) - Participation data should be valid.
+
 ---
 
 ### bool getIsOnline() const
@@ -371,6 +578,25 @@ Geeft het type meeting terug.
 Controleert of de meeting online is.
 
 **returns:** true indien online.
+
+---
+
+### std::string getLocationLabel() const
+
+Geeft een label voor de locatie van de meeting.
+
+**returns:** "online" voor online meetings, anders de room identifier (of "unknown").
+
+---
+
+### bool conflictsWith(const Meeting &other) const
+
+Controleert of deze meeting een zaalconflict heeft met een andere meeting.
+
+**parameters:**
+- other: De meeting om mee te vergelijken.
+
+**returns:** true als beide fysiek zijn, dezelfde zaal gebruiken en op dezelfde datum plaatsvinden.
 
 ---
 
@@ -504,18 +730,20 @@ Maakt een CO2 record aan voor rapportage.
 
 ---
 
-### ProcessResult process(SystemData *systemData, unordered_set< std::string > &occupied)
+### ProcessResult process(SystemData *systemData, std::unordered_set< std::string > &occupied, OutputWriter *out)
 
 Verwerkt de meeting in het systeem.
 
 **parameters:**
 - systemData: Pointer naar het systeem.
 - occupied: Set van reeds bezette ruimtes.
+- out: OutputWriter voor proceslogging.
 
 **returns:** ProcessResult met info of meeting verwijderd moet worden.
 
 **precondities:**
 - REQUIRE(isValid()) - Vectordata should be valid before processing.
+- REQUIRE(out != nullptr) - OutputWriter cannot be null
 
 ---
 
@@ -585,6 +813,52 @@ Drukt een algemeen bericht af.
 
 ---
 
+## OutputWriter.h
+
+### ~OutputWriter()=default
+
+---
+
+### void writeStatus(const std::vector< Meeting > &meetings, const std::vector< Room > &rooms, const std::vector< CO2Record > &co2Records)=0
+
+**precondities:**
+- REQUIRE(output != nullptr) - OutputWriter cannot be null
+- REQUIRE(output != nullptr) - OutputWriter cannot be null
+
+---
+
+### void writeCO2(const std::vector< CO2Record > &co2Records)=0
+
+**precondities:**
+- REQUIRE(output != nullptr) - OutputWriter cannot be null
+- REQUIRE(output != nullptr) - OutputWriter cannot be null
+
+---
+
+### void writeCatering(const std::vector< CateringRecord > &cateringRecords)=0
+
+**precondities:**
+- REQUIRE(output != nullptr) - OutputWriter cannot be null
+- REQUIRE(output != nullptr) - OutputWriter cannot be null
+
+---
+
+### void print(OutputLevel level, const std::string &message)=0
+
+---
+
+### void printOnlineMeetingProcessed(const std::string &meetingId, int totalCO2)=0
+
+---
+
+### void printMeetingCannotBeScheduled(const std::string &meetingId, const std::string &roomId)=0
+
+---
+
+### void printPhysicalMeetingScheduled(const std::string &meetingId, const std::string &roomId, int totalParticipants, int internalCount, int externalCount, int meetingCO2, double cateringCost, int totalCO2)=0
+
+---
+
 ## Participation.h
 
 ### Participation()
@@ -594,6 +868,7 @@ Default constructor voor Participation .
 **precondities:**
 - REQUIRE(isValid()) - Meetingidentifier data should be valid.
 - REQUIRE(isValid()) - Username data should be valid.
+- REQUIRE(isValid()) - Participation data should be valid.
 - REQUIRE(isValid()) - External data should be valid.
 - REQUIRE(p.isValid()) - Participation must be valid
 - REQUIRE(m.getTotalParticipants() + 1 <= room->getCapacity()) - Room capacity exceeded
@@ -603,17 +878,19 @@ Default constructor voor Participation .
 
 ---
 
-### Participation(const string &meetingId, const string &userName, bool isExternal)
+### Participation(const string &meetingId, const string &userName, ParticipationType type)
 
 Constructor voor Participation .
 
 **parameters:**
 - meetingId: De identifier van de meeting waaraan deelgenomen wordt.
 - userName: De naam van de deelnemer.
+- type: Het type deelnemer (Internal of External).
 
 **precondities:**
 - REQUIRE(isValid()) - Meetingidentifier data should be valid.
 - REQUIRE(isValid()) - Username data should be valid.
+- REQUIRE(isValid()) - Participation data should be valid.
 - REQUIRE(isValid()) - External data should be valid.
 - REQUIRE(p.isValid()) - Participation must be valid
 - REQUIRE(m.getTotalParticipants() + 1 <= room->getCapacity()) - Room capacity exceeded
@@ -648,9 +925,21 @@ Deze functie geeft de gebruikersnaam van de Participation terug.
 
 ---
 
+### ParticipationType getType() const
+
+Geeft het type deelnemer terug.
+
+**returns:** ParticipationType (Internal of External).
+
+**precondities:**
+- Participation is valid.
+- REQUIRE(isValid()) - Participation data should be valid.
+
+---
+
 ### bool getIsExternal() const
 
-Deze functie geeft terug of een participant extern is.
+Convenience: geeft true terug als de deelnemer extern is.
 
 **returns:** bool of hij/zij extern is.
 
@@ -863,6 +1152,26 @@ Controleert of deze Room in renovatie is op een gegeven datum.
 
 ---
 
+### bool isOccupied(const unordered_set< string > &occupiedRooms) const
+
+Controleert of de Room bezet is op basis van een set van bezette ruimtes.
+
+**parameters:**
+- occupiedRooms: Set van identifiers van bezette ruimtes.
+
+**returns:** true als deze Room bezet is, false anders.
+
+---
+
+### void markOccupied(unordered_set< string > &occupiedRooms) const
+
+Markeert deze Room als bezet in de gegeven set.
+
+**parameters:**
+- occupiedRooms: Set van identifiers van bezette ruimtes.
+
+---
+
 ### bool isValid() const
 
 Controleert of de Room geldig is.
@@ -961,7 +1270,7 @@ Voegt een meeting toe aan het systeem.
 
 **precondities:**
 - REQUIRE(m.isValid()) - Meeting must be valid
-- REQUIRE(false) - Room is al geboekt op deze datum
+- REQUIRE(!m.conflictsWith(existing)) - Room is al geboekt op deze datum
 
 ---
 
@@ -1007,11 +1316,17 @@ Voegt catering toe aan een campus.
 
 Zoekt catering op basis van campus.
 
+**parameters:**
+- c: Campus object.
+
 ---
 
 ### Catering * findCateringByRoom(const std::string &roomId) const
 
 Zoekt catering op basis van room ID.
+
+**parameters:**
+- roomId: string room-identifier.
 
 ---
 
@@ -1029,12 +1344,16 @@ Voegt renovatie toe aan een room.
 
 ---
 
-### void processMeetings()
+### void processMeetings(OutputWriter *out)
 
 Verwerkt alle meetings (planning + CO2 berekening).
 
+**parameters:**
+- out: OutputWriter voor proceslogging.
+
 **precondities:**
 - REQUIRE(isValid()) - Vectordata should be valid before processing.
+- REQUIRE(out != nullptr) - OutputWriter cannot be null
 
 ---
 
@@ -1069,6 +1388,9 @@ Voegt CO2 record toe.
 
 Voegt occupancy record toe.
 
+**parameters:**
+- rec: Occupancyrecord dat toegevoegd wordt.
+
 ---
 
 ### const std::vector< OccupancyRecord > & getOccupancyRecords() const
@@ -1080,7 +1402,7 @@ Voegt occupancy record toe.
 ### double getOccupancyRate(Meeting m) const
 
 **parameters:**
-- Meeting: m , een meeting
+- m: een meeting object vanwelke de ratio berekent word.
 
 **returns:** Alle occupancy rate van 1 meeting.
 
@@ -1090,112 +1412,1577 @@ Voegt occupancy record toe.
 
 Voegt catering record toe.
 
+**parameters:**
+- rec: Cateringrecord dat toegevoegd wordt.
+
 ---
 
-### bool writeStatusReport(const std::string &filename)
+### bool writeStatusReport(OutputWriter *output)
 
-Schrijft statusrapport naar bestand.
+Schrijft statusrapport via de meegegeven writer.
 
 **parameters:**
-- filename: Outputbestand.
+- output: Niet-null pointer naar de gewenste OutputWriter .
 
-**returns:** true indien succesvol geschreven.
+**returns:** true indien output niet null is.
 
 **precondities:**
-- REQUIRE(!filename.empty()) - Filename cannot be empty
-- REQUIRE(isValid(filename)) - Filename cannot be empty
+- REQUIRE(output != nullptr) - OutputWriter cannot be null
+- REQUIRE(output != nullptr) - OutputWriter cannot be null
+
+---
+
+### bool writeCateringFile(OutputWriter *output)
+
+Schrijft cateringdata via de meegegeven writer.
+
+**parameters:**
+- output: Niet-null pointer naar de gewenste OutputWriter .
+
+**returns:** true indien output niet null is.
+
+**precondities:**
+- REQUIRE(output != nullptr) - OutputWriter cannot be null
+
+---
+
+### bool writeCO2File(OutputWriter *output)
+
+Schrijft CO2-data via de meegegeven writer.
+
+**parameters:**
+- output: Niet-null pointer naar de gewenste OutputWriter .
+
+**returns:** true indien output niet null is.
+
+**precondities:**
+- REQUIRE(output != nullptr) - OutputWriter cannot be null
+
+---
+
+## tinyxml.h
+
+### TiXmlAttribute()
+
+Construct an empty attribute.
+
+---
+
+### TiXmlAttribute(const char *_name, const char *_value)
+
+Construct an attribute with a name and value.
+
+---
+
+### const char * Name() const
+
+Return the name of this attribute.
+
+**precondities:**
+- REQUIRE(isValid()) - Username data should be valid.
+- REQUIRE(isValid()) - Room element should be valid to get a Room Name.
+
+---
+
+### const char * Value() const
+
+Return the value of this attribute.
+
+---
+
+### int IntValue() const
+
+Return the value of this attribute, converted to an integer.
+
+---
+
+### double DoubleValue() const
+
+Return the value of this attribute, converted to a double.
+
+---
+
+### const TIXML_STRING & NameTStr() const
+
+---
+
+### int QueryIntValue(int *_value) const
+
+---
+
+### int QueryDoubleValue(double *_value) const
+
+QueryDoubleValue examines the value string. See QueryIntValue() .
+
+---
+
+### void SetName(const char *_name)
+
+Set the name of this attribute.
+
+---
+
+### void SetValue(const char *_value)
+
+Set the value.
+
+---
+
+### void SetIntValue(int _value)
+
+Set the value from an integer.
+
+---
+
+### void SetDoubleValue(double _value)
+
+Set the value from a double.
+
+---
+
+### const TiXmlAttribute * Next() const
+
+Get the next sibling attribute in the DOM. Returns null at end.
+
+---
+
+### TiXmlAttribute * Next()
+
+---
+
+### const TiXmlAttribute * Previous() const
+
+Get the previous sibling attribute in the DOM. Returns null at beginning.
+
+---
+
+### TiXmlAttribute * Previous()
+
+---
+
+### bool operator==(const TiXmlAttribute &rhs) const
+
+---
+
+### bool operator<(const TiXmlAttribute &rhs) const
+
+---
+
+### bool operator>(const TiXmlAttribute &rhs) const
+
+---
+
+### const char * Parse(const char *p, TiXmlParsingData *data, TiXmlEncoding encoding)
+
+---
+
+### void Print(FILE *cfile, int depth) const
+
+---
+
+### void Print(FILE *cfile, int depth, TIXML_STRING *str) const
+
+---
+
+### void SetDocument(TiXmlDocument *doc)
+
+---
+
+## TiXmlAttributeSet.h
+
+### TiXmlAttributeSet()
+
+---
+
+### ~TiXmlAttributeSet()
+
+---
+
+### void Add(TiXmlAttribute *attribute)
+
+---
+
+### void Remove(TiXmlAttribute *attribute)
+
+---
+
+### const TiXmlAttribute * First() const
+
+---
+
+### TiXmlAttribute * First()
+
+---
+
+### const TiXmlAttribute * Last() const
+
+---
+
+### TiXmlAttribute * Last()
+
+---
+
+### TiXmlAttribute * Find(const char *_name) const
+
+---
+
+### TiXmlAttribute * FindOrCreate(const char *_name)
+
+---
+
+## tinyxml.h
+
+### TiXmlBase()
+
+---
+
+### ~TiXmlBase()
+
+---
+
+### void Print(FILE *cfile, int depth) const =0
+
+---
+
+### int Row() const
+
+**zie ook:** TiXmlDocument::SetTabSize()
+
+---
+
+### int Column() const
+
+See Row() .
+
+---
+
+### void SetUserData(void *user)
+
+Set a pointer to arbitrary user data.
+
+---
+
+### void * GetUserData()
+
+Get a pointer to arbitrary user data.
+
+---
+
+### const void * GetUserData() const
+
+Get a pointer to arbitrary user data.
+
+---
+
+### const char * Parse(const char *p, TiXmlParsingData *data, TiXmlEncoding encoding)=0
+
+---
+
+### void SetCondenseWhiteSpace(bool condense)
+
+---
+
+### bool IsWhiteSpaceCondensed()
+
+Return the current white space setting.
+
+---
+
+### void EncodeString(const TIXML_STRING &str, TIXML_STRING *out)
+
+---
+
+## tinyxml.h
+
+### TiXmlComment()
+
+Constructs an empty comment.
+
+---
+
+### TiXmlComment(const char *_value)
+
+Construct a comment from text.
+
+---
+
+### TiXmlComment(const TiXmlComment &)
+
+---
+
+### TiXmlComment & operator=(const TiXmlComment &base)
+
+---
+
+### ~TiXmlComment()
+
+---
+
+### TiXmlNode * Clone() const
+
+Returns a copy of this Comment.
+
+---
+
+### void Print(FILE *cfile, int depth) const
+
+---
+
+### const char * Parse(const char *p, TiXmlParsingData *data, TiXmlEncoding encoding)
+
+---
+
+### const TiXmlComment * ToComment() const
+
+Cast to a more defined type. Will return null not of the requested type.
+
+---
+
+### TiXmlComment * ToComment()
+
+Cast to a more defined type. Will return null not of the requested type.
+
+---
+
+### bool Accept(TiXmlVisitor *visitor) const
+
+---
+
+## TiXmlCursor.h
+
+### TiXmlCursor()
+
+---
+
+### void Clear()
+
+---
+
+## tinyxml.h
+
+### TiXmlDeclaration()
+
+Construct an empty declaration.
+
+---
+
+### TiXmlDeclaration(const char *_version, const char *_encoding, const char *_standalone)
+
+Construct.
+
+---
+
+### TiXmlDeclaration(const TiXmlDeclaration &copy)
+
+---
+
+### TiXmlDeclaration & operator=(const TiXmlDeclaration &copy)
+
+---
+
+### ~TiXmlDeclaration()
+
+---
+
+### const char * Version() const
+
+Version. Will return an empty string if none was found.
+
+---
+
+### const char * Encoding() const
+
+Encoding. Will return an empty string if none was found.
+
+---
+
+### const char * Standalone() const
+
+Is this a standalone document?
+
+---
+
+### TiXmlNode * Clone() const
+
+Creates a copy of this Declaration and returns it.
+
+---
+
+### void Print(FILE *cfile, int depth, TIXML_STRING *str) const
+
+---
+
+### void Print(FILE *cfile, int depth) const
+
+---
+
+### const char * Parse(const char *p, TiXmlParsingData *data, TiXmlEncoding encoding)
+
+---
+
+### const TiXmlDeclaration * ToDeclaration() const
+
+Cast to a more defined type. Will return null not of the requested type.
+
+---
+
+### TiXmlDeclaration * ToDeclaration()
+
+Cast to a more defined type. Will return null not of the requested type.
+
+---
+
+### bool Accept(TiXmlVisitor *visitor) const
+
+---
+
+## tinyxml.h
+
+### TiXmlDocument()
+
+Create an empty document, that has no name.
+
+---
+
+### TiXmlDocument(const char *documentName)
+
+Create a document with a name. The name of the document is also the filename of the xml.
+
+---
+
+### TiXmlDocument(const TiXmlDocument &copy)
+
+---
+
+### TiXmlDocument & operator=(const TiXmlDocument &copy)
+
+---
+
+### ~TiXmlDocument()
+
+---
+
+### bool LoadFile(TiXmlEncoding encoding=TIXML_DEFAULT_ENCODING)
+
+---
+
+### bool SaveFile() const
+
+Save a file using the current document value. Returns true if successful.
+
+---
+
+### bool LoadFile(const char *filename, TiXmlEncoding encoding=TIXML_DEFAULT_ENCODING)
+
+Load a file using the given filename. Returns true if successful.
+
+---
+
+### bool SaveFile(const char *filename) const
+
+Save a file using the given filename. Returns true if successful.
+
+---
+
+### bool LoadFile(FILE *, TiXmlEncoding encoding=TIXML_DEFAULT_ENCODING)
+
+---
+
+### bool SaveFile(FILE *) const
+
+Save a file using the given FILE*. Returns true if successful.
+
+---
+
+### const char * Parse(const char *p, TiXmlParsingData *data=0, TiXmlEncoding encoding=TIXML_DEFAULT_ENCODING)
+
+---
+
+### const TiXmlElement * RootElement() const
+
+---
+
+### TiXmlElement * RootElement()
+
+---
+
+### bool Error() const
+
+---
+
+### const char * ErrorDesc() const
+
+Contains a textual (english) description of the error if one occurs.
+
+---
+
+### int ErrorId() const
+
+---
+
+### int ErrorRow() const
+
+**zie ook:** SetTabSize , Row , Column
+
+---
+
+### int ErrorCol() const
+
+The column where the error occured. See ErrorRow() .
+
+---
+
+### void SetTabSize(int _tabsize)
+
+**zie ook:** Row , Column
+
+---
+
+### int TabSize() const
+
+---
+
+### void ClearError()
+
+---
+
+### void Print() const
+
+---
+
+### void Print(FILE *cfile, int depth=0) const
+
+Print this Document to a FILE stream.
+
+---
+
+### void SetError(int err, const char *errorLocation, TiXmlParsingData *prevData, TiXmlEncoding encoding)
+
+---
+
+### const TiXmlDocument * ToDocument() const
+
+Cast to a more defined type. Will return null not of the requested type.
+
+---
+
+### TiXmlDocument * ToDocument()
+
+Cast to a more defined type. Will return null not of the requested type.
+
+---
+
+### bool Accept(TiXmlVisitor *content) const
+
+---
+
+## tinyxml.h
+
+### TiXmlElement(const char *in_value)
+
+Construct an element.
+
+---
+
+### TiXmlElement(const TiXmlElement &)
+
+---
+
+### TiXmlElement & operator=(const TiXmlElement &base)
+
+---
+
+### ~TiXmlElement()
+
+---
+
+### const char * Attribute(const char *name) const
+
+---
+
+### const char * Attribute(const char *name, int *i) const
+
+---
+
+### const char * Attribute(const char *name, double *d) const
+
+---
+
+### int QueryIntAttribute(const char *name, int *_value) const
+
+---
+
+### int QueryUnsignedAttribute(const char *name, unsigned *_value) const
+
+QueryUnsignedAttribute examines the attribute - see QueryIntAttribute() .
+
+---
+
+### int QueryBoolAttribute(const char *name, bool *_value) const
+
+---
+
+### int QueryDoubleAttribute(const char *name, double *_value) const
+
+QueryDoubleAttribute examines the attribute - see QueryIntAttribute() .
+
+---
+
+### int QueryFloatAttribute(const char *name, float *_value) const
+
+QueryFloatAttribute examines the attribute - see QueryIntAttribute() .
+
+---
+
+### void SetAttribute(const char *name, const char *_value)
+
+---
+
+### void SetAttribute(const char *name, int value)
+
+---
+
+### void SetDoubleAttribute(const char *name, double value)
+
+---
+
+### void RemoveAttribute(const char *name)
+
+---
+
+### const TiXmlAttribute * FirstAttribute() const
+
+Access the first attribute in this element.
+
+---
+
+### TiXmlAttribute * FirstAttribute()
+
+---
+
+### const TiXmlAttribute * LastAttribute() const
+
+Access the last attribute in this element.
+
+---
+
+### TiXmlAttribute * LastAttribute()
+
+---
+
+### const char * GetText() const
+
+---
+
+### TiXmlNode * Clone() const
+
+Creates a new Element and returns it - the returned element is a copy.
+
+---
+
+### void Print(FILE *cfile, int depth) const
+
+---
+
+### const char * Parse(const char *p, TiXmlParsingData *data, TiXmlEncoding encoding)
+
+---
+
+### const TiXmlElement * ToElement() const
+
+Cast to a more defined type. Will return null not of the requested type.
+
+---
+
+### TiXmlElement * ToElement()
+
+Cast to a more defined type. Will return null not of the requested type.
+
+---
+
+### bool Accept(TiXmlVisitor *visitor) const
+
+---
+
+## tinyxml.h
+
+### TiXmlHandle(TiXmlNode *_node)
+
+Create a handle from any node (at any depth of the tree.) This can be a null pointer.
+
+---
+
+### TiXmlHandle(const TiXmlHandle &ref)
+
+Copy constructor.
+
+---
+
+### TiXmlHandle operator=(const TiXmlHandle &ref)
+
+---
+
+### TiXmlHandle FirstChild() const
+
+Return a handle to the first child node.
+
+---
+
+### TiXmlHandle FirstChild(const char *value) const
+
+Return a handle to the first child node with the given name.
+
+---
+
+### TiXmlHandle FirstChildElement() const
+
+Return a handle to the first child element.
+
+---
+
+### TiXmlHandle FirstChildElement(const char *value) const
+
+Return a handle to the first child element with the given name.
+
+---
+
+### TiXmlHandle Child(const char *value, int index) const
+
+---
+
+### TiXmlHandle Child(int index) const
+
+---
+
+### TiXmlHandle ChildElement(const char *value, int index) const
+
+---
+
+### TiXmlHandle ChildElement(int index) const
+
+---
+
+### TiXmlNode * ToNode() const
+
+---
+
+### TiXmlElement * ToElement() const
+
+---
+
+### TiXmlText * ToText() const
+
+---
+
+### TiXmlUnknown * ToUnknown() const
+
+---
+
+### TiXmlNode * Node() const
+
+---
+
+### TiXmlElement * Element() const
+
+---
+
+### TiXmlText * Text() const
+
+---
+
+### TiXmlUnknown * Unknown() const
+
+---
+
+## tinyxml.h
+
+### ~TiXmlNode()
+
+---
+
+### const char * Value() const
+
+---
+
+### const TIXML_STRING & ValueTStr() const
+
+---
+
+### void SetValue(const char *_value)
+
+---
+
+### void Clear()
+
+Delete all the children of this node. Does not affect 'this'.
+
+---
+
+### TiXmlNode * Parent()
+
+One step up the DOM.
+
+---
+
+### const TiXmlNode * Parent() const
+
+---
+
+### const TiXmlNode * FirstChild() const
+
+The first child of this node. Will be null if there are no children.
+
+---
+
+### TiXmlNode * FirstChild()
+
+---
+
+### const TiXmlNode * FirstChild(const char *value) const
+
+---
+
+### TiXmlNode * FirstChild(const char *_value)
+
+The first child of this node with the matching 'value'. Will be null if none found.
+
+---
+
+### const TiXmlNode * LastChild() const
+
+---
+
+### TiXmlNode * LastChild()
+
+The last child of this node. Will be null if there are no children.
+
+---
+
+### const TiXmlNode * LastChild(const char *value) const
+
+---
+
+### TiXmlNode * LastChild(const char *_value)
+
+The last child of this node matching 'value'. Will be null if there are no children.
+
+---
+
+### const TiXmlNode * IterateChildren(const TiXmlNode *previous) const
+
+---
+
+### TiXmlNode * IterateChildren(const TiXmlNode *previous)
+
+---
+
+### const TiXmlNode * IterateChildren(const char *value, const TiXmlNode *previous) const
+
+This flavor of IterateChildren searches for children with a particular 'value'.
+
+---
+
+### TiXmlNode * IterateChildren(const char *_value, const TiXmlNode *previous)
+
+---
+
+### TiXmlNode * InsertEndChild(const TiXmlNode &addThis)
+
+---
+
+### TiXmlNode * LinkEndChild(TiXmlNode *addThis)
+
+**zie ook:** InsertEndChild
+
+---
+
+### TiXmlNode * InsertBeforeChild(TiXmlNode *beforeThis, const TiXmlNode &addThis)
+
+---
+
+### TiXmlNode * InsertAfterChild(TiXmlNode *afterThis, const TiXmlNode &addThis)
+
+---
+
+### TiXmlNode * ReplaceChild(TiXmlNode *replaceThis, const TiXmlNode &withThis)
+
+---
+
+### bool RemoveChild(TiXmlNode *removeThis)
+
+Delete a child of this node.
+
+---
+
+### const TiXmlNode * PreviousSibling() const
+
+Navigate to a sibling node.
+
+---
+
+### TiXmlNode * PreviousSibling()
+
+---
+
+### const TiXmlNode * PreviousSibling(const char *) const
+
+Navigate to a sibling node.
+
+---
+
+### TiXmlNode * PreviousSibling(const char *_prev)
+
+---
+
+### const TiXmlNode * NextSibling() const
+
+Navigate to a sibling node.
+
+---
+
+### TiXmlNode * NextSibling()
+
+---
+
+### const TiXmlNode * NextSibling(const char *) const
+
+Navigate to a sibling node with the given 'value'.
+
+---
+
+### TiXmlNode * NextSibling(const char *_next)
+
+---
+
+### const TiXmlElement * NextSiblingElement() const
+
+---
+
+### TiXmlElement * NextSiblingElement()
+
+---
+
+### const TiXmlElement * NextSiblingElement(const char *) const
+
+---
+
+### TiXmlElement * NextSiblingElement(const char *_next)
+
+---
+
+### const TiXmlElement * FirstChildElement() const
+
+Convenience function to get through elements.
+
+---
+
+### TiXmlElement * FirstChildElement()
+
+---
+
+### const TiXmlElement * FirstChildElement(const char *_value) const
+
+Convenience function to get through elements.
+
+---
+
+### TiXmlElement * FirstChildElement(const char *_value)
+
+---
+
+### int Type() const
+
+**precondities:**
+- REQUIRE(isValid()) - Participation data should be valid.
+
+---
+
+### const TiXmlDocument * GetDocument() const
+
+---
+
+### TiXmlDocument * GetDocument()
+
+---
+
+### bool NoChildren() const
+
+Returns true if this node has no children.
+
+---
+
+### const TiXmlDocument * ToDocument() const
+
+Cast to a more defined type. Will return null if not of the requested type.
+
+---
+
+### const TiXmlElement * ToElement() const
+
+Cast to a more defined type. Will return null if not of the requested type.
+
+---
+
+### const TiXmlComment * ToComment() const
+
+Cast to a more defined type. Will return null if not of the requested type.
+
+---
+
+### const TiXmlUnknown * ToUnknown() const
+
+Cast to a more defined type. Will return null if not of the requested type.
+
+---
+
+### const TiXmlText * ToText() const
+
+Cast to a more defined type. Will return null if not of the requested type.
+
+---
+
+### const TiXmlDeclaration * ToDeclaration() const
+
+Cast to a more defined type. Will return null if not of the requested type.
+
+---
+
+### TiXmlDocument * ToDocument()
+
+Cast to a more defined type. Will return null if not of the requested type.
+
+---
+
+### TiXmlElement * ToElement()
+
+Cast to a more defined type. Will return null if not of the requested type.
+
+---
+
+### TiXmlComment * ToComment()
+
+Cast to a more defined type. Will return null if not of the requested type.
+
+---
+
+### TiXmlUnknown * ToUnknown()
+
+Cast to a more defined type. Will return null if not of the requested type.
+
+---
+
+### TiXmlText * ToText()
+
+Cast to a more defined type. Will return null if not of the requested type.
+
+---
+
+### TiXmlDeclaration * ToDeclaration()
+
+Cast to a more defined type. Will return null if not of the requested type.
+
+---
+
+### TiXmlNode * Clone() const =0
+
+---
+
+### bool Accept(TiXmlVisitor *visitor) const =0
+
+---
+
+## TiXmlOutStream.h
+
+### TiXmlOutStream & operator<<(const TiXmlString &in)
+
+---
+
+### TiXmlOutStream & operator<<(const char *in)
+
+---
+
+## TiXmlParsingData.h
+
+### void Stamp(const char *now, TiXmlEncoding encoding)
+
+---
+
+### const TiXmlCursor & Cursor() const
+
+---
+
+## tinyxml.h
+
+### TiXmlPrinter()
+
+---
+
+### bool VisitEnter(const TiXmlDocument &doc)
+
+Visit a document.
+
+---
+
+### bool VisitExit(const TiXmlDocument &doc)
+
+Visit a document.
+
+---
+
+### bool VisitEnter(const TiXmlElement &element, const TiXmlAttribute *firstAttribute)
+
+Visit an element.
+
+---
+
+### bool VisitExit(const TiXmlElement &element)
+
+Visit an element.
+
+---
+
+### bool Visit(const TiXmlDeclaration &declaration)
+
+Visit a declaration.
+
+---
+
+### bool Visit(const TiXmlText &text)
+
+Visit a text node.
+
+---
+
+### bool Visit(const TiXmlComment &comment)
+
+Visit a comment node.
+
+---
+
+### bool Visit(const TiXmlUnknown &unknown)
+
+Visit an unknown node.
+
+---
+
+### void SetIndent(const char *_indent)
+
+---
+
+### const char * Indent()
+
+Query the indention string.
+
+---
+
+### void SetLineBreak(const char *_lineBreak)
+
+---
+
+### const char * LineBreak()
+
+Query the current line breaking string.
+
+---
+
+### void SetStreamPrinting()
+
+---
+
+### const char * CStr()
+
+Return the result.
+
+---
+
+### size_t Size()
+
+Return the length of the result string.
+
+---
+
+## TiXmlString.h
+
+### TiXmlString()
+
+---
+
+### TiXmlString(const TiXmlString &copy)
+
+---
+
+### TIXML_EXPLICIT TiXmlString(const char *copy)
+
+---
+
+### TIXML_EXPLICIT TiXmlString(const char *str, size_type len)
+
+---
+
+### ~TiXmlString()
+
+---
+
+### TiXmlString & operator=(const char *copy)
+
+---
+
+### TiXmlString & operator=(const TiXmlString &copy)
+
+---
+
+### TiXmlString & operator+=(const char *suffix)
+
+---
+
+### TiXmlString & operator+=(char single)
+
+---
+
+### TiXmlString & operator+=(const TiXmlString &suffix)
+
+---
+
+### const char * c_str() const
+
+---
+
+### const char * data() const
+
+---
+
+### size_type length() const
+
+---
+
+### size_type size() const
+
+---
+
+### bool empty() const
+
+---
+
+### size_type capacity() const
+
+---
+
+### const char & at(size_type index) const
+
+**precondities:**
+- REQUIRE(type != MeetingType::Online) - Online meetings cannot have catering
+- REQUIRE(isValid()) - Meetingidentifier data should be valid.
+- REQUIRE(isValid()) - Username data should be valid.
+- REQUIRE(isValid()) - Participation data should be valid.
+- REQUIRE(isValid()) - External data should be valid.
+- REQUIRE(isValid()) - Renovation must be valid to get room ID.
+- REQUIRE(isValid()) - Renovation must be valid to get start date.
+- REQUIRE(isValid()) - Renovation must be valid to get end date.
+- REQUIRE(isValid()) - Room must be valid before adding a renovation.
+- REQUIRE(r.getRoomId() == identifier) - Renovation must belong to this room.
+- REQUIRE(isValid()) - Room must be valid to check renovation status.
+- REQUIRE(m.isValid()) - Meeting must be valid
+- REQUIRE(!m.conflictsWith(existing)) - Room is al geboekt op deze datum
+- REQUIRE(p.isValid()) - Participation must be valid
+- REQUIRE(m.getTotalParticipants() + 1 <= room->getCapacity()) - Room capacity exceeded
+- REQUIRE(campus != nullptr) - Campus cannot be null
+- REQUIRE(room != nullptr) - Room must exist
+- REQUIRE(isValid()) - Vectordata should be valid before processing.
+- REQUIRE(out != nullptr) - OutputWriter cannot be null
+- REQUIRE(output != nullptr) - OutputWriter cannot be null
+- REQUIRE(output != nullptr) - OutputWriter cannot be null
+- REQUIRE(output != nullptr) - OutputWriter cannot be null
+- REQUIRE(output != nullptr) - OutputWriter cannot be null
+- REQUIRE(output != nullptr) - OutputWriter cannot be null
 
 **postcondities:**
-- ENSURE(true) - Status report written successfully
+- ENSURE(isValid()) - Meeting must remain valid
+- ENSURE(isValid()) - All data for participation object should be valid.
+- ENSURE(isValid()) - Renovation should have valid data.
 
 ---
 
-### bool writeCateringFile(const std::string &filename)
-
-Schrijft cateringdata naar bestand.
-
-**parameters:**
-- filename: Outputbestand.
-
-**returns:** true indien succesvol geschreven.
-
-**precondities:**
-- REQUIRE(!filename.empty()) - Filename cannot be empty
+### char & operator[](size_type index) const
 
 ---
 
-### bool writeCO2File(const string &filename)
+### size_type find(char lookup) const
 
-Schrijft CO2 data naar bestand.
+---
 
-**parameters:**
-- filename: Outputbestand.
+### size_type find(char tofind, size_type offset) const
 
-**returns:** true indien succesvol geschreven.
+---
+
+### void clear()
+
+---
+
+### void reserve(size_type cap)
+
+---
+
+### TiXmlString & assign(const char *str, size_type len)
+
+---
+
+### TiXmlString & append(const char *str, size_type len)
+
+---
+
+### void swap(TiXmlString &other)
+
+---
+
+## tinyxml.h
+
+### TiXmlText(const char *initValue)
+
+---
+
+### ~TiXmlText()
+
+---
+
+### TiXmlText(const TiXmlText &copy)
+
+---
+
+### TiXmlText & operator=(const TiXmlText &base)
+
+---
+
+### void Print(FILE *cfile, int depth) const
+
+---
+
+### bool CDATA() const
+
+Queries whether this represents text using a CDATA section.
+
+---
+
+### void SetCDATA(bool _cdata)
+
+Turns on or off a CDATA representation of text.
+
+---
+
+### const char * Parse(const char *p, TiXmlParsingData *data, TiXmlEncoding encoding)
+
+---
+
+### const TiXmlText * ToText() const
+
+Cast to a more defined type. Will return null not of the requested type.
+
+---
+
+### TiXmlText * ToText()
+
+Cast to a more defined type. Will return null not of the requested type.
+
+---
+
+### bool Accept(TiXmlVisitor *content) const
+
+---
+
+## tinyxml.h
+
+### TiXmlUnknown()
+
+---
+
+### ~TiXmlUnknown()
+
+---
+
+### TiXmlUnknown(const TiXmlUnknown &copy)
+
+---
+
+### TiXmlUnknown & operator=(const TiXmlUnknown &copy)
+
+---
+
+### TiXmlNode * Clone() const
+
+Creates a copy of this Unknown and returns it.
+
+---
+
+### void Print(FILE *cfile, int depth) const
+
+---
+
+### const char * Parse(const char *p, TiXmlParsingData *data, TiXmlEncoding encoding)
+
+---
+
+### const TiXmlUnknown * ToUnknown() const
+
+Cast to a more defined type. Will return null not of the requested type.
+
+---
+
+### TiXmlUnknown * ToUnknown()
+
+Cast to a more defined type. Will return null not of the requested type.
+
+---
+
+### bool Accept(TiXmlVisitor *content) const
+
+---
+
+## tinyxml.h
+
+### ~TiXmlVisitor()
+
+---
+
+### bool VisitEnter(const TiXmlDocument &)
+
+Visit a document.
+
+---
+
+### bool VisitExit(const TiXmlDocument &)
+
+Visit a document.
+
+---
+
+### bool VisitEnter(const TiXmlElement &, const TiXmlAttribute *)
+
+Visit an element.
+
+---
+
+### bool VisitExit(const TiXmlElement &)
+
+Visit an element.
+
+---
+
+### bool Visit(const TiXmlDeclaration &)
+
+Visit a declaration.
+
+---
+
+### bool Visit(const TiXmlText &)
+
+Visit a text node.
+
+---
+
+### bool Visit(const TiXmlComment &)
+
+Visit a comment node.
+
+---
+
+### bool Visit(const TiXmlUnknown &)
+
+Visit an unknown node.
+
+---
+
+## TxtOutputWriter.h
+
+### TxtOutputWriter(const std::string &filename)
+
+---
+
+### void writeStatus(const std::vector< Meeting > &meetings, const std::vector< Room > &rooms, const std::vector< CO2Record > &co2Records) override
 
 **precondities:**
-- REQUIRE(!filename.empty()) - Filename cannot be empty
+- REQUIRE(output != nullptr) - OutputWriter cannot be null
+- REQUIRE(output != nullptr) - OutputWriter cannot be null
+
+---
+
+### void writeCO2(const std::vector< CO2Record > &co2Records) override
+
+**precondities:**
+- REQUIRE(output != nullptr) - OutputWriter cannot be null
+- REQUIRE(output != nullptr) - OutputWriter cannot be null
+
+---
+
+### void writeCatering(const std::vector< CateringRecord > &cateringRecords) override
+
+**precondities:**
+- REQUIRE(output != nullptr) - OutputWriter cannot be null
+- REQUIRE(output != nullptr) - OutputWriter cannot be null
+
+---
+
+### void print(OutputLevel level, const std::string &message) override
+
+---
+
+### void printOnlineMeetingProcessed(const std::string &meetingId, int totalCO2) override
+
+---
+
+### void printMeetingCannotBeScheduled(const std::string &meetingId, const std::string &roomId) override
+
+---
+
+### void printPhysicalMeetingScheduled(const std::string &meetingId, const std::string &roomId, int totalParticipants, int internalCount, int externalCount, int meetingCO2, double cateringCost, int totalCO2) override
 
 ---
 
 ## WriteReport.h
 
-### bool isValid(const std::string &filename) const
+### bool writeStatusReport(const std::vector< Meeting > &meetings, const std::vector< Room > &rooms, const std::vector< CO2Record > &co2Records, OutputWriter *output) const
 
-Controleert de interne consistentie van het outputsysteem.
+Schrijft een statusrapport via de meegegeven writer.
 
-**returns:** true als alle data geldig zijn.
+**parameters:**
+- meetings: Alle meetings.
+- rooms: Alle rooms.
+- co2Records: Alle CO2-records.
+- output: Niet-null pointer naar de gewenste OutputWriter .
+
+**returns:** true als output niet null is.
+
+**precondities:**
+- REQUIRE(output != nullptr) - OutputWriter cannot be null
+- REQUIRE(output != nullptr) - OutputWriter cannot be null
 
 ---
 
-### bool writeStatusReport(const std::string &filename, const std::vector< Meeting > &meetings, const std::vector< Room > &rooms, const std::vector< CO2Record > &co2Records) const
+### bool writeCO2Report(const std::vector< CO2Record > &co2Records, OutputWriter *output) const
+
+Schrijft een CO2-rapport via de meegegeven writer.
 
 **parameters:**
-- filename: Doelbestand
-- meetings: Alle meetings
-- rooms: Alle rooms
-- co2Records: Alle CO2-records
+- co2Records: Alle CO2-records.
+- output: Niet-null pointer naar de gewenste OutputWriter .
 
-**returns:** true als succesvol, false als fout
+**returns:** true als output niet null is.
 
 **precondities:**
-- REQUIRE(!filename.empty()) - Filename cannot be empty
-- REQUIRE(isValid(filename)) - Filename cannot be empty
-
-**postcondities:**
-- ENSURE(true) - Status report written successfully
+- REQUIRE(output != nullptr) - OutputWriter cannot be null
 
 ---
 
-### bool writeCO2Report(const std::string &filename, const std::vector< CO2Record > &co2Records) const
+### bool writeCateringReport(const std::vector< CateringRecord > &cateringRecords, OutputWriter *output) const
+
+Schrijft een cateringrapport via de meegegeven writer.
 
 **parameters:**
-- filename: Doelbestand
-- co2Records: Alle CO2-records
+- cateringRecords: Alle catering-records.
+- output: Niet-null pointer naar de gewenste OutputWriter .
 
-**returns:** true als succesvol, false als fout
-
-**precondities:**
-- REQUIRE(isValid(filename)) - Filename cannot be empty
-
-**postcondities:**
-- ENSURE(true) - CO2 file written successfully
-
----
-
-### bool writeCateringReport(const std::string &filename, const std::vector< CateringRecord > &cateringRecords) const
-
-**parameters:**
-- filename: Doelbestand
-- cateringRecords: Alle catering-records
-
-**returns:** true als succesvol, false als fout
+**returns:** true als output niet null is.
 
 **precondities:**
-- REQUIRE(isValid(filename)) - Filename cannot be empty
-
-**postcondities:**
-- ENSURE(true) - Catering file written successfully
+- REQUIRE(output != nullptr) - OutputWriter cannot be null
 
 ---
 
