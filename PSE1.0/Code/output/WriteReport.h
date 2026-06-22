@@ -27,6 +27,7 @@ public:
      * @param co2Records Alle CO2-records.
      * @param output    Niet-null pointer naar de gewenste OutputWriter.
      * @return true als output niet null is.
+     * @pre REQUIRE(output != nullptr, "OutputWriter cannot be null")
      */
     bool writeStatusReport(const std::vector<Meeting>& meetings,
                            const std::vector<Room>& rooms,
@@ -38,6 +39,7 @@ public:
      * @param co2Records Alle CO2-records.
      * @param output    Niet-null pointer naar de gewenste OutputWriter.
      * @return true als output niet null is.
+     * @pre REQUIRE(output != nullptr, "OutputWriter cannot be null")
      */
     bool writeCO2Report(const std::vector<CO2Record>& co2Records,
                         OutputWriter* output) const;
@@ -47,6 +49,7 @@ public:
      * @param cateringRecords Alle catering-records.
      * @param output    Niet-null pointer naar de gewenste OutputWriter.
      * @return true als output niet null is.
+     * @pre REQUIRE(output != nullptr, "OutputWriter cannot be null")
      */
     bool writeCateringReport(const std::vector<CateringRecord>& cateringRecords,
                              OutputWriter* output) const;

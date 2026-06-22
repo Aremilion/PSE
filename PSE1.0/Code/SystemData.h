@@ -88,6 +88,8 @@ public:
     /**
      * @brief Voegt een meeting toe aan het systeem.
      * @param m Meeting object.
+     * @pre REQUIRE(m.isValid(), "Meeting must be valid")
+     * @pre REQUIRE(!m.conflictsWith(existing), "Room is al geboekt op deze datum") — voor elke bestaande meeting
      */
     void addMeeting(const Meeting& m);
 
@@ -102,6 +104,8 @@ public:
      * @brief Voegt een participatie toe aan een meeting.
      * @param p Participation object.
      * @param m Meeting waarin de participatie wordt toegevoegd.
+     * @pre REQUIRE(p.isValid(), "Participation must be valid")
+     * @pre REQUIRE(m.getTotalParticipants() + 1 <= room->getCapacity(), "Room capacity exceeded") — alleen voor fysieke meetings
      */
     void addParticipation(const Participation& p, Meeting& m);
 
@@ -109,6 +113,7 @@ public:
      * @brief Voegt catering toe aan een campus.
      * @param c Catering object.
      * @param campus Pointer naar bestaande campus.
+     * @pre REQUIRE(campus != nullptr, "Campus cannot be null")
      */
     void addCatering(const Catering& c, Campus* campus);
 
@@ -127,12 +132,15 @@ public:
     /**
      * @brief Voegt renovatie toe aan een room.
      * @param r Renovation object.
+     * @pre REQUIRE(room != nullptr, "Room must exist") — room opgezocht via r.getRoomId()
      */
     void addRenovation(const Renovation& r);
 
     /**
      * @brief Verwerkt alle meetings (planning + CO2 berekening).
      * @param out OutputWriter voor proceslogging.
+     * @pre REQUIRE(isValid(), "Vectordata should be valid before processing.")
+     * @pre REQUIRE(out != nullptr, "OutputWriter cannot be null")
      */
     void processMeetings(OutputWriter* out);
 
@@ -183,6 +191,7 @@ public:
      * @brief Schrijft statusrapport via de meegegeven writer.
      * @param output Niet-null pointer naar de gewenste OutputWriter.
      * @return true indien output niet null is.
+     * @pre REQUIRE(output != nullptr, "OutputWriter cannot be null")
      */
     bool writeStatusReport(OutputWriter* output);
 
@@ -190,6 +199,7 @@ public:
      * @brief Schrijft cateringdata via de meegegeven writer.
      * @param output Niet-null pointer naar de gewenste OutputWriter.
      * @return true indien output niet null is.
+     * @pre REQUIRE(output != nullptr, "OutputWriter cannot be null")
      */
     bool writeCateringFile(OutputWriter* output);
 
@@ -197,6 +207,7 @@ public:
      * @brief Schrijft CO2-data via de meegegeven writer.
      * @param output Niet-null pointer naar de gewenste OutputWriter.
      * @return true indien output niet null is.
+     * @pre REQUIRE(output != nullptr, "OutputWriter cannot be null")
      */
     bool writeCO2File(OutputWriter* output);
 };

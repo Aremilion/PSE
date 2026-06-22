@@ -64,6 +64,7 @@ public:
      * @param date Datum van de meeting.
      * @param type Type meeting (Online / Physical / PhysicalWithExternals).
      * @param hasCatering allows a meeting to gain acces to the campus catering
+     * @post ENSURE(isValid(), "Meeting must be valid after construction.")
      */
     Meeting(const std::string& label,
             const std::string& id,
@@ -182,12 +183,17 @@ public:
 
     /**
      * @brief Activeert catering voor deze meeting.
+     * @pre REQUIRE(type != MeetingType::Online, "Online meetings cannot have catering")
+     * @post ENSURE(isValid(), "Meeting must remain valid")
      */
     void setCateringTrue();
 
     /**
      * @brief Voegt een participant toe aan de meeting.
      * @param p De participatie die toegevoegd wordt.
+     * @pre REQUIRE(isValid(), "Meeting must be valid")
+     * @pre REQUIRE(type == MeetingType::PhysicalWithExternals, "External participants not allowed") — alleen afgedwongen bij externe deelnemers
+     * @post ENSURE(isValid(), "Meeting must remain valid")
      */
     void addParticipant(const Participation& p);
 
