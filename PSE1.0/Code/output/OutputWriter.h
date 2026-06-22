@@ -22,8 +22,6 @@ class OutputWriter {
 public:
     virtual ~OutputWriter() = default;
 
-    // ── Rapportschrijven ──────────────────────────────────────────────────────
-
     virtual void writeStatus(const std::vector<Meeting>& meetings,
                              const std::vector<Room>& rooms,
                              const std::vector<CO2Record>& co2Records) = 0;
@@ -31,8 +29,6 @@ public:
     virtual void writeCO2(const std::vector<CO2Record>& co2Records) = 0;
 
     virtual void writeCatering(const std::vector<CateringRecord>& cateringRecords) = 0;
-
-    // ── Proceslogging (vervangt OutputManager) ───────────────────────────────
 
     virtual void print(OutputLevel level, const std::string& message) = 0;
 
