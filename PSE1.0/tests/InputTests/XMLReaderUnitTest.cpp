@@ -33,6 +33,6 @@ TEST_F(XMLReaderUnitTest, ParseDateVariousDates) {
 }
 
 TEST_F(XMLReaderUnitTest, ParseDateInvalidInputDoesNotCrash) {
-    auto d = XMLReader::parseDate("invalid");
+    XMLReader::parseDate("invalid");
     SUCCEED();
 }

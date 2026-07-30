@@ -2,6 +2,9 @@
 #include "../../Code/Room.h"
 #include "../../Code/Building.h"
 #include "../../Code/Campus.h"
+#include "../../Code/HelperFunctie.h"
+#include <unordered_set>
+#include <string>
 
 class RoomUnitTest : public ::testing::Test {
 protected:
@@ -141,4 +144,26 @@ TEST_F(RoomUnitTest, GetBuilding) {
 TEST_F(RoomUnitTest, GetCampus) {
     Room r("Room1", "R001", 10, building, campus);
     EXPECT_EQ(r.getCampus(), campus);
+}
+
+TEST_F(RoomUnitTest, OccupiedOnOneDateNotOccupiedOnAnother) {
+    Room r("Room1", "R001", 10, building, campus);
+    std::unordered_set<std::string> occupied;
+    std::chrono::year_month_day dateA = HelperFunctie::createDate(2026, 2, 10);
+    std::chrono::year_month_day dateB = HelperFunctie::createDate(2026, 7, 1);
+
+    r.markOccupied(occupied, dateA);
+
+    EXPECT_TRUE(r.isOccupied(occupied, dateA));
+    EXPECT_FALSE(r.isOccupied(occupied, dateB));
+}
+
+TEST_F(RoomUnitTest, OccupiedOnSameDateStaysOccupied) {
+    Room r("Room1", "R001", 10, building, campus);
+    std::unordered_set<std::string> occupied;
+    std::chrono::year_month_day dateA = HelperFunctie::createDate(2026, 2, 10);
+
+    r.markOccupied(occupied, dateA);
+
+    EXPECT_TRUE(r.isOccupied(occupied, dateA));
 }

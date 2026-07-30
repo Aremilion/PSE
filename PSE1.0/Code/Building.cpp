@@ -21,10 +21,19 @@ bool Building::isValid() const {
 
 
 
-const string& Building::getName() const { return name; }
+const string& Building::getName() const {
+    REQUIRE(isValid(), "Building must be valid to get its name.");
+    return name;
+}
 
 
-const string& Building::getIdentifier() const { return identifier; }
+const string& Building::getIdentifier() const {
+    REQUIRE(isValid(), "Building must be valid to get its identifier.");
+    return identifier;
+}
 
 
-Campus* Building::getCampus() const { return campus; }
+Campus* Building::getCampus() const {
+    REQUIRE(isValid(), "Building must be valid to get its campus.");
+    return campus;
+}

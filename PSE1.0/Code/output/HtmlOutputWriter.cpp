@@ -34,7 +34,7 @@ void HtmlOutputWriter::logMessage(OutputLevel level, const string& message) {
 
 // ── rapport ──────────────────────────────────────────────────────────────────
 
-void HtmlOutputWriter::writeStatus(const vector<Meeting>& meetings,
+void HtmlOutputWriter::writeStatus(const vector<Meeting*>& meetings,
                                     const vector<Room>& rooms,
                                     const vector<CO2Record>& co2Records) {
     if (!file.is_open()) return;
@@ -46,13 +46,13 @@ void HtmlOutputWriter::writeStatus(const vector<Meeting>& meetings,
          << "<h1>System Status</h1>\n"
          << "<h2>Meetings</h2>\n";
 
-    for (const auto& m : meetings) {
-        string loc = m.getLocationLabel();
+    for (const auto* m : meetings) {
+        string loc = m->getLocationLabel();
         file << "<div class=\"meeting\">\n"
-             << "<h3>Meeting " << m.getIdentifier() << "</h3>\n"
-             << "<p>Date: " << HelperFunctie::ymd_to_dmy(m.getDate()) << "</p>\n"
+             << "<h3>Meeting " << m->getIdentifier() << "</h3>\n"
+             << "<p>Date: " << HelperFunctie::ymd_to_dmy(m->getDate()) << "</p>\n"
              << "<p>Location: " << loc << "</p>\n"
-             << "<p>Participants: " << m.getTotalParticipants() << "</p>\n"
+             << "<p>Participants: " << m->getTotalParticipants() << "</p>\n"
              << "</div>\n";
     }
 

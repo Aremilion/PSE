@@ -1,7 +1,7 @@
 #include "WriteReport.h"
 #include "DesignByContract.h"
 
-bool WriteReport::writeStatusReport(const std::vector<Meeting>& meetings,
+bool WriteReport::writeStatusReport(const std::vector<Meeting*>& meetings,
                                     const std::vector<Room>& rooms,
                                     const std::vector<CO2Record>& co2Records,
                                     OutputWriter* output) const {

@@ -1,6 +1,22 @@
 # Contracts Lists
 
-Laatste versie: 21/06/2026
+Laatste versie: 30/07/2026
+
+---
+
+## BothOutputDestination.h
+
+### BothOutputDestination(std::string filename)
+
+---
+
+### void write(OutputLevel level, const std::string &fullMessage) override
+
+Schrijft een reeds geformatteerd bericht naar deze bestemming.
+
+**parameters:**
+- level: Het output niveau (bepaalt bv. cout vs cerr voor console).
+- fullMessage: Het volledige, reeds geformatteerde bericht.
 
 ---
 
@@ -14,9 +30,6 @@ Constructor voor Building .
 - name: naam van het gebouw.
 - id: De identifier van de Building .
 - campus: de campus waar het gebouw zich plaatsvind.
-
-**precondities:**
-- REQUIRE(isValid()) - Room element needs to be valid to get the Building.
 
 **postcondities:**
 - De aangemaakte Building moet valid zijn. ENSURE( isValid() , "Building should have valid data.");
@@ -45,7 +58,7 @@ Deze functie geeft de name van de Building terug.
 
 **precondities:**
 - Building is valid.
-- REQUIRE(isValid()) - Room element should be valid to get a Room Name.
+- REQUIRE(isValid()) - Building must be valid to get its name.
 
 ---
 
@@ -57,7 +70,7 @@ Deze functie geeft de identifier van de Building terug.
 
 **precondities:**
 - Building is valid.
-- REQUIRE(isValid()) - Room element should be valid to get a Room Identifier.
+- REQUIRE(isValid()) - Building must be valid to get its identifier.
 
 ---
 
@@ -69,7 +82,7 @@ Deze functie geeft de campus van de Building terug.
 
 **precondities:**
 - Building is valid.
-- REQUIRE(isValid()) - Room element needs to be valid to get the Campus.
+- REQUIRE(isValid()) - Building must be valid to get its campus.
 
 ---
 
@@ -82,9 +95,6 @@ Constructor voor Campus .
 **parameters:**
 - name: naam van de Campus .
 - id: De identifier van de Campus .
-
-**precondities:**
-- REQUIRE(isValid()) - Room element needs to be valid to get the Campus.
 
 **postcondities:**
 - De aangemaakte Campus moet valid zijn. ENSURE( isValid() , "Campus should have valid data.");
@@ -115,7 +125,7 @@ Deze functie geeft de naam van de Campus terug.
 
 **precondities:**
 - Campus is valid.
-- REQUIRE(isValid()) - Room element should be valid to get a Room Name.
+- REQUIRE(isValid()) - Campus must be valid to get its name.
 
 ---
 
@@ -127,7 +137,7 @@ Deze functie geeft de identifier van de Campus terug.
 
 **precondities:**
 - Campus is valid.
-- REQUIRE(isValid()) - Room element should be valid to get a Room Identifier.
+- REQUIRE(isValid()) - Campus must be valid to get its identifier.
 
 ---
 
@@ -139,6 +149,7 @@ Deze functie geeft terug of de Campus catering heeft.
 
 **precondities:**
 - Campus is valid.
+- REQUIRE(isValid()) - Campus must be valid to get its catering flag.
 
 ---
 
@@ -149,32 +160,17 @@ Deze functie zet de catering-flag van de Campus .
 **parameters:**
 - value: De nieuwe waarde voor de catering-flag (default true).
 
+**precondities:**
+- REQUIRE(isValid()) - Campus must be valid before setting its catering flag.
+
 **postcondities:**
 - campusHasCatering == value.
+- ENSURE(isValid()) - Campus must remain valid after setting its catering flag.
+- ENSURE(campusHasCatering == value) - Campus::setCampusHasCatering must set the catering flag to exactly the given value.
 
 ---
 
 ## Catering.h
-
-### Catering()
-
-Constructor voor Catering .
-
-**parameters:**
-- campusId: identifier van de Campus .
-- co2: hoeveelheid CO2 uitstoot.
-
-**precondities:**
-- REQUIRE(type != MeetingType::Online) - Online meetings cannot have catering
-- REQUIRE(campus != nullptr) - Campus cannot be null
-- REQUIRE(output != nullptr) - OutputWriter cannot be null
-- REQUIRE(output != nullptr) - OutputWriter cannot be null
-
-**postcondities:**
-- De aangemaakte Catering moet valid zijn. ENSURE( isValid() , "Catering should have valid data.");
-- ENSURE(isValid()) - Meeting must remain valid
-
----
 
 ### Catering(const std::string &campusId, float co2)
 
@@ -184,15 +180,8 @@ Constructor voor Catering .
 - campusId: identifier van de Campus .
 - co2: hoeveelheid CO2 uitstoot.
 
-**precondities:**
-- REQUIRE(type != MeetingType::Online) - Online meetings cannot have catering
-- REQUIRE(campus != nullptr) - Campus cannot be null
-- REQUIRE(output != nullptr) - OutputWriter cannot be null
-- REQUIRE(output != nullptr) - OutputWriter cannot be null
-
 **postcondities:**
 - De aangemaakte Catering moet valid zijn. ENSURE( isValid() , "Catering should have valid data.");
-- ENSURE(isValid()) - Meeting must remain valid
 
 ---
 
@@ -217,7 +206,8 @@ Deze functie geeft de naam van de CampusID terug.
 **returns:** De naam als string.
 
 **precondities:**
-- Campus is valid.
+- Catering is valid.
+- REQUIRE(isValid()) - Catering must be valid to get its campus ID.
 
 ---
 
@@ -229,32 +219,33 @@ Deze functie geeft de CO2 uitstoot terug.
 
 **precondities:**
 - Catering is valid.
+- REQUIRE(isValid()) - Catering must be valid to get its CO2 value.
+
+---
+
+## ConsoleOutputDestination.h
+
+### void write(OutputLevel level, const std::string &fullMessage) override
+
+Schrijft een reeds geformatteerd bericht naar deze bestemming.
+
+**parameters:**
+- level: Het output niveau (bepaalt bv. cout vs cerr voor console).
+- fullMessage: Het volledige, reeds geformatteerde bericht.
 
 ---
 
 ## ConsoleOutputWriter.h
 
-### void writeStatus(const std::vector< Meeting > &meetings, const std::vector< Room > &rooms, const std::vector< CO2Record > &co2Records) override
-
-**precondities:**
-- REQUIRE(output != nullptr) - OutputWriter cannot be null
-- REQUIRE(output != nullptr) - OutputWriter cannot be null
+### void writeStatus(const std::vector< Meeting * > &meetings, const std::vector< Room > &rooms, const std::vector< CO2Record > &co2Records) override
 
 ---
 
 ### void writeCO2(const std::vector< CO2Record > &co2Records) override
 
-**precondities:**
-- REQUIRE(output != nullptr) - OutputWriter cannot be null
-- REQUIRE(output != nullptr) - OutputWriter cannot be null
-
 ---
 
 ### void writeCatering(const std::vector< CateringRecord > &cateringRecords) override
-
-**precondities:**
-- REQUIRE(output != nullptr) - OutputWriter cannot be null
-- REQUIRE(output != nullptr) - OutputWriter cannot be null
 
 ---
 
@@ -271,6 +262,22 @@ Deze functie geeft de CO2 uitstoot terug.
 ---
 
 ### void printPhysicalMeetingScheduled(const std::string &meetingId, const std::string &roomId, int totalParticipants, int internalCount, int externalCount, int meetingCO2, double cateringCost, int totalCO2) override
+
+---
+
+## FileOutputDestination.h
+
+### FileOutputDestination(std::string filename)
+
+---
+
+### void write(OutputLevel level, const std::string &fullMessage) override
+
+Schrijft een reeds geformatteerd bericht naar deze bestemming.
+
+**parameters:**
+- level: Het output niveau (bepaalt bv. cout vs cerr voor console).
+- fullMessage: Het volledige, reeds geformatteerde bericht.
 
 ---
 
@@ -389,27 +396,15 @@ Compare two files byte-by-byte.
 
 ---
 
-### void writeStatus(const std::vector< Meeting > &meetings, const std::vector< Room > &rooms, const std::vector< CO2Record > &co2Records) override
-
-**precondities:**
-- REQUIRE(output != nullptr) - OutputWriter cannot be null
-- REQUIRE(output != nullptr) - OutputWriter cannot be null
+### void writeStatus(const std::vector< Meeting * > &meetings, const std::vector< Room > &rooms, const std::vector< CO2Record > &co2Records) override
 
 ---
 
 ### void writeCO2(const std::vector< CO2Record > &co2Records) override
 
-**precondities:**
-- REQUIRE(output != nullptr) - OutputWriter cannot be null
-- REQUIRE(output != nullptr) - OutputWriter cannot be null
-
 ---
 
 ### void writeCatering(const std::vector< CateringRecord > &cateringRecords) override
-
-**precondities:**
-- REQUIRE(output != nullptr) - OutputWriter cannot be null
-- REQUIRE(output != nullptr) - OutputWriter cannot be null
 
 ---
 
@@ -435,27 +430,15 @@ Compare two files byte-by-byte.
 
 ---
 
-### void writeStatus(const std::vector< Meeting > &meetings, const std::vector< Room > &rooms, const std::vector< CO2Record > &co2Records) override
-
-**precondities:**
-- REQUIRE(output != nullptr) - OutputWriter cannot be null
-- REQUIRE(output != nullptr) - OutputWriter cannot be null
+### void writeStatus(const std::vector< Meeting * > &meetings, const std::vector< Room > &rooms, const std::vector< CO2Record > &co2Records) override
 
 ---
 
 ### void writeCO2(const std::vector< CO2Record > &co2Records) override
 
-**precondities:**
-- REQUIRE(output != nullptr) - OutputWriter cannot be null
-- REQUIRE(output != nullptr) - OutputWriter cannot be null
-
 ---
 
 ### void writeCatering(const std::vector< CateringRecord > &cateringRecords) override
-
-**precondities:**
-- REQUIRE(output != nullptr) - OutputWriter cannot be null
-- REQUIRE(output != nullptr) - OutputWriter cannot be null
 
 ---
 
@@ -477,31 +460,15 @@ Compare two files byte-by-byte.
 
 ## Meeting.h
 
-### Meeting(const std::string &label, const std::string &id, Room *room, std::chrono::year_month_day date, MeetingType type)
+### ~Meeting()=default
 
-Constructor voor een Meeting .
+---
 
-**parameters:**
-- label: De naam van de meeting.
-- id: De unieke identifier van de meeting.
-- room: Pointer naar de bijhorende zaal (nullptr bij online meetings).
-- date: Datum van de meeting.
-- type: Type meeting (Online / Physical / PhysicalWithExternals).
-- hasCatering: allows a meeting to gain acces to the campus catering
+### Meeting(const Meeting &)=delete
 
-**precondities:**
-- REQUIRE(type != MeetingType::Online) - Online meetings cannot have catering
-- REQUIRE(isValid()) - Meeting must be valid
-- REQUIRE(type == MeetingType::PhysicalWithExternals) - External participants not allowed
-- REQUIRE(isValid()) - Meetingidentifier data should be valid.
-- REQUIRE(m.isValid()) - Meeting must be valid
-- REQUIRE(!m.conflictsWith(existing)) - Room is al geboekt op deze datum
-- REQUIRE(isValid()) - Vectordata should be valid before processing.
-- REQUIRE(out != nullptr) - OutputWriter cannot be null
+---
 
-**postcondities:**
-- ENSURE(isValid()) - Meeting must remain valid
-- ENSURE(isValid()) - Meeting must remain valid
+### Meeting & operator=(const Meeting &)=delete
 
 ---
 
@@ -513,11 +480,22 @@ Controleert of het object geldig is volgens de businessregels.
 
 ---
 
+### bool properlyConstructed() const
+
+Controleert of de constructor van dit object volledig is doorlopen.
+
+**returns:** true indien het object properly constructed is (dus geen onvolledig- of net-verplaatst restje), anders false.
+
+---
+
 ### std::string getLabel() const
 
 Geeft de titel van de meeting terug.
 
 **returns:** label van de meeting.
+
+**precondities:**
+- REQUIRE(isValid()) - Meeting must be valid to get its label
 
 ---
 
@@ -528,7 +506,8 @@ Geeft de unieke identifier van de meeting terug.
 **returns:** identifier string.
 
 **precondities:**
-- REQUIRE(isValid()) - Room element should be valid to get a Room Identifier.
+- REQUIRE(properlyConstructed()) - Meeting::getIdentifier requires a properly constructed Meeting object
+- REQUIRE(isValid()) - Meeting must be valid to get its identifier
 
 ---
 
@@ -539,7 +518,8 @@ Geeft pointer naar de room terug.
 **returns:** Room pointer (nullptr indien online).
 
 **precondities:**
-- REQUIRE(isValid()) - Renovation must be valid to get room ID.
+- REQUIRE(properlyConstructed()) - Meeting::getRoom requires a properly constructed Meeting object
+- REQUIRE(isValid()) - Meeting must be valid to get its room
 
 ---
 
@@ -550,7 +530,8 @@ Geeft de room-ID terug (fallback voor logging/XML).
 **returns:** room identifier string.
 
 **precondities:**
-- REQUIRE(isValid()) - Renovation must be valid to get room ID.
+- REQUIRE(properlyConstructed()) - Meeting::getRoomId requires a properly constructed Meeting object
+- REQUIRE(isValid()) - Meeting must be valid to get its room ID
 
 ---
 
@@ -560,16 +541,9 @@ Geeft de datum van de meeting terug.
 
 **returns:** year_month_day datum.
 
----
-
-### MeetingType getType() const
-
-Geeft het type meeting terug.
-
-**returns:** MeetingType enum.
-
 **precondities:**
-- REQUIRE(isValid()) - Participation data should be valid.
+- REQUIRE(properlyConstructed()) - Meeting::getDate requires a properly constructed Meeting object
+- REQUIRE(isValid()) - Meeting must be valid to get its date
 
 ---
 
@@ -577,7 +551,7 @@ Geeft het type meeting terug.
 
 Controleert of de meeting online is.
 
-**returns:** true indien online.
+**returns:** true indien online (base default: false).
 
 ---
 
@@ -586,6 +560,10 @@ Controleert of de meeting online is.
 Geeft een label voor de locatie van de meeting.
 
 **returns:** "online" voor online meetings, anders de room identifier (of "unknown").
+
+**precondities:**
+- REQUIRE(properlyConstructed()) - Meeting::getLocationLabel requires a properly constructed Meeting object
+- REQUIRE(isValid()) - Meeting must be valid to get its location label
 
 ---
 
@@ -598,13 +576,19 @@ Controleert of deze meeting een zaalconflict heeft met een andere meeting.
 
 **returns:** true als beide fysiek zijn, dezelfde zaal gebruiken en op dezelfde datum plaatsvinden.
 
+**precondities:**
+- REQUIRE(properlyConstructed()) - Meeting::conflictsWith requires a properly constructed Meeting object
+- REQUIRE(isValid()) - Meeting must be valid to check for conflicts
+- REQUIRE(other.properlyConstructed()) - Meeting::conflictsWith requires a properly constructed other Meeting object
+- REQUIRE(other.isValid()) - The other Meeting must be valid to check for conflicts
+
 ---
 
 ### bool getAllowsExternals() const
 
 Controleert of externen toegelaten zijn.
 
-**returns:** true indien externen mogen deelnemen.
+**returns:** true indien externen mogen deelnemen (base default: false).
 
 ---
 
@@ -614,6 +598,10 @@ Geeft terug of catering aanwezig is.
 
 **returns:** true indien catering actief is.
 
+**precondities:**
+- REQUIRE(properlyConstructed()) - Meeting::getHasCatering requires a properly constructed Meeting object
+- REQUIRE(isValid()) - Meeting must be valid to get its catering flag
+
 ---
 
 ### int getInternalCount() const
@@ -622,13 +610,17 @@ Aantal interne deelnemers.
 
 **returns:** aantal interne participanten.
 
+**precondities:**
+- REQUIRE(properlyConstructed()) - Meeting::getInternalCount requires a properly constructed Meeting object
+- REQUIRE(isValid()) - Meeting must be valid to get its internal participant count
+
 ---
 
 ### int getExternalCount() const
 
 Aantal externe deelnemers.
 
-**returns:** aantal externe participanten.
+**returns:** aantal externe participanten (base default: 0).
 
 ---
 
@@ -638,6 +630,10 @@ Totaal aantal deelnemers.
 
 **returns:** som van interne en externe deelnemers.
 
+**precondities:**
+- REQUIRE(properlyConstructed()) - Meeting::getTotalParticipants requires a properly constructed Meeting object
+- REQUIRE(isValid()) - Meeting must be valid to get its total participant count
+
 ---
 
 ### const std::vector< Participation > & getInternalParticipants() const
@@ -646,13 +642,17 @@ Geeft alle interne participanten terug.
 
 **returns:** vector met interne participaties.
 
+**precondities:**
+- REQUIRE(properlyConstructed()) - Meeting::getInternalParticipants requires a properly constructed Meeting object
+- REQUIRE(isValid()) - Meeting must be valid to get its internal participants
+
 ---
 
 ### const std::vector< Participation > & getExternalParticipants() const
 
 Geeft alle externe participanten terug.
 
-**returns:** vector met externe participaties.
+**returns:** vector met externe participaties (base default: lege vector).
 
 ---
 
@@ -662,6 +662,26 @@ Totaal aantal participaties.
 
 **returns:** totaal aantal deelnemers.
 
+**precondities:**
+- REQUIRE(properlyConstructed()) - Meeting::getParticipationCount requires a properly constructed Meeting object
+- REQUIRE(isValid()) - Meeting must be valid to get its participation count
+
+---
+
+### bool hasParticipantNamed(const std::string &userName) const
+
+Controleert of deze meeting al een deelnemer met deze gebruikersnaam heeft.
+
+**parameters:**
+- userName: De gebruikersnaam om op te zoeken.
+
+**returns:** true als er al een interne of externe deelnemer met deze naam bestaat.
+
+**precondities:**
+- Meeting is properly constructed and valid.
+- REQUIRE(properlyConstructed()) - Meeting::hasParticipantNamed requires a properly constructed Meeting object
+- REQUIRE(isValid()) - Meeting must be valid to check participant names
+
 ---
 
 ### void setCateringTrue()
@@ -669,9 +689,13 @@ Totaal aantal participaties.
 Activeert catering voor deze meeting.
 
 **precondities:**
-- REQUIRE(type != MeetingType::Online) - Online meetings cannot have catering
+- REQUIRE(!getIsOnline(), "Online meetings cannot have catering")
+- REQUIRE(properlyConstructed()) - Meeting::setCateringTrue requires a properly constructed Meeting object
+- REQUIRE(!getIsOnline()) - Online meetings cannot have catering
 
 **postcondities:**
+- ENSURE( isValid() , "Meeting must remain valid")
+- ENSURE(properlyConstructed()) - Meeting::setCateringTrue must leave the Meeting properly constructed
 - ENSURE(isValid()) - Meeting must remain valid
 
 ---
@@ -684,15 +708,20 @@ Voegt een participant toe aan de meeting.
 - p: De participatie die toegevoegd wordt.
 
 **precondities:**
+- REQUIRE( isValid() , "Meeting must be valid")
+- REQUIRE(!p.getIsExternal(), "External participants not allowed for this meeting type")
+- REQUIRE(properlyConstructed()) - Meeting::addParticipant requires a properly constructed Meeting object
 - REQUIRE(isValid()) - Meeting must be valid
-- REQUIRE(type == MeetingType::PhysicalWithExternals) - External participants not allowed
+- REQUIRE(!p.getIsExternal()) - External participants not allowed for this meeting type
 
 **postcondities:**
+- ENSURE( isValid() , "Meeting must remain valid")
+- ENSURE(properlyConstructed()) - Meeting::addParticipant must leave the Meeting properly constructed
 - ENSURE(isValid()) - Meeting must remain valid
 
 ---
 
-### int calculateMeetingCO2() const
+### int calculateMeetingCO2() const =0
 
 Berekent CO2-uitstoot van de meeting zelf.
 
@@ -709,6 +738,10 @@ Berekent CO2 van catering.
 
 **returns:** CO2 in gram.
 
+**precondities:**
+- REQUIRE(properlyConstructed()) - Meeting::calculateCateringCO2 requires a properly constructed Meeting object
+- REQUIRE(isValid()) - Meeting must be valid to calculate catering CO2
+
 ---
 
 ### double calculateCateringCost() const
@@ -716,6 +749,10 @@ Berekent CO2 van catering.
 Berekent kost van catering.
 
 **returns:** kost in euro.
+
+**precondities:**
+- REQUIRE(properlyConstructed()) - Meeting::calculateCateringCost requires a properly constructed Meeting object
+- REQUIRE(isValid()) - Meeting must be valid to calculate catering cost
 
 ---
 
@@ -728,9 +765,86 @@ Maakt een CO2 record aan voor rapportage.
 
 **returns:** CO2Record struct.
 
+**precondities:**
+- REQUIRE(properlyConstructed()) - Meeting::createCO2Record requires a properly constructed Meeting object
+- REQUIRE(isValid()) - Meeting must be valid to create a CO2 record
+
 ---
 
-### ProcessResult process(SystemData *systemData, std::unordered_set< std::string > &occupied, OutputWriter *out)
+### ProcessResult process(SystemData *systemData, std::unordered_set< std::string > &occupied, OutputWriter *out)=0
+
+Verwerkt de meeting in het systeem.
+
+**parameters:**
+- systemData: Pointer naar het systeem.
+- occupied: Set van reeds bezette ruimtes; wordt per referentie doorgegeven en gemuteerd, en blijft gedeeld over alle meetings binnen dezelfde SystemData::processMeetings() -run (zie PhysicalMeeting::process() en SystemData::processMeetings() voor de concrete gevolgen daarvan).
+- out: OutputWriter voor proceslogging.
+
+**returns:** ProcessResult met info of meeting verwijderd moet worden.
+
+---
+
+### std::unique_ptr< Meeting > create(const std::string &label, const std::string &id, Room *room, std::chrono::year_month_day date, bool isOnline, bool allowsExternals)
+
+Fabrieksmethode die het juiste concrete meetingtype aanmaakt.
+
+**parameters:**
+- label: De naam van de meeting.
+- id: De unieke identifier van de meeting.
+- room: Pointer naar de bijhorende zaal (nullptr bij online meetings).
+- date: Datum van de meeting.
+- isOnline: true indien de meeting online moet zijn.
+- allowsExternals: true indien de meeting (fysiek) externen moet toelaten.
+
+**returns:** unique_ptr naar het aangemaakte concrete Meeting-object.
+
+---
+
+## OnlineMeeting.h
+
+### OnlineMeeting(const std::string &label, const std::string &id, std::chrono::year_month_day date)
+
+Constructor voor een OnlineMeeting .
+
+**parameters:**
+- label: De naam van de meeting.
+- id: De unieke identifier van de meeting.
+- date: Datum van de meeting.
+
+**postcondities:**
+- ENSURE( isValid() , "Meeting must be valid after construction.")
+
+---
+
+### bool isValid() const override
+
+Controleert of het object geldig is volgens de businessregels.
+
+**returns:** true indien geldig ( Meeting::isValid() en geen catering), anders false.
+
+---
+
+### bool getIsOnline() const override
+
+Controleert of de meeting online is.
+
+**returns:** true.
+
+---
+
+### int calculateMeetingCO2() const override
+
+Berekent CO2-uitstoot van de meeting zelf.
+
+**returns:** CO2 in gram.
+
+**precondities:**
+- REQUIRE(properlyConstructed()) - OnlineMeeting::calculateMeetingCO2 requires a properly constructed object
+- REQUIRE(isValid()) - OnlineMeeting must be valid to calculate its meeting CO2
+
+---
+
+### ProcessResult process(SystemData *systemData, std::unordered_set< std::string > &occupied, OutputWriter *out) override
 
 Verwerkt de meeting in het systeem.
 
@@ -742,8 +856,26 @@ Verwerkt de meeting in het systeem.
 **returns:** ProcessResult met info of meeting verwijderd moet worden.
 
 **precondities:**
-- REQUIRE(isValid()) - Vectordata should be valid before processing.
-- REQUIRE(out != nullptr) - OutputWriter cannot be null
+- REQUIRE(properlyConstructed()) - OnlineMeeting::process requires a properly constructed object
+- REQUIRE(isValid()) - OnlineMeeting must be valid to be processed
+- REQUIRE(systemData != nullptr) - OnlineMeeting::process requires a non-null SystemData pointer
+- REQUIRE(out != nullptr) - OnlineMeeting::process requires a non-null OutputWriter pointer
+
+---
+
+## OutputDestinationStrategy.h
+
+### ~OutputDestinationStrategy()=default
+
+---
+
+### void write(OutputLevel level, const std::string &fullMessage)=0
+
+Schrijft een reeds geformatteerd bericht naar deze bestemming.
+
+**parameters:**
+- level: Het output niveau (bepaalt bv. cout vs cerr voor console).
+- fullMessage: Het volledige, reeds geformatteerde bericht.
 
 ---
 
@@ -757,13 +889,15 @@ Geeft het singleton-exemplaar van OutputManager terug.
 
 ---
 
-### void setDestination(OutputDestination destination, const std::string &filename="")
+### void setDestination(std::unique_ptr< OutputDestinationStrategy > destination)
 
 Stelt de output bestemming in.
 
 **parameters:**
-- destination: Waar output naartoe moet gaan (CONSOLE, FILE, BOTH).
-- filename: Optionele bestandsnaam (nodig bij FILE of BOTH).
+- destination: De nieuwe bestemmingsstrategie (mag niet null zijn).
+
+**precondities:**
+- REQUIRE(destination != nullptr) - OutputDestinationStrategy passed to setDestination cannot be null
 
 ---
 
@@ -819,27 +953,15 @@ Drukt een algemeen bericht af.
 
 ---
 
-### void writeStatus(const std::vector< Meeting > &meetings, const std::vector< Room > &rooms, const std::vector< CO2Record > &co2Records)=0
-
-**precondities:**
-- REQUIRE(output != nullptr) - OutputWriter cannot be null
-- REQUIRE(output != nullptr) - OutputWriter cannot be null
+### void writeStatus(const std::vector< Meeting * > &meetings, const std::vector< Room > &rooms, const std::vector< CO2Record > &co2Records)=0
 
 ---
 
 ### void writeCO2(const std::vector< CO2Record > &co2Records)=0
 
-**precondities:**
-- REQUIRE(output != nullptr) - OutputWriter cannot be null
-- REQUIRE(output != nullptr) - OutputWriter cannot be null
-
 ---
 
 ### void writeCatering(const std::vector< CateringRecord > &cateringRecords)=0
-
-**precondities:**
-- REQUIRE(output != nullptr) - OutputWriter cannot be null
-- REQUIRE(output != nullptr) - OutputWriter cannot be null
 
 ---
 
@@ -865,14 +987,6 @@ Drukt een algemeen bericht af.
 
 Default constructor voor Participation .
 
-**precondities:**
-- REQUIRE(isValid()) - Meetingidentifier data should be valid.
-- REQUIRE(isValid()) - Username data should be valid.
-- REQUIRE(isValid()) - Participation data should be valid.
-- REQUIRE(isValid()) - External data should be valid.
-- REQUIRE(p.isValid()) - Participation must be valid
-- REQUIRE(m.getTotalParticipants() + 1 <= room->getCapacity()) - Room capacity exceeded
-
 **postcondities:**
 - ENSURE(isValid()) - All data for participation object should be valid.
 
@@ -886,14 +1000,6 @@ Constructor voor Participation .
 - meetingId: De identifier van de meeting waaraan deelgenomen wordt.
 - userName: De naam van de deelnemer.
 - type: Het type deelnemer (Internal of External).
-
-**precondities:**
-- REQUIRE(isValid()) - Meetingidentifier data should be valid.
-- REQUIRE(isValid()) - Username data should be valid.
-- REQUIRE(isValid()) - Participation data should be valid.
-- REQUIRE(isValid()) - External data should be valid.
-- REQUIRE(p.isValid()) - Participation must be valid
-- REQUIRE(m.getTotalParticipants() + 1 <= room->getCapacity()) - Room capacity exceeded
 
 **postcondities:**
 - De Participation moet valid zijn.
@@ -957,6 +1063,130 @@ Deze functie controleert of de Participation geldig is.
 
 ---
 
+## PhysicalMeeting.h
+
+### PhysicalMeeting(const std::string &label, const std::string &id, Room *room, std::chrono::year_month_day date)
+
+Constructor voor een PhysicalMeeting .
+
+**parameters:**
+- label: De naam van de meeting.
+- id: De unieke identifier van de meeting.
+- room: Pointer naar de bijhorende zaal.
+- date: Datum van de meeting.
+
+**postcondities:**
+- ENSURE( isValid() , "Meeting must be valid after construction.")
+
+---
+
+### bool isValid() const override
+
+Controleert of het object geldig is volgens de businessregels.
+
+**returns:** true indien geldig ( Meeting::isValid() en een geldige room), anders false.
+
+---
+
+### int calculateMeetingCO2() const override
+
+Berekent CO2-uitstoot van de meeting zelf.
+
+**returns:** CO2 in gram.
+
+**precondities:**
+- REQUIRE(properlyConstructed()) - PhysicalMeeting::calculateMeetingCO2 requires a properly constructed object
+- REQUIRE(isValid()) - PhysicalMeeting must be valid to calculate its meeting CO2
+
+---
+
+### ProcessResult process(SystemData *systemData, std::unordered_set< std::string > &occupied, OutputWriter *out) override
+
+Verwerkt de meeting in het systeem.
+
+**parameters:**
+- systemData: Pointer naar het systeem.
+- occupied: Set van reeds bezette ruimtes.
+- out: OutputWriter voor proceslogging.
+
+**returns:** ProcessResult met info of meeting verwijderd moet worden.
+
+**precondities:**
+- REQUIRE(properlyConstructed()) - PhysicalMeeting::process requires a properly constructed object
+- REQUIRE(isValid()) - PhysicalMeeting must be valid to be processed
+- REQUIRE(systemData != nullptr) - PhysicalMeeting::process requires a non-null SystemData pointer
+- REQUIRE(out != nullptr) - PhysicalMeeting::process requires a non-null OutputWriter pointer
+
+---
+
+## PhysicalMeetingWithExternals.h
+
+### PhysicalMeetingWithExternals(const std::string &label, const std::string &id, Room *room, std::chrono::year_month_day date)
+
+Constructor voor een PhysicalMeetingWithExternals .
+
+**parameters:**
+- label: De naam van de meeting.
+- id: De unieke identifier van de meeting.
+- room: Pointer naar de bijhorende zaal.
+- date: Datum van de meeting.
+
+**postcondities:**
+- ENSURE( isValid() , "Meeting must be valid after construction.")
+
+---
+
+### bool getAllowsExternals() const override
+
+Controleert of externen toegelaten zijn.
+
+**returns:** true.
+
+---
+
+### int getExternalCount() const override
+
+Aantal externe deelnemers.
+
+**returns:** aantal externe participanten.
+
+**precondities:**
+- REQUIRE(properlyConstructed()) - PhysicalMeetingWithExternals::getExternalCount requires a properly constructed object
+- REQUIRE(isValid()) - PhysicalMeetingWithExternals must be valid to get its external count
+
+---
+
+### const std::vector< Participation > & getExternalParticipants() const override
+
+Geeft alle externe participanten terug.
+
+**returns:** vector met externe participaties.
+
+**precondities:**
+- REQUIRE(properlyConstructed()) - PhysicalMeetingWithExternals::getExternalParticipants requires a properly constructed object
+- REQUIRE(isValid()) - PhysicalMeetingWithExternals must be valid to get its external participants
+
+---
+
+### void addParticipant(const Participation &p) override
+
+Voegt een participant toe aan de meeting.
+
+**parameters:**
+- p: De participatie die toegevoegd wordt (intern of extern).
+
+**precondities:**
+- REQUIRE( isValid() , "Meeting must be valid")
+- REQUIRE(properlyConstructed()) - PhysicalMeetingWithExternals::addParticipant requires a properly constructed object
+- REQUIRE(isValid()) - Meeting must be valid
+
+**postcondities:**
+- ENSURE( isValid() , "Meeting must remain valid")
+- ENSURE(properlyConstructed()) - PhysicalMeetingWithExternals::addParticipant must leave the object properly constructed
+- ENSURE(isValid()) - Meeting must remain valid
+
+---
+
 ## Renovation.h
 
 ### Renovation(const string &roomId, chrono::year_month_day start, chrono::year_month_day end)
@@ -967,15 +1197,6 @@ Constructor voor Renovation .
 - roomId: identifier van de kamer.
 - start: startdatum van de renovatie.
 - end: eindddatum van de renovatie
-
-**precondities:**
-- REQUIRE(isValid()) - Renovation must be valid to get room ID.
-- REQUIRE(isValid()) - Renovation must be valid to get start date.
-- REQUIRE(isValid()) - Renovation must be valid to get end date.
-- REQUIRE(isValid()) - Room must be valid before adding a renovation.
-- REQUIRE(r.getRoomId() == identifier) - Renovation must belong to this room.
-- REQUIRE(isValid()) - Room must be valid to check renovation status.
-- REQUIRE(room != nullptr) - Room must exist
 
 **postcondities:**
 - De aangemaakte Renovation moet valid zijn. ENSURE( isValid() , "Renovations should have valid data.");
@@ -1043,17 +1264,6 @@ Constructor voor Room .
 - capacity: De capaciteit van de Room .
 - building: Wijzer naar het gebouw waar de Room zich bevindt.
 - campus: Wijzer naar de campus waar de Room zich bevindt.
-
-**precondities:**
-- REQUIRE(isValid()) - Renovation must be valid to get room ID.
-- REQUIRE(isValid()) - Room element should be valid to get a Room Name.
-- REQUIRE(isValid()) - Room element should be valid to get a Room Identifier.
-- REQUIRE(isValid()) - Room element should be valid to get a Room Capacity.
-- REQUIRE(isValid()) - Room element needs to be valid to get the Campus.
-- REQUIRE(isValid()) - Room element needs to be valid to get the Building.
-- REQUIRE(isValid()) - Room must be valid before adding a renovation.
-- REQUIRE(r.getRoomId() == identifier) - Renovation must belong to this room.
-- REQUIRE(isValid()) - Room must be valid to check renovation status.
 
 **postcondities:**
 - De aangemaakte Room moet valid zijn.
@@ -1133,7 +1343,6 @@ Voegt een Renovation toe aan deze Room .
 - isValid() moet waar zijn.
 - REQUIRE(isValid()) - Room must be valid before adding a renovation.
 - REQUIRE(r.getRoomId() == identifier) - Renovation must belong to this room.
-- REQUIRE(room != nullptr) - Room must exist
 
 ---
 
@@ -1152,23 +1361,33 @@ Controleert of deze Room in renovatie is op een gegeven datum.
 
 ---
 
-### bool isOccupied(const unordered_set< string > &occupiedRooms) const
+### bool isOccupied(const unordered_set< string > &occupiedRooms, chrono::year_month_day date) const
 
 Controleert of de Room bezet is op basis van een set van bezette ruimtes.
 
 **parameters:**
-- occupiedRooms: Set van identifiers van bezette ruimtes.
+- occupiedRooms: Set van identifiers van bezette ruimtes, gecombineerd met een datum.
+- date: De datum waarop de bezetting gecontroleerd wordt.
 
-**returns:** true als deze Room bezet is, false anders.
+**returns:** true als deze Room op die datum bezet is, false anders.
+
+**precondities:**
+- REQUIRE(isValid()) - Room must be valid to check whether it is occupied.
+- REQUIRE(date.ok()) - Room::isOccupied requires a valid (ok()) calendar date.
 
 ---
 
-### void markOccupied(unordered_set< string > &occupiedRooms) const
+### void markOccupied(unordered_set< string > &occupiedRooms, chrono::year_month_day date) const
 
 Markeert deze Room als bezet in de gegeven set.
 
 **parameters:**
-- occupiedRooms: Set van identifiers van bezette ruimtes.
+- occupiedRooms: Set van identifiers van bezette ruimtes, gecombineerd met een datum.
+- date: De datum waarop de bezetting geregistreerd wordt.
+
+**precondities:**
+- REQUIRE(isValid()) - Room must be valid to be marked as occupied.
+- REQUIRE(date.ok()) - Room::markOccupied requires a valid (ok()) calendar date.
 
 ---
 
@@ -1182,11 +1401,62 @@ Controleert of de Room geldig is.
 
 ## SystemData.h
 
+### SystemData()
+
+Constructor voor SystemData .
+
+**postcondities:**
+- Het aangemaakte SystemData-object moet valid zijn.
+
+---
+
+### SystemData(const SystemData &)=delete
+
+Copy is niet toegestaan ( SystemData bezit meetings via unique_ptr).
+
+---
+
+### SystemData & operator=(const SystemData &)=delete
+
+---
+
+### SystemData(SystemData &&other) noexcept
+
+Move-constructor; herstelt de properlyConstructed() -sentinel op de nieuwe locatie en markeert de bron expliciet als moved-from.
+
+**precondities:**
+- REQUIRE(other.properlyConstructed(), "...")
+
+**postcondities:**
+- ENSURE( properlyConstructed() , "...")
+
+---
+
+### SystemData & operator=(SystemData &&other) noexcept
+
+Move-assignment; zelfde herstel van de sentinel als de move-constructor.
+
+**precondities:**
+- REQUIRE(other.properlyConstructed(), "...")
+
+**postcondities:**
+- ENSURE( properlyConstructed() , "...")
+
+---
+
 ### bool isValid() const
 
 Controleert de interne consistentie van het systeem.
 
 **returns:** true als alle data (rooms, meetings, participants) geldig zijn.
+
+---
+
+### bool properlyConstructed() const
+
+Controleert of de constructor van dit object volledig is doorlopen (en het dus geen net-verplaatst restje is).
+
+**returns:** true indien properly constructed, anders false.
 
 ---
 
@@ -1196,6 +1466,14 @@ Voegt een campus toe aan het systeem.
 
 **parameters:**
 - c: Campus die toegevoegd wordt.
+
+**precondities:**
+- REQUIRE(properlyConstructed()) - SystemData::addCampus requires a properly constructed SystemData object
+- REQUIRE(isValid()) - SystemData must be valid to add a campus
+
+**postcondities:**
+- ENSURE(properlyConstructed()) - SystemData::addCampus must leave the SystemData object properly constructed
+- ENSURE(isValid()) - SystemData must remain valid after adding a campus
 
 ---
 
@@ -1208,6 +1486,10 @@ Zoekt een campus op basis van ID.
 
 **returns:** Pointer naar Campus of nullptr indien niet gevonden.
 
+**precondities:**
+- REQUIRE(properlyConstructed()) - SystemData::findCampusById requires a properly constructed SystemData object
+- REQUIRE(isValid()) - SystemData must be valid to find a campus by ID
+
 ---
 
 ### Campus * findCampusByName(const std::string &name) const
@@ -1219,6 +1501,10 @@ Zoekt een campus op basis van naam.
 
 **returns:** Pointer naar Campus of nullptr.
 
+**precondities:**
+- REQUIRE(properlyConstructed()) - SystemData::findCampusByName requires a properly constructed SystemData object
+- REQUIRE(isValid()) - SystemData must be valid to find a campus by name
+
 ---
 
 ### void addBuilding(const Building &b)
@@ -1227,6 +1513,14 @@ Voegt een building toe aan het systeem.
 
 **parameters:**
 - b: Building object.
+
+**precondities:**
+- REQUIRE(properlyConstructed()) - SystemData::addBuilding requires a properly constructed SystemData object
+- REQUIRE(isValid()) - SystemData must be valid to add a building
+
+**postcondities:**
+- ENSURE(properlyConstructed()) - SystemData::addBuilding must leave the SystemData object properly constructed
+- ENSURE(isValid()) - SystemData must remain valid after adding a building
 
 ---
 
@@ -1239,6 +1533,10 @@ Zoekt building op basis van ID.
 
 **returns:** Pointer naar Building of nullptr.
 
+**precondities:**
+- REQUIRE(properlyConstructed()) - SystemData::findBuildingById requires a properly constructed SystemData object
+- REQUIRE(isValid()) - SystemData must be valid to find a building by ID
+
 ---
 
 ### void addRoom(const Room &r)
@@ -1247,6 +1545,14 @@ Voegt een room toe.
 
 **parameters:**
 - r: Room object.
+
+**precondities:**
+- REQUIRE(properlyConstructed()) - SystemData::addRoom requires a properly constructed SystemData object
+- REQUIRE(isValid()) - SystemData must be valid to add a room
+
+**postcondities:**
+- ENSURE(properlyConstructed()) - SystemData::addRoom must leave the SystemData object properly constructed
+- ENSURE(isValid()) - SystemData must remain valid after adding a room
 
 ---
 
@@ -1259,18 +1565,34 @@ Zoekt room op basis van ID.
 
 **returns:** Pointer naar Room of nullptr.
 
+**precondities:**
+- REQUIRE(properlyConstructed()) - SystemData::findRoomById requires a properly constructed SystemData object
+- REQUIRE(isValid()) - SystemData must be valid to find a room by ID
+
 ---
 
-### void addMeeting(const Meeting &m)
+### void addMeeting(std::unique_ptr< Meeting > m)
 
 Voegt een meeting toe aan het systeem.
 
 **parameters:**
-- m: Meeting object.
+- m: unique_ptr naar het Meeting object (ownership wordt overgenomen).
 
 **precondities:**
-- REQUIRE(m.isValid()) - Meeting must be valid
-- REQUIRE(!m.conflictsWith(existing)) - Room is al geboekt op deze datum
+- REQUIRE(m != nullptr, "Meeting pointer cannot be null")
+- REQUIRE(m-> isValid() , "Meeting must be valid")
+- REQUIRE(!m->conflictsWith(existing), "Room is already booked on this date") — voor elke bestaande meeting
+- REQUIRE( properlyConstructed() , "SystemData::addMeeting requires a properly constructed SystemData object")
+- REQUIRE( isValid() , "SystemData must be valid to add a meeting")
+- REQUIRE(properlyConstructed()) - SystemData::addMeeting requires a properly constructed SystemData object
+- REQUIRE(isValid()) - SystemData must be valid to add a meeting
+- REQUIRE(m != nullptr) - Meeting pointer cannot be null
+- REQUIRE(m->isValid()) - Meeting must be valid
+- REQUIRE(!m->conflictsWith(*existing)) - Room is already booked on this date
+
+**postcondities:**
+- ENSURE(properlyConstructed()) - SystemData::addMeeting must leave the SystemData object properly constructed
+- ENSURE(isValid()) - SystemData must remain valid after adding a meeting
 
 ---
 
@@ -1283,6 +1605,10 @@ Zoekt meeting op basis van ID.
 
 **returns:** Pointer naar Meeting of nullptr.
 
+**precondities:**
+- REQUIRE(properlyConstructed()) - SystemData::findMeetingById requires a properly constructed SystemData object
+- REQUIRE(isValid()) - SystemData must be valid to find a meeting by ID
+
 ---
 
 ### void addParticipation(const Participation &p, Meeting &m)
@@ -1294,8 +1620,16 @@ Voegt een participatie toe aan een meeting.
 - m: Meeting waarin de participatie wordt toegevoegd.
 
 **precondities:**
+- REQUIRE(p.isValid(), "Participation must be valid")
+- REQUIRE(m.getTotalParticipants() + 1 <= room->getCapacity(), "Room capacity exceeded") — alleen voor fysieke meetings
+- REQUIRE(properlyConstructed()) - SystemData::addParticipation requires a properly constructed SystemData object
+- REQUIRE(isValid()) - SystemData must be valid to add a participation
 - REQUIRE(p.isValid()) - Participation must be valid
 - REQUIRE(m.getTotalParticipants() + 1 <= room->getCapacity()) - Room capacity exceeded
+
+**postcondities:**
+- ENSURE(properlyConstructed()) - SystemData::addParticipation must leave the SystemData object properly constructed
+- ENSURE(isValid()) - SystemData must remain valid after adding a participation
 
 ---
 
@@ -1308,7 +1642,14 @@ Voegt catering toe aan een campus.
 - campus: Pointer naar bestaande campus.
 
 **precondities:**
+- REQUIRE(campus != nullptr, "Campus cannot be null")
+- REQUIRE(properlyConstructed()) - SystemData::addCatering requires a properly constructed SystemData object
+- REQUIRE(isValid()) - SystemData must be valid to add catering
 - REQUIRE(campus != nullptr) - Campus cannot be null
+
+**postcondities:**
+- ENSURE(properlyConstructed()) - SystemData::addCatering must leave the SystemData object properly constructed
+- ENSURE(isValid()) - SystemData must remain valid after adding catering
 
 ---
 
@@ -1319,6 +1660,10 @@ Zoekt catering op basis van campus.
 **parameters:**
 - c: Campus object.
 
+**precondities:**
+- REQUIRE(properlyConstructed()) - SystemData::findCateringByCampus requires a properly constructed SystemData object
+- REQUIRE(isValid()) - SystemData must be valid to find catering by campus
+
 ---
 
 ### Catering * findCateringByRoom(const std::string &roomId) const
@@ -1327,6 +1672,10 @@ Zoekt catering op basis van room ID.
 
 **parameters:**
 - roomId: string room-identifier.
+
+**precondities:**
+- REQUIRE(properlyConstructed()) - SystemData::findCateringByRoom requires a properly constructed SystemData object
+- REQUIRE(isValid()) - SystemData must be valid to find catering by room
 
 ---
 
@@ -1338,9 +1687,14 @@ Voegt renovatie toe aan een room.
 - r: Renovation object.
 
 **precondities:**
-- REQUIRE(isValid()) - Room must be valid before adding a renovation.
-- REQUIRE(r.getRoomId() == identifier) - Renovation must belong to this room.
+- REQUIRE(room != nullptr, "Room must exist") — room opgezocht via r.getRoomId()
+- REQUIRE(properlyConstructed()) - SystemData::addRenovation requires a properly constructed SystemData object
+- REQUIRE(isValid()) - SystemData must be valid to add a renovation
 - REQUIRE(room != nullptr) - Room must exist
+
+**postcondities:**
+- ENSURE(properlyConstructed()) - SystemData::addRenovation must leave the SystemData object properly constructed
+- ENSURE(isValid()) - SystemData must remain valid after adding a renovation
 
 ---
 
@@ -1352,6 +1706,10 @@ Verwerkt alle meetings (planning + CO2 berekening).
 - out: OutputWriter voor proceslogging.
 
 **precondities:**
+- REQUIRE( properlyConstructed() , "SystemData::processMeetings requires a properly constructed SystemData object")
+- REQUIRE( isValid() , "Vectordata should be valid before processing.")
+- REQUIRE(out != nullptr, "OutputWriter cannot be null")
+- REQUIRE(properlyConstructed()) - SystemData::processMeetings requires a properly constructed SystemData object
 - REQUIRE(isValid()) - Vectordata should be valid before processing.
 - REQUIRE(out != nullptr) - OutputWriter cannot be null
 
@@ -1399,12 +1757,17 @@ Voegt occupancy record toe.
 
 ---
 
-### double getOccupancyRate(Meeting m) const
+### double getOccupancyRate(const Meeting &m) const
 
 **parameters:**
 - m: een meeting object vanwelke de ratio berekent word.
 
 **returns:** Alle occupancy rate van 1 meeting.
+
+**precondities:**
+- REQUIRE(properlyConstructed()) - SystemData::getOccupancyRate requires a properly constructed SystemData object
+- REQUIRE(isValid()) - SystemData must be valid to compute an occupancy rate
+- REQUIRE(m.getRoom() != nullptr) - SystemData::getOccupancyRate requires a meeting with a non-null room; online meetings have no occupancy rate
 
 ---
 
@@ -1427,7 +1790,7 @@ Schrijft statusrapport via de meegegeven writer.
 **returns:** true indien output niet null is.
 
 **precondities:**
-- REQUIRE(output != nullptr) - OutputWriter cannot be null
+- REQUIRE(output != nullptr, "OutputWriter cannot be null")
 - REQUIRE(output != nullptr) - OutputWriter cannot be null
 
 ---
@@ -1442,6 +1805,7 @@ Schrijft cateringdata via de meegegeven writer.
 **returns:** true indien output niet null is.
 
 **precondities:**
+- REQUIRE(output != nullptr, "OutputWriter cannot be null")
 - REQUIRE(output != nullptr) - OutputWriter cannot be null
 
 ---
@@ -1456,1437 +1820,8 @@ Schrijft CO2-data via de meegegeven writer.
 **returns:** true indien output niet null is.
 
 **precondities:**
+- REQUIRE(output != nullptr, "OutputWriter cannot be null")
 - REQUIRE(output != nullptr) - OutputWriter cannot be null
-
----
-
-## tinyxml.h
-
-### TiXmlAttribute()
-
-Construct an empty attribute.
-
----
-
-### TiXmlAttribute(const char *_name, const char *_value)
-
-Construct an attribute with a name and value.
-
----
-
-### const char * Name() const
-
-Return the name of this attribute.
-
-**precondities:**
-- REQUIRE(isValid()) - Username data should be valid.
-- REQUIRE(isValid()) - Room element should be valid to get a Room Name.
-
----
-
-### const char * Value() const
-
-Return the value of this attribute.
-
----
-
-### int IntValue() const
-
-Return the value of this attribute, converted to an integer.
-
----
-
-### double DoubleValue() const
-
-Return the value of this attribute, converted to a double.
-
----
-
-### const TIXML_STRING & NameTStr() const
-
----
-
-### int QueryIntValue(int *_value) const
-
----
-
-### int QueryDoubleValue(double *_value) const
-
-QueryDoubleValue examines the value string. See QueryIntValue() .
-
----
-
-### void SetName(const char *_name)
-
-Set the name of this attribute.
-
----
-
-### void SetValue(const char *_value)
-
-Set the value.
-
----
-
-### void SetIntValue(int _value)
-
-Set the value from an integer.
-
----
-
-### void SetDoubleValue(double _value)
-
-Set the value from a double.
-
----
-
-### const TiXmlAttribute * Next() const
-
-Get the next sibling attribute in the DOM. Returns null at end.
-
----
-
-### TiXmlAttribute * Next()
-
----
-
-### const TiXmlAttribute * Previous() const
-
-Get the previous sibling attribute in the DOM. Returns null at beginning.
-
----
-
-### TiXmlAttribute * Previous()
-
----
-
-### bool operator==(const TiXmlAttribute &rhs) const
-
----
-
-### bool operator<(const TiXmlAttribute &rhs) const
-
----
-
-### bool operator>(const TiXmlAttribute &rhs) const
-
----
-
-### const char * Parse(const char *p, TiXmlParsingData *data, TiXmlEncoding encoding)
-
----
-
-### void Print(FILE *cfile, int depth) const
-
----
-
-### void Print(FILE *cfile, int depth, TIXML_STRING *str) const
-
----
-
-### void SetDocument(TiXmlDocument *doc)
-
----
-
-## TiXmlAttributeSet.h
-
-### TiXmlAttributeSet()
-
----
-
-### ~TiXmlAttributeSet()
-
----
-
-### void Add(TiXmlAttribute *attribute)
-
----
-
-### void Remove(TiXmlAttribute *attribute)
-
----
-
-### const TiXmlAttribute * First() const
-
----
-
-### TiXmlAttribute * First()
-
----
-
-### const TiXmlAttribute * Last() const
-
----
-
-### TiXmlAttribute * Last()
-
----
-
-### TiXmlAttribute * Find(const char *_name) const
-
----
-
-### TiXmlAttribute * FindOrCreate(const char *_name)
-
----
-
-## tinyxml.h
-
-### TiXmlBase()
-
----
-
-### ~TiXmlBase()
-
----
-
-### void Print(FILE *cfile, int depth) const =0
-
----
-
-### int Row() const
-
-**zie ook:** TiXmlDocument::SetTabSize()
-
----
-
-### int Column() const
-
-See Row() .
-
----
-
-### void SetUserData(void *user)
-
-Set a pointer to arbitrary user data.
-
----
-
-### void * GetUserData()
-
-Get a pointer to arbitrary user data.
-
----
-
-### const void * GetUserData() const
-
-Get a pointer to arbitrary user data.
-
----
-
-### const char * Parse(const char *p, TiXmlParsingData *data, TiXmlEncoding encoding)=0
-
----
-
-### void SetCondenseWhiteSpace(bool condense)
-
----
-
-### bool IsWhiteSpaceCondensed()
-
-Return the current white space setting.
-
----
-
-### void EncodeString(const TIXML_STRING &str, TIXML_STRING *out)
-
----
-
-## tinyxml.h
-
-### TiXmlComment()
-
-Constructs an empty comment.
-
----
-
-### TiXmlComment(const char *_value)
-
-Construct a comment from text.
-
----
-
-### TiXmlComment(const TiXmlComment &)
-
----
-
-### TiXmlComment & operator=(const TiXmlComment &base)
-
----
-
-### ~TiXmlComment()
-
----
-
-### TiXmlNode * Clone() const
-
-Returns a copy of this Comment.
-
----
-
-### void Print(FILE *cfile, int depth) const
-
----
-
-### const char * Parse(const char *p, TiXmlParsingData *data, TiXmlEncoding encoding)
-
----
-
-### const TiXmlComment * ToComment() const
-
-Cast to a more defined type. Will return null not of the requested type.
-
----
-
-### TiXmlComment * ToComment()
-
-Cast to a more defined type. Will return null not of the requested type.
-
----
-
-### bool Accept(TiXmlVisitor *visitor) const
-
----
-
-## TiXmlCursor.h
-
-### TiXmlCursor()
-
----
-
-### void Clear()
-
----
-
-## tinyxml.h
-
-### TiXmlDeclaration()
-
-Construct an empty declaration.
-
----
-
-### TiXmlDeclaration(const char *_version, const char *_encoding, const char *_standalone)
-
-Construct.
-
----
-
-### TiXmlDeclaration(const TiXmlDeclaration &copy)
-
----
-
-### TiXmlDeclaration & operator=(const TiXmlDeclaration &copy)
-
----
-
-### ~TiXmlDeclaration()
-
----
-
-### const char * Version() const
-
-Version. Will return an empty string if none was found.
-
----
-
-### const char * Encoding() const
-
-Encoding. Will return an empty string if none was found.
-
----
-
-### const char * Standalone() const
-
-Is this a standalone document?
-
----
-
-### TiXmlNode * Clone() const
-
-Creates a copy of this Declaration and returns it.
-
----
-
-### void Print(FILE *cfile, int depth, TIXML_STRING *str) const
-
----
-
-### void Print(FILE *cfile, int depth) const
-
----
-
-### const char * Parse(const char *p, TiXmlParsingData *data, TiXmlEncoding encoding)
-
----
-
-### const TiXmlDeclaration * ToDeclaration() const
-
-Cast to a more defined type. Will return null not of the requested type.
-
----
-
-### TiXmlDeclaration * ToDeclaration()
-
-Cast to a more defined type. Will return null not of the requested type.
-
----
-
-### bool Accept(TiXmlVisitor *visitor) const
-
----
-
-## tinyxml.h
-
-### TiXmlDocument()
-
-Create an empty document, that has no name.
-
----
-
-### TiXmlDocument(const char *documentName)
-
-Create a document with a name. The name of the document is also the filename of the xml.
-
----
-
-### TiXmlDocument(const TiXmlDocument &copy)
-
----
-
-### TiXmlDocument & operator=(const TiXmlDocument &copy)
-
----
-
-### ~TiXmlDocument()
-
----
-
-### bool LoadFile(TiXmlEncoding encoding=TIXML_DEFAULT_ENCODING)
-
----
-
-### bool SaveFile() const
-
-Save a file using the current document value. Returns true if successful.
-
----
-
-### bool LoadFile(const char *filename, TiXmlEncoding encoding=TIXML_DEFAULT_ENCODING)
-
-Load a file using the given filename. Returns true if successful.
-
----
-
-### bool SaveFile(const char *filename) const
-
-Save a file using the given filename. Returns true if successful.
-
----
-
-### bool LoadFile(FILE *, TiXmlEncoding encoding=TIXML_DEFAULT_ENCODING)
-
----
-
-### bool SaveFile(FILE *) const
-
-Save a file using the given FILE*. Returns true if successful.
-
----
-
-### const char * Parse(const char *p, TiXmlParsingData *data=0, TiXmlEncoding encoding=TIXML_DEFAULT_ENCODING)
-
----
-
-### const TiXmlElement * RootElement() const
-
----
-
-### TiXmlElement * RootElement()
-
----
-
-### bool Error() const
-
----
-
-### const char * ErrorDesc() const
-
-Contains a textual (english) description of the error if one occurs.
-
----
-
-### int ErrorId() const
-
----
-
-### int ErrorRow() const
-
-**zie ook:** SetTabSize , Row , Column
-
----
-
-### int ErrorCol() const
-
-The column where the error occured. See ErrorRow() .
-
----
-
-### void SetTabSize(int _tabsize)
-
-**zie ook:** Row , Column
-
----
-
-### int TabSize() const
-
----
-
-### void ClearError()
-
----
-
-### void Print() const
-
----
-
-### void Print(FILE *cfile, int depth=0) const
-
-Print this Document to a FILE stream.
-
----
-
-### void SetError(int err, const char *errorLocation, TiXmlParsingData *prevData, TiXmlEncoding encoding)
-
----
-
-### const TiXmlDocument * ToDocument() const
-
-Cast to a more defined type. Will return null not of the requested type.
-
----
-
-### TiXmlDocument * ToDocument()
-
-Cast to a more defined type. Will return null not of the requested type.
-
----
-
-### bool Accept(TiXmlVisitor *content) const
-
----
-
-## tinyxml.h
-
-### TiXmlElement(const char *in_value)
-
-Construct an element.
-
----
-
-### TiXmlElement(const TiXmlElement &)
-
----
-
-### TiXmlElement & operator=(const TiXmlElement &base)
-
----
-
-### ~TiXmlElement()
-
----
-
-### const char * Attribute(const char *name) const
-
----
-
-### const char * Attribute(const char *name, int *i) const
-
----
-
-### const char * Attribute(const char *name, double *d) const
-
----
-
-### int QueryIntAttribute(const char *name, int *_value) const
-
----
-
-### int QueryUnsignedAttribute(const char *name, unsigned *_value) const
-
-QueryUnsignedAttribute examines the attribute - see QueryIntAttribute() .
-
----
-
-### int QueryBoolAttribute(const char *name, bool *_value) const
-
----
-
-### int QueryDoubleAttribute(const char *name, double *_value) const
-
-QueryDoubleAttribute examines the attribute - see QueryIntAttribute() .
-
----
-
-### int QueryFloatAttribute(const char *name, float *_value) const
-
-QueryFloatAttribute examines the attribute - see QueryIntAttribute() .
-
----
-
-### void SetAttribute(const char *name, const char *_value)
-
----
-
-### void SetAttribute(const char *name, int value)
-
----
-
-### void SetDoubleAttribute(const char *name, double value)
-
----
-
-### void RemoveAttribute(const char *name)
-
----
-
-### const TiXmlAttribute * FirstAttribute() const
-
-Access the first attribute in this element.
-
----
-
-### TiXmlAttribute * FirstAttribute()
-
----
-
-### const TiXmlAttribute * LastAttribute() const
-
-Access the last attribute in this element.
-
----
-
-### TiXmlAttribute * LastAttribute()
-
----
-
-### const char * GetText() const
-
----
-
-### TiXmlNode * Clone() const
-
-Creates a new Element and returns it - the returned element is a copy.
-
----
-
-### void Print(FILE *cfile, int depth) const
-
----
-
-### const char * Parse(const char *p, TiXmlParsingData *data, TiXmlEncoding encoding)
-
----
-
-### const TiXmlElement * ToElement() const
-
-Cast to a more defined type. Will return null not of the requested type.
-
----
-
-### TiXmlElement * ToElement()
-
-Cast to a more defined type. Will return null not of the requested type.
-
----
-
-### bool Accept(TiXmlVisitor *visitor) const
-
----
-
-## tinyxml.h
-
-### TiXmlHandle(TiXmlNode *_node)
-
-Create a handle from any node (at any depth of the tree.) This can be a null pointer.
-
----
-
-### TiXmlHandle(const TiXmlHandle &ref)
-
-Copy constructor.
-
----
-
-### TiXmlHandle operator=(const TiXmlHandle &ref)
-
----
-
-### TiXmlHandle FirstChild() const
-
-Return a handle to the first child node.
-
----
-
-### TiXmlHandle FirstChild(const char *value) const
-
-Return a handle to the first child node with the given name.
-
----
-
-### TiXmlHandle FirstChildElement() const
-
-Return a handle to the first child element.
-
----
-
-### TiXmlHandle FirstChildElement(const char *value) const
-
-Return a handle to the first child element with the given name.
-
----
-
-### TiXmlHandle Child(const char *value, int index) const
-
----
-
-### TiXmlHandle Child(int index) const
-
----
-
-### TiXmlHandle ChildElement(const char *value, int index) const
-
----
-
-### TiXmlHandle ChildElement(int index) const
-
----
-
-### TiXmlNode * ToNode() const
-
----
-
-### TiXmlElement * ToElement() const
-
----
-
-### TiXmlText * ToText() const
-
----
-
-### TiXmlUnknown * ToUnknown() const
-
----
-
-### TiXmlNode * Node() const
-
----
-
-### TiXmlElement * Element() const
-
----
-
-### TiXmlText * Text() const
-
----
-
-### TiXmlUnknown * Unknown() const
-
----
-
-## tinyxml.h
-
-### ~TiXmlNode()
-
----
-
-### const char * Value() const
-
----
-
-### const TIXML_STRING & ValueTStr() const
-
----
-
-### void SetValue(const char *_value)
-
----
-
-### void Clear()
-
-Delete all the children of this node. Does not affect 'this'.
-
----
-
-### TiXmlNode * Parent()
-
-One step up the DOM.
-
----
-
-### const TiXmlNode * Parent() const
-
----
-
-### const TiXmlNode * FirstChild() const
-
-The first child of this node. Will be null if there are no children.
-
----
-
-### TiXmlNode * FirstChild()
-
----
-
-### const TiXmlNode * FirstChild(const char *value) const
-
----
-
-### TiXmlNode * FirstChild(const char *_value)
-
-The first child of this node with the matching 'value'. Will be null if none found.
-
----
-
-### const TiXmlNode * LastChild() const
-
----
-
-### TiXmlNode * LastChild()
-
-The last child of this node. Will be null if there are no children.
-
----
-
-### const TiXmlNode * LastChild(const char *value) const
-
----
-
-### TiXmlNode * LastChild(const char *_value)
-
-The last child of this node matching 'value'. Will be null if there are no children.
-
----
-
-### const TiXmlNode * IterateChildren(const TiXmlNode *previous) const
-
----
-
-### TiXmlNode * IterateChildren(const TiXmlNode *previous)
-
----
-
-### const TiXmlNode * IterateChildren(const char *value, const TiXmlNode *previous) const
-
-This flavor of IterateChildren searches for children with a particular 'value'.
-
----
-
-### TiXmlNode * IterateChildren(const char *_value, const TiXmlNode *previous)
-
----
-
-### TiXmlNode * InsertEndChild(const TiXmlNode &addThis)
-
----
-
-### TiXmlNode * LinkEndChild(TiXmlNode *addThis)
-
-**zie ook:** InsertEndChild
-
----
-
-### TiXmlNode * InsertBeforeChild(TiXmlNode *beforeThis, const TiXmlNode &addThis)
-
----
-
-### TiXmlNode * InsertAfterChild(TiXmlNode *afterThis, const TiXmlNode &addThis)
-
----
-
-### TiXmlNode * ReplaceChild(TiXmlNode *replaceThis, const TiXmlNode &withThis)
-
----
-
-### bool RemoveChild(TiXmlNode *removeThis)
-
-Delete a child of this node.
-
----
-
-### const TiXmlNode * PreviousSibling() const
-
-Navigate to a sibling node.
-
----
-
-### TiXmlNode * PreviousSibling()
-
----
-
-### const TiXmlNode * PreviousSibling(const char *) const
-
-Navigate to a sibling node.
-
----
-
-### TiXmlNode * PreviousSibling(const char *_prev)
-
----
-
-### const TiXmlNode * NextSibling() const
-
-Navigate to a sibling node.
-
----
-
-### TiXmlNode * NextSibling()
-
----
-
-### const TiXmlNode * NextSibling(const char *) const
-
-Navigate to a sibling node with the given 'value'.
-
----
-
-### TiXmlNode * NextSibling(const char *_next)
-
----
-
-### const TiXmlElement * NextSiblingElement() const
-
----
-
-### TiXmlElement * NextSiblingElement()
-
----
-
-### const TiXmlElement * NextSiblingElement(const char *) const
-
----
-
-### TiXmlElement * NextSiblingElement(const char *_next)
-
----
-
-### const TiXmlElement * FirstChildElement() const
-
-Convenience function to get through elements.
-
----
-
-### TiXmlElement * FirstChildElement()
-
----
-
-### const TiXmlElement * FirstChildElement(const char *_value) const
-
-Convenience function to get through elements.
-
----
-
-### TiXmlElement * FirstChildElement(const char *_value)
-
----
-
-### int Type() const
-
-**precondities:**
-- REQUIRE(isValid()) - Participation data should be valid.
-
----
-
-### const TiXmlDocument * GetDocument() const
-
----
-
-### TiXmlDocument * GetDocument()
-
----
-
-### bool NoChildren() const
-
-Returns true if this node has no children.
-
----
-
-### const TiXmlDocument * ToDocument() const
-
-Cast to a more defined type. Will return null if not of the requested type.
-
----
-
-### const TiXmlElement * ToElement() const
-
-Cast to a more defined type. Will return null if not of the requested type.
-
----
-
-### const TiXmlComment * ToComment() const
-
-Cast to a more defined type. Will return null if not of the requested type.
-
----
-
-### const TiXmlUnknown * ToUnknown() const
-
-Cast to a more defined type. Will return null if not of the requested type.
-
----
-
-### const TiXmlText * ToText() const
-
-Cast to a more defined type. Will return null if not of the requested type.
-
----
-
-### const TiXmlDeclaration * ToDeclaration() const
-
-Cast to a more defined type. Will return null if not of the requested type.
-
----
-
-### TiXmlDocument * ToDocument()
-
-Cast to a more defined type. Will return null if not of the requested type.
-
----
-
-### TiXmlElement * ToElement()
-
-Cast to a more defined type. Will return null if not of the requested type.
-
----
-
-### TiXmlComment * ToComment()
-
-Cast to a more defined type. Will return null if not of the requested type.
-
----
-
-### TiXmlUnknown * ToUnknown()
-
-Cast to a more defined type. Will return null if not of the requested type.
-
----
-
-### TiXmlText * ToText()
-
-Cast to a more defined type. Will return null if not of the requested type.
-
----
-
-### TiXmlDeclaration * ToDeclaration()
-
-Cast to a more defined type. Will return null if not of the requested type.
-
----
-
-### TiXmlNode * Clone() const =0
-
----
-
-### bool Accept(TiXmlVisitor *visitor) const =0
-
----
-
-## TiXmlOutStream.h
-
-### TiXmlOutStream & operator<<(const TiXmlString &in)
-
----
-
-### TiXmlOutStream & operator<<(const char *in)
-
----
-
-## TiXmlParsingData.h
-
-### void Stamp(const char *now, TiXmlEncoding encoding)
-
----
-
-### const TiXmlCursor & Cursor() const
-
----
-
-## tinyxml.h
-
-### TiXmlPrinter()
-
----
-
-### bool VisitEnter(const TiXmlDocument &doc)
-
-Visit a document.
-
----
-
-### bool VisitExit(const TiXmlDocument &doc)
-
-Visit a document.
-
----
-
-### bool VisitEnter(const TiXmlElement &element, const TiXmlAttribute *firstAttribute)
-
-Visit an element.
-
----
-
-### bool VisitExit(const TiXmlElement &element)
-
-Visit an element.
-
----
-
-### bool Visit(const TiXmlDeclaration &declaration)
-
-Visit a declaration.
-
----
-
-### bool Visit(const TiXmlText &text)
-
-Visit a text node.
-
----
-
-### bool Visit(const TiXmlComment &comment)
-
-Visit a comment node.
-
----
-
-### bool Visit(const TiXmlUnknown &unknown)
-
-Visit an unknown node.
-
----
-
-### void SetIndent(const char *_indent)
-
----
-
-### const char * Indent()
-
-Query the indention string.
-
----
-
-### void SetLineBreak(const char *_lineBreak)
-
----
-
-### const char * LineBreak()
-
-Query the current line breaking string.
-
----
-
-### void SetStreamPrinting()
-
----
-
-### const char * CStr()
-
-Return the result.
-
----
-
-### size_t Size()
-
-Return the length of the result string.
-
----
-
-## TiXmlString.h
-
-### TiXmlString()
-
----
-
-### TiXmlString(const TiXmlString &copy)
-
----
-
-### TIXML_EXPLICIT TiXmlString(const char *copy)
-
----
-
-### TIXML_EXPLICIT TiXmlString(const char *str, size_type len)
-
----
-
-### ~TiXmlString()
-
----
-
-### TiXmlString & operator=(const char *copy)
-
----
-
-### TiXmlString & operator=(const TiXmlString &copy)
-
----
-
-### TiXmlString & operator+=(const char *suffix)
-
----
-
-### TiXmlString & operator+=(char single)
-
----
-
-### TiXmlString & operator+=(const TiXmlString &suffix)
-
----
-
-### const char * c_str() const
-
----
-
-### const char * data() const
-
----
-
-### size_type length() const
-
----
-
-### size_type size() const
-
----
-
-### bool empty() const
-
----
-
-### size_type capacity() const
-
----
-
-### const char & at(size_type index) const
-
-**precondities:**
-- REQUIRE(type != MeetingType::Online) - Online meetings cannot have catering
-- REQUIRE(isValid()) - Meetingidentifier data should be valid.
-- REQUIRE(isValid()) - Username data should be valid.
-- REQUIRE(isValid()) - Participation data should be valid.
-- REQUIRE(isValid()) - External data should be valid.
-- REQUIRE(isValid()) - Renovation must be valid to get room ID.
-- REQUIRE(isValid()) - Renovation must be valid to get start date.
-- REQUIRE(isValid()) - Renovation must be valid to get end date.
-- REQUIRE(isValid()) - Room must be valid before adding a renovation.
-- REQUIRE(r.getRoomId() == identifier) - Renovation must belong to this room.
-- REQUIRE(isValid()) - Room must be valid to check renovation status.
-- REQUIRE(m.isValid()) - Meeting must be valid
-- REQUIRE(!m.conflictsWith(existing)) - Room is al geboekt op deze datum
-- REQUIRE(p.isValid()) - Participation must be valid
-- REQUIRE(m.getTotalParticipants() + 1 <= room->getCapacity()) - Room capacity exceeded
-- REQUIRE(campus != nullptr) - Campus cannot be null
-- REQUIRE(room != nullptr) - Room must exist
-- REQUIRE(isValid()) - Vectordata should be valid before processing.
-- REQUIRE(out != nullptr) - OutputWriter cannot be null
-- REQUIRE(output != nullptr) - OutputWriter cannot be null
-- REQUIRE(output != nullptr) - OutputWriter cannot be null
-- REQUIRE(output != nullptr) - OutputWriter cannot be null
-- REQUIRE(output != nullptr) - OutputWriter cannot be null
-- REQUIRE(output != nullptr) - OutputWriter cannot be null
-
-**postcondities:**
-- ENSURE(isValid()) - Meeting must remain valid
-- ENSURE(isValid()) - All data for participation object should be valid.
-- ENSURE(isValid()) - Renovation should have valid data.
-
----
-
-### char & operator[](size_type index) const
-
----
-
-### size_type find(char lookup) const
-
----
-
-### size_type find(char tofind, size_type offset) const
-
----
-
-### void clear()
-
----
-
-### void reserve(size_type cap)
-
----
-
-### TiXmlString & assign(const char *str, size_type len)
-
----
-
-### TiXmlString & append(const char *str, size_type len)
-
----
-
-### void swap(TiXmlString &other)
-
----
-
-## tinyxml.h
-
-### TiXmlText(const char *initValue)
-
----
-
-### ~TiXmlText()
-
----
-
-### TiXmlText(const TiXmlText &copy)
-
----
-
-### TiXmlText & operator=(const TiXmlText &base)
-
----
-
-### void Print(FILE *cfile, int depth) const
-
----
-
-### bool CDATA() const
-
-Queries whether this represents text using a CDATA section.
-
----
-
-### void SetCDATA(bool _cdata)
-
-Turns on or off a CDATA representation of text.
-
----
-
-### const char * Parse(const char *p, TiXmlParsingData *data, TiXmlEncoding encoding)
-
----
-
-### const TiXmlText * ToText() const
-
-Cast to a more defined type. Will return null not of the requested type.
-
----
-
-### TiXmlText * ToText()
-
-Cast to a more defined type. Will return null not of the requested type.
-
----
-
-### bool Accept(TiXmlVisitor *content) const
-
----
-
-## tinyxml.h
-
-### TiXmlUnknown()
-
----
-
-### ~TiXmlUnknown()
-
----
-
-### TiXmlUnknown(const TiXmlUnknown &copy)
-
----
-
-### TiXmlUnknown & operator=(const TiXmlUnknown &copy)
-
----
-
-### TiXmlNode * Clone() const
-
-Creates a copy of this Unknown and returns it.
-
----
-
-### void Print(FILE *cfile, int depth) const
-
----
-
-### const char * Parse(const char *p, TiXmlParsingData *data, TiXmlEncoding encoding)
-
----
-
-### const TiXmlUnknown * ToUnknown() const
-
-Cast to a more defined type. Will return null not of the requested type.
-
----
-
-### TiXmlUnknown * ToUnknown()
-
-Cast to a more defined type. Will return null not of the requested type.
-
----
-
-### bool Accept(TiXmlVisitor *content) const
-
----
-
-## tinyxml.h
-
-### ~TiXmlVisitor()
-
----
-
-### bool VisitEnter(const TiXmlDocument &)
-
-Visit a document.
-
----
-
-### bool VisitExit(const TiXmlDocument &)
-
-Visit a document.
-
----
-
-### bool VisitEnter(const TiXmlElement &, const TiXmlAttribute *)
-
-Visit an element.
-
----
-
-### bool VisitExit(const TiXmlElement &)
-
-Visit an element.
-
----
-
-### bool Visit(const TiXmlDeclaration &)
-
-Visit a declaration.
-
----
-
-### bool Visit(const TiXmlText &)
-
-Visit a text node.
-
----
-
-### bool Visit(const TiXmlComment &)
-
-Visit a comment node.
-
----
-
-### bool Visit(const TiXmlUnknown &)
-
-Visit an unknown node.
 
 ---
 
@@ -2896,27 +1831,15 @@ Visit an unknown node.
 
 ---
 
-### void writeStatus(const std::vector< Meeting > &meetings, const std::vector< Room > &rooms, const std::vector< CO2Record > &co2Records) override
-
-**precondities:**
-- REQUIRE(output != nullptr) - OutputWriter cannot be null
-- REQUIRE(output != nullptr) - OutputWriter cannot be null
+### void writeStatus(const std::vector< Meeting * > &meetings, const std::vector< Room > &rooms, const std::vector< CO2Record > &co2Records) override
 
 ---
 
 ### void writeCO2(const std::vector< CO2Record > &co2Records) override
 
-**precondities:**
-- REQUIRE(output != nullptr) - OutputWriter cannot be null
-- REQUIRE(output != nullptr) - OutputWriter cannot be null
-
 ---
 
 ### void writeCatering(const std::vector< CateringRecord > &cateringRecords) override
-
-**precondities:**
-- REQUIRE(output != nullptr) - OutputWriter cannot be null
-- REQUIRE(output != nullptr) - OutputWriter cannot be null
 
 ---
 
@@ -2938,7 +1861,7 @@ Visit an unknown node.
 
 ## WriteReport.h
 
-### bool writeStatusReport(const std::vector< Meeting > &meetings, const std::vector< Room > &rooms, const std::vector< CO2Record > &co2Records, OutputWriter *output) const
+### bool writeStatusReport(const std::vector< Meeting * > &meetings, const std::vector< Room > &rooms, const std::vector< CO2Record > &co2Records, OutputWriter *output) const
 
 Schrijft een statusrapport via de meegegeven writer.
 
@@ -2951,7 +1874,7 @@ Schrijft een statusrapport via de meegegeven writer.
 **returns:** true als output niet null is.
 
 **precondities:**
-- REQUIRE(output != nullptr) - OutputWriter cannot be null
+- REQUIRE(output != nullptr, "OutputWriter cannot be null")
 - REQUIRE(output != nullptr) - OutputWriter cannot be null
 
 ---
@@ -2967,6 +1890,7 @@ Schrijft een CO2-rapport via de meegegeven writer.
 **returns:** true als output niet null is.
 
 **precondities:**
+- REQUIRE(output != nullptr, "OutputWriter cannot be null")
 - REQUIRE(output != nullptr) - OutputWriter cannot be null
 
 ---
@@ -2982,6 +1906,7 @@ Schrijft een cateringrapport via de meegegeven writer.
 **returns:** true als output niet null is.
 
 **precondities:**
+- REQUIRE(output != nullptr, "OutputWriter cannot be null")
 - REQUIRE(output != nullptr) - OutputWriter cannot be null
 
 ---

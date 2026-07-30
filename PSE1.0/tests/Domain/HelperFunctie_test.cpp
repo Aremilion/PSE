@@ -1,6 +1,7 @@
 #include <gtest/gtest.h>
 #include "../../Code/HelperFunctie.h"
 #include "../../Code/Meeting.h"
+#include "../../Code/PhysicalMeeting.h"
 #include "../../Code/Room.h"
 
 class HelperFunctieTest : public ::testing::Test {
@@ -82,7 +83,7 @@ TEST_F(HelperFunctieTest, CreateValidDateDayInRange) {
 }
 
 TEST_F(HelperFunctieTest, CreateValidDateUsableInMeeting) {
-    EXPECT_NO_FATAL_FAILURE(Meeting("Label", "M001", room, hf.createValidDate() , MeetingType::Physical));
+    EXPECT_NO_FATAL_FAILURE(PhysicalMeeting("Label", "M001", room, hf.createValidDate()));
 }
 
 TEST_F(HelperFunctieTest, CreateInvalidDateHasOutOfRangeField) {
@@ -91,7 +92,7 @@ TEST_F(HelperFunctieTest, CreateInvalidDateHasOutOfRangeField) {
 }
 
 TEST_F(HelperFunctieTest, CreateInvalidDateCrashesInMeeting) {
-    EXPECT_DEATH(Meeting("Label", "M001", room, hf.createInvalidDate() , MeetingType::Physical), ".*");
+    EXPECT_DEATH(PhysicalMeeting("Label", "M001", room, hf.createInvalidDate()), ".*");
 }
 
 TEST_F(HelperFunctieTest, CreateDateValidReturnsOk) {

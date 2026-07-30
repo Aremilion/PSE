@@ -1,0 +1,11 @@
+<SYSTEM>
+    <CAMPUS>
+        <NAME>Campus Drie Eiken</NAME>
+        <IDENTIFIER>Campus_CDE</IDENTIFIER>
+    </CAMPUS>
+
+    <CATERING>
+        <CAMPUS>Campus_CDE</CAMPUS>
+        <CO2>0</CO2>
+    </CATERING>
+</SYSTEM>

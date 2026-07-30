@@ -22,7 +22,7 @@ class OutputWriter {
 public:
     virtual ~OutputWriter() = default;
 
-    virtual void writeStatus(const std::vector<Meeting>& meetings,
+    virtual void writeStatus(const std::vector<Meeting*>& meetings,
                              const std::vector<Room>& rooms,
                              const std::vector<CO2Record>& co2Records) = 0;
 

@@ -1,5 +1,5 @@
 {
-  "totalCO2": 390,
+  "totalCO2": 630,
   "records": [
     {
       "meetingId": "Meeting_478463",
@@ -27,6 +27,15 @@
       "cateringCO2": 0,
       "totalCO2": 120,
       "date": "2026-06-15"
+    },
+    {
+      "meetingId": "Meeting_400",
+      "isOnline": false,
+      "participants": 2,
+      "meetingCO2": 240,
+      "cateringCO2": 0,
+      "totalCO2": 240,
+      "date": "2026-07-01"
     }
   ]
 }

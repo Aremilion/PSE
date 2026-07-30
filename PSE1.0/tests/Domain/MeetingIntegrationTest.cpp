@@ -1,16 +1,21 @@
 #include <gtest/gtest.h>
 #include "../../Code//Meeting.h"
+#include "../../Code/OnlineMeeting.h"
+#include "../../Code/PhysicalMeeting.h"
+#include "../../Code/PhysicalMeetingWithExternals.h"
 #include "../../Code/Campus.h"
 #include "../../Code/Building.h"
 #include "../../Code/Room.h"
 #include "../../Code/SystemData.h"
 #include "../../Code/HelperFunctie.h"
 #include "../../Code/output/ConsoleOutputWriter.h"
+#include "../../Code/output/OutputPaths.h"
 #include <chrono>
 #include <string>
 #include <fstream>
 #include <sstream>
 #include <filesystem>
+#include <memory>
 
 namespace fs = std::filesystem;
 
@@ -21,7 +26,7 @@ protected:
     Room* testRoom;
     SystemData systemData;
     HelperFunctie hf ;
-    std::string outputDir = "../tests/actualOutput";
+    std::string outputDir = OutputPaths::TEST_ACTUAL_OUTPUT_DIR;
     ConsoleOutputWriter consoleOut;
 
     void SetUp() override {
@@ -47,33 +52,15 @@ protected:
         delete testCampus;
     }
 
-    // Helper: Read file content
-    std::string readFile(const std::string& filepath) {
-        std::ifstream file(filepath);
-        if (!file.is_open()) {
-            return "";
-        }
-        std::stringstream buffer;
-        buffer << file.rdbuf();
-        return buffer.str();
-    }
-
-    // Helper: Compare files line by line
-    bool filesAreEqual(const std::string& actual, const std::string& expected) {
-        std::string actualContent = readFile(actual);
-        std::string expectedContent = readFile(expected);
-        return actualContent == expectedContent;
-    }
 };
 
 // ============ Physical Meeting Process Tests ============
 
 TEST_F(MeetingIntegrationTest, ProcessPhysicalMeetingWritesCO2Record) {
-    Meeting m("Team Meeting", "M001", testRoom, hf.createValidDate(), MeetingType::Physical);
+    auto m = std::make_unique<PhysicalMeeting>("Team Meeting", "M001", testRoom, hf.createValidDate());
     Participation p("M001", "John", ParticipationType::Internal);
-    m.addParticipant(p);
 
-    systemData.addMeeting(m);
+    systemData.addMeeting(std::move(m));
     systemData.addParticipation(p, *systemData.findMeetingById("M001"));
 
     std::unordered_set<std::string> occupied;
@@ -84,13 +71,13 @@ TEST_F(MeetingIntegrationTest, ProcessPhysicalMeetingWritesCO2Record) {
 }
 
 TEST_F(MeetingIntegrationTest, ProcessPhysicalMeetingWithMultipleParticipants) {
-    Meeting m("Team Meeting", "M002", testRoom, hf.createValidDate(), MeetingType::Physical);
+    auto m = std::make_unique<PhysicalMeeting>("Team Meeting", "M002", testRoom, hf.createValidDate());
     Participation p1("M002", "John", ParticipationType::Internal);
     Participation p2("M002", "Jane", ParticipationType::Internal);
-    m.addParticipant(p1);
-    m.addParticipant(p2);
+    m->addParticipant(p1);
+    m->addParticipant(p2);
 
-    systemData.addMeeting(m);
+    systemData.addMeeting(std::move(m));
 
     std::unordered_set<std::string> occupied;
     auto result = systemData.findMeetingById("M002")->process(&systemData, occupied, &consoleOut);
@@ -101,37 +88,36 @@ TEST_F(MeetingIntegrationTest, ProcessPhysicalMeetingWithMultipleParticipants) {
 }
 
 TEST_F(MeetingIntegrationTest, ProcessPhysicalMeetingMarksRoomOccupied) {
-    Meeting m("Team Meeting", "M003", testRoom, hf.createValidDate(), MeetingType::Physical);
+    auto m = std::make_unique<PhysicalMeeting>("Team Meeting", "M003", testRoom, hf.createValidDate());
     Participation p("M003", "John", ParticipationType::Internal);
-    m.addParticipant(p);
 
-    systemData.addMeeting(m);
+    systemData.addMeeting(std::move(m));
     systemData.addParticipation(p, *systemData.findMeetingById("M003"));
 
     std::unordered_set<std::string> occupied;
     systemData.findMeetingById("M003")->process(&systemData, occupied, &consoleOut);
 
-    EXPECT_TRUE(occupied.count("TR1"));
+    EXPECT_TRUE(occupied.count("TR1|" + HelperFunctie::ymd_to_dmy(hf.createValidDate())));
 }
 
 TEST_F(MeetingIntegrationTest, AddSecondMeetingSameRoomSameDateDies) {
-    Meeting m1("Meeting 1", "M004", testRoom, hf.createValidDate(), MeetingType::Physical);
-    Meeting m2("Meeting 2", "M005", testRoom, hf.createValidDate(), MeetingType::Physical);
+    auto m1 = std::make_unique<PhysicalMeeting>("Meeting 1", "M004", testRoom, hf.createValidDate());
+    auto m2 = std::make_unique<PhysicalMeeting>("Meeting 2", "M005", testRoom, hf.createValidDate());
 
-    systemData.addMeeting(m1);
-    EXPECT_DEATH(systemData.addMeeting(m2), ".*");
+    systemData.addMeeting(std::move(m1));
+    EXPECT_DEATH(systemData.addMeeting(std::move(m2)), ".*");
 }
 
 TEST_F(MeetingIntegrationTest, ProcessPhysicalMeetingWithCatering) {
-    Meeting m("Team Meeting", "M006", testRoom, hf.createValidDate(), MeetingType::Physical);
+    auto m = std::make_unique<PhysicalMeeting>("Team Meeting", "M006", testRoom, hf.createValidDate());
     Participation p("M006", "John", ParticipationType::Internal);
-    m.addParticipant(p);
-    m.setCateringTrue();
+    m->addParticipant(p);
+    m->setCateringTrue();
 
     Catering c("TC", 50);
     systemData.addCatering(c, testCampus);
 
-    systemData.addMeeting(m);
+    systemData.addMeeting(std::move(m));
 
     std::unordered_set<std::string> occupied;
     systemData.findMeetingById("M006")->process(&systemData, occupied, &consoleOut);
@@ -142,11 +128,10 @@ TEST_F(MeetingIntegrationTest, ProcessPhysicalMeetingWithCatering) {
 }
 
 TEST_F(MeetingIntegrationTest, ProcessPhysicalMeetingWithoutCatering) {
-    Meeting m("Team Meeting", "M007", testRoom, hf.createValidDate(), MeetingType::Physical);
+    auto m = std::make_unique<PhysicalMeeting>("Team Meeting", "M007", testRoom, hf.createValidDate());
     Participation p("M007", "John", ParticipationType::Internal);
-    m.addParticipant(p);
 
-    systemData.addMeeting(m);
+    systemData.addMeeting(std::move(m));
     systemData.addParticipation(p, *systemData.findMeetingById("M007"));
 
     std::unordered_set<std::string> occupied;
@@ -160,11 +145,10 @@ TEST_F(MeetingIntegrationTest, ProcessPhysicalMeetingWithoutCatering) {
 // ============ Online Meeting Process Tests ============
 
 TEST_F(MeetingIntegrationTest, ProcessOnlineMeetingWritesCO2Record) {
-    Meeting m("Online Standup", "M010", nullptr, hf.createValidDate(), MeetingType::Online);
+    auto m = std::make_unique<OnlineMeeting>("Online Standup", "M010", hf.createValidDate());
     Participation p("M010", "Remote User", ParticipationType::Internal);
-    m.addParticipant(p);
 
-    systemData.addMeeting(m);
+    systemData.addMeeting(std::move(m));
     systemData.addParticipation(p, *systemData.findMeetingById("M010"));
 
     std::unordered_set<std::string> occupied;
@@ -176,11 +160,10 @@ TEST_F(MeetingIntegrationTest, ProcessOnlineMeetingWritesCO2Record) {
 }
 
 TEST_F(MeetingIntegrationTest, ProcessOnlineMeetingDontOccupyRoom) {
-    Meeting m("Online Standup", "M011", nullptr, hf.createValidDate(), MeetingType::Online);
+    auto m = std::make_unique<OnlineMeeting>("Online Standup", "M011", hf.createValidDate());
     Participation p("M011", "Remote User", ParticipationType::Internal);
-    m.addParticipant(p);
 
-    systemData.addMeeting(m);
+    systemData.addMeeting(std::move(m));
     systemData.addParticipation(p, *systemData.findMeetingById("M011"));
 
     std::unordered_set<std::string> occupied;
@@ -190,12 +173,11 @@ TEST_F(MeetingIntegrationTest, ProcessOnlineMeetingDontOccupyRoom) {
 }
 
 TEST_F(MeetingIntegrationTest, ProcessOnlineMeetingIgnoresCatering) {
-    Meeting m("Online Meeting", "M012", nullptr, hf.createValidDate(), MeetingType::Online);
+    auto m = std::make_unique<OnlineMeeting>("Online Meeting", "M012", hf.createValidDate());
     Participation p("M012", "User", ParticipationType::Internal);
-    m.addParticipant(p);
-    EXPECT_DEATH(m.setCateringTrue() , "Online meetings cannot have catering"); // Should be ignored for online
+    EXPECT_DEATH(m->setCateringTrue() , "Online meetings cannot have catering"); // Should be ignored for online
 
-    systemData.addMeeting(m);
+    systemData.addMeeting(std::move(m));
     systemData.addParticipation(p, *systemData.findMeetingById("M012"));
 
     std::unordered_set<std::string> occupied;
@@ -205,12 +187,12 @@ TEST_F(MeetingIntegrationTest, ProcessOnlineMeetingIgnoresCatering) {
 }
 
 TEST_F(MeetingIntegrationTest, ProcessOnlineMeetingMultipleParticipants) {
-    Meeting m("Online Standup", "M013", nullptr, hf.createValidDate(), MeetingType::Online);
+    auto m = std::make_unique<OnlineMeeting>("Online Standup", "M013", hf.createValidDate());
     Participation p1("M013", "User1", ParticipationType::Internal);
     Participation p2("M013", "User2", ParticipationType::Internal);
     Participation p3("M013", "User3", ParticipationType::Internal) ;
 
-    systemData.addMeeting(m);
+    systemData.addMeeting(std::move(m));
     systemData.addParticipation(p1, *systemData.findMeetingById("M013"));
     systemData.addParticipation(p2, *systemData.findMeetingById("M013"));
     systemData.addParticipation(p3, *systemData.findMeetingById("M013"));
@@ -225,12 +207,12 @@ TEST_F(MeetingIntegrationTest, ProcessOnlineMeetingMultipleParticipants) {
 // ============ Physical With Externals Meeting Process Tests ============
 
 TEST_F(MeetingIntegrationTest, ProcessPhysicalWithExternalsWritesRecord) {
-    Meeting m("External Meeting", "M020", testRoom, hf.createValidDate(), MeetingType::PhysicalWithExternals);
+    auto m = std::make_unique<PhysicalMeetingWithExternals>("External Meeting", "M020", testRoom, hf.createValidDate());
     Participation pInt("M020", "Internal", ParticipationType::Internal);
     Participation pExt("M020", "External", ParticipationType::External);
 
 
-    systemData.addMeeting(m);
+    systemData.addMeeting(std::move(m));
     systemData.addParticipation(pInt, *systemData.findMeetingById("M020"));
     systemData.addParticipation(pExt, *systemData.findMeetingById("M020"));
 
@@ -242,11 +224,11 @@ TEST_F(MeetingIntegrationTest, ProcessPhysicalWithExternalsWritesRecord) {
 }
 
 TEST_F(MeetingIntegrationTest, ProcessPhysicalWithExternalsCalculatesCO2Correctly) {
-    Meeting m("External Meeting", "M021", testRoom, hf.createValidDate(), MeetingType::PhysicalWithExternals);
+    auto m = std::make_unique<PhysicalMeetingWithExternals>("External Meeting", "M021", testRoom, hf.createValidDate());
     Participation pInt("M021", "Internal", ParticipationType::Internal);
     Participation pExt("M021", "External", ParticipationType::External);
 
-    systemData.addMeeting(m);
+    systemData.addMeeting(std::move(m));
     systemData.addParticipation(pInt, *systemData.findMeetingById("M021"));
     systemData.addParticipation(pExt, *systemData.findMeetingById("M021"));
 
@@ -258,17 +240,15 @@ TEST_F(MeetingIntegrationTest, ProcessPhysicalWithExternalsCalculatesCO2Correctl
 }
 
 TEST_F(MeetingIntegrationTest, ProcessPhysicalWithExternalsCateringCostIncludesBoth) {
-    Meeting m("External Meeting", "M022", testRoom, hf.createValidDate(), MeetingType::PhysicalWithExternals);
+    auto m = std::make_unique<PhysicalMeetingWithExternals>("External Meeting", "M022", testRoom, hf.createValidDate());
     Participation pInt("M022", "Internal", ParticipationType::Internal);
     Participation pExt("M022", "External", ParticipationType::External);
-    m.addParticipant(pInt);
-    m.addParticipant(pExt);
-    m.setCateringTrue();
+    m->setCateringTrue();
 
     Catering c("TC", 100);
     systemData.addCatering(c, testCampus);
 
-    systemData.addMeeting(m);
+    systemData.addMeeting(std::move(m));
     systemData.addParticipation(pInt, *systemData.findMeetingById("M022"));
     systemData.addParticipation(pExt, *systemData.findMeetingById("M022"));
 
@@ -281,11 +261,10 @@ TEST_F(MeetingIntegrationTest, ProcessPhysicalWithExternalsCateringCostIncludesB
 // ============ OccupancyRecord Tests ============
 
 TEST_F(MeetingIntegrationTest, ProcessCreatesOccupancyRecord) {
-    Meeting m("Team Meeting", "M030", testRoom, hf.createValidDate(), MeetingType::Physical);
+    auto m = std::make_unique<PhysicalMeeting>("Team Meeting", "M030", testRoom, hf.createValidDate());
     Participation p("M030", "John", ParticipationType::Internal);
-    m.addParticipant(p);
 
-    systemData.addMeeting(m);
+    systemData.addMeeting(std::move(m));
     systemData.addParticipation(p, *systemData.findMeetingById("M030"));
 
     std::unordered_set<std::string> occupied;
@@ -297,13 +276,11 @@ TEST_F(MeetingIntegrationTest, ProcessCreatesOccupancyRecord) {
 }
 
 TEST_F(MeetingIntegrationTest, ProcessOccupancyRecordHasCorrectParticipantCount) {
-    Meeting m("Team Meeting", "M031", testRoom, hf.createValidDate(), MeetingType::Physical);
+    auto m = std::make_unique<PhysicalMeeting>("Team Meeting", "M031", testRoom, hf.createValidDate());
     Participation p1("M031", "User1", ParticipationType::Internal);
     Participation p2("M031", "User2", ParticipationType::Internal);
-    m.addParticipant(p1);
-    m.addParticipant(p2);
 
-    systemData.addMeeting(m);
+    systemData.addMeeting(std::move(m));
     systemData.addParticipation(p1, *systemData.findMeetingById("M031"));
     systemData.addParticipation(p2, *systemData.findMeetingById("M031"));
 
@@ -311,7 +288,7 @@ TEST_F(MeetingIntegrationTest, ProcessOccupancyRecordHasCorrectParticipantCount)
     systemData.findMeetingById("M031")->process(&systemData, occupied, &consoleOut);
 
     // Check participant count in the CO2Record or OccupancyRecord
-    EXPECT_EQ(m.getParticipationCount(), 2);
+    EXPECT_EQ(systemData.findMeetingById("M031")->getParticipationCount(), 2);
 }
 
 // ============ Meeting with Invalid Room Tests ============
@@ -325,11 +302,10 @@ TEST_F(MeetingIntegrationTest, ProcessPhysicalMeetingWithoutRoomRemoved) {
 // ============ Total CO2 Tracking Tests ============
 
 TEST_F(MeetingIntegrationTest, ProcessUpdatesTotalCO2Emissions) {
-    Meeting m("Meeting", "M050", testRoom, hf.createValidDate(), MeetingType::Physical);
+    auto m = std::make_unique<PhysicalMeeting>("Meeting", "M050", testRoom, hf.createValidDate());
     Participation p("M050", "John", ParticipationType::Internal);
-    m.addParticipant(p);
 
-    systemData.addMeeting(m);
+    systemData.addMeeting(std::move(m));
     systemData.addParticipation(p, *systemData.findMeetingById("M050"));
 
     int initialCO2 = systemData.getTotalCO2Emissions();
@@ -342,14 +318,14 @@ TEST_F(MeetingIntegrationTest, ProcessUpdatesTotalCO2Emissions) {
 }
 
 TEST_F(MeetingIntegrationTest, ProcessMultipleMeetingsAddsCO2) {
-    Meeting m1("Meeting1", "M051", testRoom, hf.createValidDate(), MeetingType::Online);
-    Meeting m2("Meeting2", "M052", testRoom, hf.createDate(2025, 6, 15), MeetingType::Physical);
+    auto m1 = std::make_unique<OnlineMeeting>("Meeting1", "M051", hf.createValidDate());
+    auto m2 = std::make_unique<PhysicalMeeting>("Meeting2", "M052", testRoom, hf.createDate(2025, 6, 15));
 
     Participation p1("M051", "User1", ParticipationType::Internal);
     Participation p2("M052", "User2", ParticipationType::Internal);
 
-    systemData.addMeeting(m1);
-    systemData.addMeeting(m2);
+    systemData.addMeeting(std::move(m1));
+    systemData.addMeeting(std::move(m2));
     systemData.addParticipation(p1, *systemData.findMeetingById("M051"));
     systemData.addParticipation(p2, *systemData.findMeetingById("M052"));
 
@@ -369,12 +345,12 @@ TEST_F(MeetingIntegrationTest, AddParticipationOverRoomCapacityDies) {
     Room smallRoom("Small", "SMALL", 2, testBuilding, testCampus);
     systemData.addRoom(smallRoom);
 
-    Meeting m("Meeting", "M060", &smallRoom, hf.createValidDate(), MeetingType::Physical);
+    auto m = std::make_unique<PhysicalMeeting>("Meeting", "M060", &smallRoom, hf.createValidDate());
     Participation p1("M060", "User1", ParticipationType::Internal);
     Participation p2("M060", "User2", ParticipationType::Internal);
     Participation p3("M060", "User3", ParticipationType::Internal);
 
-    systemData.addMeeting(m);
+    systemData.addMeeting(std::move(m));
     systemData.addParticipation(p1, *systemData.findMeetingById("M060"));
     systemData.addParticipation(p2, *systemData.findMeetingById("M060"));
 
@@ -382,4 +358,49 @@ TEST_F(MeetingIntegrationTest, AddParticipationOverRoomCapacityDies) {
         systemData.addParticipation(p3, *systemData.findMeetingById("M060")),
         ".*"
     );
+}
+
+// ============ Room Occupancy Is Date-Aware Tests ============
+
+TEST_F(MeetingIntegrationTest, ProcessTwoPhysicalMeetingsSameRoomDifferentDatesBothSucceed) {
+    auto m1 = std::make_unique<PhysicalMeeting>("Meeting 1", "M070", testRoom, hf.createDate(2026, 2, 10));
+    auto m2 = std::make_unique<PhysicalMeeting>("Meeting 2", "M071", testRoom, hf.createDate(2026, 7, 1));
+
+    Participation p1("M070", "User1", ParticipationType::Internal);
+    Participation p2("M071", "User2", ParticipationType::Internal);
+    m1->addParticipant(p1);
+    m2->addParticipant(p2);
+
+    systemData.addMeeting(std::move(m1));
+    systemData.addMeeting(std::move(m2));
+
+    systemData.processMeetings(&consoleOut);
+
+    EXPECT_NE(systemData.findMeetingById("M070"), nullptr);
+    EXPECT_NE(systemData.findMeetingById("M071"), nullptr);
+    EXPECT_EQ(systemData.getOccupancyRecords().size(), 2u);
+    EXPECT_EQ(systemData.getCO2Records().size(), 2u);
+}
+
+TEST_F(MeetingIntegrationTest, ProcessTwoPhysicalMeetingsSameRoomSameDateSecondRejected) {
+    auto m1 = std::make_unique<PhysicalMeeting>("Meeting 1", "M080", testRoom, hf.createDate(2026, 3, 15));
+    auto m2 = std::make_unique<PhysicalMeeting>("Meeting 2", "M081", testRoom, hf.createDate(2026, 3, 15));
+
+    Participation p1("M080", "User1", ParticipationType::Internal);
+    Participation p2("M081", "User2", ParticipationType::Internal);
+    m1->addParticipant(p1);
+    m2->addParticipant(p2);
+
+    // Only add the first meeting to systemData; adding both would hit the
+    // pre-existing unrelated addMeeting conflict abort (same room+date).
+    Meeting* meeting1Raw = m1.get();
+    Meeting* meeting2Raw = m2.get();
+    systemData.addMeeting(std::move(m1));
+
+    std::unordered_set<std::string> occupied;
+    Meeting::ProcessResult result1 = meeting1Raw->process(&systemData, occupied, &consoleOut);
+    Meeting::ProcessResult result2 = meeting2Raw->process(&systemData, occupied, &consoleOut);
+
+    EXPECT_FALSE(result1.shouldRemove);
+    EXPECT_TRUE(result2.shouldRemove);
 }

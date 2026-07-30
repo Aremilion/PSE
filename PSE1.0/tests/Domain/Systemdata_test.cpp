@@ -2,6 +2,7 @@
 #include "../../Code/SystemData.h"
 #include "../../Code/Room.h"
 #include "../../Code/Meeting.h"
+#include "../../Code/PhysicalMeeting.h"
 #include "../../Code/Participation.h"
 #include "../../Code/DesignByContract.h"
 #include "../../Code/HelperFunctie.h"
@@ -11,6 +12,8 @@
 
 #include <string>
 #include <chrono>
+#include <memory>
+#include <utility>
 
 class SystemDataUnitTest : public ::testing::Test {
 protected:
@@ -41,24 +44,30 @@ protected:
         return r;
     }
 
-    Meeting addBasicMeeting(const std::string& meetingId = "M001",
+    Meeting* addBasicMeeting(const std::string& meetingId = "M001",
                             const std::string& roomId    = "R001",
-                            std::chrono::year_month_day date = std::chrono::year{2025}/5/20,
-                            MeetingType type = MeetingType::Physical) {
+                            std::chrono::year_month_day date = std::chrono::year{2025}/5/20) {
 
         if (date == std::chrono::year_month_day{}) {
             date = hf.createValidDate();
         }
 
         Room* roomPtr = getRoom(roomId);
-        Meeting m("Team Meeting", meetingId, roomPtr, date, type);
-        sys.addMeeting(m);
-        return m;
+        sys.addMeeting(std::make_unique<PhysicalMeeting>("Team Meeting", meetingId, roomPtr, date));
+        return sys.findMeetingById(meetingId);
     }
 };
 
 TEST_F(SystemDataUnitTest, EmptySystemIsValid) {
     EXPECT_TRUE(sys.isValid());
+}
+
+TEST(SystemDataTest, MoveAssignmentUpdatesProperlyConstructedSentinel) {
+    SystemData a;
+    SystemData b;
+    b = std::move(a);
+    EXPECT_TRUE(b.properlyConstructed());
+    EXPECT_FALSE(a.properlyConstructed());
 }
 
 TEST_F(SystemDataUnitTest, SystemWithRoomAndMeetingIsValid) {
@@ -110,8 +119,8 @@ TEST_F(SystemDataUnitTest, AddMultipleMeetingsDifferentDates) {
     auto date1 = hf.createValidDate();
     auto date2 = std::chrono::year{2027}/1/1;
 
-    sys.addMeeting(Meeting("A", "M001", getRoom("R001"), date1, MeetingType::Physical));
-    sys.addMeeting(Meeting("B", "M002", getRoom("R001"), date2, MeetingType::Physical));
+    sys.addMeeting(std::make_unique<PhysicalMeeting>("A", "M001", getRoom("R001"), date1));
+    sys.addMeeting(std::make_unique<PhysicalMeeting>("B", "M002", getRoom("R001"), date2));
 
     EXPECT_NE(sys.findMeetingById("M001"), nullptr);
     EXPECT_NE(sys.findMeetingById("M002"), nullptr);
@@ -120,10 +129,10 @@ TEST_F(SystemDataUnitTest, AddMultipleMeetingsDifferentDates) {
 TEST_F(SystemDataUnitTest, AddMeetingDuplicateRoomAndDateDies) {
     addBasicRoom("R001", 10);
 
-    sys.addMeeting(Meeting("A", "M001", getRoom("R001"), hf.createValidDate(), MeetingType::Physical));
+    sys.addMeeting(std::make_unique<PhysicalMeeting>("A", "M001", getRoom("R001"), hf.createValidDate()));
 
     EXPECT_DEATH(
-        sys.addMeeting(Meeting("B", "M002", getRoom("R001"), hf.createValidDate(), MeetingType::Physical)),
+        sys.addMeeting(std::make_unique<PhysicalMeeting>("B", "M002", getRoom("R001"), hf.createValidDate())),
         ".*"
     );
 }

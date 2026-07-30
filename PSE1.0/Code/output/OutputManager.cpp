@@ -1,4 +1,6 @@
 #include "OutputManager.h"
+#include "ConsoleOutputDestination.h"
+#include "DesignByContract.h"
 #include <iostream>
 #include <fstream>
 #include <iomanip>
@@ -6,17 +8,17 @@
 
 using namespace std;
 
+OutputManager::OutputManager()
+    : destinationStrategy(std::make_unique<ConsoleOutputDestination>()) {}
+
 OutputManager& OutputManager::getInstance() {
     static OutputManager instance;
     return instance;
 }
 
-void OutputManager::setDestination(OutputDestination dest,
-                                    const string& filename) {
-    destination = dest;
-    if (dest == OutputDestination::FILE || dest == OutputDestination::BOTH) {
-        logFilename = filename;
-    }
+void OutputManager::setDestination(std::unique_ptr<OutputDestinationStrategy> destination) {
+    REQUIRE(destination != nullptr, "OutputDestinationStrategy passed to setDestination cannot be null");
+    destinationStrategy = std::move(destination);
 }
 
 string OutputManager::getLevelPrefix(OutputLevel level) const {
@@ -31,27 +33,7 @@ string OutputManager::getLevelPrefix(OutputLevel level) const {
 void OutputManager::writeMessage(OutputLevel level, const string& message) {
     string prefix = getLevelPrefix(level);
     string fullMessage = prefix + " " + message;
-
-    // Write to console
-    if (destination == OutputDestination::CONSOLE ||
-        destination == OutputDestination::BOTH) {
-        if (level == OutputLevel::ERROR || level == OutputLevel::WARNING) {
-            cerr << fullMessage << "\n";
-        } else {
-            cout << fullMessage << "\n";
-        }
-    }
-
-    // Write to file
-    if (destination == OutputDestination::FILE ||
-        destination == OutputDestination::BOTH) {
-        ofstream logFile(logFilename, ios::app);
-        if (logFile.is_open()) {
-            logFile << fullMessage << "\n";
-            logFile.flush();  // CRITICAL: Force the OS to write immediately
-            logFile.close();
-        }
-    }
+    destinationStrategy->write(level, fullMessage);
 }
 
 void OutputManager::print(OutputLevel level, const string& message) {

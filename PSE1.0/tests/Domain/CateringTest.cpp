@@ -10,34 +10,22 @@ protected:
     }
 };
 
-TEST_F(CateringUnitTest, DefaultConstructorIsInvalid) {
-    Catering c;
-
-    EXPECT_FALSE(c.isValid());
-}
-
 TEST_F(CateringUnitTest, ValidConstructorWorks) {
     Catering c("Campus_CDE", 20);
 
     EXPECT_TRUE(c.isValid());
 }
 
-TEST_F(CateringUnitTest, EmptyCampusIdIsInvalid) {
-    Catering c("", 20);
-
-    EXPECT_FALSE(c.isValid());
+TEST_F(CateringUnitTest, EmptyCampusIdDies) {
+    EXPECT_DEATH(Catering("", 20), ".*");
 }
 
-TEST_F(CateringUnitTest, ZeroCO2IsInvalid) {
-    Catering c("Campus_CDE", 0);
-
-    EXPECT_FALSE(c.isValid());
+TEST_F(CateringUnitTest, ZeroCO2Dies) {
+    EXPECT_DEATH(Catering("Campus_CDE", 0), ".*");
 }
 
-TEST_F(CateringUnitTest, NegativeCO2IsInvalid) {
-    Catering c("Campus_CDE", -5);
-
-    EXPECT_FALSE(c.isValid());
+TEST_F(CateringUnitTest, NegativeCO2Dies) {
+    EXPECT_DEATH(Catering("Campus_CDE", -5), ".*");
 }
 
 TEST_F(CateringUnitTest, GetCampusIdReturnsCorrectValue) {

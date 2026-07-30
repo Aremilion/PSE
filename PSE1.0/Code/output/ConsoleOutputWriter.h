@@ -13,7 +13,7 @@ class ConsoleOutputWriter : public OutputWriter {
     static std::string levelPrefix(OutputLevel level);
 
 public:
-    void writeStatus(const std::vector<Meeting>& meetings,
+    void writeStatus(const std::vector<Meeting*>& meetings,
                      const std::vector<Room>& rooms,
                      const std::vector<CO2Record>& co2Records) override;
     void writeCO2(const std::vector<CO2Record>& co2Records) override;

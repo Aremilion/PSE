@@ -1,7 +1,9 @@
 #include <gtest/gtest.h>
 #include "../../Code/output/OutputManager.h"
+#include "../../Code/output/ConsoleOutputDestination.h"
 #include <string>
 #include <fstream>
+#include <memory>
 
 class OutputManagerUnitTest : public ::testing::Test {
 protected:
@@ -9,7 +11,7 @@ protected:
 
     void SetUp() override {
         // reset naar default om tests onafhankelijk te houden
-        om.setDestination(OutputDestination::CONSOLE);
+        om.setDestination(std::make_unique<ConsoleOutputDestination>());
     }
 };
 

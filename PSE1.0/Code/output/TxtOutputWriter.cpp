@@ -34,18 +34,18 @@ void TxtOutputWriter::logMessage(OutputLevel level, const string& message) {
 
 // ── rapport ──────────────────────────────────────────────────────────────────
 
-void TxtOutputWriter::writeStatus(const vector<Meeting>& meetings,
+void TxtOutputWriter::writeStatus(const vector<Meeting*>& meetings,
                                    const vector<Room>& rooms,
                                    const vector<CO2Record>& co2Records) {
     if (!file.is_open()) return;
 
     file << "## SYSTEM STATUS ##\n\n";
     file << "-- Meetings --\n\n";
-    for (const auto& m : meetings) {
-        file << "[Meeting " << m.getIdentifier() << "]\n";
-        file << "- Date: " << HelperFunctie::ymd_to_dmy(m.getDate()) << "\n";
-        file << "- Location: " << m.getLocationLabel() << "\n";
-        file << "- Participants: " << m.getTotalParticipants() << "\n\n";
+    for (const auto* m : meetings) {
+        file << "[Meeting " << m->getIdentifier() << "]\n";
+        file << "- Date: " << HelperFunctie::ymd_to_dmy(m->getDate()) << "\n";
+        file << "- Location: " << m->getLocationLabel() << "\n";
+        file << "- Participants: " << m->getTotalParticipants() << "\n\n";
     }
     file << "-- Rooms --\n";
     for (const auto& r : rooms)

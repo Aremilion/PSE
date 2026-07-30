@@ -10,10 +10,72 @@
 
 using namespace std;
 
+SystemData::SystemData() {
+    initCheck = this;
+
+    ENSURE(properlyConstructed(), "SystemData::SystemData must leave the object properly constructed");
+    ENSURE(isValid(), "A newly constructed SystemData should be empty and internally consistent.");
+}
+
+SystemData::SystemData(SystemData&& other) noexcept
+    : campuses(std::move(other.campuses)),
+      buildings(std::move(other.buildings)),
+      rooms(std::move(other.rooms)),
+      meetings(std::move(other.meetings)),
+      participations(std::move(other.participations)),
+      caterings(std::move(other.caterings)),
+      co2Records(std::move(other.co2Records)),
+      occupancyRecords(std::move(other.occupancyRecords)),
+      cateringRecords(std::move(other.cateringRecords)),
+      totalCO2Emissions(other.totalCO2Emissions),
+      writeReport(std::move(other.writeReport))
+{
+    REQUIRE(other.properlyConstructed(), "SystemData move constructor requires a properly constructed source object");
+
+    initCheck = this;
+    other.initCheck = nullptr;
+    other.totalCO2Emissions = 0;
+
+    ENSURE(properlyConstructed(), "SystemData::SystemData(SystemData&&) must leave the object properly constructed");
+}
+
+SystemData& SystemData::operator=(SystemData&& other) noexcept {
+    if (this == &other) {
+        return *this;
+    }
+
+    REQUIRE(other.properlyConstructed(), "SystemData move assignment requires a properly constructed source object");
+
+    campuses = std::move(other.campuses);
+    buildings = std::move(other.buildings);
+    rooms = std::move(other.rooms);
+    meetings = std::move(other.meetings);
+    participations = std::move(other.participations);
+    caterings = std::move(other.caterings);
+    co2Records = std::move(other.co2Records);
+    occupancyRecords = std::move(other.occupancyRecords);
+    cateringRecords = std::move(other.cateringRecords);
+    totalCO2Emissions = other.totalCO2Emissions;
+    writeReport = std::move(other.writeReport);
+
+    initCheck = this;
+    other.initCheck = nullptr;
+    other.totalCO2Emissions = 0;
+
+    ENSURE(properlyConstructed(), "SystemData::operator=(SystemData&&) must leave the object properly constructed");
+
+    return *this;
+}
+
+bool SystemData::properlyConstructed() const {
+    return initCheck == this;
+}
+
 bool SystemData::isValid() const {
     set<pair<string, chrono::year_month_day>> seenRoomDate;
 
-    for (const auto& m : meetings) {
+    for (const auto& mPtr : meetings) {
+        const Meeting& m = *mPtr;
 
         if (!m.isValid()) {
             return false;
@@ -54,14 +116,29 @@ bool SystemData::isValid() const {
 }
 
 void SystemData::addCampus(const Campus& c) {
+    REQUIRE(properlyConstructed(), "SystemData::addCampus requires a properly constructed SystemData object");
+    REQUIRE(isValid(), "SystemData must be valid to add a campus");
+
     campuses.push_back(c);
+
+    ENSURE(properlyConstructed(), "SystemData::addCampus must leave the SystemData object properly constructed");
+    ENSURE(isValid(), "SystemData must remain valid after adding a campus");
 }
 
 void SystemData::addBuilding(const Building& b) {
+    REQUIRE(properlyConstructed(), "SystemData::addBuilding requires a properly constructed SystemData object");
+    REQUIRE(isValid(), "SystemData must be valid to add a building");
+
     buildings.push_back(b);
+
+    ENSURE(properlyConstructed(), "SystemData::addBuilding must leave the SystemData object properly constructed");
+    ENSURE(isValid(), "SystemData must remain valid after adding a building");
 }
 
 Campus* SystemData::findCampusById(const string& id) const {
+    REQUIRE(properlyConstructed(), "SystemData::findCampusById requires a properly constructed SystemData object");
+    REQUIRE(isValid(), "SystemData must be valid to find a campus by ID");
+
     for (const auto& c : campuses) {
         if (c.getIdentifier() == id)
             return const_cast<Campus*>(&c);
@@ -70,6 +147,9 @@ Campus* SystemData::findCampusById(const string& id) const {
 }
 
 Campus* SystemData::findCampusByName(const string& name) const {
+    REQUIRE(properlyConstructed(), "SystemData::findCampusByName requires a properly constructed SystemData object");
+    REQUIRE(isValid(), "SystemData must be valid to find a campus by name");
+
     for (const auto& c : campuses) {
         if (c.getName() == name)
             return const_cast<Campus*>(&c);
@@ -78,6 +158,9 @@ Campus* SystemData::findCampusByName(const string& name) const {
 }
 
 Building* SystemData::findBuildingById(const string& id) const {
+    REQUIRE(properlyConstructed(), "SystemData::findBuildingById requires a properly constructed SystemData object");
+    REQUIRE(isValid(), "SystemData must be valid to find a building by ID");
+
     for (const auto& b : buildings) {
         if (b.getIdentifier() == id)
             return const_cast<Building*>(&b);
@@ -86,20 +169,34 @@ Building* SystemData::findBuildingById(const string& id) const {
 }
 
 void SystemData::addRoom(const Room& r) {
+    REQUIRE(properlyConstructed(), "SystemData::addRoom requires a properly constructed SystemData object");
+    REQUIRE(isValid(), "SystemData must be valid to add a room");
+
     rooms.push_back(r);
+
+    ENSURE(properlyConstructed(), "SystemData::addRoom must leave the SystemData object properly constructed");
+    ENSURE(isValid(), "SystemData must remain valid after adding a room");
 }
 
-void SystemData::addMeeting(const Meeting& m) {
-    REQUIRE(m.isValid(), "Meeting must be valid");
+void SystemData::addMeeting(std::unique_ptr<Meeting> m) {
+    REQUIRE(properlyConstructed(), "SystemData::addMeeting requires a properly constructed SystemData object");
+    REQUIRE(isValid(), "SystemData must be valid to add a meeting");
+    REQUIRE(m != nullptr, "Meeting pointer cannot be null");
+    REQUIRE(m->isValid(), "Meeting must be valid");
 
     for (const auto& existing : meetings) {
-        REQUIRE(!m.conflictsWith(existing), "Room is al geboekt op deze datum");
+        REQUIRE(!m->conflictsWith(*existing), "Room is already booked on this date");
     }
 
-    meetings.push_back(m);
+    meetings.push_back(std::move(m));
+
+    ENSURE(properlyConstructed(), "SystemData::addMeeting must leave the SystemData object properly constructed");
+    ENSURE(isValid(), "SystemData must remain valid after adding a meeting");
 }
 
 void SystemData::addParticipation(const Participation& p, Meeting& m) {
+    REQUIRE(properlyConstructed(), "SystemData::addParticipation requires a properly constructed SystemData object");
+    REQUIRE(isValid(), "SystemData must be valid to add a participation");
     REQUIRE(p.isValid(), "Participation must be valid");
 
     // Capacity-check: alleen voor meetings met een room (fysiek).
@@ -111,16 +208,27 @@ void SystemData::addParticipation(const Participation& p, Meeting& m) {
 
     m.addParticipant(p);
     participations.push_back(p);
+
+    ENSURE(properlyConstructed(), "SystemData::addParticipation must leave the SystemData object properly constructed");
+    ENSURE(isValid(), "SystemData must remain valid after adding a participation");
 }
 
 void SystemData::addCatering(const Catering& c, Campus* campus) {
+    REQUIRE(properlyConstructed(), "SystemData::addCatering requires a properly constructed SystemData object");
+    REQUIRE(isValid(), "SystemData must be valid to add catering");
     REQUIRE(campus != nullptr, "Campus cannot be null");
 
     campus->setCampusHasCatering(true);
     caterings.push_back(c);
+
+    ENSURE(properlyConstructed(), "SystemData::addCatering must leave the SystemData object properly constructed");
+    ENSURE(isValid(), "SystemData must remain valid after adding catering");
 }
 
 Room* SystemData::findRoomById(const string& id) const {
+    REQUIRE(properlyConstructed(), "SystemData::findRoomById requires a properly constructed SystemData object");
+    REQUIRE(isValid(), "SystemData must be valid to find a room by ID");
+
     for (const auto& r : rooms) {
         if (r.getIdentifier() == id)
             return const_cast<Room*>(&r);
@@ -129,6 +237,9 @@ Room* SystemData::findRoomById(const string& id) const {
 }
 
 Catering* SystemData::findCateringByCampus(const Campus& c) const {
+    REQUIRE(properlyConstructed(), "SystemData::findCateringByCampus requires a properly constructed SystemData object");
+    REQUIRE(isValid(), "SystemData must be valid to find catering by campus");
+
     for (const auto& cat : caterings) {
         if (cat.getCampusId() == c.getIdentifier())
             return const_cast<Catering*>(&cat);
@@ -137,14 +248,32 @@ Catering* SystemData::findCateringByCampus(const Campus& c) const {
 }
 
 Meeting* SystemData::findMeetingById(const string& id) const {
+    REQUIRE(properlyConstructed(), "SystemData::findMeetingById requires a properly constructed SystemData object");
+    REQUIRE(isValid(), "SystemData must be valid to find a meeting by ID");
+
     for (const auto& m : meetings) {
-        if (m.getIdentifier() == id)
-            return const_cast<Meeting*>(&m);
+        if (m->getIdentifier() == id)
+            return m.get();
     }
     return nullptr;
 }
 
+bool SystemData::hasConflictingMeeting(const Meeting& m) const {
+    REQUIRE(properlyConstructed(), "SystemData::hasConflictingMeeting requires a properly constructed SystemData object");
+    REQUIRE(isValid(), "SystemData must be valid to check for a conflicting meeting");
+    REQUIRE(m.properlyConstructed(), "SystemData::hasConflictingMeeting requires a properly constructed candidate Meeting");
+    REQUIRE(m.isValid(), "SystemData::hasConflictingMeeting requires a valid candidate Meeting");
+
+    for (const auto& existing : meetings) {
+        if (m.conflictsWith(*existing)) return true;
+    }
+    return false;
+}
+
 Catering* SystemData::findCateringByRoom(const string& roomId) const {
+    REQUIRE(properlyConstructed(), "SystemData::findCateringByRoom requires a properly constructed SystemData object");
+    REQUIRE(isValid(), "SystemData must be valid to find catering by room");
+
     Room* room = findRoomById(roomId);
     if (!room) return nullptr;
 
@@ -155,13 +284,20 @@ Catering* SystemData::findCateringByRoom(const string& roomId) const {
 }
 
 void SystemData::addRenovation(const Renovation& r) {
+    REQUIRE(properlyConstructed(), "SystemData::addRenovation requires a properly constructed SystemData object");
+    REQUIRE(isValid(), "SystemData must be valid to add a renovation");
+
     Room* room = findRoomById(r.getRoomId());
     REQUIRE(room != nullptr, "Room must exist");
 
     room->addRenovation(r);
+
+    ENSURE(properlyConstructed(), "SystemData::addRenovation must leave the SystemData object properly constructed");
+    ENSURE(isValid(), "SystemData must remain valid after adding a renovation");
 }
 
 void SystemData::processMeetings(OutputWriter* out) {
+    REQUIRE(properlyConstructed(), "SystemData::processMeetings requires a properly constructed SystemData object");
     REQUIRE(isValid(), "Vectordata should be valid before processing.");
     REQUIRE(out != nullptr, "OutputWriter cannot be null");
 
@@ -170,7 +306,7 @@ void SystemData::processMeetings(OutputWriter* out) {
     std::unordered_set<std::string> occupiedRooms;
 
     for (auto it = meetings.begin(); it != meetings.end(); ) {
-        Meeting::ProcessResult result = it->process(this, occupiedRooms, out);
+        Meeting::ProcessResult result = (*it)->process(this, occupiedRooms, out);
 
         if (result.shouldRemove) {
             it = meetings.erase(it);
@@ -205,7 +341,11 @@ void SystemData::addOccupancyRecord(const OccupancyRecord& rec) {
 const vector<OccupancyRecord>& SystemData::getOccupancyRecords() const {
     return occupancyRecords;
 }
-double SystemData::getOccupancyRate(Meeting m) const {
+double SystemData::getOccupancyRate(const Meeting& m) const {
+    REQUIRE(properlyConstructed(), "SystemData::getOccupancyRate requires a properly constructed SystemData object");
+    REQUIRE(isValid(), "SystemData must be valid to compute an occupancy rate");
+    REQUIRE(m.getRoom() != nullptr, "SystemData::getOccupancyRate requires a meeting with a non-null room; online meetings have no occupancy rate");
+
     int amountOfPeople = m.getParticipationCount() ;
     Room* r = m.getRoom() ;
     int capacity = r->getCapacity()  ;
@@ -218,7 +358,14 @@ void SystemData::addCateringRecord(const CateringRecord& rec) {
 
 bool SystemData::writeStatusReport(OutputWriter* output) {
     REQUIRE(output != nullptr, "OutputWriter cannot be null");
-    return writeReport.writeStatusReport(meetings, rooms, co2Records, output);
+
+    std::vector<Meeting*> meetingPtrs;
+    meetingPtrs.reserve(meetings.size());
+    for (const auto& m : meetings) {
+        meetingPtrs.push_back(m.get());
+    }
+
+    return writeReport.writeStatusReport(meetingPtrs, rooms, co2Records, output);
 }
 
 bool SystemData::writeCateringFile(OutputWriter* output) {

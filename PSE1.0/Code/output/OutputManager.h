@@ -6,16 +6,7 @@
 #include <vector>
 
 #include "OutputWriter.h"
-
-/**
- * @enum OutputDestination
- * @brief Bepaalt waar output naartoe gaat.
- */
-enum class OutputDestination {
-    CONSOLE,   ///< Naar console (cout/cerr)
-    FILE,      ///< Naar logbestand
-    BOTH       ///< Zowel console als bestand
-};
+#include "OutputDestinationStrategy.h"
 
 /**
  * @class OutputManager
@@ -36,11 +27,9 @@ public:
 
     /**
      * @brief Stelt de output bestemming in.
-     * @param destination Waar output naartoe moet gaan (CONSOLE, FILE, BOTH).
-     * @param filename Optionele bestandsnaam (nodig bij FILE of BOTH).
+     * @param destination De nieuwe bestemmingsstrategie (mag niet null zijn).
      */
-    void setDestination(OutputDestination destination,
-                        const std::string& filename = "");
+    void setDestination(std::unique_ptr<OutputDestinationStrategy> destination);
 
     /**
      * @brief Drukt een online meeting af na verwerking.
@@ -85,10 +74,11 @@ public:
     void print(OutputLevel level, const std::string& message);
 
 private:
-    OutputDestination destination = OutputDestination::CONSOLE;
-    std::string logFilename;
+    // unique_ptr omdat OutputManager de enige eigenaar is van de strategie,
+    // geen shared_ptr nodig — een Claude review raadde dit aan.
+    std::unique_ptr<OutputDestinationStrategy> destinationStrategy;
 
-    OutputManager() = default;
+    OutputManager();
     ~OutputManager() = default;
 
     OutputManager(const OutputManager&) = delete;

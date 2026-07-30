@@ -3,6 +3,7 @@
 #include <vector>
 #include <string>
 #include <chrono>
+#include <memory>
 
 #include "Campus.h"
 #include "Building.h"
@@ -21,7 +22,7 @@ private:
     std::vector<Campus> campuses;
     std::vector<Building> buildings;
     std::vector<Room> rooms;
-    std::vector<Meeting> meetings;
+    std::vector<std::unique_ptr<Meeting>> meetings;
     std::vector<Participation> participations;
     std::vector<Catering> caterings;
 
@@ -32,12 +33,50 @@ private:
     int totalCO2Emissions = 0;
     WriteReport writeReport;
 
+    const SystemData* initCheck = nullptr;
+
 public:
+    /**
+     * @brief Constructor voor SystemData.
+     * @details Maakt een leeg en intern consistent systeem aan: geen campussen,
+     *          buildings, rooms, meetings, participations, caterings of records.
+     * @post Het aangemaakte SystemData-object moet valid zijn.
+     */
+    SystemData();
+
+    /**
+     * @brief Copy is niet toegestaan (SystemData bezit meetings via unique_ptr).
+     */
+    SystemData(const SystemData&) = delete;
+    SystemData& operator=(const SystemData&) = delete;
+
+    /**
+     * @brief Move-constructor; herstelt de properlyConstructed()-sentinel op de
+     *        nieuwe locatie en markeert de bron expliciet als moved-from.
+     * @pre REQUIRE(other.properlyConstructed(), "...")
+     * @post ENSURE(properlyConstructed(), "...")
+     */
+    SystemData(SystemData&& other) noexcept;
+
+    /**
+     * @brief Move-assignment; zelfde herstel van de sentinel als de move-constructor.
+     * @pre REQUIRE(other.properlyConstructed(), "...")
+     * @post ENSURE(properlyConstructed(), "...")
+     */
+    SystemData& operator=(SystemData&& other) noexcept;
+
     /**
      * @brief Controleert de interne consistentie van het systeem.
      * @return true als alle data (rooms, meetings, participants) geldig zijn.
      */
     bool isValid() const;
+
+    /**
+     * @brief Controleert of de constructor van dit object volledig is doorlopen
+     *        (en het dus geen net-verplaatst restje is).
+     * @return true indien properly constructed, anders false.
+     */
+    [[nodiscard]] bool properlyConstructed() const;
 
     /**
      * @brief Voegt een campus toe aan het systeem.
@@ -87,11 +126,14 @@ public:
 
     /**
      * @brief Voegt een meeting toe aan het systeem.
-     * @param m Meeting object.
-     * @pre REQUIRE(m.isValid(), "Meeting must be valid")
-     * @pre REQUIRE(!m.conflictsWith(existing), "Room is al geboekt op deze datum") — voor elke bestaande meeting
+     * @param m unique_ptr naar het Meeting object (ownership wordt overgenomen).
+     * @pre REQUIRE(m != nullptr, "Meeting pointer cannot be null")
+     * @pre REQUIRE(m->isValid(), "Meeting must be valid")
+     * @pre REQUIRE(!m->conflictsWith(existing), "Room is already booked on this date") — voor elke bestaande meeting
+     * @pre REQUIRE(properlyConstructed(), "SystemData::addMeeting requires a properly constructed SystemData object")
+     * @pre REQUIRE(isValid(), "SystemData must be valid to add a meeting")
      */
-    void addMeeting(const Meeting& m);
+    void addMeeting(std::unique_ptr<Meeting> m);
 
     /**
      * @brief Zoekt meeting op basis van ID.
@@ -99,6 +141,15 @@ public:
      * @return Pointer naar Meeting of nullptr.
      */
     Meeting* findMeetingById(const std::string& id) const;
+
+    /**
+     * @brief Controleert of de gegeven meeting conflicteert met een reeds toegevoegde meeting
+     *        (zelfde room + datum) — laat XMLReader een conflict gracieus afwijzen in plaats
+     *        van via addMeeting's REQUIRE te crashen.
+     * @param m De kandidaat-meeting.
+     * @return true als er een conflict is met een bestaande meeting.
+     */
+    bool hasConflictingMeeting(const Meeting& m) const;
 
     /**
      * @brief Voegt een participatie toe aan een meeting.
@@ -139,6 +190,7 @@ public:
     /**
      * @brief Verwerkt alle meetings (planning + CO2 berekening).
      * @param out OutputWriter voor proceslogging.
+     * @pre REQUIRE(properlyConstructed(), "SystemData::processMeetings requires a properly constructed SystemData object")
      * @pre REQUIRE(isValid(), "Vectordata should be valid before processing.")
      * @pre REQUIRE(out != nullptr, "OutputWriter cannot be null")
      */
@@ -179,7 +231,7 @@ public:
  * @return Alle occupancy rate van 1 meeting.
  * @param m een meeting object vanwelke de ratio berekent word.
  */
-    double getOccupancyRate( Meeting m) const;
+    double getOccupancyRate(const Meeting& m) const;
 
     /**
      * @brief Voegt catering record toe.

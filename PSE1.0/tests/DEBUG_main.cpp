@@ -1,11 +1,14 @@
 #include "gtest/gtest.h"
 #include "../Code/output/OutputManager.h"
+#include "../Code/output/OutputPaths.h"
+#include "../Code/output/FileOutputDestination.h"
 #include <filesystem>
+#include <memory>
 
 class SuppressOutputListener : public ::testing::EmptyTestEventListener {
 public:
     void OnTestStart(const ::testing::TestInfo&) override {
-        OutputManager::getInstance().setDestination(OutputDestination::FILE, "/dev/null");
+        OutputManager::getInstance().setDestination(std::make_unique<FileOutputDestination>("/dev/null"));
     }
 };
 
@@ -13,8 +16,8 @@ public:
 class ActualOutputCleaner : public ::testing::Environment {
 public:
     void SetUp() override {
-        std::filesystem::create_directories("../tests/actualOutput");
-        for (const auto& entry : std::filesystem::directory_iterator("../tests/actualOutput")) {
+        std::filesystem::create_directories(OutputPaths::TEST_ACTUAL_OUTPUT_DIR);
+        for (const auto& entry : std::filesystem::directory_iterator(OutputPaths::TEST_ACTUAL_OUTPUT_DIR)) {
             if (entry.is_regular_file())
                 std::filesystem::remove(entry.path());
         }

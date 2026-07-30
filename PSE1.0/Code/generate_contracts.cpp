@@ -287,7 +287,7 @@ static string collapseWs(const string& s) {
 }
 
 static string extractFuncName(const string& decl) {
-    regex re(R"((\w+)\s*\()");
+    regex re(R"((~?\w+)\s*\()");
     smatch m; string last;
     for (auto it = sregex_iterator(decl.begin(), decl.end(), re); it != sregex_iterator(); ++it)
         last = (*it)[1].str();
@@ -348,7 +348,7 @@ static vector<fs::path> collectFiles(const fs::path& root, const string& ext) {
 // Markdown-generatie
 // ================================================================
 
-static string formatEntry(const FuncEntry& fe, const vector<MacroEntry>& allMacros) {
+static string formatEntry(const FuncEntry& fe, const vector<MacroEntry>& allMacros, const string& className) {
     ostringstream out;
     if (!fe.brief.empty()) out << fe.brief << "\n\n";
 
@@ -362,8 +362,10 @@ static string formatEntry(const FuncEntry& fe, const vector<MacroEntry>& allMacr
     // pre: @pre uit Doxygen + REQUIRE macros uit .cpp
     auto preItems = fe.pre;
     auto funcName = extractFuncName(fe.signature);
+    string qualifiedName = className + "::" + funcName;
+    // Note: matches by Class::method only, not full signature — fine while no class has overloaded checked methods.
     for (auto& m : allMacros)
-        if (m.kind == "REQUIRE" && !funcName.empty() && m.ownerFunc.find(funcName) != string::npos)
+        if (m.kind == "REQUIRE" && !funcName.empty() && m.ownerFunc == qualifiedName)
             preItems.push_back("REQUIRE(" + m.condition + ") - " + m.message);
     if (!preItems.empty()) {
         out << "**precondities:**\n";
@@ -374,7 +376,7 @@ static string formatEntry(const FuncEntry& fe, const vector<MacroEntry>& allMacr
     // post: @post uit Doxygen + ENSURE macros uit .cpp
     auto postItems = fe.post;
     for (auto& m : allMacros)
-        if (m.kind == "ENSURE" && !funcName.empty() && m.ownerFunc.find(funcName) != string::npos)
+        if (m.kind == "ENSURE" && !funcName.empty() && m.ownerFunc == qualifiedName)
             postItems.push_back("ENSURE(" + m.condition + ") - " + m.message);
     if (!postItems.empty()) {
         out << "**postcondities:**\n";
@@ -465,7 +467,7 @@ int main(int argc, char* argv[]) {
         md << "## " << header << "\n\n";
         for (auto& fe : funcs) {
             md << "### " << fe.signature << "\n\n";
-            md << formatEntry(fe, allMacros);
+            md << formatEntry(fe, allMacros, name);
             md << "---\n\n";
         }
     }

@@ -1,8 +1,19 @@
 <SYSTEM>
+    <CAMPUS>
+        <NAME>Test Campus</NAME>
+        <IDENTIFIER>TC</IDENTIFIER>
+    </CAMPUS>
+    <BUILDING>
+        <NAME>Test Building</NAME>
+        <IDENTIFIER>TB</IDENTIFIER>
+        <CAMPUS>TC</CAMPUS>
+    </BUILDING>
     <ROOM>
         <NAME>Room1</NAME>
         <IDENTIFIER>R001</IDENTIFIER>
         <CAPACITY>10</CAPACITY>
+        <CAMPUS>TC</CAMPUS>
+        <BUILDING>TB</BUILDING>
     </ROOM>
     <MEETING>
         <LABEL>Meeting1</LABEL>

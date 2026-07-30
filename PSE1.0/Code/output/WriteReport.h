@@ -29,7 +29,7 @@ public:
      * @return true als output niet null is.
      * @pre REQUIRE(output != nullptr, "OutputWriter cannot be null")
      */
-    bool writeStatusReport(const std::vector<Meeting>& meetings,
+    bool writeStatusReport(const std::vector<Meeting*>& meetings,
                            const std::vector<Room>& rooms,
                            const std::vector<CO2Record>& co2Records,
                            OutputWriter* output) const;

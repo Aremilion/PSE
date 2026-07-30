@@ -2,6 +2,7 @@
 #include "../../Code/SystemData.h"
 #include "../../Code/Room.h"
 #include "../../Code/Meeting.h"
+#include "../../Code/PhysicalMeeting.h"
 #include "../../Code/Participation.h"
 #include "../../Code/DesignByContract.h"
 #include "../../Code/HelperFunctie.h"
@@ -11,12 +12,14 @@
 #include "../../Code/CO2Record.h"
 #include "../../Code/CateringRecord.h"
 #include "../../Code/output/TxtOutputWriter.h"
+#include "../../Code/output/OutputPaths.h"
 
 #include <string>
 #include <chrono>
 #include <fstream>
 #include <sstream>
 #include <filesystem>
+#include <memory>
 
 class SystemDataIntegrationTest : public ::testing::Test {
 protected:
@@ -45,19 +48,17 @@ protected:
         return r;
     }
 
-    Meeting addBasicMeeting(const std::string& meetingId = "M001",
+    Meeting* addBasicMeeting(const std::string& meetingId = "M001",
                             const std::string& roomId = "R001",
-                            std::chrono::year_month_day date = std::chrono::year_month_day{},
-                            MeetingType type = MeetingType::Physical) {
+                            std::chrono::year_month_day date = std::chrono::year_month_day{}) {
 
         if (date == std::chrono::year_month_day{}) {
             date = hf.createValidDate();
         }
 
         Room* roomPtr = getRoom(roomId);
-        Meeting m("Team Meeting", meetingId, roomPtr, date, type);
-        sys.addMeeting(m);
-        return m;
+        sys.addMeeting(std::make_unique<PhysicalMeeting>("Team Meeting", meetingId, roomPtr, date));
+        return sys.findMeetingById(meetingId);
     }
 };
 
@@ -67,7 +68,7 @@ TEST_F(SystemDataIntegrationTest, WriteStatusReportHappyDay) {
     addBasicRoom();
     addBasicMeeting();
 
-    std::string path = "../tests/actualOutput/status_actual.txt";
+    std::string path = OutputPaths::TEST_ACTUAL_OUTPUT_DIR + "status_actual.txt";
     { TxtOutputWriter w(path); sys.writeStatusReport(&w); }
 
     EXPECT_TRUE(HelperFunctie::FileExists(path));
@@ -89,7 +90,7 @@ TEST_F(SystemDataIntegrationTest, WriteCateringFileHappyDay) {
     };
     sys.addCateringRecord(rec);
 
-    std::string path = "../tests/actualOutput/catering_happyDay.txt";
+    std::string path = OutputPaths::TEST_ACTUAL_OUTPUT_DIR + "catering_happyDay.txt";
     { TxtOutputWriter w(path); EXPECT_TRUE(sys.writeCateringFile(&w)); }
 
     EXPECT_TRUE(HelperFunctie::FileExists(path));
@@ -109,7 +110,7 @@ TEST_F(SystemDataIntegrationTest, WriteCateringFileCreatesFile) {
     };
     sys.addCateringRecord(rec);
 
-    std::string filename = "../tests/actualOutput/catering_creates.txt";
+    std::string filename = OutputPaths::TEST_ACTUAL_OUTPUT_DIR + "catering_creates.txt";
     { TxtOutputWriter w(filename); sys.writeCateringFile(&w); }
 
     EXPECT_TRUE(HelperFunctie::FileExists(filename));
@@ -129,15 +130,15 @@ TEST_F(SystemDataIntegrationTest, WriteCateringFileMatchesExpected) {
     };
     sys.addCateringRecord(rec);
 
-    std::string path = "../tests/actualOutput/catering_compare.txt";
+    std::string path = OutputPaths::TEST_ACTUAL_OUTPUT_DIR + "catering_compare.txt";
     { TxtOutputWriter w(path); sys.writeCateringFile(&w); }
 
     EXPECT_TRUE(HelperFunctie::FileCompare(path,
-                                           "../tests/expectedOutput/catering_expected.txt"));
+                                           OutputPaths::TEST_EXPECTED_OUTPUT_DIR + "catering_expected.txt"));
 }
 
 TEST_F(SystemDataIntegrationTest, WriteCateringFileEmptyRecords) {
-    std::string path = "../tests/actualOutput/catering_empty.txt";
+    std::string path = OutputPaths::TEST_ACTUAL_OUTPUT_DIR + "catering_empty.txt";
     bool result;
     { TxtOutputWriter w(path); result = sys.writeCateringFile(&w); }
 
@@ -156,7 +157,7 @@ TEST_F(SystemDataIntegrationTest, WriteCO2FileHappyDay) {
     };
     sys.addCO2Record(rec);
 
-    std::string path = "../tests/actualOutput/co2_happyDay.txt";
+    std::string path = OutputPaths::TEST_ACTUAL_OUTPUT_DIR + "co2_happyDay.txt";
     { TxtOutputWriter w(path); EXPECT_TRUE(sys.writeCO2File(&w)); }
 
     EXPECT_TRUE(HelperFunctie::FileExists(path));
@@ -172,7 +173,7 @@ TEST_F(SystemDataIntegrationTest, WriteCO2FileCreatesFile) {
     };
     sys.addCO2Record(rec);
 
-    std::string filename = "../tests/actualOutput/co2_creates.txt";
+    std::string filename = OutputPaths::TEST_ACTUAL_OUTPUT_DIR + "co2_creates.txt";
     { TxtOutputWriter w(filename); sys.writeCO2File(&w); }
 
     EXPECT_TRUE(HelperFunctie::FileExists(filename));
@@ -188,15 +189,15 @@ TEST_F(SystemDataIntegrationTest, WriteCO2FileMatchesExpected) {
     };
     sys.addCO2Record(rec);
 
-    std::string path = "../tests/actualOutput/co2_compare.txt";
+    std::string path = OutputPaths::TEST_ACTUAL_OUTPUT_DIR + "co2_compare.txt";
     { TxtOutputWriter w(path); sys.writeCO2File(&w); }
 
     EXPECT_TRUE(HelperFunctie::FileCompare(path,
-                                           "../tests/expectedOutput/co2_expected.txt"));
+                                           OutputPaths::TEST_EXPECTED_OUTPUT_DIR + "co2_expected.txt"));
 }
 
 TEST_F(SystemDataIntegrationTest, WriteCO2FileEmptyRecords) {
-    std::string path = "../tests/actualOutput/co2_empty.txt";
+    std::string path = OutputPaths::TEST_ACTUAL_OUTPUT_DIR + "co2_empty.txt";
     bool result;
     { TxtOutputWriter w(path); result = sys.writeCO2File(&w); }
 
@@ -215,9 +216,9 @@ TEST_F(SystemDataIntegrationTest, WriteCO2FileMultipleRecords) {
     sys.addCO2Record(rec2);
     sys.addCO2Record(rec3);
 
-    std::string path = "../tests/actualOutput/co2_multiple.txt";
+    std::string path = OutputPaths::TEST_ACTUAL_OUTPUT_DIR + "co2_multiple.txt";
     { TxtOutputWriter w(path); sys.writeCO2File(&w); }
 
     EXPECT_TRUE(HelperFunctie::FileCompare(path,
-                                           "../tests/expectedOutput/co2_multiple_expected.txt"));
+                                           OutputPaths::TEST_EXPECTED_OUTPUT_DIR + "co2_multiple_expected.txt"));
 }

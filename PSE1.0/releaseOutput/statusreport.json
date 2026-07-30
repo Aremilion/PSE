@@ -17,6 +17,12 @@
       "date": "2026-06-15",
       "location": "Room98732",
       "participants": 1
+    },
+    {
+      "id": "Meeting_400",
+      "date": "2026-07-01",
+      "location": "M.G.025",
+      "participants": 2
     }
   ],
   "rooms": [
@@ -30,7 +36,7 @@
     }
   ],
   "co2Summary": {
-    "totalCO2": 390,
+    "totalCO2": 630,
     "records": [
       {
         "meetingId": "Meeting_478463",
@@ -43,6 +49,10 @@
       {
         "meetingId": "Meeting_300",
         "totalCO2": 120
+      },
+      {
+        "meetingId": "Meeting_400",
+        "totalCO2": 240
       }
     ]
   }

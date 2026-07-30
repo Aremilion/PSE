@@ -57,12 +57,16 @@ void Room::addRenovation(const Renovation& r) {
     renovations.push_back(r);
 }
 
-bool Room::isOccupied(const unordered_set<string>& occupiedRooms) const {
-    return occupiedRooms.count(identifier) > 0;
+bool Room::isOccupied(const unordered_set<string>& occupiedRooms, chrono::year_month_day date) const {
+    REQUIRE(isValid(), "Room must be valid to check whether it is occupied.");
+    REQUIRE(date.ok(), "Room::isOccupied requires a valid (ok()) calendar date.");
+    return occupiedRooms.count(identifier + "|" + HelperFunctie::ymd_to_dmy(date)) > 0;
 }
 
-void Room::markOccupied(unordered_set<string>& occupiedRooms) const {
-    occupiedRooms.insert(identifier);
+void Room::markOccupied(unordered_set<string>& occupiedRooms, chrono::year_month_day date) const {
+    REQUIRE(isValid(), "Room must be valid to be marked as occupied.");
+    REQUIRE(date.ok(), "Room::markOccupied requires a valid (ok()) calendar date.");
+    occupiedRooms.insert(identifier + "|" + HelperFunctie::ymd_to_dmy(date));
 }
 
 bool Room::isUnderRenovation(chrono::year_month_day date) const {

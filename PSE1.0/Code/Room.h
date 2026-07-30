@@ -94,16 +94,22 @@ public:
 
     /**
      * @brief Controleert of de Room bezet is op basis van een set van bezette ruimtes.
-     * @param occupiedRooms Set van identifiers van bezette ruimtes.
-     * @return true als deze Room bezet is, false anders.
+     * @details Bezetting wordt per Room EN per datum bijgehouden, niet enkel per Room,
+     *          zodat dezelfde Room op verschillende datums onafhankelijk bezet kan zijn.
+     * @param occupiedRooms Set van identifiers van bezette ruimtes, gecombineerd met een datum.
+     * @param date De datum waarop de bezetting gecontroleerd wordt.
+     * @return true als deze Room op die datum bezet is, false anders.
      */
-    [[nodiscard]] bool isOccupied(const unordered_set<string>& occupiedRooms) const;
+    [[nodiscard]] bool isOccupied(const unordered_set<string>& occupiedRooms, chrono::year_month_day date) const;
 
     /**
      * @brief Markeert deze Room als bezet in de gegeven set.
-     * @param occupiedRooms Set van identifiers van bezette ruimtes.
+     * @details Bezetting wordt per Room EN per datum geregistreerd, niet enkel per Room,
+     *          zodat dezelfde Room op verschillende datums onafhankelijk bezet kan worden.
+     * @param occupiedRooms Set van identifiers van bezette ruimtes, gecombineerd met een datum.
+     * @param date De datum waarop de bezetting geregistreerd wordt.
      */
-    void markOccupied(unordered_set<string>& occupiedRooms) const;
+    void markOccupied(unordered_set<string>& occupiedRooms, chrono::year_month_day date) const;
 
     /**
      * @brief Controleert of de Room geldig is.

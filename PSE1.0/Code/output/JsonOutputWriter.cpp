@@ -55,7 +55,7 @@ string JsonOutputWriter::isoDate(chrono::year_month_day ymd) {
 
 // ── rapport ──────────────────────────────────────────────────────────────────
 
-void JsonOutputWriter::writeStatus(const vector<Meeting>& meetings,
+void JsonOutputWriter::writeStatus(const vector<Meeting*>& meetings,
                                     const vector<Room>& rooms,
                                     const vector<CO2Record>& co2Records) {
     if (!file.is_open()) return;
@@ -71,13 +71,13 @@ void JsonOutputWriter::writeStatus(const vector<Meeting>& meetings,
     } else {
         file << "\n";
         for (size_t i = 0; i < meetings.size(); ++i) {
-            const auto& m = meetings[i];
-            string loc = m.getLocationLabel();
+            const auto* m = meetings[i];
+            string loc = m->getLocationLabel();
             file << "    {\n"
-                 << "      \"id\": \""        << jsonEscape(m.getIdentifier())  << "\",\n"
-                 << "      \"date\": \""       << isoDate(m.getDate())          << "\",\n"
+                 << "      \"id\": \""        << jsonEscape(m->getIdentifier())  << "\",\n"
+                 << "      \"date\": \""       << isoDate(m->getDate())          << "\",\n"
                  << "      \"location\": \""   << jsonEscape(loc)               << "\",\n"
-                 << "      \"participants\": " << m.getTotalParticipants()      << "\n"
+                 << "      \"participants\": " << m->getTotalParticipants()      << "\n"
                  << "    }";
             file << (i + 1 < meetings.size() ? "," : "") << "\n";
         }

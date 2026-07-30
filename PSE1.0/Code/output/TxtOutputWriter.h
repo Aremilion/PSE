@@ -17,7 +17,7 @@ class TxtOutputWriter : public OutputWriter {
 public:
     explicit TxtOutputWriter(const std::string& filename);
 
-    void writeStatus(const std::vector<Meeting>& meetings,
+    void writeStatus(const std::vector<Meeting*>& meetings,
                      const std::vector<Room>& rooms,
                      const std::vector<CO2Record>& co2Records) override;
 

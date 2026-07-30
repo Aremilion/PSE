@@ -5,6 +5,7 @@
 #include "Room.h"
 #include "Catering.h"
 #include "OutputManager.h"
+#include "HelperFunctie.h"
 #include <sstream>
 #include <chrono>
 
@@ -30,7 +31,7 @@ bool XMLReader::parseFile(const string& filename, SystemData& system) {
 
     TiXmlDocument doc(filename.c_str());
     if (!doc.LoadFile()) {
-        out.print(OutputLevel::ERROR, "Failed to load file.");
+        out.print(OutputLevel::ERROR, "Failed to load file '" + filename + "': " + doc.ErrorDesc());
         return false;
     }
 
@@ -45,10 +46,15 @@ bool XMLReader::parseFile(const string& filename, SystemData& system) {
     parseRooms(root, system);
     parseRenovations(root, system);
     parseCatering(root, system);
-    parseMeetingsAndParticipations(root, system);
+    bool meetingsAndParticipationsValid = parseMeetingsAndParticipations(root, system);
+
+    if (!meetingsAndParticipationsValid) {
+        out.print(OutputLevel::ERROR, "System consistency check failed: one or more meetings/participations were rejected (duplicate room booking or duplicate participant) — see earlier messages for detail.");
+        return false;
+    }
 
     if (!system.isValid()) {
-        out.print(OutputLevel::ERROR, "System consistency check failed.");
+        out.print(OutputLevel::ERROR, "System consistency check failed: final validation of meetings/rooms/capacity failed — see earlier messages for detail.");
         return false;
     }
 
@@ -59,17 +65,23 @@ void XMLReader::parseCampuses(TiXmlElement* root, SystemData& system) {
     auto& out = OutputManager::getInstance();
 
     for (auto* elem = root->FirstChildElement("CAMPUS"); elem; elem = elem->NextSiblingElement("CAMPUS")) {
-        if (!elem->FirstChildElement("NAME") || !elem->FirstChildElement("IDENTIFIER")) {
-            out.print(OutputLevel::ERROR, "CAMPUS missing NAME or IDENTIFIER — skipping.");
+        if (!elem->FirstChildElement("IDENTIFIER")) {
+            out.print(OutputLevel::ERROR, "CAMPUS missing IDENTIFIER — skipping.");
+            continue;
+        }
+
+        string id = safeGetText(elem->FirstChildElement("IDENTIFIER"));
+
+        if (!elem->FirstChildElement("NAME")) {
+            out.print(OutputLevel::ERROR, "CAMPUS '" + id + "' missing NAME — skipping.");
             continue;
         }
 
         string name = safeGetText(elem->FirstChildElement("NAME"));
-        string id   = safeGetText(elem->FirstChildElement("IDENTIFIER"));
 
         Campus c(name, id);
         if (c.isValid()) system.addCampus(c);
-        else out.print(OutputLevel::ERROR, "Invalid campus '" + id + "'.");
+        else out.print(OutputLevel::ERROR, "Invalid campus '" + id + "': NAME and IDENTIFIER must both be non-empty and not whitespace-only — skipping.");
     }
 }
 
@@ -77,15 +89,24 @@ void XMLReader::parseBuildings(TiXmlElement* root, SystemData& system) {
     auto& out = OutputManager::getInstance();
 
     for (auto* elem = root->FirstChildElement("BUILDING"); elem; elem = elem->NextSiblingElement("BUILDING")) {
-        if (!elem->FirstChildElement("NAME") ||
-            !elem->FirstChildElement("IDENTIFIER") ||
-            !elem->FirstChildElement("CAMPUS")) {
-            out.print(OutputLevel::ERROR, "BUILDING missing fields — skipping.");
+        if (!elem->FirstChildElement("IDENTIFIER")) {
+            out.print(OutputLevel::ERROR, "BUILDING missing IDENTIFIER — skipping.");
+            continue;
+        }
+
+        string id = safeGetText(elem->FirstChildElement("IDENTIFIER"));
+
+        if (!elem->FirstChildElement("NAME")) {
+            out.print(OutputLevel::ERROR, "BUILDING '" + id + "' missing NAME — skipping.");
+            continue;
+        }
+
+        if (!elem->FirstChildElement("CAMPUS")) {
+            out.print(OutputLevel::ERROR, "BUILDING '" + id + "' missing CAMPUS — skipping.");
             continue;
         }
 
         string name = safeGetText(elem->FirstChildElement("NAME"));
-        string id   = safeGetText(elem->FirstChildElement("IDENTIFIER"));
         string cid  = safeGetText(elem->FirstChildElement("CAMPUS"));
 
         Campus* campus = system.findCampusById(cid);
@@ -96,7 +117,7 @@ void XMLReader::parseBuildings(TiXmlElement* root, SystemData& system) {
 
         Building b(name, id, campus);
         if (b.isValid()) system.addBuilding(b);
-        else out.print(OutputLevel::ERROR, "Invalid building '" + id + "'.");
+        else out.print(OutputLevel::ERROR, "Invalid building '" + id + "': NAME and IDENTIFIER must both be non-empty/non-whitespace and CAMPUS must be set — skipping.");
     }
 }
 
@@ -104,17 +125,34 @@ void XMLReader::parseRooms(TiXmlElement* root, SystemData& system) {
     auto& out = OutputManager::getInstance();
 
     for (auto* elem = root->FirstChildElement("ROOM"); elem; elem = elem->NextSiblingElement("ROOM")) {
-        if (!elem->FirstChildElement("NAME") ||
-            !elem->FirstChildElement("IDENTIFIER") ||
-            !elem->FirstChildElement("CAPACITY") ||
-            !elem->FirstChildElement("CAMPUS") ||
-            !elem->FirstChildElement("BUILDING")) {
-            out.print(OutputLevel::ERROR, "ROOM missing fields — skipping.");
+        if (!elem->FirstChildElement("IDENTIFIER")) {
+            out.print(OutputLevel::ERROR, "ROOM missing IDENTIFIER — skipping.");
+            continue;
+        }
+
+        string id = safeGetText(elem->FirstChildElement("IDENTIFIER"));
+
+        if (!elem->FirstChildElement("NAME")) {
+            out.print(OutputLevel::ERROR, "ROOM '" + id + "' missing NAME — skipping.");
+            continue;
+        }
+
+        if (!elem->FirstChildElement("CAPACITY")) {
+            out.print(OutputLevel::ERROR, "ROOM '" + id + "' missing CAPACITY — skipping.");
+            continue;
+        }
+
+        if (!elem->FirstChildElement("CAMPUS")) {
+            out.print(OutputLevel::ERROR, "ROOM '" + id + "' missing CAMPUS — skipping.");
+            continue;
+        }
+
+        if (!elem->FirstChildElement("BUILDING")) {
+            out.print(OutputLevel::ERROR, "ROOM '" + id + "' missing BUILDING — skipping.");
             continue;
         }
 
         string name = safeGetText(elem->FirstChildElement("NAME"));
-        string id   = safeGetText(elem->FirstChildElement("IDENTIFIER"));
         int cap     = atoi(safeGetText(elem->FirstChildElement("CAPACITY")).c_str());
         string cid  = safeGetText(elem->FirstChildElement("CAMPUS"));
         string bid  = safeGetText(elem->FirstChildElement("BUILDING"));
@@ -122,14 +160,19 @@ void XMLReader::parseRooms(TiXmlElement* root, SystemData& system) {
         Campus* campus = system.findCampusById(cid);
         Building* building = system.findBuildingById(bid);
 
-        if (!campus || !building) {
-            out.print(OutputLevel::ERROR, "Room references unknown campus/building.");
+        if (!campus) {
+            out.print(OutputLevel::ERROR, "ROOM '" + id + "' references unknown campus '" + cid + "' — skipping.");
+            continue;
+        }
+
+        if (!building) {
+            out.print(OutputLevel::ERROR, "ROOM '" + id + "' references unknown building '" + bid + "' — skipping.");
             continue;
         }
 
         Room r(name, id, cap, building, campus);
         if (r.isValid()) system.addRoom(r);
-        else out.print(OutputLevel::ERROR, "Invalid room '" + id + "'.");
+        else out.print(OutputLevel::ERROR, "Invalid room '" + id + "': NAME/IDENTIFIER must be non-empty/non-whitespace, CAPACITY must be >= 0, and CAMPUS/BUILDING must be set — skipping.");
     }
 }
 
@@ -137,24 +180,35 @@ void XMLReader::parseRenovations(TiXmlElement* root, SystemData& system) {
     auto& out = OutputManager::getInstance();
 
     for (auto* elem = root->FirstChildElement("RENOVATION"); elem; elem = elem->NextSiblingElement("RENOVATION")) {
-        if (!elem->FirstChildElement("ROOM") ||
-            !elem->FirstChildElement("START") ||
-            !elem->FirstChildElement("END")) {
-            out.print(OutputLevel::ERROR, "RENOVATION missing fields — skipping.");
+        if (!elem->FirstChildElement("ROOM")) {
+            out.print(OutputLevel::ERROR, "RENOVATION missing ROOM — skipping.");
             continue;
         }
 
         string roomId = safeGetText(elem->FirstChildElement("ROOM"));
-        auto start = parseDate(safeGetText(elem->FirstChildElement("START")));
-        auto end   = parseDate(safeGetText(elem->FirstChildElement("END")));
+
+        if (!elem->FirstChildElement("START")) {
+            out.print(OutputLevel::ERROR, "RENOVATION for room '" + roomId + "' missing START date — skipping.");
+            continue;
+        }
+
+        if (!elem->FirstChildElement("END")) {
+            out.print(OutputLevel::ERROR, "RENOVATION for room '" + roomId + "' missing END date — skipping.");
+            continue;
+        }
+
+        string startStr = safeGetText(elem->FirstChildElement("START"));
+        string endStr   = safeGetText(elem->FirstChildElement("END"));
+        auto start = parseDate(startStr);
+        auto end   = parseDate(endStr);
 
         if (end < start) {
-            out.print(OutputLevel::ERROR, "Invalid renovation dates.");
+            out.print(OutputLevel::ERROR, "RENOVATION for room '" + roomId + "' has END ('" + endStr + "') before START ('" + startStr + "') — skipping.");
             continue;
         }
 
         if (!system.findRoomById(roomId)) {
-            out.print(OutputLevel::ERROR, "Unknown room in renovation.");
+            out.print(OutputLevel::ERROR, "RENOVATION references unknown room '" + roomId + "' — skipping.");
             continue;
         }
 
@@ -162,16 +216,30 @@ void XMLReader::parseRenovations(TiXmlElement* root, SystemData& system) {
     }
 }
 
-void XMLReader::parseMeetingsAndParticipations(TiXmlElement* root, SystemData& system) {
+bool XMLReader::parseMeetingsAndParticipations(TiXmlElement* root, SystemData& system) {
     auto& out = OutputManager::getInstance();
+    bool allParticipationsValid = true;
+    bool allMeetingsValid = true;
 
     for (auto* elem = root->FirstChildElement("MEETING"); elem; elem = elem->NextSiblingElement("MEETING")) {
-        if (!elem->FirstChildElement("LABEL") ||
-            !elem->FirstChildElement("IDENTIFIER") ||
-            !elem->FirstChildElement("DATE")) continue;
+        if (!elem->FirstChildElement("IDENTIFIER")) {
+            out.print(OutputLevel::ERROR, "MEETING missing IDENTIFIER — skipping.");
+            continue;
+        }
+
+        string id = safeGetText(elem->FirstChildElement("IDENTIFIER"));
+
+        if (!elem->FirstChildElement("LABEL")) {
+            out.print(OutputLevel::ERROR, "MEETING '" + id + "' missing LABEL — skipping.");
+            continue;
+        }
+
+        if (!elem->FirstChildElement("DATE")) {
+            out.print(OutputLevel::ERROR, "MEETING '" + id + "' missing DATE — skipping.");
+            continue;
+        }
 
         string label = safeGetText(elem->FirstChildElement("LABEL"));
-        string id    = safeGetText(elem->FirstChildElement("IDENTIFIER"));
         string date  = safeGetText(elem->FirstChildElement("DATE"));
 
         bool isOnline = (safeGetText(elem->FirstChildElement("ONLINE")) == "true" ||
@@ -192,40 +260,74 @@ void XMLReader::parseMeetingsAndParticipations(TiXmlElement* root, SystemData& s
             }
         }
 
-        MeetingType type = isOnline ? MeetingType::Online :
-                           externals ? MeetingType::PhysicalWithExternals :
-                                       MeetingType::Physical;
-
-        Meeting m(label, id, roomPtr, parseDate(date), type);
-
-        if (m.isValid()) {
-            system.addMeeting(m);
-        } else {
-            out.print(OutputLevel::ERROR, "Invalid meeting '" + id + "'.");
+        auto parsedDate = parseDate(date);
+        if (!parsedDate.ok()) {
+            out.print(OutputLevel::ERROR, "Invalid date '" + date + "' for meeting '" + id + "' — skipping.");
+            continue;
         }
+
+        auto m = Meeting::create(label, id, roomPtr, parsedDate, isOnline, externals);
+
+        if (!m->isValid()) {
+            out.print(OutputLevel::ERROR, "Invalid meeting '" + id + "': LABEL/IDENTIFIER must be non-empty — skipping.");
+            continue;
+        }
+
+        if (system.hasConflictingMeeting(*m)) {
+            out.print(OutputLevel::ERROR, "Meeting '" + id + "' conflicts with an existing meeting in room '" + roomId + "' on '" + date + "' — skipping.");
+            allMeetingsValid = false;
+            continue;
+        }
+
+        system.addMeeting(std::move(m));
     }
 
     for (auto* elem = root->FirstChildElement("PARTICIPATION"); elem; elem = elem->NextSiblingElement("PARTICIPATION")) {
-        if (!elem->FirstChildElement("MEETING") || !elem->FirstChildElement("USER")) continue;
+        if (!elem->FirstChildElement("MEETING")) {
+            out.print(OutputLevel::ERROR, "PARTICIPATION missing MEETING — skipping.");
+            continue;
+        }
 
-        string mid  = safeGetText(elem->FirstChildElement("MEETING"));
+        string mid = safeGetText(elem->FirstChildElement("MEETING"));
+
+        if (!elem->FirstChildElement("USER")) {
+            out.print(OutputLevel::ERROR, "PARTICIPATION for meeting '" + mid + "' missing USER — skipping.");
+            continue;
+        }
+
         string user = safeGetText(elem->FirstChildElement("USER"));
+
+        if (user.empty() || HelperFunctie::isWhitespaceOnly(user)) {
+            out.print(OutputLevel::ERROR, "PARTICIPATION for meeting '" + mid + "' has an empty or whitespace-only USER — skipping.");
+            continue;
+        }
 
         bool extFlag = (safeGetText(elem->FirstChildElement("EXTERNAL")) == "true" ||
                         safeGetText(elem->FirstChildElement("EXTERNAL")) == "1");
         ParticipationType pType = extFlag ? ParticipationType::External : ParticipationType::Internal;
 
         Meeting* meeting = system.findMeetingById(mid);
-        if (!meeting) continue;
+        if (!meeting) {
+            out.print(OutputLevel::ERROR, "Unknown meeting '" + mid + "' for participation of user '" + user + "' — skipping.");
+            continue;
+        }
 
         if (extFlag && !meeting->getAllowsExternals()) {
             out.print(OutputLevel::ERROR, "External not allowed for meeting '" + mid + "'.");
             continue;
         }
 
+        if (meeting->hasParticipantNamed(user)) {
+            out.print(OutputLevel::ERROR, "Duplicate participant '" + user + "' for meeting '" + mid + "'.");
+            allParticipationsValid = false;
+            continue;
+        }
+
         Participation p(mid, user, pType);
         if (p.isValid()) system.addParticipation(p, *meeting);
     }
+
+    return allMeetingsValid && allParticipationsValid;
 }
 
 void XMLReader::parseCatering(TiXmlElement* root, SystemData& system) {
@@ -235,15 +337,25 @@ void XMLReader::parseCatering(TiXmlElement* root, SystemData& system) {
         string campusId = safeGetText(elem->FirstChildElement("CAMPUS"));
         string co2Text  = safeGetText(elem->FirstChildElement("CO2"));
 
-        if (campusId.empty() || co2Text.empty()) {
-            out.print(OutputLevel::ERROR, "CATERING missing data.");
+        if (campusId.empty()) {
+            out.print(OutputLevel::ERROR, "CATERING missing CAMPUS — skipping.");
+            continue;
+        }
+
+        if (co2Text.empty()) {
+            out.print(OutputLevel::ERROR, "CATERING for campus '" + campusId + "' missing CO2 — skipping.");
             continue;
         }
 
         int co2 = 0;
         try { co2 = stoi(co2Text); }
         catch (...) {
-            out.print(OutputLevel::ERROR, "Invalid CO2 value.");
+            out.print(OutputLevel::ERROR, "Invalid CO2 value '" + co2Text + "' for catering (campus '" + campusId + "'): not a numeric value — skipping.");
+            continue;
+        }
+
+        if (co2 <= 0) {
+            out.print(OutputLevel::ERROR, "Invalid CO2 value for catering: must be positive.");
             continue;
         }
 
@@ -251,7 +363,7 @@ void XMLReader::parseCatering(TiXmlElement* root, SystemData& system) {
         if (!campus) campus = system.findCampusByName(campusId);
 
         if (!campus) {
-            out.print(OutputLevel::ERROR, "Unknown campus for catering.");
+            out.print(OutputLevel::ERROR, "Unknown campus '" + campusId + "' for catering — skipping.");
             continue;
         }
 

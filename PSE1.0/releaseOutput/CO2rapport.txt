@@ -1,7 +1,8 @@
 ## SYSTEM STATUS ##
 
 -- CO2 summary --
-Total CO2: 390g
+Total CO2: 630g
 - Meeting_478463: total 30g
 - Meeting_200: total 240g
 - Meeting_300: total 120g
+- Meeting_400: total 240g

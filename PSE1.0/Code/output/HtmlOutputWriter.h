@@ -17,7 +17,7 @@ class HtmlOutputWriter : public OutputWriter {
 public:
     explicit HtmlOutputWriter(const std::string& filename);
 
-    void writeStatus(const std::vector<Meeting>& meetings,
+    void writeStatus(const std::vector<Meeting*>& meetings,
                      const std::vector<Room>& rooms,
                      const std::vector<CO2Record>& co2Records) override;
 

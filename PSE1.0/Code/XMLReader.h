@@ -21,7 +21,6 @@ using namespace std;
  * overgeslagen met een waarschuwing via de OutputManager.
  */
 class XMLReader  {
-    friend class XMLReaderUnitTest;
 public:
 
 
@@ -35,6 +34,14 @@ public:
     * @see SystemData
     */
     static bool parseFile(const string& filename, SystemData& system);
+
+    /**
+    * @brief Deze functie parsed een datumstring naar een object met type std::chrono::year_month_day.
+    * @details Verwacht een datum in het formaat "yyyy-mm-dd".
+    * @param DateString De datum als string in "yyyy-mm-dd" formaat.
+    * @return De datum als std::chrono::year_month_day.
+    */
+    static std::chrono::year_month_day parseDate(const string &DateString);
 
 private:
 
@@ -53,17 +60,11 @@ private:
     * hun bijhorende meeting. Ongeldige of onvolledige elementen worden overgeslagen met een waarschuwing.
     * @param root Het root XML-element van het te parsen bestand.
     * @param system De SystemData instantie waaraan de meetings en participations toegevoegd worden.
+    * @return true als alle participaties geldig en uniek waren, false als er een duplicate
+    *         participant werd geweigerd (het bestand bevatte dus ongeldige invoer).
     * @see Meeting, Participation, SystemData
     */
-    static void parseMeetingsAndParticipations(TiXmlElement* root, SystemData& system);
-
-    /**
-    * @brief Deze functie parsed een datumstring naar een object met type std::chrono::year_month_day.
-    * @details Verwacht een datum in het formaat "yyyy-mm-dd".
-    * @param DateString De datum als string in "yyyy-mm-dd" formaat.
-    * @return De datum als std::chrono::year_month_day.
-    */
-    static std::chrono::year_month_day parseDate(const string &DateString);
+    static bool parseMeetingsAndParticipations(TiXmlElement* root, SystemData& system);
 
     /**
      * @brief deze functie parsed een xml bestand tot een campus-object

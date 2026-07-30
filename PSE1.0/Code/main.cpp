@@ -1,22 +1,22 @@
 #include "XMLReader.h"
 #include "SystemData.h"
 #include "Meeting.h"
+#include "PhysicalMeeting.h"
+#include "PhysicalMeetingWithExternals.h"
 #include <iostream>
+#include <memory>
 
 #include "HelperFunctie.h"
 #include "ConsoleOutputWriter.h"
 #include "TxtOutputWriter.h"
 #include "HtmlOutputWriter.h"
 #include "JsonOutputWriter.h"
+#include "OutputPaths.h"
 
 /*
  * TODO :
  *      in main ;
  *          systemdata must be passed through own constructor before runXMLMode
- *      in meeting :
- *          meeting types need to be childclasses instead of enum
- *      in outoutmanager :
- *          Console/File/Both need to be childclasses instead of enum
  *      in tests:
  *          files need be made during tests as well as during release
  *              - so you can have different files for test as for release
@@ -46,39 +46,39 @@ void runXMLMode() {
         system.processMeetings(&consoleOut);
 
         {
-            TxtOutputWriter  w("../releaseOutput/statusreport.txt");
+            TxtOutputWriter  w(OutputPaths::RELEASE_OUTPUT_DIR + "statusreport.txt");
             system.writeStatusReport(&w);
         }
         {
-            HtmlOutputWriter w("../releaseOutput/statusreport.html");
+            HtmlOutputWriter w(OutputPaths::RELEASE_OUTPUT_DIR + "statusreport.html");
             system.writeStatusReport(&w);
         }
         {
-            JsonOutputWriter w("../releaseOutput/statusreport.json");
+            JsonOutputWriter w(OutputPaths::RELEASE_OUTPUT_DIR + "statusreport.json");
             system.writeStatusReport(&w);
         }
         {
-            TxtOutputWriter  w("../releaseOutput/Cateringcosts.txt");
+            TxtOutputWriter  w(OutputPaths::RELEASE_OUTPUT_DIR + "Cateringcosts.txt");
             system.writeCateringFile(&w);
         }
         {
-            HtmlOutputWriter w("../releaseOutput/Cateringcosts.html");
+            HtmlOutputWriter w(OutputPaths::RELEASE_OUTPUT_DIR + "Cateringcosts.html");
             system.writeCateringFile(&w);
         }
         {
-            JsonOutputWriter w("../releaseOutput/Cateringcosts.json");
+            JsonOutputWriter w(OutputPaths::RELEASE_OUTPUT_DIR + "Cateringcosts.json");
             system.writeCateringFile(&w);
         }
         {
-            TxtOutputWriter  w("../releaseOutput/CO2rapport.txt");
+            TxtOutputWriter  w(OutputPaths::RELEASE_OUTPUT_DIR + "CO2rapport.txt");
             system.writeCO2File(&w);
         }
         {
-            HtmlOutputWriter w("../releaseOutput/CO2rapport.html");
+            HtmlOutputWriter w(OutputPaths::RELEASE_OUTPUT_DIR + "CO2rapport.html");
             system.writeCO2File(&w);
         }
         {
-            JsonOutputWriter w("../releaseOutput/CO2rapport.json");
+            JsonOutputWriter w(OutputPaths::RELEASE_OUTPUT_DIR + "CO2rapport.json");
             system.writeCO2File(&w);
         }
 
@@ -112,10 +112,10 @@ void runTestMode() {
     year_month_day d1{year{2026}, month{3}, day{2}};
     year_month_day d2{year{2026}, month{3}, day{3}};
 
-    data.addMeeting(Meeting("Math",    "M1", r1, d1, MeetingType::PhysicalWithExternals));
-    data.addMeeting(Meeting("Physics", "M2", r2, d2, MeetingType::Physical));
-    data.addMeeting(Meeting("CS",      "M3", r1, d2, MeetingType::Physical));
-    data.addMeeting(Meeting("AI",      "M4", r2, d1, MeetingType::Physical));
+    data.addMeeting(std::make_unique<PhysicalMeetingWithExternals>("Math",    "M1", r1, d1));
+    data.addMeeting(std::make_unique<PhysicalMeeting>("Physics", "M2", r2, d2));
+    data.addMeeting(std::make_unique<PhysicalMeeting>("CS",      "M3", r1, d2));
+    data.addMeeting(std::make_unique<PhysicalMeeting>("AI",      "M4", r2, d1));
 
     Meeting* m1 = data.findMeetingById("M1");
     Meeting* m2 = data.findMeetingById("M2");
@@ -138,11 +138,11 @@ void runTestMode() {
     data.processMeetings(&consoleOut);
 
     {
-        TxtOutputWriter w("../releaseOutput/Cateringcosts.txt");
+        TxtOutputWriter w(OutputPaths::RELEASE_OUTPUT_DIR + "Cateringcosts.txt");
         data.writeCateringFile(&w);
     }
     {
-        TxtOutputWriter w("../releaseOutput/CO2rapport.txt");
+        TxtOutputWriter w(OutputPaths::RELEASE_OUTPUT_DIR + "CO2rapport.txt");
         data.writeCO2File(&w);
     }
 

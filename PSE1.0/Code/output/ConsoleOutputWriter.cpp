@@ -16,7 +16,7 @@ string ConsoleOutputWriter::levelPrefix(OutputLevel level) {
 
 // ── rapport (console-only: no-ops) ───────────────────────────────────────────
 
-void ConsoleOutputWriter::writeStatus(const vector<Meeting>&,
+void ConsoleOutputWriter::writeStatus(const vector<Meeting*>&,
                                        const vector<Room>&,
                                        const vector<CO2Record>&) {}
 

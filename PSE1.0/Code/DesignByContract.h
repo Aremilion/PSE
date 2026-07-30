@@ -5,6 +5,7 @@
 // Copyright   : Project Software Engineering - BA1 Informatica - Serge Demeyer - University of Antwerp
 // Description : Declarations for design by contract in C++
 //============================================================================
+#pragma once
 
 // #include <assert.h>
 
