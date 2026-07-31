@@ -1,5 +1,6 @@
 #include "JsonOutputWriter.h"
 
+#include <algorithm>
 #include <iomanip>
 #include <iostream>
 #include <map>
@@ -7,11 +8,14 @@
 
 #include "Meeting.h"
 #include "Room.h"
+#include "DesignByContract.h"
 
 using namespace std;
 
 JsonOutputWriter::JsonOutputWriter(const string& filename)
-    : file(filename) {}
+    : file(filename) {
+    REQUIRE(!filename.empty(), "JsonOutputWriter::JsonOutputWriter requires a non-empty filename");
+}
 
 // ── helpers ──────────────────────────────────────────────────────────────────
 
@@ -58,6 +62,8 @@ string JsonOutputWriter::isoDate(chrono::year_month_day ymd) {
 void JsonOutputWriter::writeStatus(const vector<Meeting*>& meetings,
                                     const vector<Room>& rooms,
                                     const vector<CO2Record>& co2Records) {
+    REQUIRE(std::none_of(meetings.begin(), meetings.end(), [](const Meeting* m) { return m == nullptr; }),
+            "JsonOutputWriter::writeStatus meetings vector must not contain a null Meeting pointer");
     if (!file.is_open()) return;
 
     int total = 0;

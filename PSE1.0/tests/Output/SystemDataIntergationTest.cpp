@@ -60,6 +60,30 @@ protected:
         sys.addMeeting(std::make_unique<PhysicalMeeting>("Team Meeting", meetingId, roomPtr, date));
         return sys.findMeetingById(meetingId);
     }
+
+    void setupBasicCateringRecord() {
+        sys.addCampus(*campus);
+
+        Catering c("C001", 50);
+        sys.addCatering(c, campus);
+
+        CateringRecord rec{
+            "M001", "R001", "Campus_CDE",
+            hf.createValidDate(),
+            10, 50.0, 50
+        };
+        sys.addCateringRecord(rec);
+    }
+
+    void setupBasicCO2Record() {
+        sys.addCampus(*campus);
+
+        CO2Record rec{
+            "M001", "R001", false, 10, 100, 0, 100,
+            hf.createValidDate()
+        };
+        sys.addCO2Record(rec);
+    }
 };
 
 // ===================== STATUS =====================
@@ -78,17 +102,7 @@ TEST_F(SystemDataIntegrationTest, WriteStatusReportHappyDay) {
 // ===================== CATERING =====================
 
 TEST_F(SystemDataIntegrationTest, WriteCateringFileHappyDay) {
-    sys.addCampus(*campus);
-
-    Catering c("C001", 50);
-    sys.addCatering(c, campus);
-
-    CateringRecord rec{
-        "M001", "R001", "Campus_CDE",
-        hf.createValidDate(),
-        10, 50.0, 50
-    };
-    sys.addCateringRecord(rec);
+    setupBasicCateringRecord();
 
     std::string path = OutputPaths::TEST_ACTUAL_OUTPUT_DIR + "catering_happyDay.txt";
     { TxtOutputWriter w(path); EXPECT_TRUE(sys.writeCateringFile(&w)); }
@@ -98,17 +112,7 @@ TEST_F(SystemDataIntegrationTest, WriteCateringFileHappyDay) {
 }
 
 TEST_F(SystemDataIntegrationTest, WriteCateringFileCreatesFile) {
-    sys.addCampus(*campus);
-
-    Catering c("C001", 50);
-    sys.addCatering(c, campus);
-
-    CateringRecord rec{
-        "M001", "R001", "Campus_CDE",
-        hf.createValidDate(),
-        10, 50.0, 50
-    };
-    sys.addCateringRecord(rec);
+    setupBasicCateringRecord();
 
     std::string filename = OutputPaths::TEST_ACTUAL_OUTPUT_DIR + "catering_creates.txt";
     { TxtOutputWriter w(filename); sys.writeCateringFile(&w); }
@@ -118,17 +122,7 @@ TEST_F(SystemDataIntegrationTest, WriteCateringFileCreatesFile) {
 }
 
 TEST_F(SystemDataIntegrationTest, WriteCateringFileMatchesExpected) {
-    sys.addCampus(*campus);
-
-    Catering c("C001", 50);
-    sys.addCatering(c, campus);
-
-    CateringRecord rec{
-        "M001", "R001", "Campus_CDE",
-        hf.createValidDate(),
-        10, 50.0, 50
-    };
-    sys.addCateringRecord(rec);
+    setupBasicCateringRecord();
 
     std::string path = OutputPaths::TEST_ACTUAL_OUTPUT_DIR + "catering_compare.txt";
     { TxtOutputWriter w(path); sys.writeCateringFile(&w); }
@@ -149,13 +143,7 @@ TEST_F(SystemDataIntegrationTest, WriteCateringFileEmptyRecords) {
 // ===================== CO2 =====================
 
 TEST_F(SystemDataIntegrationTest, WriteCO2FileHappyDay) {
-    sys.addCampus(*campus);
-
-    CO2Record rec{
-        "M001", "R001", false, 10, 100, 0, 100,
-        hf.createValidDate()
-    };
-    sys.addCO2Record(rec);
+    setupBasicCO2Record();
 
     std::string path = OutputPaths::TEST_ACTUAL_OUTPUT_DIR + "co2_happyDay.txt";
     { TxtOutputWriter w(path); EXPECT_TRUE(sys.writeCO2File(&w)); }
@@ -165,13 +153,7 @@ TEST_F(SystemDataIntegrationTest, WriteCO2FileHappyDay) {
 }
 
 TEST_F(SystemDataIntegrationTest, WriteCO2FileCreatesFile) {
-    sys.addCampus(*campus);
-
-    CO2Record rec{
-        "M001", "R001", false, 10, 100, 0, 100,
-        hf.createValidDate()
-    };
-    sys.addCO2Record(rec);
+    setupBasicCO2Record();
 
     std::string filename = OutputPaths::TEST_ACTUAL_OUTPUT_DIR + "co2_creates.txt";
     { TxtOutputWriter w(filename); sys.writeCO2File(&w); }
@@ -181,13 +163,7 @@ TEST_F(SystemDataIntegrationTest, WriteCO2FileCreatesFile) {
 }
 
 TEST_F(SystemDataIntegrationTest, WriteCO2FileMatchesExpected) {
-    sys.addCampus(*campus);
-
-    CO2Record rec{
-        "M001", "R001", false, 10, 100, 0, 100,
-        hf.createValidDate()
-    };
-    sys.addCO2Record(rec);
+    setupBasicCO2Record();
 
     std::string path = OutputPaths::TEST_ACTUAL_OUTPUT_DIR + "co2_compare.txt";
     { TxtOutputWriter w(path); sys.writeCO2File(&w); }

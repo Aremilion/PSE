@@ -18,6 +18,8 @@
 #include <fstream>
 #include <sstream>
 #include <filesystem>
+#include <functional>
+#include <memory>
 
 class WriteReportIntegrationTest : public ::testing::Test {
 protected:
@@ -49,132 +51,116 @@ protected:
 
     void SetUp() override {}
     void TearDown() override {}
+
+    void runStatusReportTest(const std::string& extension,
+                              const std::function<std::unique_ptr<OutputWriter>(const std::string&)>& makeWriter) {
+        OnlineMeeting m1("Meeting A", "M001", d1());
+        m1.addParticipant(Participation("M001", "Alice", ParticipationType::Internal));
+        m1.addParticipant(Participation("M001", "Bob",   ParticipationType::Internal));
+
+        PhysicalMeeting m2("Meeting B", "M002", &room1, d2());
+        m2.addParticipant(Participation("M002", "Carol", ParticipationType::Internal));
+
+        std::vector<Meeting*>  meetings = {&m1, &m2};
+        std::vector<Room>      rooms    = {room1};
+        std::vector<CO2Record> co2      = buildCO2();
+
+        std::string out = OutputPaths::TEST_ACTUAL_OUTPUT_DIR + "status_report_actual." + extension;
+        {
+            auto w = makeWriter(out);
+            report.writeStatusReport(meetings, rooms, co2, w.get());
+        }
+
+        EXPECT_TRUE(HelperFunctie::FileExists(out));
+        EXPECT_FALSE(HelperFunctie::FileIsEmpty(out));
+        EXPECT_TRUE(HelperFunctie::FileCompare(out, OutputPaths::TEST_EXPECTED_OUTPUT_DIR + "output_1_statusReport." + extension));
+    }
+
+    void runCO2ReportTest(const std::string& extension,
+                           const std::function<std::unique_ptr<OutputWriter>(const std::string&)>& makeWriter) {
+        auto co2 = buildCO2();
+        std::string out = OutputPaths::TEST_ACTUAL_OUTPUT_DIR + "co2_report_actual." + extension;
+        {
+            auto w = makeWriter(out);
+            report.writeCO2Report(co2, w.get());
+        }
+        EXPECT_TRUE(HelperFunctie::FileExists(out));
+        EXPECT_FALSE(HelperFunctie::FileIsEmpty(out));
+        EXPECT_TRUE(HelperFunctie::FileCompare(out, OutputPaths::TEST_EXPECTED_OUTPUT_DIR + "output_2_co2Report." + extension));
+    }
+
+    void runCateringReportTest(const std::string& extension,
+                                const std::function<std::unique_ptr<OutputWriter>(const std::string&)>& makeWriter) {
+        auto cat = buildCatering();
+        std::string out = OutputPaths::TEST_ACTUAL_OUTPUT_DIR + "catering_report_actual." + extension;
+        {
+            auto w = makeWriter(out);
+            report.writeCateringReport(cat, w.get());
+        }
+        EXPECT_TRUE(HelperFunctie::FileExists(out));
+        EXPECT_FALSE(HelperFunctie::FileIsEmpty(out));
+        EXPECT_TRUE(HelperFunctie::FileCompare(out, OutputPaths::TEST_EXPECTED_OUTPUT_DIR + "output_3_cateringReport." + extension));
+    }
 };
 
 /* ─── TXT ────────────────────────────────────────────────────────────────── */
 
 TEST_F(WriteReportIntegrationTest, StatusReportMatchesExpected) {
-    OnlineMeeting m1("Meeting A", "M001", d1());
-    m1.addParticipant(Participation("M001", "Alice", ParticipationType::Internal));
-    m1.addParticipant(Participation("M001", "Bob",   ParticipationType::Internal));
-
-    PhysicalMeeting m2("Meeting B", "M002", &room1, d2());
-    m2.addParticipant(Participation("M002", "Carol", ParticipationType::Internal));
-
-    std::vector<Meeting*>  meetings = {&m1, &m2};
-    std::vector<Room>      rooms    = {room1};
-    std::vector<CO2Record> co2      = buildCO2();
-
-    std::string out = OutputPaths::TEST_ACTUAL_OUTPUT_DIR + "status_report_actual.txt";
-    { TxtOutputWriter w(out); report.writeStatusReport(meetings, rooms, co2, &w); }
-
-    EXPECT_TRUE(HelperFunctie::FileExists(out));
-    EXPECT_FALSE(HelperFunctie::FileIsEmpty(out));
-    EXPECT_TRUE(HelperFunctie::FileCompare(out, OutputPaths::TEST_EXPECTED_OUTPUT_DIR + "output_1_statusReport.txt"));
+    runStatusReportTest("txt", [](const std::string& path) -> std::unique_ptr<OutputWriter> {
+        return std::make_unique<TxtOutputWriter>(path);
+    });
 }
 
 TEST_F(WriteReportIntegrationTest, CO2ReportMatchesExpected) {
-    auto co2 = buildCO2();
-    std::string out = OutputPaths::TEST_ACTUAL_OUTPUT_DIR + "co2_report_actual.txt";
-    { TxtOutputWriter w(out); report.writeCO2Report(co2, &w); }
-
-    EXPECT_TRUE(HelperFunctie::FileExists(out));
-    EXPECT_FALSE(HelperFunctie::FileIsEmpty(out));
-    EXPECT_TRUE(HelperFunctie::FileCompare(out, OutputPaths::TEST_EXPECTED_OUTPUT_DIR + "output_2_co2Report.txt"));
+    runCO2ReportTest("txt", [](const std::string& path) -> std::unique_ptr<OutputWriter> {
+        return std::make_unique<TxtOutputWriter>(path);
+    });
 }
 
 TEST_F(WriteReportIntegrationTest, CateringReportMatchesExpected) {
-    auto cat = buildCatering();
-    std::string out = OutputPaths::TEST_ACTUAL_OUTPUT_DIR + "catering_report_actual.txt";
-    { TxtOutputWriter w(out); report.writeCateringReport(cat, &w); }
-
-    EXPECT_TRUE(HelperFunctie::FileExists(out));
-    EXPECT_FALSE(HelperFunctie::FileIsEmpty(out));
-    EXPECT_TRUE(HelperFunctie::FileCompare(out, OutputPaths::TEST_EXPECTED_OUTPUT_DIR + "output_3_cateringReport.txt"));
+    runCateringReportTest("txt", [](const std::string& path) -> std::unique_ptr<OutputWriter> {
+        return std::make_unique<TxtOutputWriter>(path);
+    });
 }
 
 /* ─── HTML ──────────────────────────────────────────────────────────────── */
 
 TEST_F(WriteReportIntegrationTest, StatusReportHTMLMatchesExpected) {
-    OnlineMeeting m1("Meeting A", "M001", d1());
-    m1.addParticipant(Participation("M001", "Alice", ParticipationType::Internal));
-    m1.addParticipant(Participation("M001", "Bob",   ParticipationType::Internal));
-
-    PhysicalMeeting m2("Meeting B", "M002", &room1, d2());
-    m2.addParticipant(Participation("M002", "Carol", ParticipationType::Internal));
-
-    std::vector<Meeting*>  meetings = {&m1, &m2};
-    std::vector<Room>      rooms    = {room1};
-    std::vector<CO2Record> co2      = buildCO2();
-
-    std::string out = OutputPaths::TEST_ACTUAL_OUTPUT_DIR + "status_report_actual.html";
-    { HtmlOutputWriter w(out); report.writeStatusReport(meetings, rooms, co2, &w); }
-
-    EXPECT_TRUE(HelperFunctie::FileExists(out));
-    EXPECT_FALSE(HelperFunctie::FileIsEmpty(out));
-    EXPECT_TRUE(HelperFunctie::FileCompare(out, OutputPaths::TEST_EXPECTED_OUTPUT_DIR + "output_1_statusReport.html"));
+    runStatusReportTest("html", [](const std::string& path) -> std::unique_ptr<OutputWriter> {
+        return std::make_unique<HtmlOutputWriter>(path);
+    });
 }
 
 TEST_F(WriteReportIntegrationTest, CO2ReportHTMLMatchesExpected) {
-    auto co2 = buildCO2();
-    std::string out = OutputPaths::TEST_ACTUAL_OUTPUT_DIR + "co2_report_actual.html";
-    { HtmlOutputWriter w(out); report.writeCO2Report(co2, &w); }
-
-    EXPECT_TRUE(HelperFunctie::FileExists(out));
-    EXPECT_FALSE(HelperFunctie::FileIsEmpty(out));
-    EXPECT_TRUE(HelperFunctie::FileCompare(out, OutputPaths::TEST_EXPECTED_OUTPUT_DIR + "output_2_co2Report.html"));
+    runCO2ReportTest("html", [](const std::string& path) -> std::unique_ptr<OutputWriter> {
+        return std::make_unique<HtmlOutputWriter>(path);
+    });
 }
 
 TEST_F(WriteReportIntegrationTest, CateringReportHTMLMatchesExpected) {
-    auto cat = buildCatering();
-    std::string out = OutputPaths::TEST_ACTUAL_OUTPUT_DIR + "catering_report_actual.html";
-    { HtmlOutputWriter w(out); report.writeCateringReport(cat, &w); }
-
-    EXPECT_TRUE(HelperFunctie::FileExists(out));
-    EXPECT_FALSE(HelperFunctie::FileIsEmpty(out));
-    EXPECT_TRUE(HelperFunctie::FileCompare(out, OutputPaths::TEST_EXPECTED_OUTPUT_DIR + "output_3_cateringReport.html"));
+    runCateringReportTest("html", [](const std::string& path) -> std::unique_ptr<OutputWriter> {
+        return std::make_unique<HtmlOutputWriter>(path);
+    });
 }
 
 /* ─── JSON ──────────────────────────────────────────────────────────────── */
 
 TEST_F(WriteReportIntegrationTest, StatusReportJSONMatchesExpected) {
-    OnlineMeeting m1("Meeting A", "M001", d1());
-    m1.addParticipant(Participation("M001", "Alice", ParticipationType::Internal));
-    m1.addParticipant(Participation("M001", "Bob",   ParticipationType::Internal));
-
-    PhysicalMeeting m2("Meeting B", "M002", &room1, d2());
-    m2.addParticipant(Participation("M002", "Carol", ParticipationType::Internal));
-
-    std::vector<Meeting*>  meetings = {&m1, &m2};
-    std::vector<Room>      rooms    = {room1};
-    std::vector<CO2Record> co2      = buildCO2();
-
-    std::string out = OutputPaths::TEST_ACTUAL_OUTPUT_DIR + "status_report_actual.json";
-    { JsonOutputWriter w(out); report.writeStatusReport(meetings, rooms, co2, &w); }
-
-    EXPECT_TRUE(HelperFunctie::FileExists(out));
-    EXPECT_FALSE(HelperFunctie::FileIsEmpty(out));
-    EXPECT_TRUE(HelperFunctie::FileCompare(out, OutputPaths::TEST_EXPECTED_OUTPUT_DIR + "output_1_statusReport.json"));
+    runStatusReportTest("json", [](const std::string& path) -> std::unique_ptr<OutputWriter> {
+        return std::make_unique<JsonOutputWriter>(path);
+    });
 }
 
 TEST_F(WriteReportIntegrationTest, CO2ReportJSONMatchesExpected) {
-    auto co2 = buildCO2();
-    std::string out = OutputPaths::TEST_ACTUAL_OUTPUT_DIR + "co2_report_actual.json";
-    { JsonOutputWriter w(out); report.writeCO2Report(co2, &w); }
-
-    EXPECT_TRUE(HelperFunctie::FileExists(out));
-    EXPECT_FALSE(HelperFunctie::FileIsEmpty(out));
-    EXPECT_TRUE(HelperFunctie::FileCompare(out, OutputPaths::TEST_EXPECTED_OUTPUT_DIR + "output_2_co2Report.json"));
+    runCO2ReportTest("json", [](const std::string& path) -> std::unique_ptr<OutputWriter> {
+        return std::make_unique<JsonOutputWriter>(path);
+    });
 }
 
 TEST_F(WriteReportIntegrationTest, CateringReportJSONMatchesExpected) {
-    auto cat = buildCatering();
-    std::string out = OutputPaths::TEST_ACTUAL_OUTPUT_DIR + "catering_report_actual.json";
-    { JsonOutputWriter w(out); report.writeCateringReport(cat, &w); }
-
-    EXPECT_TRUE(HelperFunctie::FileExists(out));
-    EXPECT_FALSE(HelperFunctie::FileIsEmpty(out));
-    EXPECT_TRUE(HelperFunctie::FileCompare(out, OutputPaths::TEST_EXPECTED_OUTPUT_DIR + "output_3_cateringReport.json"));
+    runCateringReportTest("json", [](const std::string& path) -> std::unique_ptr<OutputWriter> {
+        return std::make_unique<JsonOutputWriter>(path);
+    });
 }
 
 /* ─────────────────────────────────────────────────────────────────────────── */

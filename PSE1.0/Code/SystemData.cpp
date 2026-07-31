@@ -319,8 +319,14 @@ void SystemData::processMeetings(OutputWriter* out) {
 }
 
 void SystemData::addCO2Record(const CO2Record& rec) {
+    REQUIRE(properlyConstructed(), "SystemData::addCO2Record requires a properly constructed SystemData object");
+    REQUIRE(isValid(), "SystemData must be valid to add a CO2 record");
+
     co2Records.push_back(rec);
     totalCO2Emissions += rec.totalCO2;
+
+    ENSURE(properlyConstructed(), "SystemData::addCO2Record must leave the SystemData object properly constructed");
+    ENSURE(isValid(), "SystemData must remain valid after adding a CO2 record");
 }
 
 const vector<CO2Record>& SystemData::getCO2Records() const {
@@ -335,7 +341,13 @@ int SystemData::getTotalCO2Emissions() const {
 }
 
 void SystemData::addOccupancyRecord(const OccupancyRecord& rec) {
+    REQUIRE(properlyConstructed(), "SystemData::addOccupancyRecord requires a properly constructed SystemData object");
+    REQUIRE(isValid(), "SystemData must be valid to add an occupancy record");
+
     occupancyRecords.push_back(rec);
+
+    ENSURE(properlyConstructed(), "SystemData::addOccupancyRecord must leave the SystemData object properly constructed");
+    ENSURE(isValid(), "SystemData must remain valid after adding an occupancy record");
 }
 
 const vector<OccupancyRecord>& SystemData::getOccupancyRecords() const {
@@ -353,7 +365,13 @@ double SystemData::getOccupancyRate(const Meeting& m) const {
 }
 
 void SystemData::addCateringRecord(const CateringRecord& rec) {
+    REQUIRE(properlyConstructed(), "SystemData::addCateringRecord requires a properly constructed SystemData object");
+    REQUIRE(isValid(), "SystemData must be valid to add a catering record");
+
     cateringRecords.push_back(rec);
+
+    ENSURE(properlyConstructed(), "SystemData::addCateringRecord must leave the SystemData object properly constructed");
+    ENSURE(isValid(), "SystemData must remain valid after adding a catering record");
 }
 
 bool SystemData::writeStatusReport(OutputWriter* output) {

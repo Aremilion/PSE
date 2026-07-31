@@ -1,10 +1,13 @@
 #include "FileOutputDestination.h"
+#include "DesignByContract.h"
 #include <fstream>
 
 using namespace std;
 
 FileOutputDestination::FileOutputDestination(std::string filename)
-    : filename(std::move(filename)) {}
+    : filename(std::move(filename)) {
+    REQUIRE(!this->filename.empty(), "FileOutputDestination::FileOutputDestination requires a non-empty filename");
+}
 
 void FileOutputDestination::write(OutputLevel, const string& fullMessage) {
     ofstream logFile(filename, ios::app);

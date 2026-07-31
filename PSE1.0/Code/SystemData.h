@@ -199,6 +199,10 @@ public:
     /**
      * @brief Voegt CO2 record toe.
      * @param rec CO2Record dat opgeslagen wordt.
+     * @pre REQUIRE(properlyConstructed(), "SystemData::addCO2Record requires a properly constructed SystemData object")
+     * @pre REQUIRE(isValid(), "SystemData must be valid to add a CO2 record")
+     * @post ENSURE(properlyConstructed(), "SystemData::addCO2Record must leave the SystemData object properly constructed")
+     * @post ENSURE(isValid(), "SystemData must remain valid after adding a CO2 record")
      */
     void addCO2Record(const CO2Record& rec);
 
@@ -219,6 +223,10 @@ public:
     /**
      * @brief Voegt occupancy record toe.
      * @param rec Occupancyrecord dat toegevoegd wordt.
+     * @pre REQUIRE(properlyConstructed(), "SystemData::addOccupancyRecord requires a properly constructed SystemData object")
+     * @pre REQUIRE(isValid(), "SystemData must be valid to add an occupancy record")
+     * @post ENSURE(properlyConstructed(), "SystemData::addOccupancyRecord must leave the SystemData object properly constructed")
+     * @post ENSURE(isValid(), "SystemData must remain valid after adding an occupancy record")
      */
     void addOccupancyRecord(const OccupancyRecord& rec);
 
@@ -236,6 +244,10 @@ public:
     /**
      * @brief Voegt catering record toe.
      * @param rec Cateringrecord dat toegevoegd wordt.
+     * @pre REQUIRE(properlyConstructed(), "SystemData::addCateringRecord requires a properly constructed SystemData object")
+     * @pre REQUIRE(isValid(), "SystemData must be valid to add a catering record")
+     * @post ENSURE(properlyConstructed(), "SystemData::addCateringRecord must leave the SystemData object properly constructed")
+     * @post ENSURE(isValid(), "SystemData must remain valid after adding a catering record")
      */
     void addCateringRecord(const CateringRecord& rec);
 

@@ -1,5 +1,6 @@
 #include "TxtOutputWriter.h"
 
+#include <algorithm>
 #include <iomanip>
 #include <iostream>
 #include <map>
@@ -8,11 +9,14 @@
 #include "Meeting.h"
 #include "Room.h"
 #include "HelperFunctie.h"
+#include "DesignByContract.h"
 
 using namespace std;
 
 TxtOutputWriter::TxtOutputWriter(const string& filename)
-    : file(filename) {}
+    : file(filename) {
+    REQUIRE(!filename.empty(), "TxtOutputWriter::TxtOutputWriter requires a non-empty filename");
+}
 
 // ── helpers ──────────────────────────────────────────────────────────────────
 
@@ -37,6 +41,8 @@ void TxtOutputWriter::logMessage(OutputLevel level, const string& message) {
 void TxtOutputWriter::writeStatus(const vector<Meeting*>& meetings,
                                    const vector<Room>& rooms,
                                    const vector<CO2Record>& co2Records) {
+    REQUIRE(std::none_of(meetings.begin(), meetings.end(), [](const Meeting* m) { return m == nullptr; }),
+            "TxtOutputWriter::writeStatus meetings vector must not contain a null Meeting pointer");
     if (!file.is_open()) return;
 
     file << "## SYSTEM STATUS ##\n\n";
