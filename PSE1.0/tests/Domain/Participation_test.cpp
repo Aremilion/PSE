@@ -62,9 +62,8 @@ TEST_F(ParticipationTest, VeryLongUserName) {
     EXPECT_EQ(p.getUserName(), longUserName);
 }
 
-TEST_F(ParticipationTest, DefaultConstructorProducesInvalidObject) {
-    Participation p;
-    EXPECT_FALSE(p.isValid());
+TEST_F(ParticipationTest, DefaultConstructorDies) {
+    EXPECT_DEATH(Participation p;, ".*");
 }
 
 TEST_F(ParticipationTest, GetMeetingId) {

@@ -22,6 +22,7 @@ public:
      * @param id De unieke identifier van de meeting.
      * @param room Pointer naar de bijhorende zaal.
      * @param date Datum van de meeting.
+     * @post ENSURE(properlyConstructed(), "PhysicalMeetingWithExternals::PhysicalMeetingWithExternals must leave the object properly constructed")
      * @post ENSURE(isValid(), "Meeting must be valid after construction.")
      */
     PhysicalMeetingWithExternals(const std::string& label,
@@ -38,19 +39,25 @@ public:
     /**
      * @brief Aantal externe deelnemers.
      * @return aantal externe participanten.
+     * @pre REQUIRE(properlyConstructed(), "PhysicalMeetingWithExternals::getExternalCount requires a properly constructed object")
+     * @pre REQUIRE(isValid(), "PhysicalMeetingWithExternals must be valid to get its external count")
      */
     [[nodiscard]] int getExternalCount() const override;
 
     /**
      * @brief Geeft alle externe participanten terug.
      * @return vector met externe participaties.
+     * @pre REQUIRE(properlyConstructed(), "PhysicalMeetingWithExternals::getExternalParticipants requires a properly constructed object")
+     * @pre REQUIRE(isValid(), "PhysicalMeetingWithExternals must be valid to get its external participants")
      */
     [[nodiscard]] const std::vector<Participation>& getExternalParticipants() const override;
 
     /**
      * @brief Voegt een participant toe aan de meeting.
      * @param p De participatie die toegevoegd wordt (intern of extern).
+     * @pre REQUIRE(properlyConstructed(), "PhysicalMeetingWithExternals::addParticipant requires a properly constructed object")
      * @pre REQUIRE(isValid(), "Meeting must be valid")
+     * @post ENSURE(properlyConstructed(), "PhysicalMeetingWithExternals::addParticipant must leave the object properly constructed")
      * @post ENSURE(isValid(), "Meeting must remain valid")
      */
     void addParticipant(const Participation& p) override;

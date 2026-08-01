@@ -36,6 +36,10 @@ public:
 
     /**
     * @brief Default constructor voor Participation.
+    * @details Bestaat enkel als technisch vangnet; er is geen geldige lege Participation.
+    *          Roept altijd ENSURE(isValid()) aan, wat altijd faalt (meetingId/userName
+    *          zijn leeg), dus deze constructor breekt het programma bewust af.
+    * @post ENSURE(isValid(), "Participation default constructor was called without being followed by valid data; this is never expected in production and is treated as a contract violation.")
     */
     Participation();
 

@@ -114,6 +114,8 @@ void TxtOutputWriter::writeCatering(const vector<CateringRecord>& records) {
 }
 
 // ── logging ──────────────────────────────────────────────────────────────────
+// No REQUIRE/ENSURE below: these just format and print primitive values (strings/ints),
+// there's no domain invariant to violate, so contracts here would be presentation-layer noise.
 
 void TxtOutputWriter::print(OutputLevel level, const string& message) {
     logMessage(level, message);

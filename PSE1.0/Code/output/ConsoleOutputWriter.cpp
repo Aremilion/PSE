@@ -24,7 +24,8 @@ void ConsoleOutputWriter::writeCO2(const vector<CO2Record>&) {}
 
 void ConsoleOutputWriter::writeCatering(const vector<CateringRecord>&) {}
 
-// ── logging ──────────────────────────────────────────────────────────────────
+// No REQUIRE/ENSURE below: these just format and print primitive values (strings/ints),
+// there's no domain invariant to violate, so contracts here would be presentation-layer noise.
 
 void ConsoleOutputWriter::print(OutputLevel level, const string& message) {
     string full = levelPrefix(level) + " " + message;

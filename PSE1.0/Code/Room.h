@@ -99,6 +99,8 @@ public:
      * @param occupiedRooms Set van identifiers van bezette ruimtes, gecombineerd met een datum.
      * @param date De datum waarop de bezetting gecontroleerd wordt.
      * @return true als deze Room op die datum bezet is, false anders.
+     * @pre isValid() moet waar zijn.
+     * @pre date.ok() moet waar zijn (geldige kalenderdatum).
      */
     [[nodiscard]] bool isOccupied(const unordered_set<string>& occupiedRooms, chrono::year_month_day date) const;
 
@@ -108,6 +110,10 @@ public:
      *          zodat dezelfde Room op verschillende datums onafhankelijk bezet kan worden.
      * @param occupiedRooms Set van identifiers van bezette ruimtes, gecombineerd met een datum.
      * @param date De datum waarop de bezetting geregistreerd wordt.
+     * @pre isValid() moet waar zijn.
+     * @pre date.ok() moet waar zijn (geldige kalenderdatum).
+     * @post De Room blijft valid na het markeren als bezet.
+     * @post isOccupied(occupiedRooms, date) geeft true terug voor deze Room en datum.
      */
     void markOccupied(unordered_set<string>& occupiedRooms, chrono::year_month_day date) const;
 

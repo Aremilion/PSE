@@ -6,10 +6,15 @@
 #include "Catering.h"
 #include "OutputManager.h"
 #include "HelperFunctie.h"
+#include "DesignByContract.h"
 #include <sstream>
 #include <chrono>
 
 using namespace std;
+
+// No REQUIRE/ENSURE contracts in this file by design (except the one caller-object check in
+// parseFile below): it parses untrusted external XML, and malformed input must be rejected
+// gracefully (see XMLReader.h for the full rationale), not turned into a program abort.
 
 static string safeGetText(TiXmlElement* elem) {
     const char* text = elem ? elem->GetText() : nullptr;
@@ -25,6 +30,11 @@ std::chrono::year_month_day XMLReader::parseDate(const string& DateString) {
 }
 
 bool XMLReader::parseFile(const string& filename, SystemData& system) {
+    // The one precondition this file does enforce: it's about the caller-controlled
+    // destination object, not about untrusted file content (see the design note above),
+    // so a REQUIRE here is legitimate and safe.
+    REQUIRE(system.properlyConstructed(), "XMLReader::parseFile requires a properly constructed SystemData object");
+
     auto& out = OutputManager::getInstance();
 
     out.print(OutputLevel::INFO, "Parsing file: " + filename);

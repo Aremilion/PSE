@@ -134,30 +134,40 @@ public:
     /**
      * @brief Geeft de titel van de meeting terug.
      * @return label van de meeting.
+     * @pre REQUIRE(properlyConstructed(), "Meeting::getLabel requires a properly constructed Meeting object")
+     * @pre REQUIRE(isValid(), "Meeting must be valid to get its label")
      */
     [[nodiscard]] std::string getLabel() const;
 
     /**
      * @brief Geeft de unieke identifier van de meeting terug.
      * @return identifier string.
+     * @pre REQUIRE(properlyConstructed(), "Meeting::getIdentifier requires a properly constructed Meeting object")
+     * @pre REQUIRE(isValid(), "Meeting must be valid to get its identifier")
      */
     [[nodiscard]] std::string getIdentifier() const;
 
     /**
      * @brief Geeft pointer naar de room terug.
      * @return Room pointer (nullptr indien online).
+     * @pre REQUIRE(properlyConstructed(), "Meeting::getRoom requires a properly constructed Meeting object")
+     * @pre REQUIRE(isValid(), "Meeting must be valid to get its room")
      */
     [[nodiscard]] Room* getRoom() const;
 
     /**
      * @brief Geeft de room-ID terug (fallback voor logging/XML).
      * @return room identifier string.
+     * @pre REQUIRE(properlyConstructed(), "Meeting::getRoomId requires a properly constructed Meeting object")
+     * @pre REQUIRE(isValid(), "Meeting must be valid to get its room ID")
      */
     [[nodiscard]] std::string getRoomId() const;
 
     /**
      * @brief Geeft de datum van de meeting terug.
      * @return year_month_day datum.
+     * @pre REQUIRE(properlyConstructed(), "Meeting::getDate requires a properly constructed Meeting object")
+     * @pre REQUIRE(isValid(), "Meeting must be valid to get its date")
      */
     [[nodiscard]] std::chrono::year_month_day getDate() const;
 
@@ -170,6 +180,8 @@ public:
     /**
      * @brief Geeft een label voor de locatie van de meeting.
      * @return "online" voor online meetings, anders de room identifier (of "unknown").
+     * @pre REQUIRE(properlyConstructed(), "Meeting::getLocationLabel requires a properly constructed Meeting object")
+     * @pre REQUIRE(isValid(), "Meeting must be valid to get its location label")
      */
     [[nodiscard]] std::string getLocationLabel() const;
 
@@ -177,6 +189,10 @@ public:
      * @brief Controleert of deze meeting een zaalconflict heeft met een andere meeting.
      * @param other De meeting om mee te vergelijken.
      * @return true als beide fysiek zijn, dezelfde zaal gebruiken en op dezelfde datum plaatsvinden.
+     * @pre REQUIRE(properlyConstructed(), "Meeting::conflictsWith requires a properly constructed Meeting object")
+     * @pre REQUIRE(isValid(), "Meeting must be valid to check for conflicts")
+     * @pre REQUIRE(other.properlyConstructed(), "Meeting::conflictsWith requires a properly constructed other Meeting object")
+     * @pre REQUIRE(other.isValid(), "The other Meeting must be valid to check for conflicts")
      */
     [[nodiscard]] bool conflictsWith(const Meeting& other) const;
 
@@ -189,12 +205,16 @@ public:
     /**
      * @brief Geeft terug of catering aanwezig is.
      * @return true indien catering actief is.
+     * @pre REQUIRE(properlyConstructed(), "Meeting::getHasCatering requires a properly constructed Meeting object")
+     * @pre REQUIRE(isValid(), "Meeting must be valid to get its catering flag")
      */
     [[nodiscard]] bool getHasCatering() const;
 
     /**
      * @brief Aantal interne deelnemers.
      * @return aantal interne participanten.
+     * @pre REQUIRE(properlyConstructed(), "Meeting::getInternalCount requires a properly constructed Meeting object")
+     * @pre REQUIRE(isValid(), "Meeting must be valid to get its internal participant count")
      */
     [[nodiscard]] int getInternalCount() const;
 
@@ -207,24 +227,32 @@ public:
     /**
      * @brief Totaal aantal deelnemers.
      * @return som van interne en externe deelnemers.
+     * @pre REQUIRE(properlyConstructed(), "Meeting::getTotalParticipants requires a properly constructed Meeting object")
+     * @pre REQUIRE(isValid(), "Meeting must be valid to get its total participant count")
      */
     [[nodiscard]] int getTotalParticipants() const;
 
     /**
      * @brief Geeft alle interne participanten terug.
      * @return vector met interne participaties.
+     * @pre REQUIRE(properlyConstructed(), "Meeting::getInternalParticipants requires a properly constructed Meeting object")
+     * @pre REQUIRE(isValid(), "Meeting must be valid to get its internal participants")
      */
     [[nodiscard]] const std::vector<Participation>& getInternalParticipants() const;
 
     /**
      * @brief Geeft alle externe participanten terug.
      * @return vector met externe participaties (base default: lege vector).
+     * @pre REQUIRE(properlyConstructed(), "Meeting::getExternalParticipants requires a properly constructed Meeting object")
+     * @pre REQUIRE(isValid(), "Meeting must be valid to get its external participants")
      */
     [[nodiscard]] virtual const std::vector<Participation>& getExternalParticipants() const;
 
     /**
      * @brief Totaal aantal participaties.
      * @return totaal aantal deelnemers.
+     * @pre REQUIRE(properlyConstructed(), "Meeting::getParticipationCount requires a properly constructed Meeting object")
+     * @pre REQUIRE(isValid(), "Meeting must be valid to get its participation count")
      */
     [[nodiscard]] int getParticipationCount() const;
 
@@ -238,7 +266,9 @@ public:
 
     /**
      * @brief Activeert catering voor deze meeting.
+     * @pre REQUIRE(properlyConstructed(), "Meeting::setCateringTrue requires a properly constructed Meeting object")
      * @pre REQUIRE(!getIsOnline(), "Online meetings cannot have catering")
+     * @post ENSURE(properlyConstructed(), "Meeting::setCateringTrue must leave the Meeting properly constructed")
      * @post ENSURE(isValid(), "Meeting must remain valid")
      */
     void setCateringTrue();
@@ -246,8 +276,10 @@ public:
     /**
      * @brief Voegt een participant toe aan de meeting.
      * @param p De participatie die toegevoegd wordt.
+     * @pre REQUIRE(properlyConstructed(), "Meeting::addParticipant requires a properly constructed Meeting object")
      * @pre REQUIRE(isValid(), "Meeting must be valid")
      * @pre REQUIRE(!p.getIsExternal(), "External participants not allowed for this meeting type")
+     * @post ENSURE(properlyConstructed(), "Meeting::addParticipant must leave the Meeting properly constructed")
      * @post ENSURE(isValid(), "Meeting must remain valid")
      */
     virtual void addParticipant(const Participation& p);
@@ -262,12 +294,16 @@ public:
      * @brief Berekent CO2 van catering.
      * @param catering Pointer naar cateringobject.
      * @return CO2 in gram.
+     * @pre REQUIRE(properlyConstructed(), "Meeting::calculateCateringCO2 requires a properly constructed Meeting object")
+     * @pre REQUIRE(isValid(), "Meeting must be valid to calculate catering CO2")
      */
     int calculateCateringCO2(const Catering* catering) const;
 
     /**
      * @brief Berekent kost van catering.
      * @return kost in euro.
+     * @pre REQUIRE(properlyConstructed(), "Meeting::calculateCateringCost requires a properly constructed Meeting object")
+     * @pre REQUIRE(isValid(), "Meeting must be valid to calculate catering cost")
      */
     [[nodiscard]] double calculateCateringCost() const;
 
@@ -275,6 +311,8 @@ public:
      * @brief Maakt een CO2 record aan voor rapportage.
      * @param catering Pointer naar catering.
      * @return CO2Record struct.
+     * @pre REQUIRE(properlyConstructed(), "Meeting::createCO2Record requires a properly constructed Meeting object")
+     * @pre REQUIRE(isValid(), "Meeting must be valid to create a CO2 record")
      */
     struct CO2Record createCO2Record(const Catering* catering) const;
 

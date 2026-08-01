@@ -86,7 +86,6 @@ protected:
     }
 };
 
-// ===================== STATUS =====================
 
 TEST_F(SystemDataIntegrationTest, WriteStatusReportHappyDay) {
     addBasicRoom();
@@ -99,7 +98,6 @@ TEST_F(SystemDataIntegrationTest, WriteStatusReportHappyDay) {
     EXPECT_FALSE(HelperFunctie::FileIsEmpty(path));
 }
 
-// ===================== CATERING =====================
 
 TEST_F(SystemDataIntegrationTest, WriteCateringFileHappyDay) {
     setupBasicCateringRecord();
@@ -139,8 +137,6 @@ TEST_F(SystemDataIntegrationTest, WriteCateringFileEmptyRecords) {
     EXPECT_TRUE(result);
     EXPECT_TRUE(HelperFunctie::FileExists(path));
 }
-
-// ===================== CO2 =====================
 
 TEST_F(SystemDataIntegrationTest, WriteCO2FileHappyDay) {
     setupBasicCO2Record();

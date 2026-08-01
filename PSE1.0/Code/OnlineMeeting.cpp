@@ -45,5 +45,10 @@ Meeting::ProcessResult OnlineMeeting::process(
     systemData->addCO2Record(createCO2Record(nullptr));
     out->printOnlineMeetingProcessed(getIdentifier(), totalCO2);
 
+    ENSURE(properlyConstructed(), "OnlineMeeting::process must leave the object properly constructed");
+    ENSURE(isValid(), "OnlineMeeting must remain valid after being processed");
+    ENSURE(!result.shouldRemove, "OnlineMeeting::process must never mark an online meeting for removal");
+    ENSURE(systemData->isValid(), "SystemData must remain valid after an online meeting has been fully processed");
+
     return result;
 }

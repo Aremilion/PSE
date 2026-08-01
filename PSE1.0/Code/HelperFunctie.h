@@ -1,10 +1,3 @@
-//============================================================================
-// Name        : HelperFunctie.h
-// Author      : [Your Name]
-// Version     :
-// Copyright   : Project Software Engineering - BA1 Informatica
-// Description : General utility functions for the project
-//============================================================================
 
 #ifndef HELPERFUNCTIE_H
 #define HELPERFUNCTIE_H
@@ -58,7 +51,6 @@ public:
      */
     static std::string ymd_to_dmy(std::chrono::year_month_day date);
 
-    // ============ FILE UTILITIES (for testing) ============
 
     /**
      * @brief Check if a directory exists

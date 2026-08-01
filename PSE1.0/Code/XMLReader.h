@@ -7,9 +7,9 @@
 
 using namespace std;
 
-//this XML wrapper is written bcs tinyxml cant convert the xml data straight into our C++ Objects(like Room etc)
-//this way by making a sort of wrapper function we can also check for the rules tied to our C++ objects.
-//for example this wrapper checks if there is any unvalid data in the inputfiles.
+// Design note — why this file has no REQUIRE/ENSURE contracts:
+// since input is user driven, and cant be trusted on correctness al errors are skipped gracefully.
+// this is so that the system doesn't crash because of incorrect input.
 
 /**
  * @class XMLReader
@@ -31,6 +31,9 @@ public:
     * @param filename De naam van het te parsen XML-bestand.
     * @param system De SystemData instantie die gevuld wordt met de ingelezen data.
     * @return true als het bestand succesvol geparsed werd, false bij een fout.
+    * @pre REQUIRE(system.properlyConstructed(), "XMLReader::parseFile requires a properly constructed SystemData object")
+    *      — dit is het enige precondition van dit bestand: het gaat over de caller-gecontroleerde
+    *      bestemming, niet over de inhoud van het (niet-vertrouwde) XML-bestand zelf.
     * @see SystemData
     */
     static bool parseFile(const string& filename, SystemData& system);

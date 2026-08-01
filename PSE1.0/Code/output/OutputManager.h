@@ -28,6 +28,7 @@ public:
     /**
      * @brief Stelt de output bestemming in.
      * @param destination De nieuwe bestemmingsstrategie (mag niet null zijn).
+     * @pre REQUIRE(destination != nullptr, "OutputDestinationStrategy passed to setDestination cannot be null")
      */
     void setDestination(std::unique_ptr<OutputDestinationStrategy> destination);
 

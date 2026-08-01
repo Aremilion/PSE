@@ -36,6 +36,9 @@ void OutputManager::writeMessage(OutputLevel level, const string& message) {
     destinationStrategy->write(level, fullMessage);
 }
 
+// No REQUIRE/ENSURE below: these just format and print primitive values (strings/ints),
+// there's no domain invariant to violate, so contracts here would be presentation-layer noise.
+
 void OutputManager::print(OutputLevel level, const string& message) {
     writeMessage(level, message);
 }

@@ -62,6 +62,8 @@ public:
     /**
     * @brief Deze functie zet de catering-flag van de Campus.
     * @param value De nieuwe waarde voor de catering-flag (default true).
+    * @pre Campus is valid.
+    * @post Campus blijft valid.
     * @post campusHasCatering == value.
     */
     void setCampusHasCatering(bool value = true);

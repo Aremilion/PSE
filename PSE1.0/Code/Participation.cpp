@@ -11,7 +11,9 @@ bool Participation::isValid() const{
     }
     return true;
 }
-Participation::Participation()= default;
+Participation::Participation() {
+    ENSURE(isValid(), "Participation default constructor was called without being followed by valid data; this is never expected in production and is treated as a contract violation.");
+}
 
 Participation::Participation(const string& meetingId, const string& userName, ParticipationType type) {
     this->meetingId = HelperFunctie::trim(meetingId);

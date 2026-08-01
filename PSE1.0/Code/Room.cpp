@@ -66,7 +66,11 @@ bool Room::isOccupied(const unordered_set<string>& occupiedRooms, chrono::year_m
 void Room::markOccupied(unordered_set<string>& occupiedRooms, chrono::year_month_day date) const {
     REQUIRE(isValid(), "Room must be valid to be marked as occupied.");
     REQUIRE(date.ok(), "Room::markOccupied requires a valid (ok()) calendar date.");
+
     occupiedRooms.insert(identifier + "|" + HelperFunctie::ymd_to_dmy(date));
+
+    ENSURE(isValid(), "Room must remain valid after being marked as occupied.");
+    ENSURE(isOccupied(occupiedRooms, date), "Room::markOccupied must result in isOccupied() returning true for this room and date.");
 }
 
 bool Room::isUnderRenovation(chrono::year_month_day date) const {

@@ -50,7 +50,6 @@ TEST_F(RenovationUnitTest, GetEndDate) {
     EXPECT_EQ(r.getEndDate(), end);
 }
 
-// Tests: RoomIdWithLeadingWhitespaceIsTrimmed, RoomIdWithTrailingWhitespaceIsTrimmed, RoomIdWithBothWhitespaceIsTrimmed
 TEST_F(RenovationUnitTest, RoomIdWhitespaceIsTrimmed) {
     const std::vector<std::string> inputs = {"  R001", "R001  ", "  R001  "};
 

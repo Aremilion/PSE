@@ -41,6 +41,8 @@ void Meeting::addInternalParticipant(const Participation& p) {
 Room* Meeting::getRoomRaw() const { return room; }
 bool Meeting::getHasCateringRaw() const { return hasCatering; }
 
+// No REQUIRE added here: it would be redundant with the ENSURE(isValid()) each concrete
+// leaf constructor below already runs, so an invalid label/id/date already aborts there.
 std::unique_ptr<Meeting> Meeting::create(const std::string& label,
                                           const std::string& id,
                                           Room* room,
@@ -136,6 +138,8 @@ const vector<Participation>& Meeting::getInternalParticipants() const {
 }
 
 const vector<Participation>& Meeting::getExternalParticipants() const {
+    REQUIRE(properlyConstructed(), "Meeting::getExternalParticipants requires a properly constructed Meeting object");
+    REQUIRE(isValid(), "Meeting must be valid to get its external participants");
     static const vector<Participation> empty; //empty so that only meeting with externals can override
     return empty;
 }

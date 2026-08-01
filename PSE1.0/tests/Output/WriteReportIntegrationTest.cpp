@@ -103,7 +103,6 @@ protected:
     }
 };
 
-/* ─── TXT ────────────────────────────────────────────────────────────────── */
 
 TEST_F(WriteReportIntegrationTest, StatusReportMatchesExpected) {
     runStatusReportTest("txt", [](const std::string& path) -> std::unique_ptr<OutputWriter> {
@@ -123,7 +122,7 @@ TEST_F(WriteReportIntegrationTest, CateringReportMatchesExpected) {
     });
 }
 
-/* ─── HTML ──────────────────────────────────────────────────────────────── */
+
 
 TEST_F(WriteReportIntegrationTest, StatusReportHTMLMatchesExpected) {
     runStatusReportTest("html", [](const std::string& path) -> std::unique_ptr<OutputWriter> {
@@ -143,7 +142,6 @@ TEST_F(WriteReportIntegrationTest, CateringReportHTMLMatchesExpected) {
     });
 }
 
-/* ─── JSON ──────────────────────────────────────────────────────────────── */
 
 TEST_F(WriteReportIntegrationTest, StatusReportJSONMatchesExpected) {
     runStatusReportTest("json", [](const std::string& path) -> std::unique_ptr<OutputWriter> {
@@ -163,7 +161,6 @@ TEST_F(WriteReportIntegrationTest, CateringReportJSONMatchesExpected) {
     });
 }
 
-/* ─────────────────────────────────────────────────────────────────────────── */
 
 TEST_F(WriteReportIntegrationTest, NullWriterAsserts) {
     EXPECT_DEATH(report.writeStatusReport({}, {}, {}, nullptr), ".*");
