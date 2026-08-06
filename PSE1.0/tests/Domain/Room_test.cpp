@@ -28,11 +28,11 @@ TEST_F(RoomUnitTest, ValidRoomIsValid) {
 }
 
 TEST_F(RoomUnitTest, EmptyNameDies) {
-    EXPECT_DEATH(Room("", "R001", 10, building, campus), ".*");
+    EXPECT_DEATH(Room("", "R001", 10, building, campus), "All rooms should have valid data\\.");
 }
 
 TEST_F(RoomUnitTest, WhitespaceOnlyNameDies) {
-    EXPECT_DEATH(Room("   ", "R001", 10, building, campus), ".*");
+    EXPECT_DEATH(Room("   ", "R001", 10, building, campus), "All rooms should have valid data\\.");
 }
 
 TEST_F(RoomUnitTest, SingleCharName) {
@@ -57,11 +57,11 @@ TEST_F(RoomUnitTest, NameWithTrailingWhitespaceIsTrimmed) {
 }
 
 TEST_F(RoomUnitTest, EmptyIdentifierDies) {
-    EXPECT_DEATH(Room("Room1", "", 10, building, campus), ".*");
+    EXPECT_DEATH(Room("Room1", "", 10, building, campus), "All rooms should have valid data\\.");
 }
 
 TEST_F(RoomUnitTest, WhitespaceOnlyIdentifierDies) {
-    EXPECT_DEATH(Room("Room1", "   ", 10, building, campus), ".*");
+    EXPECT_DEATH(Room("Room1", "   ", 10, building, campus), "All rooms should have valid data\\.");
 }
 
 TEST_F(RoomUnitTest, SingleCharIdentifier) {
@@ -86,11 +86,11 @@ TEST_F(RoomUnitTest, IdentifierWithTrailingWhitespaceIsTrimmed) {
 }
 
 TEST_F(RoomUnitTest, CapacityNegative) {
-    EXPECT_DEATH(Room("Room1", "R001", -1, building, campus), ".*");
+    EXPECT_DEATH(Room("Room1", "R001", -1, building, campus), "All rooms should have valid data\\.");
 }
 
 TEST_F(RoomUnitTest, CapacityLargeNegative) {
-    EXPECT_DEATH(Room("Room1", "R001", -1000, building, campus), ".*");
+    EXPECT_DEATH(Room("Room1", "R001", -1000, building, campus), "All rooms should have valid data\\.");
 }
 
 TEST_F(RoomUnitTest, CapacityZero) {
@@ -114,11 +114,11 @@ TEST_F(RoomUnitTest, CapacityLarge) {
 }
 
 TEST_F(RoomUnitTest, NullBuildingDies) {
-    EXPECT_DEATH(Room("Room1", "R001", 10, nullptr, campus), ".*");
+    EXPECT_DEATH(Room("Room1", "R001", 10, nullptr, campus), "All rooms should have valid data\\.");
 }
 
 TEST_F(RoomUnitTest, NullCampusDies) {
-    EXPECT_DEATH(Room("Room1", "R001", 10, building, nullptr), ".*");
+    EXPECT_DEATH(Room("Room1", "R001", 10, building, nullptr), "All rooms should have valid data\\.");
 }
 
 TEST_F(RoomUnitTest, GetName) {

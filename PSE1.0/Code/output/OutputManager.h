@@ -28,7 +28,8 @@ public:
     /**
      * @brief Stelt de output bestemming in.
      * @param destination De nieuwe bestemmingsstrategie (mag niet null zijn).
-     * @pre REQUIRE(destination != nullptr, "OutputDestinationStrategy passed to setDestination cannot be null")
+     * @pre     REQUIRE(destination != nullptr, "OutputDestinationStrategy passed to setDestination cannot be null");
+     * @post    ENSURE(destinationStrategy != nullptr, "OutputManager::setDestination must result in a non-null destination strategy being set.");
      */
     void setDestination(std::unique_ptr<OutputDestinationStrategy> destination);
 

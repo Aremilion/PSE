@@ -1,6 +1,8 @@
 #include <gtest/gtest.h>
 #include "../../Code/output/OutputManager.h"
 #include "../../Code/output/ConsoleOutputDestination.h"
+#include "../../Code/output/OutputPaths.h"
+#include "../../Code/HelperFunctie.h"
 #include <string>
 #include <fstream>
 #include <memory>
@@ -23,8 +25,12 @@ TEST_F(OutputManagerUnitTest, InfoOutputContainsPrefix) {
     om.print(OutputLevel::INFO, "hello");
 
     std::string output = testing::internal::GetCapturedStdout();
-    EXPECT_NE(output.find("[INFO]"), std::string::npos);
-    EXPECT_NE(output.find("hello"), std::string::npos);
+
+    std::ofstream actualLog(OutputPaths::TEST_ACTUAL_OUTPUT_DIR + "info_unit_actual_log.txt");
+    actualLog << output;
+    actualLog.close();
+
+    EXPECT_TRUE(HelperFunctie::FileCompare(OutputPaths::TEST_ACTUAL_OUTPUT_DIR + "info_unit_actual_log.txt", OutputPaths::TEST_EXPECTED_OUTPUT_DIR + "info_unit_expected_log.txt"));
 }
 
 // ===================== WARNING =====================
@@ -35,8 +41,12 @@ TEST_F(OutputManagerUnitTest, WarningOutputContainsPrefix) {
     om.print(OutputLevel::WARNING, "warn");
 
     std::string output = testing::internal::GetCapturedStderr();
-    EXPECT_NE(output.find("[WARNING]"), std::string::npos);
-    EXPECT_NE(output.find("warn"), std::string::npos);
+
+    std::ofstream actualLog(OutputPaths::TEST_ACTUAL_OUTPUT_DIR + "warning_unit_actual_log.txt");
+    actualLog << output;
+    actualLog.close();
+
+    EXPECT_TRUE(HelperFunctie::FileCompare(OutputPaths::TEST_ACTUAL_OUTPUT_DIR + "warning_unit_actual_log.txt", OutputPaths::TEST_EXPECTED_OUTPUT_DIR + "warning_unit_expected_log.txt"));
 }
 
 // ===================== ERROR =====================
@@ -47,6 +57,10 @@ TEST_F(OutputManagerUnitTest, ErrorOutputContainsPrefix) {
     om.print(OutputLevel::ERROR, "error");
 
     std::string output = testing::internal::GetCapturedStderr();
-    EXPECT_NE(output.find("[ERROR]"), std::string::npos);
-    EXPECT_NE(output.find("error"), std::string::npos);
+
+    std::ofstream actualLog(OutputPaths::TEST_ACTUAL_OUTPUT_DIR + "error_unit_actual_log.txt");
+    actualLog << output;
+    actualLog.close();
+
+    EXPECT_TRUE(HelperFunctie::FileCompare(OutputPaths::TEST_ACTUAL_OUTPUT_DIR + "error_unit_actual_log.txt", OutputPaths::TEST_EXPECTED_OUTPUT_DIR + "error_unit_expected_log.txt"));
 }

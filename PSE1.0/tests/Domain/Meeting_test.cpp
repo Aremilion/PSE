@@ -52,7 +52,7 @@ TEST_F(MeetingUnitTest, ValidPhysicalWithExternalsMeetingIsValid) {
 }
 
 TEST_F(MeetingUnitTest, EmptyLabelDies) {
-    EXPECT_DEATH(PhysicalMeeting("", "M001", testRoom, hf.createValidDate()), ".*");
+    EXPECT_DEATH(PhysicalMeeting("", "M001", testRoom, hf.createValidDate()), "Meeting must be valid after construction");
 }
 
 TEST_F(MeetingUnitTest, SingleCharLabel) {
@@ -67,7 +67,7 @@ TEST_F(MeetingUnitTest, VeryLongLabel) {
 }
 
 TEST_F(MeetingUnitTest, EmptyIdentifierDies) {
-    EXPECT_DEATH(PhysicalMeeting("Label", "", testRoom, hf.createValidDate()), ".*");
+    EXPECT_DEATH(PhysicalMeeting("Label", "", testRoom, hf.createValidDate()), "Meeting must be valid after construction");
 }
 
 TEST_F(MeetingUnitTest, SingleCharIdentifier) {
@@ -82,11 +82,11 @@ TEST_F(MeetingUnitTest, VeryLongIdentifier) {
 }
 
 TEST_F(MeetingUnitTest, PhysicalMeetingWithoutRoomDies) {
-    EXPECT_DEATH(PhysicalMeeting("Label", "M001", nullptr, hf.createValidDate()), ".*");
+    EXPECT_DEATH(PhysicalMeeting("Label", "M001", nullptr, hf.createValidDate()), "Meeting must be valid after construction");
 }
 
 TEST_F(MeetingUnitTest, PhysicalWithExternalsMeetingWithoutRoomDies) {
-    EXPECT_DEATH(PhysicalMeetingWithExternals("Label", "M001", nullptr, hf.createValidDate()), ".*");
+    EXPECT_DEATH(PhysicalMeetingWithExternals("Label", "M001", nullptr, hf.createValidDate()), "Meeting must be valid after construction");
 }
 
 TEST_F(MeetingUnitTest, OnlineMeetingWithNullRoomIsValid) {
@@ -95,7 +95,7 @@ TEST_F(MeetingUnitTest, OnlineMeetingWithNullRoomIsValid) {
 }
 
 TEST_F(MeetingUnitTest, InvalidDateDies) {
-    EXPECT_DEATH(PhysicalMeeting("Label", "M001", testRoom, hf.createInvalidDate()), ".*");
+    EXPECT_DEATH(PhysicalMeeting("Label", "M001", testRoom, hf.createInvalidDate()), "Meeting must be valid after construction");
 }
 
 TEST_F(MeetingUnitTest, DateFirstDayOfYear) {
@@ -109,15 +109,15 @@ TEST_F(MeetingUnitTest, DateLastDayOfYear) {
 }
 
 TEST_F(MeetingUnitTest, InvalidDateMonthTooHigh) {
-    EXPECT_DEATH(PhysicalMeeting("Label", "M001", testRoom, hf.createDate(2025, 13, 1)), ".*");
+    EXPECT_DEATH(PhysicalMeeting("Label", "M001", testRoom, hf.createDate(2025, 13, 1)), "Meeting must be valid after construction");
 }
 
 TEST_F(MeetingUnitTest, InvalidDateDayZero) {
-    EXPECT_DEATH(PhysicalMeeting("Label", "M001", testRoom, hf.createDate(2025, 1, 0)), ".*");
+    EXPECT_DEATH(PhysicalMeeting("Label", "M001", testRoom, hf.createDate(2025, 1, 0)), "Meeting must be valid after construction");
 }
 
 TEST_F(MeetingUnitTest, InvalidDateDayTooHigh) {
-    EXPECT_DEATH(PhysicalMeeting("Label", "M001", testRoom, hf.createDate(2025, 1, 32)), ".*");
+    EXPECT_DEATH(PhysicalMeeting("Label", "M001", testRoom, hf.createDate(2025, 1, 32)), "Meeting must be valid after construction");
 }
 
 // ============ Getter Tests ============
@@ -190,7 +190,7 @@ TEST_F(MeetingUnitTest, SetCateringTrueReflectedByGetter) {
 
 TEST_F(MeetingUnitTest, OnlineMeetingCannotHaveCateringDies) {
     OnlineMeeting m("Online Meeting", "M001", hf.createValidDate());
-    EXPECT_DEATH(m.setCateringTrue(), ".*");
+    EXPECT_DEATH(m.setCateringTrue(), "Online meetings cannot have catering");
 }
 
 TEST_F(MeetingUnitTest, SetCateringOnPhysicalWithExternalsWorks) {
@@ -245,7 +245,7 @@ TEST_F(MeetingUnitTest, AddExternalParticipantOnlyToPhysicalWithExternals) {
 TEST_F(MeetingUnitTest, AddExternalToPhysicalWithoutExternalsDies) {
     PhysicalMeeting m("Physical Meeting", "M001", testRoom, hf.createValidDate());
     Participation p("M001", "External", ParticipationType::External);
-    EXPECT_DEATH(m.addParticipant(p), ".*");
+    EXPECT_DEATH(m.addParticipant(p), "External participants not allowed for this meeting type");
 }
 
 TEST_F(MeetingUnitTest, MixedInternalAndExternalParticipants) {
@@ -384,6 +384,19 @@ TEST_F(MeetingUnitTest, CalculateCateringCostNoHasCateringFlag) {
 TEST_F(MeetingUnitTest, CalculateCateringCostOnlineMeetingReturnsZero) {
     OnlineMeeting m("Online Meeting", "M001", hf.createValidDate());
     EXPECT_EQ(m.calculateCateringCost(), 0.0);
+}
+
+TEST_F(MeetingUnitTest, CalculateCateringCostWithMixedParticipantsMatchesRealConstants) {
+    PhysicalMeetingWithExternals m("External Meeting", "M001", testRoom, hf.createValidDate());
+    m.setCateringTrue();
+    Participation p1("M001", "User1", ParticipationType::Internal);
+    Participation p2("M001", "User2", ParticipationType::Internal);
+    Participation p3("M001", "Guest1", ParticipationType::External);
+    m.addParticipant(p1);
+    m.addParticipant(p2);
+    m.addParticipant(p3);
+    // 2 internal * 10.59 + 1 external * 20.79 = 21.18 + 20.79 = 41.97
+    EXPECT_DOUBLE_EQ(m.calculateCateringCost(), 41.97);
 }
 
 // ============ CO2Record Creation Tests ============

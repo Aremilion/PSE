@@ -4,6 +4,7 @@
 #include "../../Code/output/ConsoleOutputDestination.h"
 #include "../../Code/output/FileOutputDestination.h"
 #include "../../Code/output/BothOutputDestination.h"
+#include "../../Code/HelperFunctie.h"
 #include <functional>
 #include <memory>
 #include <fstream>
@@ -31,8 +32,14 @@ TEST_F(OutputManagerIntegrationTest, SetDestinationBothWorks) {
     testing::internal::CaptureStdout();
     om.print(OutputLevel::INFO, distinctiveMessage);
     std::string consoleOutput = testing::internal::GetCapturedStdout();
-    EXPECT_NE(consoleOutput.find(distinctiveMessage), std::string::npos)
-        << "Console output should contain the distinctive message written via BothOutputDestination";
+
+    const std::string consoleActualPath = OutputPaths::TEST_ACTUAL_OUTPUT_DIR + "both_console_actual_log.txt";
+    std::ofstream consoleActualLog(consoleActualPath);
+    consoleActualLog << consoleOutput;
+    consoleActualLog.close();
+
+    EXPECT_TRUE(HelperFunctie::FileCompare(consoleActualPath, OutputPaths::TEST_EXPECTED_OUTPUT_DIR + "both_console_expected_log.txt"))
+        << "Console output should match the expected log written via BothOutputDestination";
 
     std::ifstream logFile(logPath);
     std::stringstream fileContents;

@@ -19,7 +19,11 @@ TEST_F(BuildingTest, ValidBuildingIsValid) {
 }
 
 TEST_F(BuildingTest, EmptyNameDies) {
-    EXPECT_DEATH(Building("", "CDE_R", campus), ".*");
+    EXPECT_DEATH(Building("", "CDE_R", campus), "Building should have valid data\\.");
+}
+
+TEST_F(BuildingTest, WhitespaceOnlyNameDies) {
+    EXPECT_DEATH(Building("   ", "CDE_R", campus), "Building should have valid data\\.");
 }
 
 
@@ -28,8 +32,22 @@ TEST_F(BuildingTest, SingleCharName) {
     EXPECT_TRUE(b.isValid());
 }
 
+TEST_F(BuildingTest, NameWithLeadingWhitespaceIsTrimmed) {
+    Building b("  Gebouw R", "CDE_R", campus);
+    EXPECT_EQ(b.getName(), "Gebouw R");
+}
+
+TEST_F(BuildingTest, NameWithTrailingWhitespaceIsTrimmed) {
+    Building b("Gebouw R  ", "CDE_R", campus);
+    EXPECT_EQ(b.getName(), "Gebouw R");
+}
+
 TEST_F(BuildingTest, EmptyIdentifierDies) {
-    EXPECT_DEATH(Building("Gebouw R", "", campus), ".*");
+    EXPECT_DEATH(Building("Gebouw R", "", campus), "Building should have valid data\\.");
+}
+
+TEST_F(BuildingTest, WhitespaceOnlyIdentifierDies) {
+    EXPECT_DEATH(Building("Gebouw R", "   ", campus), "Building should have valid data\\.");
 }
 
 
@@ -38,8 +56,18 @@ TEST_F(BuildingTest, SingleCharIdentifier) {
     EXPECT_TRUE(b.isValid());
 }
 
+TEST_F(BuildingTest, IdentifierWithLeadingWhitespaceIsTrimmed) {
+    Building b("Gebouw R", "  CDE_R", campus);
+    EXPECT_EQ(b.getIdentifier(), "CDE_R");
+}
+
+TEST_F(BuildingTest, IdentifierWithTrailingWhitespaceIsTrimmed) {
+    Building b("Gebouw R", "CDE_R  ", campus);
+    EXPECT_EQ(b.getIdentifier(), "CDE_R");
+}
+
 TEST_F(BuildingTest, NullCampusDies) {
-    EXPECT_DEATH(Building("Gebouw R", "CDE_R", nullptr), ".*");
+    EXPECT_DEATH(Building("Gebouw R", "CDE_R", nullptr), "Building should have valid data\\.");
 }
 
 TEST_F(BuildingTest, GetName) {

@@ -163,5 +163,5 @@ TEST_F(WriteReportIntegrationTest, CateringReportJSONMatchesExpected) {
 
 
 TEST_F(WriteReportIntegrationTest, NullWriterAsserts) {
-    EXPECT_DEATH(report.writeStatusReport({}, {}, {}, nullptr), ".*");
+    EXPECT_DEATH(report.writeStatusReport({}, {}, {}, nullptr), "OutputWriter cannot be null");
 }

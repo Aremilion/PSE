@@ -1,0 +1,1 @@
+[ERROR] Invalid date '2025-13-01' for meeting 'M001' — skipping.

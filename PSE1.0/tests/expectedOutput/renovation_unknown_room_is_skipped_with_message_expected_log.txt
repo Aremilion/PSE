@@ -1,0 +1,1 @@
+[ERROR] RENOVATION references unknown room 'DOES_NOT_EXIST' — skipping.

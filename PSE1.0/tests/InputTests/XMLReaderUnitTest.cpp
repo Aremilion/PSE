@@ -33,6 +33,6 @@ TEST_F(XMLReaderUnitTest, ParseDateVariousDates) {
 }
 
 TEST_F(XMLReaderUnitTest, ParseDateInvalidInputDoesNotCrash) {
-    XMLReader::parseDate("invalid");
-    SUCCEED();
+    std::chrono::year_month_day result = XMLReader::parseDate("invalid");
+    EXPECT_FALSE(result.ok());
 }

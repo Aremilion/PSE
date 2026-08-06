@@ -1,0 +1,2 @@
+[ERROR] CATERING for campus 'Campus_CDE' missing CO2 — skipping.
+[ERROR] CATERING missing CAMPUS — skipping.

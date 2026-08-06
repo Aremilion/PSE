@@ -1,0 +1,1 @@
+[ERROR] RENOVATION for room 'R001' missing END date — skipping.

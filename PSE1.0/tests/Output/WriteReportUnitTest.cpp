@@ -11,13 +11,13 @@ protected:
 };
 
 TEST_F(WriteReportUnitTest, NullWriterStatusAsserts) {
-    EXPECT_DEATH(report.writeStatusReport({}, {}, {}, nullptr), ".*");
+    EXPECT_DEATH(report.writeStatusReport({}, {}, {}, nullptr), "OutputWriter cannot be null");
 }
 
 TEST_F(WriteReportUnitTest, NullWriterCO2Asserts) {
-    EXPECT_DEATH(report.writeCO2Report({}, nullptr), ".*");
+    EXPECT_DEATH(report.writeCO2Report({}, nullptr), "OutputWriter cannot be null");
 }
 
 TEST_F(WriteReportUnitTest, NullWriterCateringAsserts) {
-    EXPECT_DEATH(report.writeCateringReport({}, nullptr), ".*");
+    EXPECT_DEATH(report.writeCateringReport({}, nullptr), "OutputWriter cannot be null");
 }

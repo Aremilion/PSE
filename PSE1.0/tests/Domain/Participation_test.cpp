@@ -16,16 +16,16 @@ TEST_F(ParticipationTest, ValidParticipationIsValid) {
 }
 
 TEST_F(ParticipationTest, EmptyMeetingId) {
-    EXPECT_DEATH(Participation("", "JohnDoe", ParticipationType::Internal), ".*");
+    EXPECT_DEATH(Participation("", "JohnDoe", ParticipationType::Internal), "All data for participation object should be valid\\.");
 }
 
 
 TEST_F(ParticipationTest, TabMeetingIdDies) {
-    EXPECT_DEATH(Participation("\t", "JohnDoe", ParticipationType::Internal), ".*");
+    EXPECT_DEATH(Participation("\t", "JohnDoe", ParticipationType::Internal), "All data for participation object should be valid\\.");
 }
 
 TEST_F(ParticipationTest, NewlineMeetingIdDies) {
-    EXPECT_DEATH(Participation("\n", "JohnDoe", ParticipationType::Internal), ".*");
+    EXPECT_DEATH(Participation("\n", "JohnDoe", ParticipationType::Internal), "All data for participation object should be valid\\.");
 }
 
 TEST_F(ParticipationTest, SingleCharMeetingId) {
@@ -40,15 +40,15 @@ TEST_F(ParticipationTest, VeryLongMeetingId) {
 }
 
 TEST_F(ParticipationTest, EmptyUserName) {
-    EXPECT_DEATH(Participation("M001", "", ParticipationType::Internal), ".*");
+    EXPECT_DEATH(Participation("M001", "", ParticipationType::Internal), "All data for participation object should be valid\\.");
 }
 
 TEST_F(ParticipationTest, TabUserNameDies) {
-    EXPECT_DEATH(Participation("M001", "\t", ParticipationType::Internal), ".*");
+    EXPECT_DEATH(Participation("M001", "\t", ParticipationType::Internal), "All data for participation object should be valid\\.");
 }
 
 TEST_F(ParticipationTest, NewlineUserNameDies) {
-    EXPECT_DEATH(Participation("M001", "\n", ParticipationType::Internal), ".*");
+    EXPECT_DEATH(Participation("M001", "\n", ParticipationType::Internal), "All data for participation object should be valid\\.");
 }
 
 TEST_F(ParticipationTest, SingleCharUserName) {
@@ -63,7 +63,7 @@ TEST_F(ParticipationTest, VeryLongUserName) {
 }
 
 TEST_F(ParticipationTest, DefaultConstructorDies) {
-    EXPECT_DEATH(Participation p;, ".*");
+    EXPECT_DEATH(Participation p;, "Participation default constructor was called without being followed by valid data; this is never expected in production and is treated as a contract violation\\.");
 }
 
 TEST_F(ParticipationTest, GetMeetingId) {

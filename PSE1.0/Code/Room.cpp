@@ -55,6 +55,8 @@ void Room::addRenovation(const Renovation& r) {
     REQUIRE(r.getRoomId() == identifier,
             "Renovation must belong to this room.");
     renovations.push_back(r);
+    ENSURE(isValid(), "Room must remain valid after adding a renovation.");
+    ENSURE(isUnderRenovation(r.getStartDate()), "Room::addRenovation must result in isUnderRenovation() returning true for the renovation's start date.");
 }
 
 bool Room::isOccupied(const unordered_set<string>& occupiedRooms, chrono::year_month_day date) const {

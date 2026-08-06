@@ -92,7 +92,7 @@ TEST_F(HelperFunctieTest, CreateInvalidDateHasOutOfRangeField) {
 }
 
 TEST_F(HelperFunctieTest, CreateInvalidDateCrashesInMeeting) {
-    EXPECT_DEATH(PhysicalMeeting("Label", "M001", room, hf.createInvalidDate()), ".*");
+    EXPECT_DEATH(PhysicalMeeting("Label", "M001", room, hf.createInvalidDate()), "Meeting must be valid after construction");
 }
 
 TEST_F(HelperFunctieTest, CreateDateValidReturnsOk) {

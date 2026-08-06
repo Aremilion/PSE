@@ -28,12 +28,13 @@ TEST_F(RoomIntegrationTest, AddRenovationHappyDay) {
     Room r("Room1", "R001", 10, building, campus);
     Renovation ren("R001", start, end);
     r.addRenovation(ren);
+    EXPECT_TRUE(r.isUnderRenovation(start));
 }
 
 TEST_F(RoomIntegrationTest, AddRenovationWithInvalidRoom) {
     Room r("Room1", "R001", 10, building, campus);
     Renovation ren("R002", start, end);
-    EXPECT_DEATH(r.addRenovation(ren), ".*");
+    EXPECT_DEATH(r.addRenovation(ren), "Renovation must belong to this room\\.");
 }
 
 TEST_F(RoomIntegrationTest, IsUnderRenovationDuringRenovation) {

@@ -17,15 +17,15 @@ TEST_F(CateringUnitTest, ValidConstructorWorks) {
 }
 
 TEST_F(CateringUnitTest, EmptyCampusIdDies) {
-    EXPECT_DEATH(Catering("", 20), ".*");
+    EXPECT_DEATH(Catering("", 20), "Catering must have a non-empty campus ID and a positive CO2 value after construction\\.");
 }
 
 TEST_F(CateringUnitTest, ZeroCO2Dies) {
-    EXPECT_DEATH(Catering("Campus_CDE", 0), ".*");
+    EXPECT_DEATH(Catering("Campus_CDE", 0), "Catering must have a non-empty campus ID and a positive CO2 value after construction\\.");
 }
 
 TEST_F(CateringUnitTest, NegativeCO2Dies) {
-    EXPECT_DEATH(Catering("Campus_CDE", -5), ".*");
+    EXPECT_DEATH(Catering("Campus_CDE", -5), "Catering must have a non-empty campus ID and a positive CO2 value after construction\\.");
 }
 
 TEST_F(CateringUnitTest, GetCampusIdReturnsCorrectValue) {

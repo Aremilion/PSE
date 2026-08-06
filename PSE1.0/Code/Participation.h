@@ -39,7 +39,7 @@ public:
     * @details Bestaat enkel als technisch vangnet; er is geen geldige lege Participation.
     *          Roept altijd ENSURE(isValid()) aan, wat altijd faalt (meetingId/userName
     *          zijn leeg), dus deze constructor breekt het programma bewust af.
-    * @post ENSURE(isValid(), "Participation default constructor was called without being followed by valid data; this is never expected in production and is treated as a contract violation.")
+    * @post    ENSURE(isValid(), "Participation default constructor was called without being followed by valid data; this is never expected in production and is treated as a contract violation.");
     */
     Participation();
 
@@ -48,35 +48,35 @@ public:
     * @param meetingId De identifier van de meeting waaraan deelgenomen wordt.
     * @param userName De naam van de deelnemer.
     * @param type Het type deelnemer (Internal of External).
-    * @post De Participation moet valid zijn.
+    * @post    ENSURE(isValid(), "All data for participation object should be valid.");
     */
     Participation(const string& meetingId, const string& userName, ParticipationType type);
 
     /**
     * @brief Deze functie geeft de meeting identifier van de Participation terug.
     * @return De meeting identifier als string.
-    * @pre Participation is valid.
+    * @pre     REQUIRE(isValid(), "Meetingidentifier data should be valid.");
     */
     [[nodiscard]] string getMeetingId() const;
 
     /**
     * @brief Deze functie geeft de gebruikersnaam van de Participation terug.
     * @return De gebruikersnaam als string.
-    * @pre Participation is valid.
+    * @pre     REQUIRE(isValid(), "Username data should be valid.");
     */
     [[nodiscard]] string getUserName() const;
 
     /**
     * @brief Geeft het type deelnemer terug.
     * @return ParticipationType (Internal of External).
-    * @pre Participation is valid.
+    * @pre     REQUIRE(isValid(), "Participation data should be valid.");
     */
     [[nodiscard]] ParticipationType getType() const;
 
     /**
     * @brief Convenience: geeft true terug als de deelnemer extern is.
     * @return bool of hij/zij extern is.
-    * @pre Participation is valid.
+    * @pre     REQUIRE(isValid(), "External data should be valid.");
     */
     [[nodiscard]] bool getIsExternal() const;
 

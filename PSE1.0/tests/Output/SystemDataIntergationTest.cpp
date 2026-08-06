@@ -64,7 +64,7 @@ protected:
     void setupBasicCateringRecord() {
         sys.addCampus(*campus);
 
-        Catering c("C001", 50);
+        Catering c("Campus_CDE", 50);
         sys.addCatering(c, campus);
 
         CateringRecord rec{

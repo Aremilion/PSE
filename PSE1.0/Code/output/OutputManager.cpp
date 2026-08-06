@@ -19,6 +19,7 @@ OutputManager& OutputManager::getInstance() {
 void OutputManager::setDestination(std::unique_ptr<OutputDestinationStrategy> destination) {
     REQUIRE(destination != nullptr, "OutputDestinationStrategy passed to setDestination cannot be null");
     destinationStrategy = std::move(destination);
+    ENSURE(destinationStrategy != nullptr, "OutputManager::setDestination must result in a non-null destination strategy being set.");
 }
 
 string OutputManager::getLevelPrefix(OutputLevel level) const {

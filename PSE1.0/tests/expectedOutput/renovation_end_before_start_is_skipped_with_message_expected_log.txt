@@ -1,0 +1,1 @@
+[ERROR] RENOVATION for room 'R001' has END ('2026-07-06') before START ('2026-07-14') — skipping.

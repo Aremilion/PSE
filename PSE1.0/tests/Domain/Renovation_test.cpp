@@ -23,7 +23,7 @@ TEST_F(RenovationUnitTest, ValidRenovationIsValid) {
 }
 
 TEST_F(RenovationUnitTest, EmptyRoomIdDies) {
-    EXPECT_DEATH(Renovation("", start, end), ".*");
+    EXPECT_DEATH(Renovation("", start, end), "Renovation should have valid data\\.");
 }
 
 TEST_F(RenovationUnitTest, StartEqualsEndIsValid) {
@@ -32,7 +32,7 @@ TEST_F(RenovationUnitTest, StartEqualsEndIsValid) {
 }
 
 TEST_F(RenovationUnitTest, EndBeforeStartDies) {
-    EXPECT_DEATH(Renovation("R001", end, start), ".*");
+    EXPECT_DEATH(Renovation("R001", end, start), "Renovation should have valid data\\.");
 }
 
 TEST_F(RenovationUnitTest, GetRoomId) {

@@ -133,7 +133,7 @@ TEST_F(SystemDataUnitTest, AddMeetingDuplicateRoomAndDateDies) {
 
     EXPECT_DEATH(
         sys.addMeeting(std::make_unique<PhysicalMeeting>("B", "M002", getRoom("R001"), hf.createValidDate())),
-        ".*"
+        "Room is already booked on this date"
     );
 }
 
@@ -204,7 +204,7 @@ TEST_F(SystemDataUnitTest, AddParticipationOverCapacityDies) {
 
     EXPECT_DEATH(
         sys.addParticipation(Participation("M001", "Bob", ParticipationType::Internal), *mp),
-        ".*"
+        "Room capacity exceeded"
     );
 }
 

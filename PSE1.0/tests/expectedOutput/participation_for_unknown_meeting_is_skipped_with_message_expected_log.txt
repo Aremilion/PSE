@@ -1,0 +1,1 @@
+[ERROR] Unknown meeting 'doesnotexist' for participation of user 'Alice' — skipping.

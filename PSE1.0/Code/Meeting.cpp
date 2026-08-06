@@ -170,6 +170,7 @@ void Meeting::setCateringTrue() {
 
     ENSURE(properlyConstructed(), "Meeting::setCateringTrue must leave the Meeting properly constructed");
     ENSURE(isValid(), "Meeting must remain valid");
+    ENSURE(getHasCatering(), "Meeting::setCateringTrue must result in getHasCatering() returning true");
 }
 
 void Meeting::addParticipant(const Participation& p) {
@@ -181,6 +182,7 @@ void Meeting::addParticipant(const Participation& p) {
 
     ENSURE(properlyConstructed(), "Meeting::addParticipant must leave the Meeting properly constructed");
     ENSURE(isValid(), "Meeting must remain valid");
+    ENSURE(hasParticipantNamed(p.getUserName()), "Meeting::addParticipant must result in the participant being findable via hasParticipantNamed");
 }
 
 int Meeting::calculateCateringCO2(const Catering* catering) const {

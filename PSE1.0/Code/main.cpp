@@ -13,26 +13,6 @@
 #include "JsonOutputWriter.h"
 #include "OutputPaths.h"
 
-/*
- * TODO :
- *      in main ;
- *          systemdata must be passed through own constructor before runXMLMode
- *      in tests:
- *          files need be made during tests as well as during release
- *              - so you can have different files for test as for release
- *          inputifle error messages need to be further differentiated, not just skiped and deemed invalid
- *          old tests, where functions are tested rather than output, when output should be tested need to be deleted.
- *          check for 2 functions, filecompare(Helperfunctie) and other function(inside test class) seem to be doing the same, one is also not called upon
- *     everywhere:
- *          Isvalid needs to be called again in EVERY function, make error message as specific as possible(since deeming them invalid might be a struggle when debugging)
- *          systemdata might need some commentary, especially in the process/processmeetings functions bcs of deeply rooted logic
- *          Check pre and post condition, some functions are lacking, IsValid doesnt have precondtions, since they are checked inside of IsValid
- *          
- */
-
-
-
-
 
 
 using namespace std;

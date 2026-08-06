@@ -38,4 +38,5 @@ void PhysicalMeetingWithExternals::addParticipant(const Participation& p) {
 
     ENSURE(properlyConstructed(), "PhysicalMeetingWithExternals::addParticipant must leave the object properly constructed");
     ENSURE(isValid(), "Meeting must remain valid");
+    ENSURE(hasParticipantNamed(p.getUserName()), "PhysicalMeetingWithExternals::addParticipant must result in the participant being findable via hasParticipantNamed");
 }

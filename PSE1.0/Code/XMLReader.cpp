@@ -22,8 +22,8 @@ static string safeGetText(TiXmlElement* elem) {
 }
 
 std::chrono::year_month_day XMLReader::parseDate(const string& DateString) {
-    int year, month, day;
-    char dash;
+    int year = 0, month = 0, day = 0;
+    char dash = '-';
     stringstream ss(DateString);
     ss >> year >> dash >> month >> dash >> day;
     return std::chrono::year{year} / month / day;

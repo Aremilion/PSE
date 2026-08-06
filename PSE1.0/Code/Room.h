@@ -36,42 +36,42 @@ public:
      * @param capacity De capaciteit van de Room.
      * @param building Wijzer naar het gebouw waar de Room zich bevindt.
      * @param campus Wijzer naar de campus waar de Room zich bevindt.
-     * @post De aangemaakte Room moet valid zijn.
+     * @post    ENSURE(isValid(), "All rooms should have valid data.");
      */
     Room(const string& name, const string& id, int capacity,
          Building* building, Campus* campus);
 
     /**
      * @brief Geeft de naam van de Room terug.
-     * @pre isValid() moet waar zijn.
+     * @pre     REQUIRE(isValid(), "Room element should be valid to get a Room Name.");
      * @return De naam als string.
      */
     [[nodiscard]] string getName() const;
 
     /**
      * @brief Geeft de identifier van de Room terug.
-     * @pre isValid() moet waar zijn.
+     * @pre     REQUIRE(isValid(), "Room element should be valid to get a Room Identifier.");
      * @return De identifier als string.
      */
     [[nodiscard]] string getIdentifier() const;
 
     /**
      * @brief Geeft de capaciteit van de Room terug.
-     * @pre isValid() moet waar zijn.
+     * @pre     REQUIRE(isValid(), "Room element should be valid to get a Room Capacity.");
      * @return De capaciteit als integer.
      */
     [[nodiscard]] int getCapacity() const;
 
     /**
      * @brief Geeft de campus van de Room terug.
-     * @pre isValid() moet waar zijn.
+     * @pre     REQUIRE(isValid(), "Room element needs to be valid to get the Campus.");
      * @return Wijzer naar de Campus.
      */
     [[nodiscard]] Campus* getCampus() const;
 
     /**
      * @brief Geeft het gebouw van de Room terug.
-     * @pre isValid() moet waar zijn.
+     * @pre     REQUIRE(isValid(), "Room element needs to be valid to get the Building.");
      * @return Wijzer naar het Building.
      */
     [[nodiscard]] Building* getBuilding() const;
@@ -79,15 +79,17 @@ public:
     /**
      * @brief Voegt een Renovation toe aan deze Room.
      * @param r De Renovation om toe te voegen.
-     * @pre r.getRoomId() moet gelijk zijn aan de identifier van deze Room.
-     * @pre isValid() moet waar zijn.
+     * @pre     REQUIRE(isValid(), "Room must be valid before adding a renovation.");
+     * @pre     REQUIRE(r.getRoomId() == identifier, "Renovation must belong to this room.");
+     * @post    ENSURE(isValid(), "Room must remain valid after adding a renovation.");
+     * @post    ENSURE(isUnderRenovation(r.getStartDate()), "Room::addRenovation must result in isUnderRenovation() returning true for the renovation's start date.");
      */
     void addRenovation(const Renovation& r);
 
     /**
      * @brief Controleert of deze Room in renovatie is op een gegeven datum.
      * @param date De datum om te controleren.
-     * @pre isValid() moet waar zijn.
+     * @pre     REQUIRE(isValid(), "Room must be valid to check renovation status.");
      * @return true als de Room in renovatie is op die datum, false anders.
      */
     [[nodiscard]] bool isUnderRenovation(chrono::year_month_day date) const;
@@ -99,8 +101,8 @@ public:
      * @param occupiedRooms Set van identifiers van bezette ruimtes, gecombineerd met een datum.
      * @param date De datum waarop de bezetting gecontroleerd wordt.
      * @return true als deze Room op die datum bezet is, false anders.
-     * @pre isValid() moet waar zijn.
-     * @pre date.ok() moet waar zijn (geldige kalenderdatum).
+     * @pre     REQUIRE(isValid(), "Room must be valid to check whether it is occupied.");
+     * @pre     REQUIRE(date.ok(), "Room::isOccupied requires a valid (ok()) calendar date.");
      */
     [[nodiscard]] bool isOccupied(const unordered_set<string>& occupiedRooms, chrono::year_month_day date) const;
 
@@ -110,10 +112,10 @@ public:
      *          zodat dezelfde Room op verschillende datums onafhankelijk bezet kan worden.
      * @param occupiedRooms Set van identifiers van bezette ruimtes, gecombineerd met een datum.
      * @param date De datum waarop de bezetting geregistreerd wordt.
-     * @pre isValid() moet waar zijn.
-     * @pre date.ok() moet waar zijn (geldige kalenderdatum).
-     * @post De Room blijft valid na het markeren als bezet.
-     * @post isOccupied(occupiedRooms, date) geeft true terug voor deze Room en datum.
+     * @pre     REQUIRE(isValid(), "Room must be valid to be marked as occupied.");
+     * @pre     REQUIRE(date.ok(), "Room::markOccupied requires a valid (ok()) calendar date.");
+     * @post    ENSURE(isValid(), "Room must remain valid after being marked as occupied.");
+     * @post    ENSURE(isOccupied(occupiedRooms, date), "Room::markOccupied must result in isOccupied() returning true for this room and date.");
      */
     void markOccupied(unordered_set<string>& occupiedRooms, chrono::year_month_day date) const;
 

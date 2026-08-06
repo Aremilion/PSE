@@ -105,7 +105,7 @@ TEST_F(MeetingIntegrationTest, AddSecondMeetingSameRoomSameDateDies) {
     auto m2 = std::make_unique<PhysicalMeeting>("Meeting 2", "M005", testRoom, hf.createValidDate());
 
     systemData.addMeeting(std::move(m1));
-    EXPECT_DEATH(systemData.addMeeting(std::move(m2)), ".*");
+    EXPECT_DEATH(systemData.addMeeting(std::move(m2)), "Room is already booked on this date");
 }
 
 TEST_F(MeetingIntegrationTest, ProcessPhysicalMeetingWithCatering) {
@@ -289,14 +289,6 @@ TEST_F(MeetingIntegrationTest, ProcessOccupancyRecordHasCorrectParticipantCount)
 
     // Check participant count in the CO2Record or OccupancyRecord
     EXPECT_EQ(systemData.findMeetingById("M031")->getParticipationCount(), 2);
-}
-
-// ============ Meeting with Invalid Room Tests ============
-
-TEST_F(MeetingIntegrationTest, ProcessPhysicalMeetingWithoutRoomRemoved) {
-    // This test documents that meetings without rooms should be marked for removal
-    // In a real scenario, physical meetings without rooms can't be created due to constructor validation
-    // This test is kept as documentation of the expected behavior
 }
 
 // ============ Total CO2 Tracking Tests ============

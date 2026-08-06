@@ -40,6 +40,11 @@ Meeting::ProcessResult PhysicalMeeting::process(
     ProcessResult result;
 
     Room* room = getRoom();
+    // Deze branch is defensief maar in de praktijk onbereikbaar: de constructor's
+    // ENSURE(isValid()) garandeert dat een levend PhysicalMeeting-object nooit een
+    // null room kan hebben (isValid() vereist expliciet room != nullptr), dus dit
+    // object zou hier nooit aankomen met room == nullptr. Bewust behouden als
+    // defensieve check, niet verwijderd.
     if (!room) {
         result.shouldRemove = true;
         out->print(OutputLevel::WARNING,

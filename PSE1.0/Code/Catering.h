@@ -21,28 +21,26 @@ public:
 * @brief Constructor voor Catering.
 * @param campusId  identifier van de Campus.
 * @param co2 hoeveelheid CO2 uitstoot.
-* @post De aangemaakte Catering moet valid zijn.
-*     ENSURE(isValid() , "Catering should have valid data.");
+* @post    ENSURE(isValid(), "Catering must have a non-empty campus ID and a positive CO2 value after construction.");
 */
     Catering(const std::string& campusId, float co2);
     /**
      * @brief Deze functie controleert of de huidige Catering geldig is.
      * @details Verifieert of er niets uit de constructor nutteloze data bezit.
+     * @details Een Catering is valid als de campusId niet leeg is en de CO2-waarde positief is.
      * @return true als de Catering valid is.
-     * @pre alle Campissen hebben een niet-lege identifier.
-     * @post Er is een valid Catering object.
      */
     bool isValid() const;
     /**
     * @brief Deze functie geeft de naam van de CampusID terug.
     * @return De naam als string.
-    * @pre Catering is valid.
+    * @pre     REQUIRE(isValid(), "Catering must be valid to get its campus ID.");
     */
     const std::string& getCampusId() const;
     /**
 * @brief Deze functie geeft de CO2 uitstoot terug.
 * @return De CO2 als CO2-object.
-* @pre Catering is valid.
+* @pre     REQUIRE(isValid(), "Catering must be valid to get its CO2 value.");
 */
     int getCO2() const;
 };

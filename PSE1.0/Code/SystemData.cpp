@@ -123,6 +123,7 @@ void SystemData::addCampus(const Campus& c) {
 
     ENSURE(properlyConstructed(), "SystemData::addCampus must leave the SystemData object properly constructed");
     ENSURE(isValid(), "SystemData must remain valid after adding a campus");
+    ENSURE(findCampusById(c.getIdentifier()) != nullptr, "SystemData::addCampus must result in the campus being findable by its identifier");
 }
 
 void SystemData::addBuilding(const Building& b) {
@@ -133,6 +134,7 @@ void SystemData::addBuilding(const Building& b) {
 
     ENSURE(properlyConstructed(), "SystemData::addBuilding must leave the SystemData object properly constructed");
     ENSURE(isValid(), "SystemData must remain valid after adding a building");
+    ENSURE(findBuildingById(b.getIdentifier()) != nullptr, "SystemData::addBuilding must result in the building being findable by its identifier");
 }
 
 Campus* SystemData::findCampusById(const string& id) const {
@@ -176,6 +178,7 @@ void SystemData::addRoom(const Room& r) {
 
     ENSURE(properlyConstructed(), "SystemData::addRoom must leave the SystemData object properly constructed");
     ENSURE(isValid(), "SystemData must remain valid after adding a room");
+    ENSURE(findRoomById(r.getIdentifier()) != nullptr, "SystemData::addRoom must result in the room being findable by its identifier");
 }
 
 void SystemData::addMeeting(std::unique_ptr<Meeting> m) {
@@ -188,10 +191,12 @@ void SystemData::addMeeting(std::unique_ptr<Meeting> m) {
         REQUIRE(!m->conflictsWith(*existing), "Room is already booked on this date");
     }
 
+    string meetingId = m->getIdentifier();
     meetings.push_back(std::move(m));
 
     ENSURE(properlyConstructed(), "SystemData::addMeeting must leave the SystemData object properly constructed");
     ENSURE(isValid(), "SystemData must remain valid after adding a meeting");
+    ENSURE(findMeetingById(meetingId) != nullptr, "SystemData::addMeeting must result in the meeting being findable by its identifier");
 }
 
 void SystemData::addParticipation(const Participation& p, Meeting& m) {
@@ -207,10 +212,12 @@ void SystemData::addParticipation(const Participation& p, Meeting& m) {
     }
 
     m.addParticipant(p);
+    size_t sizeBefore = participations.size();
     participations.push_back(p);
 
     ENSURE(properlyConstructed(), "SystemData::addParticipation must leave the SystemData object properly constructed");
     ENSURE(isValid(), "SystemData must remain valid after adding a participation");
+    ENSURE(participations.size() == sizeBefore + 1, "SystemData::addParticipation must increase the participations list size by exactly one");
 }
 
 void SystemData::addCatering(const Catering& c, Campus* campus) {
@@ -223,6 +230,7 @@ void SystemData::addCatering(const Catering& c, Campus* campus) {
 
     ENSURE(properlyConstructed(), "SystemData::addCatering must leave the SystemData object properly constructed");
     ENSURE(isValid(), "SystemData must remain valid after adding catering");
+    ENSURE(findCateringByCampus(*campus) != nullptr, "SystemData::addCatering must result in the catering being findable by its campus");
 }
 
 Room* SystemData::findRoomById(const string& id) const {
@@ -294,6 +302,7 @@ void SystemData::addRenovation(const Renovation& r) {
 
     ENSURE(properlyConstructed(), "SystemData::addRenovation must leave the SystemData object properly constructed");
     ENSURE(isValid(), "SystemData must remain valid after adding a renovation");
+    ENSURE(room->isUnderRenovation(r.getStartDate()), "SystemData::addRenovation must result in the room being under renovation on the renovation's start date");
 }
 
 void SystemData::processMeetings(OutputWriter* out) {
@@ -326,10 +335,12 @@ void SystemData::addCO2Record(const CO2Record& rec) {
     REQUIRE(isValid(), "SystemData must be valid to add a CO2 record");
 
     co2Records.push_back(rec);
+    int totalBefore = totalCO2Emissions;
     totalCO2Emissions += rec.totalCO2;
 
     ENSURE(properlyConstructed(), "SystemData::addCO2Record must leave the SystemData object properly constructed");
     ENSURE(isValid(), "SystemData must remain valid after adding a CO2 record");
+    ENSURE(totalCO2Emissions == totalBefore + rec.totalCO2, "SystemData::addCO2Record must increase totalCO2Emissions by exactly the record's totalCO2 value");
 }
 
 const vector<CO2Record>& SystemData::getCO2Records() const {
@@ -353,10 +364,12 @@ void SystemData::addOccupancyRecord(const OccupancyRecord& rec) {
     REQUIRE(properlyConstructed(), "SystemData::addOccupancyRecord requires a properly constructed SystemData object");
     REQUIRE(isValid(), "SystemData must be valid to add an occupancy record");
 
+    size_t sizeBefore = occupancyRecords.size();
     occupancyRecords.push_back(rec);
 
     ENSURE(properlyConstructed(), "SystemData::addOccupancyRecord must leave the SystemData object properly constructed");
     ENSURE(isValid(), "SystemData must remain valid after adding an occupancy record");
+    ENSURE(occupancyRecords.size() == sizeBefore + 1, "SystemData::addOccupancyRecord must increase occupancyRecords size by exactly one");
 }
 
 const vector<OccupancyRecord>& SystemData::getOccupancyRecords() const {
@@ -379,10 +392,12 @@ void SystemData::addCateringRecord(const CateringRecord& rec) {
     REQUIRE(properlyConstructed(), "SystemData::addCateringRecord requires a properly constructed SystemData object");
     REQUIRE(isValid(), "SystemData must be valid to add a catering record");
 
+    size_t sizeBefore = cateringRecords.size();
     cateringRecords.push_back(rec);
 
     ENSURE(properlyConstructed(), "SystemData::addCateringRecord must leave the SystemData object properly constructed");
     ENSURE(isValid(), "SystemData must remain valid after adding a catering record");
+    ENSURE(cateringRecords.size() == sizeBefore + 1, "SystemData::addCateringRecord must increase cateringRecords size by exactly one");
 }
 
 bool SystemData::writeStatusReport(OutputWriter* output) {

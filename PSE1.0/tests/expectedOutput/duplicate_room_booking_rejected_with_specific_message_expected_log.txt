@@ -1,0 +1,2 @@
+[ERROR] Meeting 'M002' conflicts with an existing meeting in room 'R001' on '2026-05-22' — skipping.
+[ERROR] System consistency check failed: one or more meetings/participations were rejected (duplicate room booking or duplicate participant) — see earlier messages for detail.
