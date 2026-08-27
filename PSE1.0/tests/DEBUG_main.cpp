@@ -1,14 +1,22 @@
 #include "gtest/gtest.h"
 #include "../Code/output/OutputManager.h"
 #include "../Code/output/OutputPaths.h"
-#include "../Code/output/FileOutputDestination.h"
+#include "../Code/output/CategorizedFileOutputDestination.h"
+#include "../Code/output/CategorizedMessageLogger.h"
 #include <filesystem>
 #include <memory>
 
+// Zorgt ervoor dat OutputManager (gebruikt door XMLReader) vóór elke test terug op de
+// categorized-file destination staat, ook nadat een test (OutputManagerUnitTest,
+// OutputManagerIntegrationTest, XMLReaderIntegrationTest, ...) hem bewust op Console
+// heeft gezet om CaptureStdout()/CaptureStderr() te kunnen testen. De constructor van
+// CategorizedFileOutputDestination maakt de bestanden niet leeg (dat gebeurt één keer
+// in main(), zie onder), dus dit voegt enkel toe, het overschrijft niets.
 class SuppressOutputListener : public ::testing::EmptyTestEventListener {
 public:
     void OnTestStart(const ::testing::TestInfo&) override {
-        OutputManager::getInstance().setDestination(std::make_unique<FileOutputDestination>("/dev/null"));
+        OutputManager::getInstance().setDestination(
+            std::make_unique<CategorizedFileOutputDestination>(OutputPaths::LATEST_MESSAGES_DIR, "xmlreader"));
     }
 };
 
@@ -25,6 +33,10 @@ public:
 };
 
 int main(int argc, char **argv) {
+    // Eén keer per run leegmaken: enkel de berichten van deze (laatste) run blijven over.
+    CategorizedMessageLogger::resetFiles(OutputPaths::LATEST_MESSAGES_DIR, "xmlreader");
+    CategorizedMessageLogger::resetFiles(OutputPaths::LATEST_MESSAGES_DIR, "meetings");
+
     ::testing::InitGoogleTest(&argc, argv);
     ::testing::AddGlobalTestEnvironment(new ActualOutputCleaner());
     ::testing::UnitTest::GetInstance()->listeners().Append(new SuppressOutputListener());

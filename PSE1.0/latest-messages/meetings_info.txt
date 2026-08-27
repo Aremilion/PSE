@@ -1,0 +1,28 @@
+[INFO] Meeting 'M001' scheduled in room 'TR1'. Participants: 1 (Internal: 1, External: 0). CO2: meeting = 120g, catering = 0g, total = 120g
+[INFO] Meeting 'M002' scheduled in room 'TR1'. Participants: 2 (Internal: 2, External: 0). CO2: meeting = 240g, catering = 0g, total = 240g
+[INFO] Meeting 'M003' scheduled in room 'TR1'. Participants: 1 (Internal: 1, External: 0). CO2: meeting = 120g, catering = 0g, total = 120g
+[INFO] Meeting 'M006' scheduled in room 'TR1'. Participants: 1 (Internal: 1, External: 0). CO2: meeting = 120g, catering = 50g, total = 170g. Catering cost: €10.59
+[INFO] Meeting 'M007' scheduled in room 'TR1'. Participants: 1 (Internal: 1, External: 0). CO2: meeting = 120g, catering = 0g, total = 120g
+[INFO] Meeting 'M010' is online — no physical room involvement. CO2: 30g
+[INFO] Meeting 'M011' is online — no physical room involvement. CO2: 30g
+[INFO] Meeting 'M012' is online — no physical room involvement. CO2: 30g
+[INFO] Meeting 'M013' is online — no physical room involvement. CO2: 90g
+[INFO] Meeting 'M020' scheduled in room 'TR1'. Participants: 2 (Internal: 1, External: 1). CO2: meeting = 1320g, catering = 0g, total = 1320g
+[INFO] Meeting 'M021' scheduled in room 'TR1'. Participants: 2 (Internal: 1, External: 1). CO2: meeting = 1320g, catering = 0g, total = 1320g
+[INFO] Meeting 'M022' scheduled in room 'TR1'. Participants: 2 (Internal: 1, External: 1). CO2: meeting = 1320g, catering = 200g, total = 1520g. Catering cost: €31.38
+[INFO] Meeting 'M030' scheduled in room 'TR1'. Participants: 1 (Internal: 1, External: 0). CO2: meeting = 120g, catering = 0g, total = 120g
+[INFO] Meeting 'M031' scheduled in room 'TR1'. Participants: 2 (Internal: 2, External: 0). CO2: meeting = 240g, catering = 0g, total = 240g
+[INFO] Meeting 'M050' scheduled in room 'TR1'. Participants: 1 (Internal: 1, External: 0). CO2: meeting = 120g, catering = 0g, total = 120g
+[INFO] Meeting 'M051' is online — no physical room involvement. CO2: 30g
+[INFO] Meeting 'M052' scheduled in room 'TR1'. Participants: 1 (Internal: 1, External: 0). CO2: meeting = 120g, catering = 0g, total = 120g
+[INFO] Starting meeting processing...
+[INFO] Meeting 'M070' scheduled in room 'TR1'. Participants: 1 (Internal: 1, External: 0). CO2: meeting = 120g, catering = 0g, total = 120g
+[INFO] Meeting 'M071' scheduled in room 'TR1'. Participants: 1 (Internal: 1, External: 0). CO2: meeting = 120g, catering = 0g, total = 120g
+[INFO] Meeting processing completed.
+[INFO] Meeting 'M080' scheduled in room 'TR1'. Participants: 1 (Internal: 1, External: 0). CO2: meeting = 120g, catering = 0g, total = 120g
+[INFO] Starting meeting processing...
+[INFO] Meeting 'M001' scheduled in room 'R001'. Participants: 0 (Internal: 0, External: 0). CO2: meeting = 0g, catering = 0g, total = 0g
+[INFO] Meeting processing completed.
+[INFO] Starting meeting processing...
+[INFO] Meeting 'M001' scheduled in room 'R001'. Participants: 2 (Internal: 2, External: 0). CO2: meeting = 240g, catering = 0g, total = 240g
+[INFO] Meeting processing completed.
