@@ -1,6 +1,6 @@
 # Contracts Lists
 
-Laatste versie: 30/07/2026
+Laatste versie: 27/08/2026
 
 ---
 
@@ -161,12 +161,156 @@ Deze functie zet de catering-flag van de Campus .
 - value: De nieuwe waarde voor de catering-flag (default true).
 
 **precondities:**
+- Campus is valid.
 - REQUIRE(isValid()) - Campus must be valid before setting its catering flag.
 
 **postcondities:**
+- Campus blijft valid.
 - campusHasCatering == value.
 - ENSURE(isValid()) - Campus must remain valid after setting its catering flag.
 - ENSURE(campusHasCatering == value) - Campus::setCampusHasCatering must set the catering flag to exactly the given value.
+
+---
+
+## CategorizedBothOutputDestination.h
+
+### CategorizedBothOutputDestination(const std::string &dir, const std::string &component)
+
+Maakt een destination aan die zowel naar console als naar per-niveau bestanden schrijft.
+
+**parameters:**
+- dir: Map waarin de bestanden terechtkomen.
+- component: Naam van het onderdeel (bestandsprefix), bv. "xmlreader".
+
+**precondities:**
+- REQUIRE(!dir.empty(), "CategorizedBothOutputDestination requires a non-empty directory")
+- REQUIRE(!component.empty(), "CategorizedBothOutputDestination requires a non-empty component name")
+
+---
+
+### void write(OutputLevel level, const std::string &fullMessage) override
+
+Schrijft een reeds geformatteerd bericht weg naar de console én naar het bestand voor dit niveau.
+
+**parameters:**
+- level: Het output niveau (bepaalt bv. cout vs cerr, en welk bestand).
+- fullMessage: Het volledige, reeds geformatteerde bericht.
+
+---
+
+## CategorizedFileOutputDestination.h
+
+### CategorizedFileOutputDestination(const std::string &dir, const std::string &component)
+
+Maakt een destination aan die enkel naar per-niveau bestanden schrijft.
+
+**parameters:**
+- dir: Map waarin de bestanden terechtkomen.
+- component: Naam van het onderdeel (bestandsprefix), bv. "xmlreader".
+
+**precondities:**
+- REQUIRE(!dir.empty(), "CategorizedFileOutputDestination requires a non-empty directory")
+- REQUIRE(!component.empty(), "CategorizedFileOutputDestination requires a non-empty component name")
+
+---
+
+### void write(OutputLevel level, const std::string &fullMessage) override
+
+Schrijft een reeds geformatteerd bericht weg naar het bestand voor dit niveau.
+
+**parameters:**
+- level: Het output niveau (bepaalt welk bestand: info/warning/error).
+- fullMessage: Het volledige, reeds geformatteerde bericht.
+
+---
+
+## CategorizedMessageLogger.h
+
+### CategorizedMessageLogger(const std::string &dir, const std::string &component)
+
+Maakt een logger aan voor het gegeven component in de gegeven map.
+
+**parameters:**
+- dir: Map waarin de bestanden terechtkomen (wordt aangemaakt indien nodig).
+- component: Naam van het onderdeel, gebruikt als bestandsprefix.
+
+**precondities:**
+- REQUIRE(!dir.empty(), "CategorizedMessageLogger requires a non-empty directory")
+- REQUIRE(!component.empty(), "CategorizedMessageLogger requires a non-empty component name")
+
+**postcondities:**
+- De drie bestandspaden (info/warning/error) zijn opgebouwd en niet leeg. ENSURE(!infoPath.empty() && !warningPath.empty() && !errorPath.empty(), "CategorizedMessageLogger must have non-empty file paths after construction.");
+
+---
+
+### void log(OutputLevel level, const std::string &fullMessage) const
+
+Schrijft een reeds geformatteerd bericht naar het bestand dat bij het niveau hoort.
+
+**parameters:**
+- level: Het output niveau (bepaalt welk bestand: info/warning/error).
+- fullMessage: Het volledige, reeds geformatteerde bericht.
+
+---
+
+### void resetFiles(const std::string &dir, const std::string &component)
+
+Maakt de drie bestanden voor dit component leeg (bedoeld om één keer per programma-run opgeroepen te worden, zodat enkel de laatste run overblijft).
+
+**parameters:**
+- dir: Map waarin de bestanden staan (wordt aangemaakt indien nodig).
+- component: Naam van het onderdeel, gebruikt als bestandsprefix.
+
+**precondities:**
+- REQUIRE(!dir.empty(), "CategorizedMessageLogger::resetFiles requires a non-empty directory")
+- REQUIRE(!component.empty(), "CategorizedMessageLogger::resetFiles requires a non-empty component name")
+- REQUIRE(!dir.empty()) - CategorizedMessageLogger::resetFiles requires a non-empty directory
+- REQUIRE(!component.empty()) - CategorizedMessageLogger::resetFiles requires a non-empty component name
+
+---
+
+## CategorizedOutputWriter.h
+
+### CategorizedOutputWriter(const std::string &dir, const std::string &component, bool alsoConsole)
+
+Maakt een OutputWriter aan die proceslogging naar per-niveau bestanden schrijft.
+
+**parameters:**
+- dir: Map waarin de bestanden terechtkomen.
+- component: Naam van het onderdeel (bestandsprefix), bv. "meetings".
+- alsoConsole: Indien true wordt elk bericht ook naar de console geschreven.
+
+**precondities:**
+- REQUIRE(!dir.empty(), "CategorizedOutputWriter requires a non-empty directory")
+- REQUIRE(!component.empty(), "CategorizedOutputWriter requires a non-empty component name")
+
+---
+
+### void writeStatus(const std::vector< Meeting * > &meetings, const std::vector< Room > &rooms, const std::vector< CO2Record > &co2Records) override
+
+---
+
+### void writeCO2(const std::vector< CO2Record > &co2Records) override
+
+---
+
+### void writeCatering(const std::vector< CateringRecord > &cateringRecords) override
+
+---
+
+### void print(OutputLevel level, const std::string &message) override
+
+---
+
+### void printOnlineMeetingProcessed(const std::string &meetingId, int totalCO2) override
+
+---
+
+### void printMeetingCannotBeScheduled(const std::string &meetingId, const std::string &roomId) override
+
+---
+
+### void printPhysicalMeetingScheduled(const std::string &meetingId, const std::string &roomId, int totalParticipants, int internalCount, int externalCount, int meetingCO2, double cateringCost, int totalCO2) override
 
 ---
 
@@ -268,6 +412,14 @@ Schrijft een reeds geformatteerd bericht naar deze bestemming.
 ## FileOutputDestination.h
 
 ### FileOutputDestination(std::string filename)
+
+Maakt een FileOutputDestination aan die naar het opgegeven bestand schrijft.
+
+**parameters:**
+- filename: Pad naar het doelbestand.
+
+**precondities:**
+- REQUIRE(!filename.empty(), "FileOutputDestination::FileOutputDestination requires a non-empty filename")
 
 ---
 
@@ -394,9 +546,28 @@ Compare two files byte-by-byte.
 
 ### HtmlOutputWriter(const std::string &filename)
 
+Maakt een HtmlOutputWriter aan die naar het opgegeven bestand schrijft.
+
+**parameters:**
+- filename: Pad naar het doelbestand.
+
+**precondities:**
+- REQUIRE(!filename.empty(), "HtmlOutputWriter::HtmlOutputWriter requires a non-empty filename")
+
 ---
 
 ### void writeStatus(const std::vector< Meeting * > &meetings, const std::vector< Room > &rooms, const std::vector< CO2Record > &co2Records) override
+
+Schrijft het statusrapport (meetings, rooms, CO2) naar het bestand.
+
+**parameters:**
+- meetings: Alle meetings.
+- rooms: Alle rooms.
+- co2Records: Alle CO2-records.
+
+**precondities:**
+- REQUIRE(std::none_of(meetings.begin(), meetings.end(), [](const Meeting* m) { return m == nullptr; }), "HtmlOutputWriter::writeStatus meetings vector must not contain a null Meeting pointer")
+- REQUIRE(std::none_of(meetings.begin(), meetings.end(), [](const Meeting* m) { return m == nullptr; })) - HtmlOutputWriter::writeStatus meetings vector must not contain a null Meeting pointer
 
 ---
 
@@ -428,9 +599,28 @@ Compare two files byte-by-byte.
 
 ### JsonOutputWriter(const std::string &filename)
 
+Maakt een JsonOutputWriter aan die naar het opgegeven bestand schrijft.
+
+**parameters:**
+- filename: Pad naar het doelbestand.
+
+**precondities:**
+- REQUIRE(!filename.empty(), "JsonOutputWriter::JsonOutputWriter requires a non-empty filename")
+
 ---
 
 ### void writeStatus(const std::vector< Meeting * > &meetings, const std::vector< Room > &rooms, const std::vector< CO2Record > &co2Records) override
+
+Schrijft het statusrapport (meetings, rooms, CO2) naar het bestand.
+
+**parameters:**
+- meetings: Alle meetings.
+- rooms: Alle rooms.
+- co2Records: Alle CO2-records.
+
+**precondities:**
+- REQUIRE(std::none_of(meetings.begin(), meetings.end(), [](const Meeting* m) { return m == nullptr; }), "JsonOutputWriter::writeStatus meetings vector must not contain a null Meeting pointer")
+- REQUIRE(std::none_of(meetings.begin(), meetings.end(), [](const Meeting* m) { return m == nullptr; })) - JsonOutputWriter::writeStatus meetings vector must not contain a null Meeting pointer
 
 ---
 
@@ -495,6 +685,8 @@ Geeft de titel van de meeting terug.
 **returns:** label van de meeting.
 
 **precondities:**
+- REQUIRE( properlyConstructed() , "Meeting::getLabel requires a properly constructed Meeting object")
+- REQUIRE( isValid() , "Meeting must be valid to get its label")
 - REQUIRE(isValid()) - Meeting must be valid to get its label
 
 ---
@@ -506,6 +698,8 @@ Geeft de unieke identifier van de meeting terug.
 **returns:** identifier string.
 
 **precondities:**
+- REQUIRE( properlyConstructed() , "Meeting::getIdentifier requires a properly constructed Meeting object")
+- REQUIRE( isValid() , "Meeting must be valid to get its identifier")
 - REQUIRE(properlyConstructed()) - Meeting::getIdentifier requires a properly constructed Meeting object
 - REQUIRE(isValid()) - Meeting must be valid to get its identifier
 
@@ -518,6 +712,8 @@ Geeft pointer naar de room terug.
 **returns:** Room pointer (nullptr indien online).
 
 **precondities:**
+- REQUIRE( properlyConstructed() , "Meeting::getRoom requires a properly constructed Meeting object")
+- REQUIRE( isValid() , "Meeting must be valid to get its room")
 - REQUIRE(properlyConstructed()) - Meeting::getRoom requires a properly constructed Meeting object
 - REQUIRE(isValid()) - Meeting must be valid to get its room
 
@@ -530,6 +726,8 @@ Geeft de room-ID terug (fallback voor logging/XML).
 **returns:** room identifier string.
 
 **precondities:**
+- REQUIRE( properlyConstructed() , "Meeting::getRoomId requires a properly constructed Meeting object")
+- REQUIRE( isValid() , "Meeting must be valid to get its room ID")
 - REQUIRE(properlyConstructed()) - Meeting::getRoomId requires a properly constructed Meeting object
 - REQUIRE(isValid()) - Meeting must be valid to get its room ID
 
@@ -542,6 +740,8 @@ Geeft de datum van de meeting terug.
 **returns:** year_month_day datum.
 
 **precondities:**
+- REQUIRE( properlyConstructed() , "Meeting::getDate requires a properly constructed Meeting object")
+- REQUIRE( isValid() , "Meeting must be valid to get its date")
 - REQUIRE(properlyConstructed()) - Meeting::getDate requires a properly constructed Meeting object
 - REQUIRE(isValid()) - Meeting must be valid to get its date
 
@@ -562,6 +762,8 @@ Geeft een label voor de locatie van de meeting.
 **returns:** "online" voor online meetings, anders de room identifier (of "unknown").
 
 **precondities:**
+- REQUIRE( properlyConstructed() , "Meeting::getLocationLabel requires a properly constructed Meeting object")
+- REQUIRE( isValid() , "Meeting must be valid to get its location label")
 - REQUIRE(properlyConstructed()) - Meeting::getLocationLabel requires a properly constructed Meeting object
 - REQUIRE(isValid()) - Meeting must be valid to get its location label
 
@@ -577,6 +779,10 @@ Controleert of deze meeting een zaalconflict heeft met een andere meeting.
 **returns:** true als beide fysiek zijn, dezelfde zaal gebruiken en op dezelfde datum plaatsvinden.
 
 **precondities:**
+- REQUIRE( properlyConstructed() , "Meeting::conflictsWith requires a properly constructed Meeting object")
+- REQUIRE( isValid() , "Meeting must be valid to check for conflicts")
+- REQUIRE(other.properlyConstructed(), "Meeting::conflictsWith requires a properly constructed other Meeting object")
+- REQUIRE(other.isValid(), "The other Meeting must be valid to check for conflicts")
 - REQUIRE(properlyConstructed()) - Meeting::conflictsWith requires a properly constructed Meeting object
 - REQUIRE(isValid()) - Meeting must be valid to check for conflicts
 - REQUIRE(other.properlyConstructed()) - Meeting::conflictsWith requires a properly constructed other Meeting object
@@ -599,6 +805,8 @@ Geeft terug of catering aanwezig is.
 **returns:** true indien catering actief is.
 
 **precondities:**
+- REQUIRE( properlyConstructed() , "Meeting::getHasCatering requires a properly constructed Meeting object")
+- REQUIRE( isValid() , "Meeting must be valid to get its catering flag")
 - REQUIRE(properlyConstructed()) - Meeting::getHasCatering requires a properly constructed Meeting object
 - REQUIRE(isValid()) - Meeting must be valid to get its catering flag
 
@@ -611,6 +819,8 @@ Aantal interne deelnemers.
 **returns:** aantal interne participanten.
 
 **precondities:**
+- REQUIRE( properlyConstructed() , "Meeting::getInternalCount requires a properly constructed Meeting object")
+- REQUIRE( isValid() , "Meeting must be valid to get its internal participant count")
 - REQUIRE(properlyConstructed()) - Meeting::getInternalCount requires a properly constructed Meeting object
 - REQUIRE(isValid()) - Meeting must be valid to get its internal participant count
 
@@ -631,6 +841,8 @@ Totaal aantal deelnemers.
 **returns:** som van interne en externe deelnemers.
 
 **precondities:**
+- REQUIRE( properlyConstructed() , "Meeting::getTotalParticipants requires a properly constructed Meeting object")
+- REQUIRE( isValid() , "Meeting must be valid to get its total participant count")
 - REQUIRE(properlyConstructed()) - Meeting::getTotalParticipants requires a properly constructed Meeting object
 - REQUIRE(isValid()) - Meeting must be valid to get its total participant count
 
@@ -643,6 +855,8 @@ Geeft alle interne participanten terug.
 **returns:** vector met interne participaties.
 
 **precondities:**
+- REQUIRE( properlyConstructed() , "Meeting::getInternalParticipants requires a properly constructed Meeting object")
+- REQUIRE( isValid() , "Meeting must be valid to get its internal participants")
 - REQUIRE(properlyConstructed()) - Meeting::getInternalParticipants requires a properly constructed Meeting object
 - REQUIRE(isValid()) - Meeting must be valid to get its internal participants
 
@@ -654,6 +868,12 @@ Geeft alle externe participanten terug.
 
 **returns:** vector met externe participaties (base default: lege vector).
 
+**precondities:**
+- REQUIRE( properlyConstructed() , "Meeting::getExternalParticipants requires a properly constructed Meeting object")
+- REQUIRE( isValid() , "Meeting must be valid to get its external participants")
+- REQUIRE(properlyConstructed()) - Meeting::getExternalParticipants requires a properly constructed Meeting object
+- REQUIRE(isValid()) - Meeting must be valid to get its external participants
+
 ---
 
 ### int getParticipationCount() const
@@ -663,6 +883,8 @@ Totaal aantal participaties.
 **returns:** totaal aantal deelnemers.
 
 **precondities:**
+- REQUIRE( properlyConstructed() , "Meeting::getParticipationCount requires a properly constructed Meeting object")
+- REQUIRE( isValid() , "Meeting must be valid to get its participation count")
 - REQUIRE(properlyConstructed()) - Meeting::getParticipationCount requires a properly constructed Meeting object
 - REQUIRE(isValid()) - Meeting must be valid to get its participation count
 
@@ -689,11 +911,13 @@ Controleert of deze meeting al een deelnemer met deze gebruikersnaam heeft.
 Activeert catering voor deze meeting.
 
 **precondities:**
+- REQUIRE( properlyConstructed() , "Meeting::setCateringTrue requires a properly constructed Meeting object")
 - REQUIRE(!getIsOnline(), "Online meetings cannot have catering")
 - REQUIRE(properlyConstructed()) - Meeting::setCateringTrue requires a properly constructed Meeting object
 - REQUIRE(!getIsOnline()) - Online meetings cannot have catering
 
 **postcondities:**
+- ENSURE( properlyConstructed() , "Meeting::setCateringTrue must leave the Meeting properly constructed")
 - ENSURE( isValid() , "Meeting must remain valid")
 - ENSURE(properlyConstructed()) - Meeting::setCateringTrue must leave the Meeting properly constructed
 - ENSURE(isValid()) - Meeting must remain valid
@@ -708,6 +932,7 @@ Voegt een participant toe aan de meeting.
 - p: De participatie die toegevoegd wordt.
 
 **precondities:**
+- REQUIRE( properlyConstructed() , "Meeting::addParticipant requires a properly constructed Meeting object")
 - REQUIRE( isValid() , "Meeting must be valid")
 - REQUIRE(!p.getIsExternal(), "External participants not allowed for this meeting type")
 - REQUIRE(properlyConstructed()) - Meeting::addParticipant requires a properly constructed Meeting object
@@ -715,6 +940,7 @@ Voegt een participant toe aan de meeting.
 - REQUIRE(!p.getIsExternal()) - External participants not allowed for this meeting type
 
 **postcondities:**
+- ENSURE( properlyConstructed() , "Meeting::addParticipant must leave the Meeting properly constructed")
 - ENSURE( isValid() , "Meeting must remain valid")
 - ENSURE(properlyConstructed()) - Meeting::addParticipant must leave the Meeting properly constructed
 - ENSURE(isValid()) - Meeting must remain valid
@@ -739,6 +965,8 @@ Berekent CO2 van catering.
 **returns:** CO2 in gram.
 
 **precondities:**
+- REQUIRE( properlyConstructed() , "Meeting::calculateCateringCO2 requires a properly constructed Meeting object")
+- REQUIRE( isValid() , "Meeting must be valid to calculate catering CO2")
 - REQUIRE(properlyConstructed()) - Meeting::calculateCateringCO2 requires a properly constructed Meeting object
 - REQUIRE(isValid()) - Meeting must be valid to calculate catering CO2
 
@@ -751,6 +979,8 @@ Berekent kost van catering.
 **returns:** kost in euro.
 
 **precondities:**
+- REQUIRE( properlyConstructed() , "Meeting::calculateCateringCost requires a properly constructed Meeting object")
+- REQUIRE( isValid() , "Meeting must be valid to calculate catering cost")
 - REQUIRE(properlyConstructed()) - Meeting::calculateCateringCost requires a properly constructed Meeting object
 - REQUIRE(isValid()) - Meeting must be valid to calculate catering cost
 
@@ -766,6 +996,8 @@ Maakt een CO2 record aan voor rapportage.
 **returns:** CO2Record struct.
 
 **precondities:**
+- REQUIRE( properlyConstructed() , "Meeting::createCO2Record requires a properly constructed Meeting object")
+- REQUIRE( isValid() , "Meeting must be valid to create a CO2 record")
 - REQUIRE(properlyConstructed()) - Meeting::createCO2Record requires a properly constructed Meeting object
 - REQUIRE(isValid()) - Meeting must be valid to create a CO2 record
 
@@ -812,6 +1044,7 @@ Constructor voor een OnlineMeeting .
 - date: Datum van de meeting.
 
 **postcondities:**
+- ENSURE( properlyConstructed() , "OnlineMeeting::OnlineMeeting must leave the object properly constructed")
 - ENSURE( isValid() , "Meeting must be valid after construction.")
 
 ---
@@ -839,6 +1072,8 @@ Berekent CO2-uitstoot van de meeting zelf.
 **returns:** CO2 in gram.
 
 **precondities:**
+- REQUIRE( properlyConstructed() , "OnlineMeeting::calculateMeetingCO2 requires a properly constructed object")
+- REQUIRE( isValid() , "OnlineMeeting must be valid to calculate its meeting CO2")
 - REQUIRE(properlyConstructed()) - OnlineMeeting::calculateMeetingCO2 requires a properly constructed object
 - REQUIRE(isValid()) - OnlineMeeting must be valid to calculate its meeting CO2
 
@@ -856,10 +1091,24 @@ Verwerkt de meeting in het systeem.
 **returns:** ProcessResult met info of meeting verwijderd moet worden.
 
 **precondities:**
+- REQUIRE( properlyConstructed() , "OnlineMeeting::process requires a properly constructed object")
+- REQUIRE( isValid() , "OnlineMeeting must be valid to be processed")
+- REQUIRE(systemData != nullptr, "OnlineMeeting::process requires a non-null SystemData pointer")
+- REQUIRE(out != nullptr, "OnlineMeeting::process requires a non-null OutputWriter pointer")
 - REQUIRE(properlyConstructed()) - OnlineMeeting::process requires a properly constructed object
 - REQUIRE(isValid()) - OnlineMeeting must be valid to be processed
 - REQUIRE(systemData != nullptr) - OnlineMeeting::process requires a non-null SystemData pointer
 - REQUIRE(out != nullptr) - OnlineMeeting::process requires a non-null OutputWriter pointer
+
+**postcondities:**
+- ENSURE( properlyConstructed() , "OnlineMeeting::process must leave the object properly constructed")
+- ENSURE( isValid() , "OnlineMeeting must remain valid after being processed")
+- ENSURE(!result.shouldRemove, "OnlineMeeting::process must never mark an online meeting for removal")
+- ENSURE(systemData-> isValid() , "SystemData must remain valid after an online meeting has been fully processed")
+- ENSURE(properlyConstructed()) - OnlineMeeting::process must leave the object properly constructed
+- ENSURE(isValid()) - OnlineMeeting must remain valid after being processed
+- ENSURE(!result.shouldRemove) - OnlineMeeting::process must never mark an online meeting for removal
+- ENSURE(systemData->isValid()) - SystemData must remain valid after an online meeting has been fully processed
 
 ---
 
@@ -897,6 +1146,7 @@ Stelt de output bestemming in.
 - destination: De nieuwe bestemmingsstrategie (mag niet null zijn).
 
 **precondities:**
+- REQUIRE(destination != nullptr, "OutputDestinationStrategy passed to setDestination cannot be null")
 - REQUIRE(destination != nullptr) - OutputDestinationStrategy passed to setDestination cannot be null
 
 ---
@@ -988,6 +1238,7 @@ Drukt een algemeen bericht af.
 Default constructor voor Participation .
 
 **postcondities:**
+- ENSURE( isValid() , "Participation default constructor was called without being followed by valid data; this is never expected in production and is treated as a contract violation.")
 - ENSURE(isValid()) - All data for participation object should be valid.
 
 ---
@@ -1061,6 +1312,9 @@ Deze functie controleert of de Participation geldig is.
 
 **returns:** true indien de Participation valid is, anders false.
 
+**postcondities:**
+- ENSURE(isValid()) - Participation default constructor was called without being followed by valid data; this is never expected in production and is treated as a contract violation.
+
 ---
 
 ## PhysicalMeeting.h
@@ -1076,6 +1330,7 @@ Constructor voor een PhysicalMeeting .
 - date: Datum van de meeting.
 
 **postcondities:**
+- ENSURE( properlyConstructed() , "PhysicalMeeting::PhysicalMeeting must leave the object properly constructed")
 - ENSURE( isValid() , "Meeting must be valid after construction.")
 
 ---
@@ -1095,6 +1350,8 @@ Berekent CO2-uitstoot van de meeting zelf.
 **returns:** CO2 in gram.
 
 **precondities:**
+- REQUIRE( properlyConstructed() , "PhysicalMeeting::calculateMeetingCO2 requires a properly constructed object")
+- REQUIRE( isValid() , "PhysicalMeeting must be valid to calculate its meeting CO2")
 - REQUIRE(properlyConstructed()) - PhysicalMeeting::calculateMeetingCO2 requires a properly constructed object
 - REQUIRE(isValid()) - PhysicalMeeting must be valid to calculate its meeting CO2
 
@@ -1112,10 +1369,26 @@ Verwerkt de meeting in het systeem.
 **returns:** ProcessResult met info of meeting verwijderd moet worden.
 
 **precondities:**
+- properlyConstructed() moet waar zijn.
+- isValid() moet waar zijn.
+- systemData mag niet nullptr zijn.
+- out mag niet nullptr zijn.
 - REQUIRE(properlyConstructed()) - PhysicalMeeting::process requires a properly constructed object
 - REQUIRE(isValid()) - PhysicalMeeting must be valid to be processed
 - REQUIRE(systemData != nullptr) - PhysicalMeeting::process requires a non-null SystemData pointer
 - REQUIRE(out != nullptr) - PhysicalMeeting::process requires a non-null OutputWriter pointer
+
+**postcondities:**
+- De postconditie hangt af van het exit-pad: 'this' blijft steeds properlyConstructed() ; zonder toegewezen room wordt result.shouldRemove op true gezet ( isValid() wordt hier niet geëist, want die is per definitie false zonder room); als de room al bezet is blijft 'this' valid en wordt result.shouldRemove op true gezet; bij volledige verwerking blijft 'this' valid, blijft de room bezet voor deze datum, blijft systemData valid en wordt result.shouldRemove niet gezet.
+- ENSURE(properlyConstructed()) - PhysicalMeeting::process must leave 'this' properly constructed even when no room is assigned
+- ENSURE(result.shouldRemove) - PhysicalMeeting::process must flag a room-less meeting for removal
+- ENSURE(properlyConstructed()) - PhysicalMeeting::process must leave 'this' properly constructed when its room is already occupied
+- ENSURE(isValid()) - PhysicalMeeting must remain valid when rejected because its room is already occupied
+- ENSURE(result.shouldRemove) - PhysicalMeeting::process must flag a meeting for removal when its room is already occupied
+- ENSURE(properlyConstructed()) - PhysicalMeeting::process must leave 'this' properly constructed after full processing
+- ENSURE(isValid()) - PhysicalMeeting must remain valid after full processing
+- ENSURE(systemData->isValid()) - SystemData must remain valid after a physical meeting has been fully processed
+- ENSURE(!result.shouldRemove) - PhysicalMeeting::process must not flag a fully processed meeting for removal
 
 ---
 
@@ -1132,6 +1405,7 @@ Constructor voor een PhysicalMeetingWithExternals .
 - date: Datum van de meeting.
 
 **postcondities:**
+- ENSURE( properlyConstructed() , "PhysicalMeetingWithExternals::PhysicalMeetingWithExternals must leave the object properly constructed")
 - ENSURE( isValid() , "Meeting must be valid after construction.")
 
 ---
@@ -1151,6 +1425,8 @@ Aantal externe deelnemers.
 **returns:** aantal externe participanten.
 
 **precondities:**
+- REQUIRE( properlyConstructed() , "PhysicalMeetingWithExternals::getExternalCount requires a properly constructed object")
+- REQUIRE( isValid() , "PhysicalMeetingWithExternals must be valid to get its external count")
 - REQUIRE(properlyConstructed()) - PhysicalMeetingWithExternals::getExternalCount requires a properly constructed object
 - REQUIRE(isValid()) - PhysicalMeetingWithExternals must be valid to get its external count
 
@@ -1163,6 +1439,8 @@ Geeft alle externe participanten terug.
 **returns:** vector met externe participaties.
 
 **precondities:**
+- REQUIRE( properlyConstructed() , "PhysicalMeetingWithExternals::getExternalParticipants requires a properly constructed object")
+- REQUIRE( isValid() , "PhysicalMeetingWithExternals must be valid to get its external participants")
 - REQUIRE(properlyConstructed()) - PhysicalMeetingWithExternals::getExternalParticipants requires a properly constructed object
 - REQUIRE(isValid()) - PhysicalMeetingWithExternals must be valid to get its external participants
 
@@ -1176,11 +1454,13 @@ Voegt een participant toe aan de meeting.
 - p: De participatie die toegevoegd wordt (intern of extern).
 
 **precondities:**
+- REQUIRE( properlyConstructed() , "PhysicalMeetingWithExternals::addParticipant requires a properly constructed object")
 - REQUIRE( isValid() , "Meeting must be valid")
 - REQUIRE(properlyConstructed()) - PhysicalMeetingWithExternals::addParticipant requires a properly constructed object
 - REQUIRE(isValid()) - Meeting must be valid
 
 **postcondities:**
+- ENSURE( properlyConstructed() , "PhysicalMeetingWithExternals::addParticipant must leave the object properly constructed")
 - ENSURE( isValid() , "Meeting must remain valid")
 - ENSURE(properlyConstructed()) - PhysicalMeetingWithExternals::addParticipant must leave the object properly constructed
 - ENSURE(isValid()) - Meeting must remain valid
@@ -1372,6 +1652,8 @@ Controleert of de Room bezet is op basis van een set van bezette ruimtes.
 **returns:** true als deze Room op die datum bezet is, false anders.
 
 **precondities:**
+- isValid() moet waar zijn.
+- date.ok() moet waar zijn (geldige kalenderdatum).
 - REQUIRE(isValid()) - Room must be valid to check whether it is occupied.
 - REQUIRE(date.ok()) - Room::isOccupied requires a valid (ok()) calendar date.
 
@@ -1386,8 +1668,16 @@ Markeert deze Room als bezet in de gegeven set.
 - date: De datum waarop de bezetting geregistreerd wordt.
 
 **precondities:**
+- isValid() moet waar zijn.
+- date.ok() moet waar zijn (geldige kalenderdatum).
 - REQUIRE(isValid()) - Room must be valid to be marked as occupied.
 - REQUIRE(date.ok()) - Room::markOccupied requires a valid (ok()) calendar date.
+
+**postcondities:**
+- De Room blijft valid na het markeren als bezet.
+- isOccupied(occupiedRooms, date) geeft true terug voor deze Room en datum.
+- ENSURE(isValid()) - Room must remain valid after being marked as occupied.
+- ENSURE(isOccupied(occupiedRooms, date)) - Room::markOccupied must result in isOccupied() returning true for this room and date.
 
 ---
 
@@ -1405,14 +1695,33 @@ Controleert of de Room geldig is.
 
 Constructor voor SystemData .
 
+**precondities:**
+- REQUIRE(other.properlyConstructed()) - SystemData move constructor requires a properly constructed source object
+- REQUIRE(other.properlyConstructed()) - SystemData move assignment requires a properly constructed source object
+
 **postcondities:**
+- ENSURE( properlyConstructed() , "SystemData::SystemData must leave the object properly constructed")
 - Het aangemaakte SystemData-object moet valid zijn.
+- ENSURE(properlyConstructed()) - SystemData::SystemData must leave the object properly constructed
+- ENSURE(isValid()) - A newly constructed SystemData should be empty and internally consistent.
+- ENSURE(properlyConstructed()) - SystemData::SystemData(SystemData&&) must leave the object properly constructed
+- ENSURE(properlyConstructed()) - SystemData::operator=(SystemData&&) must leave the object properly constructed
 
 ---
 
 ### SystemData(const SystemData &)=delete
 
 Copy is niet toegestaan ( SystemData bezit meetings via unique_ptr).
+
+**precondities:**
+- REQUIRE(other.properlyConstructed()) - SystemData move constructor requires a properly constructed source object
+- REQUIRE(other.properlyConstructed()) - SystemData move assignment requires a properly constructed source object
+
+**postcondities:**
+- ENSURE(properlyConstructed()) - SystemData::SystemData must leave the object properly constructed
+- ENSURE(isValid()) - A newly constructed SystemData should be empty and internally consistent.
+- ENSURE(properlyConstructed()) - SystemData::SystemData(SystemData&&) must leave the object properly constructed
+- ENSURE(properlyConstructed()) - SystemData::operator=(SystemData&&) must leave the object properly constructed
 
 ---
 
@@ -1425,10 +1734,16 @@ Copy is niet toegestaan ( SystemData bezit meetings via unique_ptr).
 Move-constructor; herstelt de properlyConstructed() -sentinel op de nieuwe locatie en markeert de bron expliciet als moved-from.
 
 **precondities:**
-- REQUIRE(other.properlyConstructed(), "...")
+- REQUIRE(other.properlyConstructed(), "SystemData move constructor requires a properly constructed source object")
+- REQUIRE(other.properlyConstructed()) - SystemData move constructor requires a properly constructed source object
+- REQUIRE(other.properlyConstructed()) - SystemData move assignment requires a properly constructed source object
 
 **postcondities:**
-- ENSURE( properlyConstructed() , "...")
+- ENSURE( properlyConstructed() , "SystemData::SystemData(SystemData&&) must leave the object properly constructed")
+- ENSURE(properlyConstructed()) - SystemData::SystemData must leave the object properly constructed
+- ENSURE(isValid()) - A newly constructed SystemData should be empty and internally consistent.
+- ENSURE(properlyConstructed()) - SystemData::SystemData(SystemData&&) must leave the object properly constructed
+- ENSURE(properlyConstructed()) - SystemData::operator=(SystemData&&) must leave the object properly constructed
 
 ---
 
@@ -1437,10 +1752,10 @@ Move-constructor; herstelt de properlyConstructed() -sentinel op de nieuwe locat
 Move-assignment; zelfde herstel van de sentinel als de move-constructor.
 
 **precondities:**
-- REQUIRE(other.properlyConstructed(), "...")
+- REQUIRE(other.properlyConstructed(), "SystemData move assignment requires a properly constructed source object")
 
 **postcondities:**
-- ENSURE( properlyConstructed() , "...")
+- ENSURE( properlyConstructed() , "SystemData::operator=(SystemData&&) must leave the object properly constructed")
 
 ---
 
@@ -1468,10 +1783,14 @@ Voegt een campus toe aan het systeem.
 - c: Campus die toegevoegd wordt.
 
 **precondities:**
+- REQUIRE( properlyConstructed() , "SystemData::addCampus requires a properly constructed SystemData object")
+- REQUIRE( isValid() , "SystemData must be valid to add a campus")
 - REQUIRE(properlyConstructed()) - SystemData::addCampus requires a properly constructed SystemData object
 - REQUIRE(isValid()) - SystemData must be valid to add a campus
 
 **postcondities:**
+- ENSURE( properlyConstructed() , "SystemData::addCampus must leave the SystemData object properly constructed")
+- ENSURE( isValid() , "SystemData must remain valid after adding a campus")
 - ENSURE(properlyConstructed()) - SystemData::addCampus must leave the SystemData object properly constructed
 - ENSURE(isValid()) - SystemData must remain valid after adding a campus
 
@@ -1487,6 +1806,8 @@ Zoekt een campus op basis van ID.
 **returns:** Pointer naar Campus of nullptr indien niet gevonden.
 
 **precondities:**
+- REQUIRE( properlyConstructed() , "SystemData::findCampusById requires a properly constructed SystemData object")
+- REQUIRE( isValid() , "SystemData must be valid to find a campus by ID")
 - REQUIRE(properlyConstructed()) - SystemData::findCampusById requires a properly constructed SystemData object
 - REQUIRE(isValid()) - SystemData must be valid to find a campus by ID
 
@@ -1502,6 +1823,8 @@ Zoekt een campus op basis van naam.
 **returns:** Pointer naar Campus of nullptr.
 
 **precondities:**
+- REQUIRE( properlyConstructed() , "SystemData::findCampusByName requires a properly constructed SystemData object")
+- REQUIRE( isValid() , "SystemData must be valid to find a campus by name")
 - REQUIRE(properlyConstructed()) - SystemData::findCampusByName requires a properly constructed SystemData object
 - REQUIRE(isValid()) - SystemData must be valid to find a campus by name
 
@@ -1515,10 +1838,14 @@ Voegt een building toe aan het systeem.
 - b: Building object.
 
 **precondities:**
+- REQUIRE( properlyConstructed() , "SystemData::addBuilding requires a properly constructed SystemData object")
+- REQUIRE( isValid() , "SystemData must be valid to add a building")
 - REQUIRE(properlyConstructed()) - SystemData::addBuilding requires a properly constructed SystemData object
 - REQUIRE(isValid()) - SystemData must be valid to add a building
 
 **postcondities:**
+- ENSURE( properlyConstructed() , "SystemData::addBuilding must leave the SystemData object properly constructed")
+- ENSURE( isValid() , "SystemData must remain valid after adding a building")
 - ENSURE(properlyConstructed()) - SystemData::addBuilding must leave the SystemData object properly constructed
 - ENSURE(isValid()) - SystemData must remain valid after adding a building
 
@@ -1534,6 +1861,8 @@ Zoekt building op basis van ID.
 **returns:** Pointer naar Building of nullptr.
 
 **precondities:**
+- REQUIRE( properlyConstructed() , "SystemData::findBuildingById requires a properly constructed SystemData object")
+- REQUIRE( isValid() , "SystemData must be valid to find a building by ID")
 - REQUIRE(properlyConstructed()) - SystemData::findBuildingById requires a properly constructed SystemData object
 - REQUIRE(isValid()) - SystemData must be valid to find a building by ID
 
@@ -1547,10 +1876,14 @@ Voegt een room toe.
 - r: Room object.
 
 **precondities:**
+- REQUIRE( properlyConstructed() , "SystemData::addRoom requires a properly constructed SystemData object")
+- REQUIRE( isValid() , "SystemData must be valid to add a room")
 - REQUIRE(properlyConstructed()) - SystemData::addRoom requires a properly constructed SystemData object
 - REQUIRE(isValid()) - SystemData must be valid to add a room
 
 **postcondities:**
+- ENSURE( properlyConstructed() , "SystemData::addRoom must leave the SystemData object properly constructed")
+- ENSURE( isValid() , "SystemData must remain valid after adding a room")
 - ENSURE(properlyConstructed()) - SystemData::addRoom must leave the SystemData object properly constructed
 - ENSURE(isValid()) - SystemData must remain valid after adding a room
 
@@ -1566,6 +1899,8 @@ Zoekt room op basis van ID.
 **returns:** Pointer naar Room of nullptr.
 
 **precondities:**
+- REQUIRE( properlyConstructed() , "SystemData::findRoomById requires a properly constructed SystemData object")
+- REQUIRE( isValid() , "SystemData must be valid to find a room by ID")
 - REQUIRE(properlyConstructed()) - SystemData::findRoomById requires a properly constructed SystemData object
 - REQUIRE(isValid()) - SystemData must be valid to find a room by ID
 
@@ -1591,6 +1926,8 @@ Voegt een meeting toe aan het systeem.
 - REQUIRE(!m->conflictsWith(*existing)) - Room is already booked on this date
 
 **postcondities:**
+- ENSURE( properlyConstructed() , "SystemData::addMeeting must leave the SystemData object properly constructed")
+- ENSURE( isValid() , "SystemData must remain valid after adding a meeting")
 - ENSURE(properlyConstructed()) - SystemData::addMeeting must leave the SystemData object properly constructed
 - ENSURE(isValid()) - SystemData must remain valid after adding a meeting
 
@@ -1606,8 +1943,31 @@ Zoekt meeting op basis van ID.
 **returns:** Pointer naar Meeting of nullptr.
 
 **precondities:**
+- REQUIRE( properlyConstructed() , "SystemData::findMeetingById requires a properly constructed SystemData object")
+- REQUIRE( isValid() , "SystemData must be valid to find a meeting by ID")
 - REQUIRE(properlyConstructed()) - SystemData::findMeetingById requires a properly constructed SystemData object
 - REQUIRE(isValid()) - SystemData must be valid to find a meeting by ID
+
+---
+
+### bool hasConflictingMeeting(const Meeting &m) const
+
+Controleert of de gegeven meeting conflicteert met een reeds toegevoegde meeting (zelfde room + datum) — laat XMLReader een conflict gracieus afwijzen in plaats van via addMeeting's REQUIRE te crashen.
+
+**parameters:**
+- m: De kandidaat-meeting.
+
+**returns:** true als er een conflict is met een bestaande meeting.
+
+**precondities:**
+- REQUIRE( properlyConstructed() , "SystemData::hasConflictingMeeting requires a properly constructed SystemData object")
+- REQUIRE( isValid() , "SystemData must be valid to check for a conflicting meeting")
+- REQUIRE(m.properlyConstructed(), "SystemData::hasConflictingMeeting requires a properly constructed candidate Meeting")
+- REQUIRE(m.isValid(), "SystemData::hasConflictingMeeting requires a valid candidate Meeting")
+- REQUIRE(properlyConstructed()) - SystemData::hasConflictingMeeting requires a properly constructed SystemData object
+- REQUIRE(isValid()) - SystemData must be valid to check for a conflicting meeting
+- REQUIRE(m.properlyConstructed()) - SystemData::hasConflictingMeeting requires a properly constructed candidate Meeting
+- REQUIRE(m.isValid()) - SystemData::hasConflictingMeeting requires a valid candidate Meeting
 
 ---
 
@@ -1620,6 +1980,8 @@ Voegt een participatie toe aan een meeting.
 - m: Meeting waarin de participatie wordt toegevoegd.
 
 **precondities:**
+- REQUIRE( properlyConstructed() , "SystemData::addParticipation requires a properly constructed SystemData object")
+- REQUIRE( isValid() , "SystemData must be valid to add a participation")
 - REQUIRE(p.isValid(), "Participation must be valid")
 - REQUIRE(m.getTotalParticipants() + 1 <= room->getCapacity(), "Room capacity exceeded") — alleen voor fysieke meetings
 - REQUIRE(properlyConstructed()) - SystemData::addParticipation requires a properly constructed SystemData object
@@ -1628,6 +1990,8 @@ Voegt een participatie toe aan een meeting.
 - REQUIRE(m.getTotalParticipants() + 1 <= room->getCapacity()) - Room capacity exceeded
 
 **postcondities:**
+- ENSURE( properlyConstructed() , "SystemData::addParticipation must leave the SystemData object properly constructed")
+- ENSURE( isValid() , "SystemData must remain valid after adding a participation")
 - ENSURE(properlyConstructed()) - SystemData::addParticipation must leave the SystemData object properly constructed
 - ENSURE(isValid()) - SystemData must remain valid after adding a participation
 
@@ -1642,12 +2006,16 @@ Voegt catering toe aan een campus.
 - campus: Pointer naar bestaande campus.
 
 **precondities:**
+- REQUIRE( properlyConstructed() , "SystemData::addCatering requires a properly constructed SystemData object")
+- REQUIRE( isValid() , "SystemData must be valid to add catering")
 - REQUIRE(campus != nullptr, "Campus cannot be null")
 - REQUIRE(properlyConstructed()) - SystemData::addCatering requires a properly constructed SystemData object
 - REQUIRE(isValid()) - SystemData must be valid to add catering
 - REQUIRE(campus != nullptr) - Campus cannot be null
 
 **postcondities:**
+- ENSURE( properlyConstructed() , "SystemData::addCatering must leave the SystemData object properly constructed")
+- ENSURE( isValid() , "SystemData must remain valid after adding catering")
 - ENSURE(properlyConstructed()) - SystemData::addCatering must leave the SystemData object properly constructed
 - ENSURE(isValid()) - SystemData must remain valid after adding catering
 
@@ -1661,6 +2029,8 @@ Zoekt catering op basis van campus.
 - c: Campus object.
 
 **precondities:**
+- REQUIRE( properlyConstructed() , "SystemData::findCateringByCampus requires a properly constructed SystemData object")
+- REQUIRE( isValid() , "SystemData must be valid to find catering by campus")
 - REQUIRE(properlyConstructed()) - SystemData::findCateringByCampus requires a properly constructed SystemData object
 - REQUIRE(isValid()) - SystemData must be valid to find catering by campus
 
@@ -1674,6 +2044,8 @@ Zoekt catering op basis van room ID.
 - roomId: string room-identifier.
 
 **precondities:**
+- REQUIRE( properlyConstructed() , "SystemData::findCateringByRoom requires a properly constructed SystemData object")
+- REQUIRE( isValid() , "SystemData must be valid to find catering by room")
 - REQUIRE(properlyConstructed()) - SystemData::findCateringByRoom requires a properly constructed SystemData object
 - REQUIRE(isValid()) - SystemData must be valid to find catering by room
 
@@ -1687,12 +2059,16 @@ Voegt renovatie toe aan een room.
 - r: Renovation object.
 
 **precondities:**
+- REQUIRE( properlyConstructed() , "SystemData::addRenovation requires a properly constructed SystemData object")
+- REQUIRE( isValid() , "SystemData must be valid to add a renovation")
 - REQUIRE(room != nullptr, "Room must exist") — room opgezocht via r.getRoomId()
 - REQUIRE(properlyConstructed()) - SystemData::addRenovation requires a properly constructed SystemData object
 - REQUIRE(isValid()) - SystemData must be valid to add a renovation
 - REQUIRE(room != nullptr) - Room must exist
 
 **postcondities:**
+- ENSURE( properlyConstructed() , "SystemData::addRenovation must leave the SystemData object properly constructed")
+- ENSURE( isValid() , "SystemData must remain valid after adding a renovation")
 - ENSURE(properlyConstructed()) - SystemData::addRenovation must leave the SystemData object properly constructed
 - ENSURE(isValid()) - SystemData must remain valid after adding a renovation
 
@@ -1713,6 +2089,12 @@ Verwerkt alle meetings (planning + CO2 berekening).
 - REQUIRE(isValid()) - Vectordata should be valid before processing.
 - REQUIRE(out != nullptr) - OutputWriter cannot be null
 
+**postcondities:**
+- ENSURE( properlyConstructed() , "SystemData::processMeetings must leave the SystemData object properly constructed")
+- ENSURE( isValid() , "SystemData must remain valid after processing all meetings")
+- ENSURE(properlyConstructed()) - SystemData::processMeetings must leave the SystemData object properly constructed
+- ENSURE(isValid()) - SystemData must remain valid after processing all meetings
+
 ---
 
 ### void addCO2Record(const CO2Record &rec)
@@ -1722,11 +2104,29 @@ Voegt CO2 record toe.
 **parameters:**
 - rec: CO2Record dat opgeslagen wordt.
 
+**precondities:**
+- REQUIRE( properlyConstructed() , "SystemData::addCO2Record requires a properly constructed SystemData object")
+- REQUIRE( isValid() , "SystemData must be valid to add a CO2 record")
+- REQUIRE(properlyConstructed()) - SystemData::addCO2Record requires a properly constructed SystemData object
+- REQUIRE(isValid()) - SystemData must be valid to add a CO2 record
+
+**postcondities:**
+- ENSURE( properlyConstructed() , "SystemData::addCO2Record must leave the SystemData object properly constructed")
+- ENSURE( isValid() , "SystemData must remain valid after adding a CO2 record")
+- ENSURE(properlyConstructed()) - SystemData::addCO2Record must leave the SystemData object properly constructed
+- ENSURE(isValid()) - SystemData must remain valid after adding a CO2 record
+
 ---
 
 ### const std::vector< CO2Record > & getCO2Records() const
 
 **returns:** Alle CO2 records.
+
+**precondities:**
+- REQUIRE( properlyConstructed() , "SystemData::getCO2Records requires a properly constructed SystemData object")
+- REQUIRE( isValid() , "SystemData must be valid to get its CO2 records")
+- REQUIRE(properlyConstructed()) - SystemData::getCO2Records requires a properly constructed SystemData object
+- REQUIRE(isValid()) - SystemData must be valid to get its CO2 records
 
 ---
 
@@ -1734,11 +2134,23 @@ Voegt CO2 record toe.
 
 **returns:** Alle Catering records.
 
+**precondities:**
+- REQUIRE( properlyConstructed() , "SystemData::getCateringRecords requires a properly constructed SystemData object")
+- REQUIRE( isValid() , "SystemData must be valid to get its catering records")
+- REQUIRE(properlyConstructed()) - SystemData::getCateringRecords requires a properly constructed SystemData object
+- REQUIRE(isValid()) - SystemData must be valid to get its catering records
+
 ---
 
 ### int getTotalCO2Emissions() const
 
 **returns:** Totale CO2 uitstoot van alle meetings.
+
+**precondities:**
+- REQUIRE( properlyConstructed() , "SystemData::getTotalCO2Emissions requires a properly constructed SystemData object")
+- REQUIRE( isValid() , "SystemData must be valid to get its total CO2 emissions")
+- REQUIRE(properlyConstructed()) - SystemData::getTotalCO2Emissions requires a properly constructed SystemData object
+- REQUIRE(isValid()) - SystemData must be valid to get its total CO2 emissions
 
 ---
 
@@ -1749,11 +2161,29 @@ Voegt occupancy record toe.
 **parameters:**
 - rec: Occupancyrecord dat toegevoegd wordt.
 
+**precondities:**
+- REQUIRE( properlyConstructed() , "SystemData::addOccupancyRecord requires a properly constructed SystemData object")
+- REQUIRE( isValid() , "SystemData must be valid to add an occupancy record")
+- REQUIRE(properlyConstructed()) - SystemData::addOccupancyRecord requires a properly constructed SystemData object
+- REQUIRE(isValid()) - SystemData must be valid to add an occupancy record
+
+**postcondities:**
+- ENSURE( properlyConstructed() , "SystemData::addOccupancyRecord must leave the SystemData object properly constructed")
+- ENSURE( isValid() , "SystemData must remain valid after adding an occupancy record")
+- ENSURE(properlyConstructed()) - SystemData::addOccupancyRecord must leave the SystemData object properly constructed
+- ENSURE(isValid()) - SystemData must remain valid after adding an occupancy record
+
 ---
 
 ### const std::vector< OccupancyRecord > & getOccupancyRecords() const
 
 **returns:** Alle occupancy records.
+
+**precondities:**
+- REQUIRE( properlyConstructed() , "SystemData::getOccupancyRecords requires a properly constructed SystemData object")
+- REQUIRE( isValid() , "SystemData must be valid to get its occupancy records")
+- REQUIRE(properlyConstructed()) - SystemData::getOccupancyRecords requires a properly constructed SystemData object
+- REQUIRE(isValid()) - SystemData must be valid to get its occupancy records
 
 ---
 
@@ -1765,6 +2195,9 @@ Voegt occupancy record toe.
 **returns:** Alle occupancy rate van 1 meeting.
 
 **precondities:**
+- REQUIRE( properlyConstructed() , "SystemData::getOccupancyRate requires a properly constructed SystemData object")
+- REQUIRE( isValid() , "SystemData must be valid to compute an occupancy rate")
+- REQUIRE(m.getRoom() != nullptr, "SystemData::getOccupancyRate requires a meeting with a non-null room; online meetings have no occupancy rate")
 - REQUIRE(properlyConstructed()) - SystemData::getOccupancyRate requires a properly constructed SystemData object
 - REQUIRE(isValid()) - SystemData must be valid to compute an occupancy rate
 - REQUIRE(m.getRoom() != nullptr) - SystemData::getOccupancyRate requires a meeting with a non-null room; online meetings have no occupancy rate
@@ -1777,6 +2210,18 @@ Voegt catering record toe.
 
 **parameters:**
 - rec: Cateringrecord dat toegevoegd wordt.
+
+**precondities:**
+- REQUIRE( properlyConstructed() , "SystemData::addCateringRecord requires a properly constructed SystemData object")
+- REQUIRE( isValid() , "SystemData must be valid to add a catering record")
+- REQUIRE(properlyConstructed()) - SystemData::addCateringRecord requires a properly constructed SystemData object
+- REQUIRE(isValid()) - SystemData must be valid to add a catering record
+
+**postcondities:**
+- ENSURE( properlyConstructed() , "SystemData::addCateringRecord must leave the SystemData object properly constructed")
+- ENSURE( isValid() , "SystemData must remain valid after adding a catering record")
+- ENSURE(properlyConstructed()) - SystemData::addCateringRecord must leave the SystemData object properly constructed
+- ENSURE(isValid()) - SystemData must remain valid after adding a catering record
 
 ---
 
@@ -1829,9 +2274,28 @@ Schrijft CO2-data via de meegegeven writer.
 
 ### TxtOutputWriter(const std::string &filename)
 
+Maakt een TxtOutputWriter aan die naar het opgegeven bestand schrijft.
+
+**parameters:**
+- filename: Pad naar het doelbestand.
+
+**precondities:**
+- REQUIRE(!filename.empty(), "TxtOutputWriter::TxtOutputWriter requires a non-empty filename")
+
 ---
 
 ### void writeStatus(const std::vector< Meeting * > &meetings, const std::vector< Room > &rooms, const std::vector< CO2Record > &co2Records) override
+
+Schrijft het statusrapport (meetings, rooms, CO2) naar het bestand.
+
+**parameters:**
+- meetings: Alle meetings.
+- rooms: Alle rooms.
+- co2Records: Alle CO2-records.
+
+**precondities:**
+- REQUIRE(std::none_of(meetings.begin(), meetings.end(), [](const Meeting* m) { return m == nullptr; }), "TxtOutputWriter::writeStatus meetings vector must not contain a null Meeting pointer")
+- REQUIRE(std::none_of(meetings.begin(), meetings.end(), [](const Meeting* m) { return m == nullptr; })) - TxtOutputWriter::writeStatus meetings vector must not contain a null Meeting pointer
 
 ---
 
@@ -1923,7 +2387,22 @@ Deze functie parsed een XML-bestand en vult het systeem met de ingelezen data.
 
 **returns:** true als het bestand succesvol geparsed werd, false bij een fout.
 
+**precondities:**
+- REQUIRE(system.properlyConstructed(), "XMLReader::parseFile requires a properly constructed SystemData object") — dit is het enige precondition van dit bestand: het gaat over de caller-gecontroleerde bestemming, niet over de inhoud van het (niet-vertrouwde) XML-bestand zelf.
+- REQUIRE(system.properlyConstructed()) - XMLReader::parseFile requires a properly constructed SystemData object
+
 **zie ook:** SystemData
+
+---
+
+### std::chrono::year_month_day parseDate(const string &DateString)
+
+Deze functie parsed een datumstring naar een object met type std::chrono::year_month_day.
+
+**parameters:**
+- DateString: De datum als string in "yyyy-mm-dd" formaat.
+
+**returns:** De datum als std::chrono::year_month_day.
 
 ---
 

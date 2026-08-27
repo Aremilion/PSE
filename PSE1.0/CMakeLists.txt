@@ -83,6 +83,7 @@ set(TEST_SOURCES
         tests/InputTests/XMLReaderUnitTest.cpp
 
         # output tests
+        tests/Output/CategorizedOutputTest.cpp
         tests/Output/OutputManagerIntegrationTest.cpp
         tests/Output/OutputManagerOutputTest.cpp
         tests/Output/OutputManagerUnitTest.cpp
