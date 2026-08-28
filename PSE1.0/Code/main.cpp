@@ -7,11 +7,14 @@
 #include <memory>
 
 #include "HelperFunctie.h"
-#include "ConsoleOutputWriter.h"
+#include "CategorizedOutputWriter.h"
 #include "TxtOutputWriter.h"
 #include "HtmlOutputWriter.h"
 #include "JsonOutputWriter.h"
 #include "OutputPaths.h"
+#include "OutputManager.h"
+#include "CategorizedBothOutputDestination.h"
+#include "CategorizedMessageLogger.h"
 
 
 
@@ -22,7 +25,7 @@ void runXMLMode() {
     XMLReader reader;
 
     if (reader.parseFile("../example.XML", system)) {
-        ConsoleOutputWriter consoleOut;
+        CategorizedOutputWriter consoleOut(OutputPaths::LATEST_MESSAGES_DIR, "meetings", true);
         system.processMeetings(&consoleOut);
 
         {
@@ -84,7 +87,7 @@ void runTestMode() {
 
     data.addCatering(Catering("GB", 250), &GB);
 
-    ConsoleOutputWriter consoleOut;
+    CategorizedOutputWriter consoleOut(OutputPaths::LATEST_MESSAGES_DIR, "meetings", true);
     Catering* testCat = data.findCateringByCampus(GB);
     consoleOut.print(OutputLevel::INFO, testCat ? "Catering found" : "Catering NOT found");
 
@@ -130,6 +133,15 @@ void runTestMode() {
 }
 
 int main() {
+    // Eén keer per run leegmaken: enkel de berichten van deze (laatste) run blijven over.
+    CategorizedMessageLogger::resetFiles(OutputPaths::LATEST_MESSAGES_DIR, "xmlreader");
+    CategorizedMessageLogger::resetFiles(OutputPaths::LATEST_MESSAGES_DIR, "meetings");
+
+    // XMLReader-meldingen (via OutputManager) blijven ook gewoon op de console
+    // verschijnen, maar komen daarnaast ook terecht in latest-messages/xmlreader_*.txt.
+    OutputManager::getInstance().setDestination(
+        std::make_unique<CategorizedBothOutputDestination>(OutputPaths::LATEST_MESSAGES_DIR, "xmlreader"));
+
     std::cout << "MAIN START\n";
     int mode;
     cout << "Choose mode (1 = XML, 2 = test): ";

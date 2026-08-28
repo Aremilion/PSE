@@ -38,6 +38,10 @@ set(CORE_SOURCES
         Code/output/ConsoleOutputDestination.cpp
         Code/output/FileOutputDestination.cpp
         Code/output/BothOutputDestination.cpp
+        Code/output/CategorizedMessageLogger.cpp
+        Code/output/CategorizedFileOutputDestination.cpp
+        Code/output/CategorizedBothOutputDestination.cpp
+        Code/output/CategorizedOutputWriter.cpp
 
         Code/XMLparser/tinyxml.cpp
         Code/XMLparser/tinyxmlparser.cpp
@@ -79,6 +83,7 @@ set(TEST_SOURCES
         tests/InputTests/XMLReaderUnitTest.cpp
 
         # output tests
+        tests/Output/CategorizedOutputTest.cpp
         tests/Output/OutputManagerIntegrationTest.cpp
         tests/Output/OutputManagerOutputTest.cpp
         tests/Output/OutputManagerUnitTest.cpp

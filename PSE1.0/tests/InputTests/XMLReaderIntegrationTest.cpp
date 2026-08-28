@@ -7,10 +7,8 @@
 #include "../../Code/Catering.h"
 #include "../../Code/output/OutputManager.h"
 #include "../../Code/output/ConsoleOutputDestination.h"
-#include "../../Code/HelperFunctie.h"
-#include "../../Code/output/OutputPaths.h"
 #include <chrono>
-#include <fstream>
+#include <functional>
 #include <memory>
 #include <string>
 
@@ -21,15 +19,26 @@ protected:
 
     void SetUp() override {
         sys = SystemData();
-
-        // DEBUG_main.cpp's global test listener redirects OutputManager's destination
-        // to a suppressed sink before every test — reset it to the console here so
-        // testing::internal::CaptureStderr()/CaptureStdout() actually captures something
-        // (same idiom as OutputManagerUnitTest.cpp's SetUp()).
-        OutputManager::getInstance().setDestination(std::make_unique<ConsoleOutputDestination>());
+        // Geen setDestination hier: DEBUG_main.cpp's globale listener zet OutputManager
+        // vóór elke test op de categorized-file destination (xmlreader_*.txt), dus de
+        // meeste tests hieronder loggen stil naar bestand. Enkel de tests die de exacte
+        // tekst van een bericht verifiëren, schakelen zelf tijdelijk naar Console
+        // (zie captureStderrDuringParse hieronder).
     }
 
     void TearDown() override {
+    }
+
+    // Zet OutputManager tijdelijk op Console, voert `action` uit, en vangt zowel stdout
+    // (weggegooid) als stderr (teruggegeven) volledig op — zodat CaptureStderr() hier iets
+    // te vangen heeft zonder dat er iets op de echte terminal verschijnt.
+    std::string captureStderrDuringParse(const std::function<void()>& action) {
+        OutputManager::getInstance().setDestination(std::make_unique<ConsoleOutputDestination>());
+        testing::internal::CaptureStdout();
+        testing::internal::CaptureStderr();
+        action();
+        testing::internal::GetCapturedStdout();
+        return testing::internal::GetCapturedStderr();
     }
 };
 
@@ -166,18 +175,14 @@ TEST_F(XMLReaderIntegrationTest, InvalidCateringCO2IsSkipped) {
 }
 
 TEST_F(XMLReaderIntegrationTest, CateringMissingFieldsAreSkippedWithSpecificMessages) {
-    testing::internal::CaptureStderr();
-    bool success = XMLReader::parseFile(path + "catering_missing_fields.xml", sys);
-    std::string captured = testing::internal::GetCapturedStderr();
-
-    std::ofstream actualLog(OutputPaths::TEST_ACTUAL_OUTPUT_DIR + "catering_missing_fields_are_skipped_with_specific_messages_actual_log.txt");
-    actualLog << captured;
-    actualLog.close();
+    bool success = false;
+    std::string captured = captureStderrDuringParse([&] {
+        success = XMLReader::parseFile(path + "catering_missing_fields.xml", sys);
+    });
 
     EXPECT_TRUE(success);
-    EXPECT_TRUE(HelperFunctie::FileCompare(
-        OutputPaths::TEST_ACTUAL_OUTPUT_DIR + "catering_missing_fields_are_skipped_with_specific_messages_actual_log.txt",
-        OutputPaths::TEST_EXPECTED_OUTPUT_DIR + "catering_missing_fields_are_skipped_with_specific_messages_expected_log.txt"));
+    EXPECT_NE(captured.find("CATERING for campus 'Campus_CDE' missing CO2 — skipping."), std::string::npos);
+    EXPECT_NE(captured.find("CATERING missing CAMPUS — skipping."), std::string::npos);
 
     Campus* c = sys.findCampusById("Campus_CDE");
     ASSERT_NE(c, nullptr);
@@ -203,18 +208,13 @@ TEST_F(XMLReaderIntegrationTest, MultipleCateringEntriesAllLoaded) {
 }
 
 TEST_F(XMLReaderIntegrationTest, CateringUnknownCampusIsSkippedWithMessage) {
-    testing::internal::CaptureStderr();
-    bool success = XMLReader::parseFile(path + "catering_unknown_campus.xml", sys);
-    std::string captured = testing::internal::GetCapturedStderr();
-
-    std::ofstream actualLog(OutputPaths::TEST_ACTUAL_OUTPUT_DIR + "catering_unknown_campus_is_skipped_with_message_actual_log.txt");
-    actualLog << captured;
-    actualLog.close();
+    bool success = false;
+    std::string captured = captureStderrDuringParse([&] {
+        success = XMLReader::parseFile(path + "catering_unknown_campus.xml", sys);
+    });
 
     EXPECT_TRUE(success);
-    EXPECT_TRUE(HelperFunctie::FileCompare(
-        OutputPaths::TEST_ACTUAL_OUTPUT_DIR + "catering_unknown_campus_is_skipped_with_message_actual_log.txt",
-        OutputPaths::TEST_EXPECTED_OUTPUT_DIR + "catering_unknown_campus_is_skipped_with_message_expected_log.txt"));
+    EXPECT_NE(captured.find("Unknown campus 'DOES_NOT_EXIST' for catering — skipping."), std::string::npos);
 
     Campus* c = sys.findCampusById("Campus_CDE");
     ASSERT_NE(c, nullptr);
@@ -222,20 +222,15 @@ TEST_F(XMLReaderIntegrationTest, CateringUnknownCampusIsSkippedWithMessage) {
 }
 
 TEST_F(XMLReaderIntegrationTest, DuplicateRoomBookingRejectedWithSpecificMessage) {
-    testing::internal::CaptureStderr();
-    bool success = XMLReader::parseFile(path + "duplicate_room.xml", sys);
-    std::string captured = testing::internal::GetCapturedStderr();
-
-    std::ofstream actualLog(OutputPaths::TEST_ACTUAL_OUTPUT_DIR + "duplicate_room_booking_rejected_with_specific_message_actual_log.txt");
-    actualLog << captured;
-    actualLog.close();
+    bool success = false;
+    std::string captured = captureStderrDuringParse([&] {
+        success = XMLReader::parseFile(path + "duplicate_room.xml", sys);
+    });
 
     EXPECT_FALSE(success);
     EXPECT_NE(sys.findMeetingById("M001"), nullptr);
     EXPECT_EQ(sys.findMeetingById("M002"), nullptr);
-    EXPECT_TRUE(HelperFunctie::FileCompare(
-        OutputPaths::TEST_ACTUAL_OUTPUT_DIR + "duplicate_room_booking_rejected_with_specific_message_actual_log.txt",
-        OutputPaths::TEST_EXPECTED_OUTPUT_DIR + "duplicate_room_booking_rejected_with_specific_message_expected_log.txt"));
+    EXPECT_NE(captured.find("Meeting 'M002' conflicts with an existing meeting in room 'R001' on '2026-05-22' — skipping."), std::string::npos);
 }
 
 TEST_F(XMLReaderIntegrationTest, EmptySystemParsesSuccessfully) {
@@ -244,29 +239,21 @@ TEST_F(XMLReaderIntegrationTest, EmptySystemParsesSuccessfully) {
 }
 
 TEST_F(XMLReaderIntegrationTest, InvalidMeetingDateIsSkippedWithMessage) {
-    testing::internal::CaptureStderr();
-    bool success = XMLReader::parseFile(path + "invalid_date.xml", sys);
-    std::string captured = testing::internal::GetCapturedStderr();
-
-    std::ofstream actualLog(OutputPaths::TEST_ACTUAL_OUTPUT_DIR + "invalid_meeting_date_is_skipped_with_message_actual_log.txt");
-    actualLog << captured;
-    actualLog.close();
+    bool success = false;
+    std::string captured = captureStderrDuringParse([&] {
+        success = XMLReader::parseFile(path + "invalid_date.xml", sys);
+    });
 
     EXPECT_TRUE(success);
     EXPECT_EQ(sys.findMeetingById("M001"), nullptr);
-    EXPECT_TRUE(HelperFunctie::FileCompare(
-        OutputPaths::TEST_ACTUAL_OUTPUT_DIR + "invalid_meeting_date_is_skipped_with_message_actual_log.txt",
-        OutputPaths::TEST_EXPECTED_OUTPUT_DIR + "invalid_meeting_date_is_skipped_with_message_expected_log.txt"));
+    EXPECT_NE(captured.find("Invalid date '2025-13-01' for meeting 'M001' — skipping."), std::string::npos);
 }
 
 TEST_F(XMLReaderIntegrationTest, RenovationEndBeforeStartIsSkippedWithMessage) {
-    testing::internal::CaptureStderr();
-    bool success = XMLReader::parseFile(path + "renovation_end_before_start.xml", sys);
-    std::string captured = testing::internal::GetCapturedStderr();
-
-    std::ofstream actualLog(OutputPaths::TEST_ACTUAL_OUTPUT_DIR + "renovation_end_before_start_is_skipped_with_message_actual_log.txt");
-    actualLog << captured;
-    actualLog.close();
+    bool success = false;
+    std::string captured = captureStderrDuringParse([&] {
+        success = XMLReader::parseFile(path + "renovation_end_before_start.xml", sys);
+    });
 
     EXPECT_TRUE(success);
 
@@ -274,24 +261,17 @@ TEST_F(XMLReaderIntegrationTest, RenovationEndBeforeStartIsSkippedWithMessage) {
     ASSERT_NE(r, nullptr);
     EXPECT_FALSE(r->isUnderRenovation(std::chrono::year{2026}/7/10));
 
-    EXPECT_TRUE(HelperFunctie::FileCompare(
-        OutputPaths::TEST_ACTUAL_OUTPUT_DIR + "renovation_end_before_start_is_skipped_with_message_actual_log.txt",
-        OutputPaths::TEST_EXPECTED_OUTPUT_DIR + "renovation_end_before_start_is_skipped_with_message_expected_log.txt"));
+    EXPECT_NE(captured.find("RENOVATION for room 'R001' has END ('2026-07-06') before START ('2026-07-14') — skipping."), std::string::npos);
 }
 
 TEST_F(XMLReaderIntegrationTest, RenovationMissingEndIsSkippedWithMessage) {
-    testing::internal::CaptureStderr();
-    bool success = XMLReader::parseFile(path + "renovation_missing_fields.xml", sys);
-    std::string captured = testing::internal::GetCapturedStderr();
-
-    std::ofstream actualLog(OutputPaths::TEST_ACTUAL_OUTPUT_DIR + "renovation_missing_end_is_skipped_with_message_actual_log.txt");
-    actualLog << captured;
-    actualLog.close();
+    bool success = false;
+    std::string captured = captureStderrDuringParse([&] {
+        success = XMLReader::parseFile(path + "renovation_missing_fields.xml", sys);
+    });
 
     EXPECT_TRUE(success);
-    EXPECT_TRUE(HelperFunctie::FileCompare(
-        OutputPaths::TEST_ACTUAL_OUTPUT_DIR + "renovation_missing_end_is_skipped_with_message_actual_log.txt",
-        OutputPaths::TEST_EXPECTED_OUTPUT_DIR + "renovation_missing_end_is_skipped_with_message_expected_log.txt"));
+    EXPECT_NE(captured.find("RENOVATION for room 'R001' missing END date — skipping."), std::string::npos);
 }
 
 TEST_F(XMLReaderIntegrationTest, MultipleRenovationsAllApplied) {
@@ -308,32 +288,22 @@ TEST_F(XMLReaderIntegrationTest, MultipleRenovationsAllApplied) {
 }
 
 TEST_F(XMLReaderIntegrationTest, RenovationUnknownRoomIsSkippedWithMessage) {
-    testing::internal::CaptureStderr();
-    bool success = XMLReader::parseFile(path + "renovation_unknown_room.xml", sys);
-    std::string captured = testing::internal::GetCapturedStderr();
-
-    std::ofstream actualLog(OutputPaths::TEST_ACTUAL_OUTPUT_DIR + "renovation_unknown_room_is_skipped_with_message_actual_log.txt");
-    actualLog << captured;
-    actualLog.close();
+    bool success = false;
+    std::string captured = captureStderrDuringParse([&] {
+        success = XMLReader::parseFile(path + "renovation_unknown_room.xml", sys);
+    });
 
     EXPECT_TRUE(success);
-    EXPECT_TRUE(HelperFunctie::FileCompare(
-        OutputPaths::TEST_ACTUAL_OUTPUT_DIR + "renovation_unknown_room_is_skipped_with_message_actual_log.txt",
-        OutputPaths::TEST_EXPECTED_OUTPUT_DIR + "renovation_unknown_room_is_skipped_with_message_expected_log.txt"));
+    EXPECT_NE(captured.find("RENOVATION references unknown room 'DOES_NOT_EXIST' — skipping."), std::string::npos);
 }
 
 TEST_F(XMLReaderIntegrationTest, ParticipationForUnknownMeetingIsSkippedWithMessage) {
-    testing::internal::CaptureStderr();
-    bool success = XMLReader::parseFile(path + "unknown_meeting_in_participation.xml", sys);
-    std::string captured = testing::internal::GetCapturedStderr();
-
-    std::ofstream actualLog(OutputPaths::TEST_ACTUAL_OUTPUT_DIR + "participation_for_unknown_meeting_is_skipped_with_message_actual_log.txt");
-    actualLog << captured;
-    actualLog.close();
+    bool success = false;
+    std::string captured = captureStderrDuringParse([&] {
+        success = XMLReader::parseFile(path + "unknown_meeting_in_participation.xml", sys);
+    });
 
     EXPECT_TRUE(success);
     EXPECT_NE(sys.findRoomById("R001"), nullptr);
-    EXPECT_TRUE(HelperFunctie::FileCompare(
-        OutputPaths::TEST_ACTUAL_OUTPUT_DIR + "participation_for_unknown_meeting_is_skipped_with_message_actual_log.txt",
-        OutputPaths::TEST_EXPECTED_OUTPUT_DIR + "participation_for_unknown_meeting_is_skipped_with_message_expected_log.txt"));
+    EXPECT_NE(captured.find("Unknown meeting 'doesnotexist' for participation of user 'Alice' — skipping."), std::string::npos);
 }

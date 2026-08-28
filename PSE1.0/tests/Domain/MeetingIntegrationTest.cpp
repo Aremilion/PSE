@@ -8,7 +8,7 @@
 #include "../../Code/Room.h"
 #include "../../Code/SystemData.h"
 #include "../../Code/HelperFunctie.h"
-#include "../../Code/output/ConsoleOutputWriter.h"
+#include "../../Code/output/CategorizedOutputWriter.h"
 #include "../../Code/output/OutputPaths.h"
 #include <chrono>
 #include <string>
@@ -27,7 +27,7 @@ protected:
     SystemData systemData;
     HelperFunctie hf ;
     std::string outputDir = OutputPaths::TEST_ACTUAL_OUTPUT_DIR;
-    ConsoleOutputWriter consoleOut;
+    CategorizedOutputWriter consoleOut{OutputPaths::LATEST_MESSAGES_DIR, "meetings", false};
 
     void SetUp() override {
         // Create test infrastructure

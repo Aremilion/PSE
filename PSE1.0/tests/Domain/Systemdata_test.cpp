@@ -8,7 +8,8 @@
 #include "../../Code/HelperFunctie.h"
 #include "../../Code/Campus.h"
 #include "../../Code/Building.h"
-#include "../../Code/output/ConsoleOutputWriter.h"
+#include "../../Code/output/CategorizedOutputWriter.h"
+#include "../../Code/output/OutputPaths.h"
 
 #include <string>
 #include <chrono>
@@ -21,7 +22,7 @@ protected:
     Campus* campus;
     Building* building;
     HelperFunctie hf;
-    ConsoleOutputWriter consoleOut;
+    CategorizedOutputWriter consoleOut{OutputPaths::LATEST_MESSAGES_DIR, "meetings", false};
 
     void SetUp() override {
         campus   = new Campus("Campus Drie Eiken", "Campus_CDE");
