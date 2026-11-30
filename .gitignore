@@ -234,3 +234,16 @@ PSE1.0/gtest/lib/libgtest_main.a
 PSE1.0/gtest/lib/libgtest.a
 PSE1.0/gtest/lib/**/*
 PSE1.0/gtest/include/*
+# Local / generated (cleanup)
+.idea/
+*.zip
+*.pdf
+PSE1.0/build/
+PSE1.0/cmake-build-*/
+PSE1.0/latest-messages/
+PSE1.0/releaseOutput/*
+!PSE1.0/releaseOutput/.gitkeep
+PSE1.0/SESSION_HANDOFF.md
+PSE1.0/gtest/
+tests/
+TicTacToe21/

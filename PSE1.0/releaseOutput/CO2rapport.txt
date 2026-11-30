@@ -1,8 +1,0 @@
-## SYSTEM STATUS ##
-
--- CO2 summary --
-Total CO2: 3170g
-- M1: total 2190g (meeting: 1440g, catering: 750g)
-- M2: total 740g (meeting: 240g, catering: 500g)
-- M3: total 120g
-- M4: total 120g
